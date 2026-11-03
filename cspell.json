@@ -64,6 +64,7 @@
     ".github/**",
     "src/pages/docs/api/**",
     "src/pages/report/**",
+    "src/styles/design-system-tokens/**",
     "src/fallback/**",
     "src/scripts/**",
     "tests/**",
