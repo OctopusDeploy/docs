@@ -1857,7 +1857,7 @@ html:has(.site-search__wrapper.is-active) {
 }
 
 .site-search-results__item:hover {
-  --hover-color: rgba(13, 128, 216, 0.07);
+  --hover-color: var(--colorSearchBackgroundResultHover);
   background-color: var(--hover-color);
   border-color: var(--hover-color);
 }
