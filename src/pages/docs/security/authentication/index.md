@@ -93,7 +93,7 @@ You can also specify the details for multiple logins for each user. For example,
 
 When someone signs in to Octopus using an external authentication provider, Octopus will try to find their user account by looking for matching identifiers. It starts by looking for a matching identifiers from the external authentication provider, and will eventually fall back to match on email address.
 
-For OpenID Connect providers, Octopus can require the email address to be verified by the identity provider. See the settings for [OpenID Connect](/docs/security/authentication/oidc-authentication#verified-email-claims), [Microsoft Entra ID](/docs/security/authentication/azure-ad-authentication#require-email-domain-verified-claim), [Okta](/docs/security/authentication/okta-authentication#require-email-verified-claim), [Google Workspace](/docs/security/authentication/googleapps-authentication#require-email-verified-claim), and [Octopus ID](/docs/security/authentication/octopusid-authentication#verified-email-addresses).
+For OpenID Connect providers, Octopus can require the email address to be verified by the identity provider. See the settings for [OpenID Connect](/docs/security/authentication/oidc-authentication#verified-email-claims), [Microsoft Entra ID](/docs/security/authentication/azure-ad-authentication#require-email-domain-verified-claim), [Okta](/docs/security/authentication/okta-authentication#require-email-verified-claim), and [Google Workspace](/docs/security/authentication/googleapps-authentication#require-email-verified-claim).
 
 ## Changing authentication providers
 
