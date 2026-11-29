@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-10-22
+modDate: 2026-11-18
 title: Users
 ---
 
@@ -124,6 +124,8 @@ Lists all of the Users in the current Octopus Deploy instance, from all Teams. T
 - **`EmailAddress`** :span[string]{.type-label}
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label}
 - **`IsService`** :span[boolean]{.type-label}
@@ -145,6 +147,7 @@ Lists all of the Users in the current Octopus Deploy instance, from all Teams. T
         "additionalProp2": {},
         "additionalProp3": {}
       },
+      "Id": "string",
       "IdentityProviderName": "string"
     }
   ],
@@ -172,6 +175,8 @@ Lists all of the Users in the current Octopus Deploy instance, from all Teams. T
   Gets or sets a unique identifier for this resource.
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label}
 - **`IsRequestor`** :span[boolean]{.type-label}  
@@ -204,6 +209,7 @@ Lists all of the Users in the current Octopus Deploy instance, from all Teams. T
         "additionalProp2": {},
         "additionalProp3": {}
       },
+      "Id": "string",
       "IdentityProviderName": "string"
     }
   ],
@@ -243,6 +249,8 @@ Lists all the Users in the System. The results will be sorted alphabetically by 
   Gets or sets a unique identifier for this resource.
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label}
 - **`IsRequestor`** :span[boolean]{.type-label}  
@@ -272,6 +280,7 @@ Lists all the Users in the System. The results will be sorted alphabetically by 
     "Identities": [
       {
         "Claims": {},
+        "Id": "string",
         "IdentityProviderName": "string"
       }
     ],
@@ -315,6 +324,7 @@ Also reachable at `/api/users/authentication`.
   - **`Links`** :span[object]{.type-label}
   - **`Name`** :span[string]{.type-label}
 - **`CanCurrentUserEditIdentitiesForUser`** :span[boolean]{.type-label}
+- **`IsSelfServiceIdentityEditingEnabled`** :span[boolean]{.type-label}
 - **`Links`** :span[object]{.type-label}
 
 :::api-example{label="Response"}
@@ -340,6 +350,7 @@ Also reachable at `/api/users/authentication`.
     }
   ],
   "CanCurrentUserEditIdentitiesForUser": false,
+  "IsSelfServiceIdentityEditingEnabled": false,
   "Links": {
     "additionalProp1": "string",
     "additionalProp2": "string",
@@ -475,6 +486,8 @@ Also reachable at `/api/users/authentication`.
   Gets or sets a unique identifier for this resource.
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label}
 - **`IsRequestor`** :span[boolean]{.type-label}  
@@ -507,6 +520,7 @@ Also reachable at `/api/users/authentication`.
         "additionalProp2": {},
         "additionalProp3": {}
       },
+      "Id": "string",
       "IdentityProviderName": "string"
     }
   ],
@@ -554,6 +568,8 @@ Logs out the current user.
   Gets or sets a unique identifier for this resource.
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label}
 - **`IsRequestor`** :span[boolean]{.type-label}  
@@ -586,6 +602,7 @@ Logs out the current user.
         "additionalProp2": {},
         "additionalProp3": {}
       },
+      "Id": "string",
       "IdentityProviderName": "string"
     }
   ],
@@ -649,6 +666,8 @@ Unless the first administrator user is being registered, an invitation code must
   Gets or sets a unique identifier for this resource.
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label}
 - **`IsRequestor`** :span[boolean]{.type-label}  
@@ -681,6 +700,7 @@ Unless the first administrator user is being registered, an invitation code must
         "additionalProp2": {},
         "additionalProp3": {}
       },
+      "Id": "string",
       "IdentityProviderName": "string"
     }
   ],
@@ -723,6 +743,8 @@ Unless the first administrator user is being registered, an invitation code must
   Gets or sets a unique identifier for this resource.
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label}
 - **`IsRequestor`** :span[boolean]{.type-label}  
@@ -755,6 +777,7 @@ Unless the first administrator user is being registered, an invitation code must
         "additionalProp2": {},
         "additionalProp3": {}
       },
+      "Id": "string",
       "IdentityProviderName": "string"
     }
   ],
@@ -789,6 +812,8 @@ Unless the first administrator user is being registered, an invitation code must
 - **`Id`** :span[string]{.type-label} *(required)*
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label} *(required)*
 - **`Password`** :span[string]{.type-label}
@@ -808,6 +833,7 @@ Unless the first administrator user is being registered, an invitation code must
         "additionalProp2": {},
         "additionalProp3": {}
       },
+      "Id": "string",
       "IdentityProviderName": "string"
     }
   ],
@@ -833,6 +859,8 @@ Unless the first administrator user is being registered, an invitation code must
   Gets or sets a unique identifier for this resource.
 - **`Identities`** :span[array of object]{.type-label}
   - **`Claims`** :span[object]{.type-label}
+  - **`Id`** :span[string]{.type-label}  
+    The login's ID, or null for a login that hasn't been saved. Send it back unchanged to update the login in place. Any ID that doesn't exist in the list of the user's identities will be treated as if the ID was not specified.
   - **`IdentityProviderName`** :span[string]{.type-label}
 - **`IsActive`** :span[boolean]{.type-label}
 - **`IsRequestor`** :span[boolean]{.type-label}  
@@ -865,6 +893,7 @@ Unless the first administrator user is being registered, an invitation code must
         "additionalProp2": {},
         "additionalProp3": {}
       },
+      "Id": "string",
       "IdentityProviderName": "string"
     }
   ],
@@ -919,6 +948,48 @@ Any signed-in user can view any user's profile picture, as they appear alongside
 :::api-example{label="Response"}
 ```json
 "string"
+```
+:::
+
+## Upload a profile picture for the current user
+
+:endpoint{method="POST" path="/api/users/\{userId\}/avatar"}
+
+Users can only change their own profile picture. The image must be a PNG, JPEG or GIF of at most 1 MB.
+
+**Path Parameters**
+
+- **`userId`** :span[string]{.type-label} *(required)*  
+  The ID of the user. Must be the current user.
+
+**Response**
+
+`200` — Empty response, indicating the profile picture has been changed.
+
+:::api-example{label="Response"}
+```json
+{}
+```
+:::
+
+## Remove the current user's profile picture
+
+:endpoint{method="DELETE" path="/api/users/\{userId\}/avatar"}
+
+Users can only remove their own profile picture.
+
+**Path Parameters**
+
+- **`userId`** :span[string]{.type-label} *(required)*  
+  The ID of the user. Must be the current user.
+
+**Response**
+
+`200` — Empty response, indicating the profile picture has been removed.
+
+:::api-example{label="Response"}
+```json
+{}
 ```
 :::
 

@@ -1,11 +1,11 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2024-03-21
-modDate: 2024-08-28
+modDate: 2026-11-09
 title: External feed triggers in Octopus
 navTitle: External feed triggers
 icon: fa-solid fa-arrow-up-right-from-square
-description: External feed triggers allow you to automatically create a new release as a result of new container images or helm charts being pushed to their respective repositories.
+description: External feed triggers allow you to automatically create a new release as a result of new packages, container images or helm charts being pushed to their respective repositories.
 navOrder: 12
 ---
 
@@ -51,9 +51,9 @@ A preview of the [lifecycle](/docs/releases/lifecycles) used by the selected cha
 
 ## Trigger sources
 
-Any container images or Helm Charts referenced in your project's deployment process can be selected to trigger release creation.
+Any packages, container images or Helm Charts referenced in your project's deployment process can be selected to trigger release creation.
 
-Please note that for [configuration as code](/docs/projects/version-control/config-as-code-reference) projects, only container images and Helm Charts in the deployment process from the **default branch** are able to be referenced. Any changes to the deployment process in other branches will not be available for use in external feed triggers.
+Please note that for [configuration as code](/docs/projects/version-control/config-as-code-reference) projects, only packages, container images and Helm Charts in the deployment process from the **default branch** are able to be referenced. Any changes to the deployment process in other branches will not be available for use in external feed triggers.
 
 :::figure
 ![Package selection](/docs/img/projects/project-triggers/images/external-feed-trigger-packages.png)
@@ -78,7 +78,7 @@ If required, more detailed information can be found in the system task logs.
 
 ## Advanced use cases
 
-Feeds or packages referenced using variable substitution are able to be leveraged with external feed triggers. They will only be used by the trigger, however, if they are evaluated as either container or Helm Chart repositories, and also do not use variable unavailable at release creation time. For example, using an environment name variable will not work, because that value is only available at the time of deployment.
+Feeds or packages referenced using variable substitution are able to be leveraged with external feed triggers. They will only be used by the trigger, however, if they resolve to a supported feed, and also do not use variable unavailable at release creation time. For example, using an environment name variable will not work, because that value is only available at the time of deployment.
 
 If you have a chain of dependencies with your external feed packages, make sure your trigger uses the package which will be pushed to its repository last.
 
@@ -100,7 +100,11 @@ When you are using external feed triggers there are a few reasons why a release 
 
 7. If you have a **chain of package dependencies** with your external feed packages, make sure your trigger uses the package which will be **pushed to its repository last**. Otherwise, some of the packages required for the release may be missing.
 
-8. As [mentioned above](/docs/projects/project-triggers/external-feed-triggers#trigger-sources), for [configuration as code](/docs/projects/version-control/config-as-code-reference) projects, only container images and Helm Charts in the deployment process from the **default branch** are able to be referenced. Any changes to the deployment process in other branches will not be available for use in external feed triggers.
+8. As [mentioned above](/docs/projects/project-triggers/external-feed-triggers#trigger-sources), for [configuration as code](/docs/projects/version-control/config-as-code-reference) projects, only packages, container images and Helm Charts in the deployment process from the **default branch** are able to be referenced. Any changes to the deployment process in other branches will not be available for use in external feed triggers.
+
+## Limitations
+
+External feed triggers do not support Maven feeds.
 
 ## Learn more
 
