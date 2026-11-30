@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-11-05
+modDate: 2026-11-30
 title: Process Templates
 ---
 
@@ -855,6 +855,8 @@ title: Process Templates
 **Request Body**
 
 - **`ChangeDescription`** :span[string]{.type-label}
+- **`DeleteAllVersions`** :span[boolean]{.type-label}  
+  Also delete versions published from other branches, tags and commits, including deleted ones. Only allowed on the default branch.
 - **`GitRef`** :span[string]{.type-label} *(required)*
 - **`Slug`** :span[string]{.type-label} *(required)*  
   Minimum length 1.
@@ -863,6 +865,7 @@ title: Process Templates
 ```json
 {
   "ChangeDescription": "string",
+  "DeleteAllVersions": false,
   "GitRef": "string",
   "Slug": "string"
 }

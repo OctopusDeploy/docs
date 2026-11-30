@@ -48,6 +48,9 @@ List all the projects in the supplied Octopus Deploy Space, from all project gro
     Allowed values: `EnvironmentDefault`, `Off`, `On`.
   - **`DefaultPowerShellEdition`** :span[string]{.type-label}
   - **`DefaultToSkipIfAlreadyInstalled`** :span[boolean]{.type-label}
+  - **`DeletionRequestedAt`** :span[string]{.type-label}  
+    Format `date-time`.
+  - **`DeletionRequestedBy`** :span[string]{.type-label}
   - **`DeploymentChangesTemplate`** :span[string]{.type-label}
   - **`DeploymentProcessId`** :span[string]{.type-label}
   - **`DeprovisioningRunbookId`** :span[string]{.type-label}
@@ -118,6 +121,8 @@ List all the projects in the supplied Octopus Deploy Space, from all project gro
       "DefaultGuidedFailureMode": "EnvironmentDefault",
       "DefaultPowerShellEdition": null,
       "DefaultToSkipIfAlreadyInstalled": false,
+      "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+      "DeletionRequestedBy": "string",
       "DeploymentChangesTemplate": "string",
       "DeploymentProcessId": "deploymentprocess-Projects-1",
       "DeprovisioningRunbookId": "Runbooks-1",
@@ -372,6 +377,9 @@ Also reachable at `/api/projects`, `/api/spaces/{spaceIdentifier}/projects`.
   Allowed values: `EnvironmentDefault`, `Off`, `On`.
 - **`DefaultPowerShellEdition`** :span[string]{.type-label}
 - **`DefaultToSkipIfAlreadyInstalled`** :span[boolean]{.type-label}
+- **`DeletionRequestedAt`** :span[string]{.type-label}  
+  Format `date-time`.
+- **`DeletionRequestedBy`** :span[string]{.type-label}
 - **`DeploymentChangesTemplate`** :span[string]{.type-label}
 - **`DeploymentProcessId`** :span[string]{.type-label}
 - **`DeprovisioningRunbookId`** :span[string]{.type-label}
@@ -461,6 +469,8 @@ Also reachable at `/api/projects`, `/api/spaces/{spaceIdentifier}/projects`.
   "DefaultGuidedFailureMode": "EnvironmentDefault",
   "DefaultPowerShellEdition": null,
   "DefaultToSkipIfAlreadyInstalled": false,
+  "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+  "DeletionRequestedBy": "string",
   "DeploymentChangesTemplate": "string",
   "DeploymentProcessId": "deploymentprocess-Projects-1",
   "DeprovisioningRunbookId": "Runbooks-1",
@@ -584,6 +594,9 @@ List all of the projects in the supplied Octopus Deploy Space.
   Allowed values: `EnvironmentDefault`, `Off`, `On`.
 - **`DefaultPowerShellEdition`** :span[string]{.type-label}
 - **`DefaultToSkipIfAlreadyInstalled`** :span[boolean]{.type-label}
+- **`DeletionRequestedAt`** :span[string]{.type-label}  
+  Format `date-time`.
+- **`DeletionRequestedBy`** :span[string]{.type-label}
 - **`DeploymentChangesTemplate`** :span[string]{.type-label}
 - **`DeploymentProcessId`** :span[string]{.type-label}
 - **`DeprovisioningRunbookId`** :span[string]{.type-label}
@@ -674,6 +687,8 @@ List all of the projects in the supplied Octopus Deploy Space.
     "DefaultGuidedFailureMode": "EnvironmentDefault",
     "DefaultPowerShellEdition": null,
     "DefaultToSkipIfAlreadyInstalled": false,
+    "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+    "DeletionRequestedBy": "string",
     "DeploymentChangesTemplate": "string",
     "DeploymentProcessId": "deploymentprocess-Projects-1",
     "DeprovisioningRunbookId": "Runbooks-1",
@@ -882,6 +897,9 @@ Also reachable at `/api/projects/{projectId}`, `/api/projects/{projectId}/{unuse
   Allowed values: `EnvironmentDefault`, `Off`, `On`.
 - **`DefaultPowerShellEdition`** :span[string]{.type-label}
 - **`DefaultToSkipIfAlreadyInstalled`** :span[boolean]{.type-label}
+- **`DeletionRequestedAt`** :span[string]{.type-label}  
+  Format `date-time`.
+- **`DeletionRequestedBy`** :span[string]{.type-label}
 - **`DeploymentChangesTemplate`** :span[string]{.type-label}
 - **`DeploymentProcessId`** :span[string]{.type-label}
 - **`DeprovisioningRunbookId`** :span[string]{.type-label}
@@ -971,6 +989,8 @@ Also reachable at `/api/projects/{projectId}`, `/api/projects/{projectId}/{unuse
   "DefaultGuidedFailureMode": "EnvironmentDefault",
   "DefaultPowerShellEdition": null,
   "DefaultToSkipIfAlreadyInstalled": false,
+  "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+  "DeletionRequestedBy": "string",
   "DeploymentChangesTemplate": "string",
   "DeploymentProcessId": "deploymentprocess-Projects-1",
   "DeprovisioningRunbookId": "Runbooks-1",
@@ -1250,6 +1270,9 @@ Also reachable at `/api/projects/{projectId}`, `/api/spaces/{spaceIdentifier}/pr
   Allowed values: `EnvironmentDefault`, `Off`, `On`.
 - **`DefaultPowerShellEdition`** :span[string]{.type-label}
 - **`DefaultToSkipIfAlreadyInstalled`** :span[boolean]{.type-label}
+- **`DeletionRequestedAt`** :span[string]{.type-label}  
+  Format `date-time`.
+- **`DeletionRequestedBy`** :span[string]{.type-label}
 - **`DeploymentChangesTemplate`** :span[string]{.type-label}
 - **`DeploymentProcessId`** :span[string]{.type-label}
 - **`DeprovisioningRunbookId`** :span[string]{.type-label}
@@ -1339,6 +1362,8 @@ Also reachable at `/api/projects/{projectId}`, `/api/spaces/{spaceIdentifier}/pr
   "DefaultGuidedFailureMode": "EnvironmentDefault",
   "DefaultPowerShellEdition": null,
   "DefaultToSkipIfAlreadyInstalled": false,
+  "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+  "DeletionRequestedBy": "string",
   "DeploymentChangesTemplate": "string",
   "DeploymentProcessId": "deploymentprocess-Projects-1",
   "DeprovisioningRunbookId": "Runbooks-1",
