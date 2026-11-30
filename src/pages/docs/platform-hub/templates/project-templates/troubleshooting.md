@@ -90,18 +90,3 @@ You can't clone a project template through the Octopus UI. To clone a template:
 ## Public API
 
 Project templates don't support creating and managing templates through the REST API yet. We're planning REST API support for a future release.
-
-## Losing access to an Octopus Enterprise license
-
-Project templates and all Platform Hub features require an Enterprise license. When you no longer have an Enterprise license, project templates behave differently.
-
-### What will continue to work
-
-- Existing deployments can be redeployed.
-- Auto-scheduled deployments will continue to run.
-
-### What will no longer work
-
-- Users will lose access to Platform Hub, including the ability to create and manage project templates.
-- You can no longer update or publish project templates.
-- You can no longer create new projects from project templates.
