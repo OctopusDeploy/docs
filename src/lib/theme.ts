@@ -70,7 +70,7 @@ export const THEME_ATTRIBUTE_VALUES = {
   dark: 'slateDark',
 } as const satisfies Record<Theme, string>;
 
-/** Reads a `data-theme` value back to a Theme. Anything unrecognised is light. */
+/** Reads a `data-theme` value back to a Theme. Any other value reads as light. */
 export function themeFromAttribute(value: string | null): Theme {
   return value === THEME_ATTRIBUTE_VALUES.dark ? 'dark' : 'light';
 }
