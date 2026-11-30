@@ -295,7 +295,26 @@ async function searchAll(page: Page, query: string) {
   const all = site.locator('[data-docs-search-tabs] [data-facet="all"]');
   await all.click();
   await expect(all).toHaveAttribute('aria-selected', 'true');
+  // The tab is marked selected before its search lands, so the rows on screen
+  // are still the section's. Running the query again from empty means any row
+  // seen next came from All.
+  await rerun(site, query);
   return site;
+}
+
+/**
+ * Clears the query and types it again, then waits for rows. Clearing empties
+ * the list at once, so the rows waited for belong to this search and not to
+ * whatever was on screen before it.
+ */
+async function rerun(site: ReturnType<typeof siteOverlay>, query: string) {
+  const input = site.locator('[data-docs-search-input]');
+  await input.fill('');
+  await expect(site.locator('[role="option"]')).toHaveCount(0);
+  await input.fill(query);
+  await expect(site.locator('[role="option"]').first()).toBeVisible({
+    timeout: 20_000,
+  });
 }
 
 const selectedTab = (page: Page) =>
@@ -344,16 +363,41 @@ for (const [path, facet] of [
 }
 
 // The demo overlay on the gallery page is not the reader's search, so it has
-// no section to start in.
-test('the demo overlay opens on All', async ({ page }) => {
-  await page.goto(PAGE);
-  const demo = await opened(page);
-  await demo.locator('[data-docs-search-input]').fill('deploy');
-  await expect(demo.locator('[data-facet="all"]')).toHaveAttribute(
-    'aria-selected',
-    'true'
+// no section to start in. The gallery lives outside /docs, where every overlay
+// opens on All anyway, so it is served from inside the CLI section here: the
+// site overlay has to take up CLI while the demo stays on All.
+test('the demo overlay opens on All', async ({ page, baseURL }) => {
+  const inCli = '/docs/cli/gallery-under-test';
+  await page.route(`**${inCli}`, async (route) =>
+    route.fulfill({ response: await route.fetch({ url: `${baseURL}${PAGE}` }) })
   );
+  await page.goto(inCli);
+
+  const demo = await opened(page);
+  // A query the fixture has CLI rows for, so a demo overlay that took up the
+  // page's section would have a CLI tab to land on.
+  await demo.locator('[data-docs-search-input]').fill('octopus');
+  await expect(demo.locator('[role="option"]').first()).toBeVisible();
+  await expect(
+    demo.locator('[data-docs-search-tabs] [data-facet="cli"]')
+  ).toBeVisible();
+  await expect(
+    demo.locator('[data-docs-search-tabs] [aria-selected="true"]')
+  ).toHaveAttribute('data-facet', 'all');
+  await page.keyboard.press('Escape');
+
+  // And the page's own overlay did take up the section, or the above proves
+  // nothing about the demo being singled out.
+  await rerunFromNav(page, 'release');
+  await expect(selectedTab(page)).toHaveAttribute('data-facet', 'cli');
 });
+
+async function rerunFromNav(page: Page, query: string) {
+  const site = siteOverlay(page);
+  await navField(page).click();
+  await expect(site).toBeVisible();
+  await rerun(site, query);
+}
 
 // A query the section has nothing for shows All rather than an empty panel, and
 // the section comes back once the query reaches it again.
@@ -386,13 +430,14 @@ test('a picked tab is kept when the overlay reopens', async ({ page }) => {
 
   await page.keyboard.press('Escape');
   await expect(site).toBeHidden();
-  await navField(page).click();
-  await expect(site).toBeVisible();
 
-  await site.locator('[data-docs-search-input]').fill('create release');
-  await expect(site.locator('[role="option"]').first()).toBeVisible({
-    timeout: 20_000,
-  });
+  // From empty, so the tab checked is the one the reopened search settled on,
+  // not the one left over from before the overlay closed. `create release` has
+  // CLI rows, so a search that went back to the section would show it.
+  await rerunFromNav(page, 'create release');
+  await expect(
+    site.locator('[data-docs-search-tabs] [data-facet="cli"]')
+  ).toBeVisible();
   await expect(selectedTab(page)).toHaveAttribute('data-facet', 'docs');
 });
 
