@@ -24,21 +24,11 @@
 }
 
 :root {
-  --page-inline-margin: 2rem;
-
   /* Theme colors
      The palette entries below map 1:1 onto the design system's color scales
      from @octopusdeploy/design-system-tokens. Scales are theme-invariant, so
-     these values are the same in light and dark; the semantic variables
-     further down are what differ between themes. */
-  --black: var(--colorScalesBlack);
+     these values are the same in light and dark. */
   --white: var(--colorScalesWhite);
-
-  --navy-700: var(--colorScalesNavy700);
-  --navy-400: var(--colorScalesNavy400);
-  --navy-300: var(--colorScalesNavy300);
-  --navy-200: var(--colorScalesNavy200);
-  --navy-100: var(--colorScalesNavy100);
 
   /* TODO: remove green-400 as it's being used in one place only */
   --green-400: var(--colorScalesGreen400);
@@ -52,92 +42,17 @@
   --orange-400: var(--colorScalesOrange400);
   --orange-500: var(--colorScalesOrange500);
 
-  --blue-midnight-dark: #070e14ff;
-  --blue-midnight-darker: #0a202fff;
-  --blue-midnight-lighter: #22425cff;
-
-  --blue-grey-dark: #152b3dff;
-  --blue-gray-darker: #1f2f3cff;
   --blue-grey-medium: var(--brandGrey);
 
-  --grey: #555555ff;
   /* #777777 is low contrast (WCAG) */
   --grey-500: var(--colorScalesGrey500);
-  /* #777777 is low contrast (WCAG) */
-  --grey-light: #eef0f2ff;
-  --grey-lighter: var(--navy-100);
 
-  --color-base-primary: var(--colorBackgroundPrimaryDefault);
-
-  --color-text: var(--colorTextPrimary);
-  --color-heading: var(--colorTextPrimary);
-  --color-text-secondary: var(--colorTextSecondary);
-  --color-text-tertiary: var(--colorTextTertiary);
-
-  --color-subtitle: var(--colorTextSecondary);
-
-  --border-color-header: var(--colorBorderPrimary);
-
-  --color-menu-link: var(--colorTextSecondary);
-  --color-menu-link-active: var(--colorTextPrimary);
-  --color-menu-link-alt: var(--colorTextLinkDefault);
-  --color-menu-marker: var(--navy-300);
-  --bg-color-menu: var(--colorBackgroundSecondaryDefault);
-  --border-color-menu-open: var(--colorBorderPrimary);
   --gap-menu: 0.6em;
 
   --navigation-width: 20rem;
 
-  --bg-color-tab: var(--colorBackgroundTertiary);
-  --border-color-tab: var(--colorBorderPrimary);
-  --border-color-tab-active: var(--colorBorderSelected);
-
-  --color-callout-body: var(--colorCalloutTextBody);
-
-  --color-hint: var(--colorCalloutTextInfo);
-  --bg-color-hint: var(--colorCalloutBackgroundInfoDefault);
-  --icon-color-hint: var(--colorCalloutIconInfo);
-
-  --color-info: var(--colorCalloutTextInfo);
-  --bg-color-info: var(--colorCalloutBackgroundInfoDefault);
-  --icon-color-info: var(--colorCalloutIconInfo);
-
-  --color-success: var(--colorCalloutTextSuccess);
-  --bg-color-success: var(--colorCalloutBackgroundSuccessDefault);
-  --icon-color-success: var(--colorCalloutIconSuccess);
-
-  --color-warning: var(--colorCalloutTextWarning);
-  --bg-color-warning: var(--colorCalloutBackgroundWarningDefault);
-  --icon-color-warning: var(--colorCalloutIconWarning);
-
-  --color-problem: var(--colorCalloutTextDanger);
-  --bg-color-problem: var(--colorCalloutBackgroundDangerDefault);
-  --icon-color-problem: var(--colorCalloutIconDanger);
-
   --duration-default: 300ms;
   --theme-transition-duration: 0s;
-
-  /* Backgrounds */
-  --background-light: var(--colorBackgroundSecondaryDefault);
-  --background-default: var(--colorBackgroundPrimaryDefault);
-
-  /* Borders */
-  --border-default-color: var(--colorBorderPrimary);
-
-  /* Separator */
-  --separator-color: var(--colorBorderPrimary);
-
-  /* Scrollbar */
-  --scrollbar-color: var(--colorScrollbarHandle);
-
-  /* Icon Tile */
-  --icon-tile-border: var(--border-default-color);
-  --icon-tile-border-hover: var(--colorBorderSelected);
-  --icon-tile-background: var(--background-light);
-  --icon-tile-background-hover: var(--background-default);
-
-  /* Article header */
-  --header-separator-color: var(--colorBorderPrimary);
 
   /* Button */
   --button-primary: var(--green);
@@ -148,47 +63,16 @@
   /* Search variables */
   --search-height: 3rem;
   --search-border-radius: calc(var(--search-height) / 2);
-  --search-results-padding: 1rem;
   --search-border: 0.0625rem solid var(--colorTextFieldBorderDefault);
-  --search-dropdown-height: 60vh;
   --search-dropdown-duration: var(--duration-default);
-  --search-overlay: var(--colorOverlayPrimary);
-
-  --hamburger-lines-color: var(--colorIconPrimary);
-
-  /* Card */
-  --card-shadow: 0 10px 20px 0 rgba(0, 0, 0, 0.15);
-  --card-related-topics-shadow: 0px 10px 35px 0px rgba(133, 152, 165, 0.1);
-  --card-related-topics-hover-shadow: 0px 10px 35px 0px
-    rgba(133, 152, 165, 0.25);
-
-  /* To be checked and cleaned */
-
-  --octo-blue: var(--colorTextLinkDefault);
-
-  --header-link-color: var(--octo-blue);
-
-  --content-bg: var(--white);
-
-  --body-link-color: var(--octo-blue);
-  --body-link-alt: var(--colorTextPrimary);
-
-  --icon-stroke: var(--white);
-  --icon-fill: var(--colorIconSecondary);
-
-  --octopus-logo-text-color: #0f2535;
 
   --block-gap: 2rem;
 
-  --header-pin: 0;
   --header-height: 68px;
   --scroll-pad: 140px;
 
-  --box-shadow: 4px 0px 8px rgba(0, 0, 0, 0.25);
   --octo-shadow-standard-box: 0 2px 6px 0 rgba(0, 0, 0, 0.2);
-  --octo-shadow-standard-box-hover: 0 2px 6px 0 rgba(0, 0, 0, 0.4);
 
-  --content-width: 78vw;
   --content-width-article: 800px;
   --content-width-mobile: calc(100vw - 4rem);
   --toc-width: 250px;
@@ -212,8 +96,6 @@
     var(--api-content-min-width) + var(--api-columns-gap) +
       var(--api-examples-min-width)
   );
-  --grid-max-width: 1250px;
-  --grid-gap: 1rem;
   --grid-gap-main: 1rem;
 
   --standard-radius: 0.5rem;
@@ -255,21 +137,7 @@
   }
 }
 
-@media (max-width: 860px) {
-  :root {
-    --page-inline-margin: 1rem;
-  }
-}
-
 html[data-theme='slateDark'] {
-  /* The navigation matches the page in dark, unlike light */
-  --bg-color-menu: var(--colorBackgroundPrimaryDefault);
-  --grey-lighter: var(--blue-grey-dark);
-  --grey-light: var(--navy-700);
-  --octopus-logo-text-color: var(--white);
-  /* Tiles sit one step above the page so hover has somewhere lighter to go */
-  --icon-tile-background-hover: var(--colorBackgroundTertiary);
-
   --colorApiBadgeBackgroundGet: var(--colorScalesGreen900);
   --colorApiBadgeBorderGet: var(--colorScalesGreen700);
   --colorApiBadgeIconGet: var(--colorScalesGreen300);
