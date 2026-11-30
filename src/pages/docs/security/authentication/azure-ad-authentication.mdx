@@ -241,6 +241,8 @@ Alternatively, these settings can be defined through the user interface by selec
 
 **Require Email Domain Verified Claim** rejects a sign-in unless the ID token has an email address and an `xms_edov` claim, which says whether the email's domain is verified by the user's home tenant. It's on by default.
 
+Entra ID only sends `email` for users who have an email address, so while the setting is on, a user without one can't sign in, rather than signing in with their UPN. Check that your users have an email address before you turn it on.
+
 Entra ID doesn't send `email_verified`, so the Entra ID provider has no **Require Email Verified Claim** setting. An `email_verified` or `xms_edov` claim that is present but isn't `true` is always rejected, whatever the setting.
 
 #### Upgrading Octopus
@@ -252,6 +254,10 @@ While the setting is off, Octopus trusts an email address that has no verified c
 :::
 
 #### Turn on the setting
+
+:::div{.warning}
+Make sure you have another way to sign in as an administrator, such as a [Username and password](/docs/security/authentication/username-password) administrator. If the claims turn out to be missing, every Entra ID user is locked out, including administrators.
+:::
 
 1. [Add the email and xms_edov optional claims](#add-the-email-and-xms_edov-optional-claims) to your app registration.
 2. Check that the claims are sent, by [inspecting the contents of the security token](#inspect-the-contents-of-the-security-token) for a test user.

@@ -88,12 +88,23 @@ While the setting is off, Octopus trusts an email address that has no verified c
 
 ### Turn on the settings
 
+:::div{.warning}
+Make sure you have another way to sign in as an administrator, such as a [Username and password](/docs/security/authentication/username-password) administrator. If the claim turns out to be missing, every user of the provider is locked out, including administrators.
+:::
+
 1. Check that your identity provider sends the claim, by [inspecting the contents of the security token](#inspect-the-contents-of-the-security-token) for a test user. If it can't send the claim, you'll need to leave the setting off and accept the risk above.
-2. Navigate to **Configuration ➜ Settings ➜ OpenID Connect** and turn on the setting, or run the following from a command prompt in the folder where you installed Octopus Server:
+2. Navigate to **Configuration ➜ Settings ➜ OpenID Connect** and turn on the setting, or run the command for your identity provider from a command prompt in the folder where you installed Octopus Server.
+
+For most identity providers:
 
 ```powershell
-Octopus.Server.exe configure --GenericOidcRequireEmailVerifiedClaim=true
-Octopus.Server.exe configure --GenericOidcRequireEmailDomainVerifiedClaim=true
+Octopus.Server.exe configure --genericOidcRequireEmailVerifiedClaim=true
+```
+
+For [Microsoft Entra ID](/docs/security/authentication/oidc-authentication/configuring-microsoft-entra):
+
+```powershell
+Octopus.Server.exe configure --genericOidcRequireEmailVerifiedClaim=false --genericOidcRequireEmailDomainVerifiedClaim=true
 ```
 
 ### Usernames of new users

@@ -79,6 +79,10 @@ While the setting is off, Octopus trusts an email address that has no verified c
 
 #### Turn on the setting
 
+:::div{.warning}
+Make sure you have another way to sign in as an administrator, such as a [Username and password](/docs/security/authentication/username-password) administrator. If the claim turns out to be missing, every Google Workspace user is locked out, including administrators.
+:::
+
 1. Check that the claim is sent, by [inspecting the contents of the security token](#inspect-the-contents-of-the-security-token) for a test user.
 2. Navigate to **Configuration ➜ Settings ➜ GoogleApps** and turn on **Require Email Verified Claim**, or run the following from a command prompt in the folder where you installed Octopus Server:
 
