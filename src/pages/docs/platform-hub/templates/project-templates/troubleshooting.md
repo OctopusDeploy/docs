@@ -21,7 +21,6 @@ Project templates don't support the following features yet. We're planning them 
 - Creating and managing project templates through the REST API, CLI, or Terraform provider
 - Runbooks
 - Import and export of templated projects
-- Inline variable configuration within the deployment process editor
 - Scoping Insights reports to channels in a templated project (you can still scope a report to the templated project itself)
 - Templated projects in compliance reports
 
