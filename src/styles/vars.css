@@ -261,7 +261,7 @@
   }
 }
 
-html[data-theme='dark'] {
+html[data-theme='slateDark'] {
   /* The navigation matches the page in dark, unlike light */
   --bg-color-menu: var(--colorBackgroundPrimaryDefault);
   --grey-lighter: var(--blue-grey-dark);

@@ -138,7 +138,7 @@ div.hint code:not(pre code) {
 }
 
 /* Shiki writes the light set inline and the dark set to --shiki-dark-*. */
-html[data-theme='dark'] {
+html[data-theme='slateDark'] {
   .astro-code,
   .astro-code span {
     color: var(--shiki-dark) !important;
@@ -716,11 +716,11 @@ nav.skip-links a:focus {
   background-color: var(--colorIconPrimary);
 }
 
-html[data-theme='light'] .top-nav__theme-icon {
+html[data-theme='slateLight'] .top-nav__theme-icon {
   mask: url('../assets/icons/moon.svg') center / contain no-repeat;
 }
 
-html[data-theme='dark'] .top-nav__theme-icon {
+html[data-theme='slateDark'] .top-nav__theme-icon {
   mask: url('../assets/icons/sun.svg') center / contain no-repeat;
 }
 
@@ -993,7 +993,7 @@ img.card__icon {
 /* Default-color icons keep whatever color is baked into the source file, so on a
    dark background a dark icon (e.g. a brand logo drawn for a light background)
    can disappear. Force the light theme's card background behind it so it stays visible. */
-html[data-theme='dark'] img.card__icon {
+html[data-theme='slateDark'] img.card__icon {
   background-color: var(--white);
   border-radius: var(--borderRadiusSmall);
 }

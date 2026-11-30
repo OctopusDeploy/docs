@@ -9,19 +9,13 @@ import ThemeScript from '@components/ThemeScript.astro';
 import SignedInScript from '@components/SignedInScript.astro';
 
 // Design tokens as CSS custom properties. globals and textTheme apply at :root;
-// lightTheme and darkTheme are selected by the data-theme attribute on <html> -
-// rendered as a default by layouts/Default.astro, then resolved before first
-// paint by <ThemeScript />. See src/lib/theme.ts.
-//
-// SPIKE: the slate theme isn't published to npm yet, so these are copied from an
-// unpublished build (OctopusDeploy repo, frontend/packages/design-system-tokens/src/generated,
-// commit ba3902e78c7). The slate files' selectors were rewritten from slateLight/slateDark to
-// light/dark so the existing theme switching works unchanged. Once a package version with
-// slate is published, delete src/styles/design-system-tokens and import from the package again.
-import '../../../styles/design-system-tokens/globals.css';
-import '../../../styles/design-system-tokens/textTheme.css';
-import '../../../styles/design-system-tokens/slateLightTheme.css';
-import '../../../styles/design-system-tokens/slateDarkTheme.css';
+// slateLightTheme and slateDarkTheme are selected by the data-theme attribute on
+// <html> - rendered as a default by layouts/Default.astro, then resolved before
+// first paint by <ThemeScript />. See src/lib/theme.ts.
+import '@octopusdeploy/design-system-tokens/css/globals.css';
+import '@octopusdeploy/design-system-tokens/css/textTheme.css';
+import '@octopusdeploy/design-system-tokens/css/slateLightTheme.css';
+import '@octopusdeploy/design-system-tokens/css/slateDarkTheme.css';
 
 // Site styles, imported so that Vite will bundle/minify/content-hash them.
 // Note: @font-face rules in vars.css point at public/docs/css/fa/webfonts, which stay in
