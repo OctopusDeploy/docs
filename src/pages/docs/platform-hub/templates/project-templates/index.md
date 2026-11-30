@@ -254,7 +254,7 @@ We're always looking for feedback on project templates. If you run into somethin
 
 ## Version notes
 
-- Project templates are available on Octopus Cloud, and on self-hosted Octopus Server from 2026.2.
+- Project templates are available on Octopus Cloud, and on self-hosted Octopus Server from 2027.0.
 - Creating a parameter or variable from a step in the process editor is available from Octopus Server 2026.4.11453.
 
 - [Channels](#channels) and [Lifecycles](#lifecycles) in Project Templates are available from Octopus Server 2026.4.4005.
