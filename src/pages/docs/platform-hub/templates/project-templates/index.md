@@ -250,7 +250,7 @@ After you publish and share a template, users in a space can create a new projec
 
 ## Feedback
 
-We're actively shaping how project templates work. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
+We're always looking for feedback on project templates. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
 
 ## Version notes
 
