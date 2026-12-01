@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2025-04-24
+modDate: 2026-12-01
 title: Moving the Octopus Server and database
 description: Walk-through outlining how to move an Octopus database from one server to another.
 navOrder: 300
@@ -31,6 +31,8 @@ Below are instructions on how to move your Octopus Server and SQL Database.
 5. Create a new Octopus instance using the same Octopus version as your original instance. You can find an older version and download the MSI in our [previous releases](https://octopus.com/downloads/previous) page.
 6. When installing your new instance, select the database you restored. It will prompt for the Master Key.
 7. Copy the following directories from your original server to the new server (each of these folders are located in C:\Octopus in standard installations).
+   - Artifacts
+     - This folder stores the logos for projects, spaces, tenants, and step templates, as well as artifacts collected during deployments and runbook runs. Without it, these logos show as placeholder icons.
    - Task Logs
    - Packages
      - This folder only needs to be moved if using the built-in package repository. External feed details are stored in the database and will connect automatically.
