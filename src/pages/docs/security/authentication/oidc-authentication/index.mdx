@@ -60,10 +60,7 @@ To use OIDC authentication with Octopus you will need to:
      - **Require Email Verified Claim** rejects a sign-in unless the security token has an email address and an `email_verified` claim. It's on by default. Only turn it off if your identity provider doesn't send both.
      - **Require Email Domain Verified Claim** rejects a sign-in unless the security token has an email address and an `xms_edov` claim. It's off by default. Turn it on for [Microsoft Entra ID](/docs/security/authentication/oidc-authentication/configuring-microsoft-entra), and turn off **Require Email Verified Claim**, which Entra ID doesn't send.
          :::div{.info}
-         **Require Email Verified Claim** and **Require Email Domain Verified Claim** are available from Octopus **2027.0.13526**.
-         :::
-         :::div{.hint}
-         From Octopus **2027.1.770**, while either setting is on, a new user's **Username** is their verified email address rather than the **Username Claim Type** value. See [Verified email claims](#verified-email-claims) for details, including what happens when you upgrade.
+         **Require Email Verified Claim** and **Require Email Domain Verified Claim** are available from Octopus **2027.0.13526**. See [Verified email claims](#verified-email-claims) for details, including what happens when you upgrade.
          :::
 2. Click **Save** to apply the changes.
 3. If you sign out of Octopus Deploy, you should now see a new button on the login screen to authenticate with the OIDC provider.
