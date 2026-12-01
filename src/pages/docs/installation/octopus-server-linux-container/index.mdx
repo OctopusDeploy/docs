@@ -72,7 +72,7 @@ A master key is a random 256-bit (32-byte) value, encoded in base64. To generate
 openssl rand 32 | base64
 ```
 
-In PowerShell:
+On Windows, in PowerShell:
 
 ```powershell
 $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
