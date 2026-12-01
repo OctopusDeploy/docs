@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-11-04
+modDate: 2026-11-10
 title: Project Groups
 ---
 
@@ -427,6 +427,9 @@ Also reachable at `/api/projectgroups/{id}/projects`, `/api/spaces/{spaceIdentif
     Allowed values: `EnvironmentDefault`, `Off`, `On`.
   - **`DefaultPowerShellEdition`** :span[string]{.type-label}
   - **`DefaultToSkipIfAlreadyInstalled`** :span[boolean]{.type-label}
+  - **`DeletionRequestedAt`** :span[string]{.type-label}  
+    Format `date-time`.
+  - **`DeletionRequestedBy`** :span[string]{.type-label}
   - **`DeploymentChangesTemplate`** :span[string]{.type-label}
   - **`DeploymentProcessId`** :span[string]{.type-label}
   - **`DeprovisioningRunbookId`** :span[string]{.type-label}
@@ -497,6 +500,8 @@ Also reachable at `/api/projectgroups/{id}/projects`, `/api/spaces/{spaceIdentif
       "DefaultGuidedFailureMode": "EnvironmentDefault",
       "DefaultPowerShellEdition": null,
       "DefaultToSkipIfAlreadyInstalled": false,
+      "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+      "DeletionRequestedBy": "string",
       "DeploymentChangesTemplate": "string",
       "DeploymentProcessId": "deploymentprocess-Projects-1",
       "DeprovisioningRunbookId": "Runbooks-1",
