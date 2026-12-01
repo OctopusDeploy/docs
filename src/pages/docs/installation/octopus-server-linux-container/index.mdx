@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-13
+modDate: 2026-12-01
 title: Octopus Server Linux Container
 description: Run Octopus Deploy in the official Docker Linux container. Pull the image, configure environment variables, connect a SQL Server database, and get started.
 navOrder: 8
@@ -66,11 +66,19 @@ When running an Octopus Server Image, you can supply the following values to con
 
 If you do not specify a master key when Octopus is first run, Octopus will generate one for you, which you must pass as the `MASTER_KEY` environment variable with each subsequent run. However, it is also possible to create your own master key for Octopus to use when configuring the database.
 
-Master keys must be a 128 bit string encoded in base 64. You can generate a random string to use as the master key with the command:
+A master key is a random 256-bit (32-byte) value, encoded in base64. To generate one on Linux or macOS:
 
 ```bash
-openssl rand 16 | base64
+openssl rand 32 | base64
 ```
+
+In PowerShell:
+
+```powershell
+$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+```
+
+If you already use a 128-bit (16-byte) master key, you don't need to replace it. Octopus still accepts it.
 
 ### Environment variables
 

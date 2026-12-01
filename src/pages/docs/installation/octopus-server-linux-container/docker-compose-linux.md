@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-01-01
+modDate: 2026-12-01
 title: Octopus Server with Docker Compose on Linux
 description: Run Octopus Server and SQL Server as Linux containers using Docker Compose. Follow the step-by-step setup to create a self-contained local deployment.
 navOrder: 10
@@ -105,7 +105,7 @@ OCTOPUS_SERVER_BASE64_LICENSE=
 # Octopus Deploy uses a master key for encryption of your database. If you're using an external database that's already been setup for Octopus Deploy, 
 # you can supply the master key to use it. 
 # If left blank, a new master key will be generated with the database creation.
-# Create a new master key with the command: openssl rand 16 | base64
+# Create a new master key with the command: openssl rand 32 | base64
 MASTER_KEY=
 
 # The API Key to set for the administrator. If this is set and no password is provided then a service account user will be created. 
@@ -127,7 +127,7 @@ TASK_CAP=20
 
 You will have to supply your own values for `SA_PASSWORD`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD`.
 
-It is also highly recommended that you create a new master key with the command `openssl rand 16 | base64` and supply it through the `MASTER_KEY` property before you boot Octopus for the first time. If a master key is not supplied, Octopus will generate one, and the generated value must be saved in the `MASTER_KEY` property when the Octopus container is restarted.
+It is also highly recommended that you create a new master key with the command `openssl rand 32 | base64` and supply it through the `MASTER_KEY` property before you boot Octopus for the first time. If a master key is not supplied, Octopus will generate one, and the generated value must be saved in the `MASTER_KEY` property when the Octopus container is restarted.
 
 Start both containers by running:
 
