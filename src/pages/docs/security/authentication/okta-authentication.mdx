@@ -143,6 +143,10 @@ octopus.server.exe configure --oktaScope="openid%20profile%20email%20groups"
 
 ### Require Email Verified Claim
 
+:::div{.info}
+**Require Email Verified Claim** is available from Octopus **2027.0.13526**.
+:::
+
 **Require Email Verified Claim** rejects a sign-in unless the security token has an email address and an `email_verified` claim. It's on by default. Okta sends `email_verified` when Octopus asks for the `email` scope, which it does by default.
 
 An `email_verified` claim that is present but isn't `true` is always rejected, whatever the setting.
@@ -169,6 +173,10 @@ Octopus.Server.exe configure --OktaRequireEmailVerifiedClaim=true
 ```
 
 #### Usernames of new users
+
+:::div{.info}
+Naming new users by their verified email address is available from Octopus **2027.1.770**. In earlier versions, a new user's **Username** is the **Username Claim Type** value, whatever the setting.
+:::
 
 While **Require Email Verified Claim** is on, a new user's **Username** is their verified email address rather than the **Username Claim Type** value.
 

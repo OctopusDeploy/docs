@@ -29,7 +29,13 @@ navOrder: 6
          :::
      - **Allow Auto User Creation** determines if Octopus Deploy should automatically create user accounts, or only allow authentication for users that already exist in Octopus Deploy.
      - **Require Email Verified Claim** should be turned off, because Entra ID doesn't send `email_verified`.
-     - **Require Email Domain Verified Claim** should be turned on, so Octopus rejects a sign-in unless the security token has an email address and an `xms_edov` claim. While it's on, a new user's **Username** is their verified email address rather than the **Username Claim Type** value. See [Verified email claims](/docs/security/authentication/oidc-authentication#verified-email-claims).
+     - **Require Email Domain Verified Claim** should be turned on, so Octopus rejects a sign-in unless the security token has an email address and an `xms_edov` claim.
+         :::div{.info}
+         **Require Email Verified Claim** and **Require Email Domain Verified Claim** are available from Octopus **2027.0.13526**.
+         :::
+         :::div{.hint}
+         From Octopus **2027.1.770**, while **Require Email Domain Verified Claim** is on, a new user's **Username** is their verified email address rather than the **Username Claim Type** value. See [Verified email claims](/docs/security/authentication/oidc-authentication#verified-email-claims) for details, including what happens when you upgrade.
+         :::
 2. Click **Save** to apply the changes.
 3. If you sign out of Octopus Deploy, you should now see a new button on the login screen to authenticate with the OIDC provider.
 

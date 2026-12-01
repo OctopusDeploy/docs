@@ -239,6 +239,10 @@ Alternatively, these settings can be defined through the user interface by selec
 
 ### Require Email Domain Verified Claim
 
+:::div{.info}
+**Require Email Domain Verified Claim** is available from Octopus **2027.0.13526**.
+:::
+
 **Require Email Domain Verified Claim** rejects a sign-in unless the ID token has an email address and an `xms_edov` claim, which says whether the email's domain is verified by the user's home tenant. It's on by default.
 
 Entra ID only sends `email` for users who have an email address, so while the setting is on, a user without one can't sign in, rather than signing in with their UPN. Check that your users have an email address before you turn it on.
@@ -268,6 +272,10 @@ Octopus.Server.exe configure --azureADRequireEmailDomainVerifiedClaim=true
 ```
 
 #### Usernames of new users
+
+:::div{.info}
+Naming new users by their verified email address is available from Octopus **2027.1.770**. In earlier versions, a new user's **Username** is their UPN, whatever the setting.
+:::
 
 While **Require Email Domain Verified Claim** is on, a new user's **Username** is their verified email address rather than their UPN.
 

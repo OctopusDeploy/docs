@@ -65,6 +65,10 @@ Alternatively these settings can be defined through the user interface by select
 
 ### Require Email Verified Claim
 
+:::div{.info}
+**Require Email Verified Claim** is available from Octopus **2027.0.13526**.
+:::
+
 **Require Email Verified Claim** rejects a sign-in unless the security token has an email address and an `email_verified` claim. It's on by default. Google sends `email_verified` when Octopus asks for the `email` scope, which it does by default.
 
 An `email_verified` claim that is present but isn't `true` is always rejected, whatever the setting.
