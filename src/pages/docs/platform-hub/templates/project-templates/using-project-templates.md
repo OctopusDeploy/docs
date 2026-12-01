@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-16
-modDate: 2026-11-26
+modDate: 2026-12-01
 title: Templated projects
 subtitle: How to create and manage projects from a project template
 icon: fa-solid fa-layer-group
@@ -10,10 +10,6 @@ navSection: Project Templates
 description: How to create and manage projects from a project template
 navOrder: 171
 ---
-
-:::div{.warning}
-Project templates are in Public Preview. The feature is still evolving and standard SLAs don't apply. We don't recommend it for production workloads yet. It's available to Enterprise customers on Cloud and to self-hosted customers running Octopus 2026.2+. We'd love your feedback as we work towards General Availability.
-:::
 
 A **templated project** is a project created from a project template. It inherits the template's deployment process, channels, and variables, which you can't modify. You customize the project by supplying values for the parameters defined in the template, and by adding your own steps to any [slots](#slots) the template provides.
 

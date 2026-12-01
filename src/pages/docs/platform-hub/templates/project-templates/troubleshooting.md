@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-11-26
+modDate: 2026-12-01
 title: Troubleshooting
 subtitle: Known issues and limitations for project templates
 icon: fa-solid fa-layer-group
@@ -11,13 +11,9 @@ description: Known issues and limitations for project templates
 navOrder: 173
 ---
 
-:::div{.warning}
-Project templates are in Public Preview. The feature is still evolving and standard SLAs don't apply. We don't recommend it for production workloads yet. It's available to Enterprise customers on Cloud and to self-hosted customers running Octopus 2026.2+. We'd love your feedback as we work towards General Availability.
-:::
+## Limitations
 
-## Public Preview limitations
-
-Project templates are in Public Preview. The following features are not yet supported and are planned for future releases:
+Project templates don't support the following features yet. We're planning them for future releases:
 
 - Ephemeral environments, including ephemeral environment channels
 - Cloud target discovery on steps (see below)
@@ -25,7 +21,6 @@ Project templates are in Public Preview. The following features are not yet supp
 - Creating and managing project templates through the REST API, CLI, or Terraform provider
 - Runbooks
 - Import and export of templated projects
-- Inline variable configuration within the deployment process editor
 - Scoping Insights reports to channels in a templated project (you can still scope a report to the templated project itself)
 - Templated projects in compliance reports
 
@@ -93,19 +88,4 @@ You can't clone a project template through the Octopus UI. To clone a template:
 
 ## Public API
 
-The Public Preview release doesn't support creating and managing project templates through the REST API. We're planning REST API support for a future release.
-
-## Losing access to an Octopus Enterprise license
-
-Project templates and all Platform Hub features require an Enterprise license. When you no longer have an Enterprise license, project templates behave differently.
-
-### What will continue to work
-
-- Existing deployments can be redeployed.
-- Auto-scheduled deployments will continue to run.
-
-### What will no longer work
-
-- Users will lose access to Platform Hub, including the ability to create and manage project templates.
-- You can no longer update or publish project templates.
-- You can no longer create new projects from project templates.
+Project templates don't support creating and managing templates through the REST API yet. We're planning REST API support for a future release.
