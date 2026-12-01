@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-11-26
+modDate: 2026-12-01
 title: Project templates
 subtitle: An overview of project templates
 icon: fa-solid fa-layer-group
@@ -10,10 +10,6 @@ navSection: Project Templates
 description: An overview of project templates
 navOrder: 170
 ---
-
-:::div{.warning}
-Project templates are in Public Preview. The feature is still evolving and standard SLAs don't apply. We don't recommend it for production workloads yet. It's available to Enterprise customers on Cloud and to self-hosted customers running Octopus 2026.2+. We'd love your feedback as we work towards General Availability, [tell us what you think](https://roadmap.octopus.com/c/263-project-templates).
-:::
 
 ## Overview
 
@@ -254,10 +250,11 @@ After you publish and share a template, users in a space can create a new projec
 
 ## Feedback
 
-Project templates are in Public Preview and we're actively shaping how the feature works. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
+We're always looking for feedback on project templates. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
 
 ## Version notes
 
+- Project templates are available on Octopus Cloud, and on self-hosted Octopus Server from 2027.0.
 - Creating a parameter or variable from a step in the process editor is available from Octopus Server 2026.4.11453.
 
 - [Channels](#channels) and [Lifecycles](#lifecycles) in Project Templates are available from Octopus Server 2026.4.4005.
