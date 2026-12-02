@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-10-04
+modDate: 2026-12-01
 title: High Availability
 description: Octopus High Availability (HA) enables you to run multiple Octopus Server nodes, distributing load and tasks between them.
 hideInThisSection: true
@@ -311,7 +311,7 @@ Learn more at [Installing Octopus Deploy Overview](/docs/installation#install-oc
 
 Follow these steps if you elect to host Octopus Deploy on a container host like Kubernetes.
 
-1. Generate a Master Key using `openssl rand 16 | base64`.
+1. Generate a Master Key using `openssl rand 32 | base64`.
 1. Send that master key, along with the database connection string and volume mounts to the container or helm chart.
 1. Once the first node is up and running, you can add additional nodes.
 
