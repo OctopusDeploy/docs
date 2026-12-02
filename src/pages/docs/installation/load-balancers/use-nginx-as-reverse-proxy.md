@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2025-12-08
+modDate: 2026-12-02
 title: NGINX as a reverse proxy for Octopus Deploy
 description: Run Octopus Deploy behind an NGINX reverse proxy to add SSL termination or custom HTTP response headers. Follow the configuration guide to get set up.
 navOrder: 10
@@ -172,7 +172,8 @@ services:
     ports:
       - 1401:1433
     healthcheck:
-      test: [ "CMD", "/opt/mssql-tools/bin/sqlcmd", "-U", "sa", "-P", "${SA_PASSWORD}", "-Q", "select 1"]
+      # mssql-tools18 encrypts by default; -C trusts SQL Server's self-signed certificate
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-C", "-U", "sa", "-P", "$SA_PASSWORD", "-Q", "SELECT 1"]
       interval: 10s
       retries: 10
     volumes:
@@ -245,10 +246,15 @@ OCTOPUS_SERVER_NODE=HANode01
 # Database Connection String. If using database in sql server container, it is highly recommended to change the password.
 DB_CONNECTION_STRING=Server=db,1433;Database=OctopusDeploy;User=sa;Password=REPLACE ME!
 
-# Your License key for Octopus Deploy. If left empty, it will try and create a free license key for you
+# Optional: if left empty, Octopus starts unlicensed and you can add a license later
+# under Configuration > License. Get a license at https://octopus.com/free-signup
 OCTOPUS_SERVER_BASE64_LICENSE=CONVERT YOUR LICENSE TO BASE 64
 
-# Octopus Deploy uses a Master Key for encryption of your database. If you're using an external database that's already been setup for Octopus Deploy, you can supply the Master Key to use it. If left blank, a new Master Key will be generated with the database creation.
+# Master key used to encrypt sensitive data in the Octopus database.
+# Generate one before first start and keep it safe - it's required every time Octopus starts against this database.
+#   Linux/macOS:  openssl rand 32 | base64
+#   PowerShell:   $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+# If you're using an existing Octopus database, supply the master key it was created with.
 MASTER_KEY=
 
 # The API Key to set for the administrator. If this is set and no password is provided then a service account user will be created. If this is set and a password is also set then a standard user will be created.
