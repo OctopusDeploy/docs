@@ -11,7 +11,7 @@ description: How to create and manage projects from a project template
 navOrder: 171
 ---
 
-A **templated project** is a project created from a project template. It inherits the template's deployment process and variables, which you can't modify. If the template manages channels and lifecycles, the project also inherits its channels. You customize the project by supplying values for the parameters defined in the template, and by adding your own steps to any [slots](#slots) the template provides.
+A **templated project** is a project created from a project template. It inherits the template's deployment process and variables, which you can't modify. If the template manages channels and lifecycles, the project also inherits its channels and lifecycles each channel uses. You customize the project by supplying values for the parameters defined in the template, and by adding your own steps to any [slots](#slots) the template provides.
 
 ## Create a project from a template
 

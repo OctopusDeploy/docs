@@ -32,7 +32,7 @@ To create or manage your project templates, navigate to Platform Hub. If you hav
 
 4. Under **Channels and lifecycles**, choose who manages the channels and lifecycles that projects use. For help choosing, see [Who manages channels and lifecycles](#who-manages-channels-and-lifecycles).
    - **Managed by this template**: The default. Octopus creates a default lifecycle and a default channel in the template.
-   - **Managed by each project**: The template has no channels or lifecycles.
+   - **Managed by each project**: The template has no channels or lifecycles and leaves each project that uses the Project Template to define their own lifecycles and channels.
 5. Create the template.
 
 If the template manages channels and lifecycles, Octopus asks for environment parameters next:
@@ -291,19 +291,6 @@ project-templates/<template-slug>/
 - `parameters.ocl` contains the parameters defined for the template
 - `variables.ocl` contains the variables defined for the template
 
-When a template manages its channels and lifecycles, `template.ocl` sets the default lifecycle and lists `ChannelsAndLifecycles` in `managed_template_resources`:
-
-```hcl
-project_template {
-    name = "Web App"
-    lifecycle = "default"
-    managed_template_resources = ["ChannelsAndLifecycles"]
-    ...
-}
-```
-
-When each project manages its channels and lifecycles, `template.ocl` leaves out both `lifecycle` and `managed_template_resources`. Templates saved before `managed_template_resources` existed are treated as managing their channels and lifecycles if they have a `lifecycle` attribute.
-
 Octopus stores published versions, sensitive variables, and space sharing configurations in the database, not in the Git repository.
 
 ## Committing, publishing, and sharing
@@ -326,4 +313,4 @@ We're always looking for feedback on project templates. If you run into somethin
 - [Channels](#channels) and [Lifecycles](#lifecycles) in Project Templates are available from Octopus Server 2026.4.4005.
 - Retention policies in project template lifecycles are applied from Octopus Server 2026.4.7884.
 - [Slots](/docs/platform-hub/templates/project-templates/slots) in project templates are available from Octopus Server 2027.1.759.
-- Choosing [who manages channels and lifecycles](#who-manages-channels-and-lifecycles) is rolling out to Octopus Cloud first, and will come to self-hosted Octopus Server in a later release.
+- Choosing [who manages channels and lifecycles](#who-manages-channels-and-lifecycles) in Project Templates is available from Octopus Server 2027.1.x.
