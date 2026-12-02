@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-11-26
+modDate: 2026-12-01
 title: Project templates
 subtitle: An overview of project templates
 icon: fa-solid fa-layer-group
@@ -10,10 +10,6 @@ navSection: Project Templates
 description: An overview of project templates
 navOrder: 170
 ---
-
-:::div{.warning}
-Project templates are in Public Preview. The feature is still evolving and standard SLAs don't apply. We don't recommend it for production workloads yet. It's available to Enterprise customers on Cloud and to self-hosted customers running Octopus 2026.2+. We'd love your feedback as we work towards General Availability, [tell us what you think](https://roadmap.octopus.com/c/263-project-templates).
-:::
 
 ## Overview
 
@@ -34,13 +30,21 @@ To create or manage your project templates, navigate to Platform Hub. If you hav
 ![Creating a project template with a name and description](/docs/img/platform-hub/project-templates/project-templates-creation.png)
 :::
 
-4. Create the template.
-5. Add an environment parameter for each environment the template deploys to.
-6. Click **Create Parameters**.
+4. Under **Channels and lifecycles**, choose who manages the channels and lifecycles that projects use. For help choosing, see [Who manages channels and lifecycles](#who-manages-channels-and-lifecycles).
+   - **Managed by this template**: The default. Octopus creates a default lifecycle and a default channel in the template.
+   - **Managed by each project**: The template has no channels or lifecycles.
+5. Create the template.
+
+If the template manages channels and lifecycles, Octopus asks for environment parameters next:
+
+1. Add an environment parameter for each environment the template deploys to.
+2. Click **Create Parameters**.
 
 :::figure
 ![Creating a project template with environment parameters](/docs/img/platform-hub/project-templates/project-templates-create-env-params.png)
 :::
+
+If each project manages its channels and lifecycles, Octopus skips this step and takes you to the deployment process.
 
 After creating your template, Octopus adds the template's [folder and OCL files](#git-repository-structure) to your Git repository. If you've already created templates or are joining an existing team, you'll see the existing templates on the overview page.
 
@@ -53,8 +57,8 @@ You can now configure your template. For each template, you can define:
 - A [deployment process](/docs/projects/deployment-process)
 - [Parameters](/docs/platform-hub/templates/parameters)
 - [Variables](/docs/projects/variables/)
-- [Channels](/docs/releases/channels)
-- [Lifecycles](/docs/releases/lifecycles)
+- [Channels](/docs/releases/channels), if the template manages channels and lifecycles
+- [Lifecycles](/docs/releases/lifecycles), if the template manages channels and lifecycles
 
 ## Deployment process
 
@@ -78,9 +82,53 @@ Some steps behave differently inside the project template editor. Instead of let
 If your deployment process includes a process template configured to auto-update on patch or minor versions, those updates flow through to templated projects automatically, even without you publishing a new version of the project template.
 :::
 
+## Who manages channels and lifecycles
+
+A project template can manage the [channels](/docs/releases/channels) and [lifecycles](/docs/releases/lifecycles) that its projects use, or it can leave each project to manage its own.
+
+| Option | How it works | Use it when |
+| --- | --- | --- |
+| **Managed by this template** | You define channels and lifecycles in the template. Every templated project uses them and can't change them. | You want every project to follow the same release strategy. |
+| **Managed by each project** | The template has no channels or lifecycles. Each templated project manages its own channels and lifecycle, like a regular project. | Teams need their own environments, channel rules, or promotion paths. |
+
+You choose when you create the template. To change it later, go to **Settings** on the template. See [Change who manages channels and lifecycles](#change-who-manages-channels-and-lifecycles).
+
+When each project manages its channels and lifecycles:
+
+- The template doesn't need an environment parameter before you can publish.
+- The template has no default lifecycle setting.
+- You can't scope template variables to channels.
+- To run a step only for some channels, add a [Channels parameter](/docs/platform-hub/templates/parameters) and use it in the step's run condition. Each project then chooses which of its own channels the step runs for.
+
+### Change who manages channels and lifecycles
+
+Changing who manages channels and lifecycles is a breaking change for projects that use the template. Their triggers and existing releases need manual correction, so Octopus only lets you publish the change as a major version.
+
+When you commit the change, Octopus updates the template on that branch:
+
+- **Switching to Managed by each project**: Octopus deletes the template's channels and lifecycles. It also removes channel scopes from steps and variables, so anything that was scoped only to channels applies to every channel.
+- **Switching to Managed by this template**: Octopus doesn't create a lifecycle or channel for you. It removes channel scopes from steps and variables.
+
+In both directions, variables that only differed by channel end up with the same name and scope. Remove the duplicates before you publish.
+
+To change who manages channels and lifecycles:
+
+1. In Platform Hub, open the project template and go to **Settings**.
+2. Under **Channels and Lifecycles**, set **Managed by** to **Template** or **Project**.
+3. Read the **This changes how the template deploys** callout, then commit your change.
+4. Tidy up the template before you publish:
+   - Remove variables that are now duplicates.
+   - If you switched to **Project**, remove channel scopes from sensitive variables. Octopus doesn't remove those scopes for you.
+   - If you switched to **Template**, add at least one environment parameter, lifecycle, and channel, then set the template's default lifecycle in **Settings**.
+5. Publish the template as a new major version. Use the release notes to tell projects what they need to do before they update. See [Updates that change who manages channels and lifecycles](/docs/platform-hub/templates/project-templates/using-project-templates#updates-that-change-who-manages-channels-and-lifecycles).
+
+:::div{.warning}
+Don't change who manages channels and lifecycles in a pre-release version. Pre-releases skip the major version check. Projects on **Pre-release** move to a new pre-release as soon as you publish it, without the checks Octopus runs when a project applies an update, so their triggers and new releases can start failing.
+:::
+
 ## Channels
 
-[Channels](/docs/releases/channels) in project templates are configured much like channels in projects. The main difference is that tenants are specified using tenant tag parameters. You can define channels based on the intended release strategies for projects that use this template. Every project template comes with a default channel.
+When a template manages its channels and lifecycles, you configure [channels](/docs/releases/channels) in the template much like channels in projects. The main difference is that tenants are specified using tenant tag parameters. You can define channels based on the intended release strategies for projects that use this template. Templates you create with **Managed by this template** start with a default channel.
 
 :::div{.warning}
 Ephemeral environment channels aren't yet supported in project templates.
@@ -107,9 +155,9 @@ For how projects review and apply a new major version, see [Template updates](/d
 
 ## Lifecycles
 
-Unlike [lifecycles](/docs/releases/lifecycles) in spaces, lifecycles in Platform Hub are defined within each project template. Project template lifecycles follow the same conventions as lifecycles in spaces. Instead of specifying environments in phases, you select from the available environment parameters in the template. This lets you establish a standardized configuration for all templated projects to follow. For example, creating a phase which uses an environment parameter labeled "Production Environment" conveys to teams using the template that the given phase is designated for Production deployments. In their project, they can then set the value of this parameter to the production environment(s) in their respective space.
+When a template manages its channels and lifecycles, you define its [lifecycles](/docs/releases/lifecycles) in the template, rather than in a space. Project template lifecycles follow the same conventions as lifecycles in spaces. Instead of specifying environments in phases, you select from the available environment parameters in the template. This lets you establish a standardized configuration for all templated projects to follow. For example, creating a phase which uses an environment parameter labeled "Production Environment" conveys to teams using the template that the given phase is designated for Production deployments. In their project, they can then set the value of this parameter to the production environment(s) in their respective space.
 
-Every project template comes with a default lifecycle. This uses the same conventions as the default lifecycle in spaces which will automatically include all environment parameters in the order they're defined in the template.
+Templates you create with **Managed by this template** start with a default lifecycle. This uses the same conventions as the default lifecycle in spaces which will automatically include all environment parameters in the order they're defined in the template.
 
 :::figure
 ![Lifecycles in project templates](/docs/img/platform-hub/project-templates/project-templates-lifecycles.png)
@@ -138,7 +186,7 @@ To create a parameter, navigate to **Parameters** on your project template and s
 :::
 
 :::div{.hint}
-Each project template needs at least one environment parameter before you can publish. [Lifecycles](#lifecycles) build their phases from environment parameters, so a template without one has no environments to deploy to.
+A project template that manages its channels and lifecycles needs at least one environment parameter before you can publish. [Lifecycles](#lifecycles) build their phases from environment parameters, so a template without one has no environments to deploy to.
 :::
 
 ## Variables
@@ -164,7 +212,7 @@ You can scope a project template variable to any combination of the following:
 
 - Specific steps in the deployment process
 - Process template usages, when the template's deployment process includes one or more
-- Channels
+- Channels, if the template manages channels and lifecycles
 - Environment parameters
 - Target tag parameters
 - Tenant tag parameters
@@ -217,7 +265,8 @@ You can only create a parameter on a protected branch. Switch to an unprotected 
 
 Project templates let you set a few project-level defaults that flow through to every project created from the template. Configure these in **Settings** on the project template.
 
-- **Lifecycle**: The lifecycle projects created from the template use by default.
+- **Channels and Lifecycles**: Whether the template or each project manages channels and lifecycles. See [Who manages channels and lifecycles](#who-manages-channels-and-lifecycles).
+- **Lifecycle**: The lifecycle projects created from the template use by default. This setting is only shown when the template manages channels and lifecycles.
 - **Multi-tenant Deployments**: Whether projects created from the template require tenants, allow tenants, or run untenanted.
 - **Project Persistence**: The preferred storage for projects created from the template, either in Octopus or backed by Git. The project creation flow defaults to your recommendation and lets users pick a different option if they need to.
 
@@ -235,12 +284,25 @@ project-templates/<template-slug>/
     variables.ocl
 ```
 
-- `channels/` contains the configuration files for each channel
-- `lifecycles/` contains the configuration files for each lifecycle
+- `channels/` contains the configuration files for each channel, if the template manages channels and lifecycles
+- `lifecycles/` contains the configuration files for each lifecycle, if the template manages channels and lifecycles
 - `template.ocl` contains the template settings
 - `deployment_process.ocl` contains the deployment process steps and slots
 - `parameters.ocl` contains the parameters defined for the template
 - `variables.ocl` contains the variables defined for the template
+
+When a template manages its channels and lifecycles, `template.ocl` sets the default lifecycle and lists `ChannelsAndLifecycles` in `managed_template_resources`:
+
+```hcl
+project_template {
+    name = "Web App"
+    lifecycle = "default"
+    managed_template_resources = ["ChannelsAndLifecycles"]
+    ...
+}
+```
+
+When each project manages its channels and lifecycles, `template.ocl` leaves out both `lifecycle` and `managed_template_resources`. Templates saved before `managed_template_resources` existed are treated as managing their channels and lifecycles if they have a `lifecycle` attribute.
 
 Octopus stores published versions, sensitive variables, and space sharing configurations in the database, not in the Git repository.
 
@@ -254,12 +316,14 @@ After you publish and share a template, users in a space can create a new projec
 
 ## Feedback
 
-Project templates are in Public Preview and we're actively shaping how the feature works. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
+We're actively shaping how project templates work. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
 
 ## Version notes
 
+- Project templates are available to Enterprise customers on Octopus Cloud and to self-hosted customers from Octopus Server 2026.2.
 - Creating a parameter or variable from a step in the process editor is available from Octopus Server 2026.4.11453.
 
 - [Channels](#channels) and [Lifecycles](#lifecycles) in Project Templates are available from Octopus Server 2026.4.4005.
 - Retention policies in project template lifecycles are applied from Octopus Server 2026.4.7884.
 - [Slots](/docs/platform-hub/templates/project-templates/slots) in project templates are available from Octopus Server 2027.1.759.
+- Choosing [who manages channels and lifecycles](#who-manages-channels-and-lifecycles) is rolling out to Octopus Cloud first, and will come to self-hosted Octopus Server in a later release.

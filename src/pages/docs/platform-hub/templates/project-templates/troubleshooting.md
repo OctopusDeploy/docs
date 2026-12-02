@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-11-26
+modDate: 2026-12-01
 title: Troubleshooting
 subtitle: Known issues and limitations for project templates
 icon: fa-solid fa-layer-group
@@ -11,13 +11,9 @@ description: Known issues and limitations for project templates
 navOrder: 173
 ---
 
-:::div{.warning}
-Project templates are in Public Preview. The feature is still evolving and standard SLAs don't apply. We don't recommend it for production workloads yet. It's available to Enterprise customers on Cloud and to self-hosted customers running Octopus 2026.2+. We'd love your feedback as we work towards General Availability.
-:::
+## Limitations
 
-## Public Preview limitations
-
-Project templates are in Public Preview. The following features are not yet supported and are planned for future releases:
+Project templates don't support the following features yet. We're planning them for future releases:
 
 - Ephemeral environments, including ephemeral environment channels
 - Cloud target discovery on steps (see below)
@@ -58,6 +54,30 @@ Steps you add to a slot must have a different name and slug from the template's 
 
 If a new template version adds a step with the same name or slug as one of your slot steps, you can't create a release until you change your step. The process page and the **Review template update** drawer name the steps that clash. Open each of your slot steps that clashes, change the name or slug that's in use, and save the process.
 
+## Can't update because triggers use channels the new version doesn't support
+
+If a template version changes who manages channels and lifecycles, updating to it fails with `Triggers use channels that version <version> doesn't support`. The error lists the triggers that use the kind of channel the update removes, including the built-in feed trigger.
+
+Delete the listed triggers, apply the update, then recreate the triggers using the new channels. For what else changes, see [Updates that change who manages channels and lifecycles](/docs/platform-hub/templates/project-templates/using-project-templates#updates-that-change-who-manages-channels-and-lifecycles).
+
+## Can't publish after changing who manages channels and lifecycles
+
+Octopus checks a template before publishing when you change who manages its channels and lifecycles:
+
+- **The change isn't a major version**: Publish the template as a new major version.
+- **The template manages channels and lifecycles but has no lifecycle, channel, or environment parameter**: Add at least one of each, then set the template's default lifecycle in **Settings**.
+- **The default lifecycle doesn't exist**: Set the template's default lifecycle to a lifecycle the template has.
+- **A step or variable is scoped to a channel, but the template doesn't manage channels and lifecycles**: Octopus removes these scopes when you commit the change in the UI, so this usually only happens after editing the template's OCL in Git. Remove the channel scope. For steps, use a Channels parameter in the run condition instead.
+
+## Package version rules stop working after a template update
+
+If a template update renames or removes a step that a channel's package version rule references, the rule stops working without an error:
+
+- **Channels managed by each project**: Octopus removes the rule when the project updates. Editing the channel then fails until you remove the rule from it.
+- **Channels managed by the template**: The rule stops applying in projects that use the template.
+
+After renaming or removing a step in a template, check the package version rules that reference it.
+
 ## Retention isn't applied to a templated project
 
 Octopus skips retention for a templated project when its environment parameter values don't make a valid lifecycle. This happens when:
@@ -67,6 +87,8 @@ Octopus skips retention for a templated project when its environment parameter v
 - The same environment appears in more than one phase
 
 While retention is skipped, Octopus keeps the project's releases and Tentacle files. After you fix the environment parameter values in the templated project, the next retention run applies the policies.
+
+Retention is also handled differently for releases created before an update that changes who manages channels and lifecycles. See [Retention after the update](/docs/platform-hub/templates/project-templates/using-project-templates#retention-after-the-update).
 
 ## Deployment freezes
 
@@ -93,7 +115,7 @@ You can't clone a project template through the Octopus UI. To clone a template:
 
 ## Public API
 
-The Public Preview release doesn't support creating and managing project templates through the REST API. We're planning REST API support for a future release.
+Project templates don't support creating and managing templates through the REST API yet. We're planning REST API support for a future release.
 
 ## Losing access to an Octopus Enterprise license
 

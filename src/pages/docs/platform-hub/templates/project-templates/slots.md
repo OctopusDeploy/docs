@@ -17,10 +17,6 @@ image:
 imageAlt:
 ---
 
-:::div{.warning}
-Project templates are in Public Preview. The feature is still evolving and standard SLAs don't apply. We don't recommend it for production workloads yet. It's available to Enterprise customers on Cloud and to self-hosted customers running Octopus 2026.2+. We'd love your feedback as we work towards General Availability, [tell us what you think](https://roadmap.octopus.com/c/263-project-templates).
-:::
-
 Slots let teams add their own steps to a deployment process that's otherwise managed in Platform Hub. This page covers adding slots to a project template, and adding steps to those slots in a project created from the template.
 
 ## Slots
