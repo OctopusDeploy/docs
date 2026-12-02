@@ -28,7 +28,7 @@
     "dependencies": {
         "@astrojs/markdown-satteri": "^0.4.6",
         "@astrojs/mdx": "^8.1.2",
-        "@octopusdeploy/design-system-tokens": "^2026.3.9109",
+        "@octopusdeploy/design-system-tokens": "^2027.1.1253",
         "astro": "^7.4.5",
         "astro-accelerator-utils": "^0.3.116",
         "glob": "^14.0.3",

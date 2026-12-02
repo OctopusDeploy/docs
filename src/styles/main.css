@@ -29,8 +29,8 @@ html {
 
 body {
   font: var(--textBodyRegularLarge);
-  color: var(--color-text);
-  background-color: var(--color-base-primary);
+  color: var(--colorTextPrimary);
+  background-color: var(--colorBackgroundPrimaryDefault);
   transition-property: background-color, color;
   transition-duration: var(--duration-default);
   transition-timing-function: ease-in-out;
@@ -49,7 +49,7 @@ summary,
 summary > * {
   text-decoration: underline;
   cursor: pointer;
-  color: var(--body-link-alt);
+  color: var(--colorTextPrimary);
 }
 
 a:hover,
@@ -57,26 +57,26 @@ a:focus,
 summary:hover,
 summary:focus,
 dt[data-destination]:hover {
-  color: var(--body-link-color);
+  color: var(--colorTextLinkDefault);
 }
 
 button[data-share] {
   background-color: unset;
   cursor: pointer;
-  color: var(--body-link-alt);
-  stroke: var(--body-link-alt);
+  color: var(--colorTextPrimary);
+  stroke: var(--colorTextPrimary);
 }
 
 hr {
-  border-bottom: 1px solid var(--header-separator-color);
+  border-bottom: 1px solid var(--colorBorderPrimary);
 }
 
 .page-content :where(a) {
-  color: var(--octo-blue);
+  color: var(--colorTextLinkDefault);
 }
 
 .page-content :where(a:hover, a:focus) {
-  color: var(--body-link-color);
+  color: var(--colorTextLinkHover);
 }
 
 /* The tinted card is the callout's shape. Almost every `>` in the docs holds
@@ -110,7 +110,7 @@ pre {
   white-space: break-spaces;
   background: transparent !important;
   font: var(--textCodeRegularMedium);
-  color: var(--color-text);
+  color: var(--colorTextPrimary);
 }
 
 pre code {
@@ -134,11 +134,11 @@ div.problem code:not(pre code),
 div.question code:not(pre code),
 div.hint code:not(pre code) {
   background-color: var(--colorBackgroundSecondaryDefault);
-  color: var(--color-text);
+  color: var(--colorTextPrimary);
 }
 
 /* Shiki writes the light set inline and the dark set to --shiki-dark-*. */
-html[data-theme='dark'] {
+html[data-theme='slateDark'] {
   .astro-code,
   .astro-code span {
     color: var(--shiki-dark) !important;
@@ -154,7 +154,7 @@ em {
 
 h1 {
   font: var(--textHeadingXLarge);
-  color: var(--color-heading);
+  color: var(--colorTextPrimary);
 }
 
 h2:not(:where([data-shared-fragment] *)),
@@ -162,7 +162,7 @@ h3:not(:where([data-shared-fragment] *)),
 h4:not(:where([data-shared-fragment] *)),
 h5:not(:where([data-shared-fragment] *)),
 h6:not(:where([data-shared-fragment] *)) {
-  color: var(--color-heading);
+  color: var(--colorTextPrimary);
   margin-block-end: var(--space12);
   transition: color var(--duration-default) ease-in-out;
 
@@ -210,7 +210,7 @@ h6:not(:where([data-shared-fragment] *)) {
 img {
   max-width: 100%;
   height: auto;
-  background-color: var(--color-base-primary);
+  background-color: var(--colorBackgroundPrimaryDefault);
 }
 
 /* Content screenshots and diagrams are captured against a light UI and exported
@@ -252,7 +252,7 @@ figure picture {
 }
 
 .image__caption {
-  color: var(--color-heading);
+  color: var(--colorTextPrimary);
   font-size: var(--fontSizeBase);
   font-weight: var(--fontWeight400);
   text-align: start;
@@ -263,7 +263,7 @@ figure picture {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--color-base-primary);
+  background: var(--colorBackgroundPrimaryDefault);
   animation: zoom-fade 200ms ease-out;
 }
 
@@ -290,7 +290,7 @@ figure picture {
   height: 2.75rem;
   border-radius: 50%;
   background: none;
-  color: var(--color-heading);
+  color: var(--colorTextPrimary);
   font-size: 1.75rem;
   line-height: 1;
   cursor: pointer;
@@ -298,7 +298,7 @@ figure picture {
 
 .zoom-close:hover,
 .zoom-close:focus-visible {
-  background: var(--bg-color-menu);
+  background: var(--colorBackgroundPrimaryHover);
 }
 
 .zoom-lightbox img {
@@ -328,7 +328,7 @@ mark {
 
 strong {
   font-weight: var(--fontWeight700);
-  font-family: var(--fontFamilySystem-ui);
+  font-family: var(--fontFamilyDefault);
 }
 
 /* Headings are excluded because they set a tighter 12px block-end themselves,
@@ -433,7 +433,7 @@ strong {
   margin-block: var(--space24);
   padding: var(--space16);
   border-radius: var(--borderRadiusMedium);
-  color: var(--color-callout-body);
+  color: var(--colorCalloutTextBody);
   font: var(--textBodyRegularMedium);
 }
 
@@ -473,57 +473,57 @@ strong {
 }
 
 .hint {
-  --callout-title-color: var(--color-hint);
-  background-color: var(--bg-color-hint);
+  --callout-title-color: var(--colorCalloutTextInfo);
+  background-color: var(--colorCalloutBackgroundInfoDefault);
 }
 
 .hint::before {
-  background-color: var(--icon-color-hint);
+  background-color: var(--colorCalloutIconInfo);
   mask-image: url('../assets/icons/info-circle.svg');
 }
 
 .info {
-  --callout-title-color: var(--color-info);
-  background-color: var(--bg-color-info);
+  --callout-title-color: var(--colorCalloutTextInfo);
+  background-color: var(--colorCalloutBackgroundInfoDefault);
 }
 
 .info::before {
-  background-color: var(--icon-color-info);
+  background-color: var(--colorCalloutIconInfo);
   mask-image: url('../assets/icons/info-circle.svg');
 }
 
 .success {
-  --callout-title-color: var(--color-success);
-  background-color: var(--bg-color-success);
+  --callout-title-color: var(--colorCalloutTextSuccess);
+  background-color: var(--colorCalloutBackgroundSuccessDefault);
 }
 
 .success::before {
-  background-color: var(--icon-color-success);
+  background-color: var(--colorCalloutIconSuccess);
   mask-image: url('../assets/icons/check-circle.svg');
 }
 
 .warning {
-  --callout-title-color: var(--color-warning);
-  background-color: var(--bg-color-warning);
+  --callout-title-color: var(--colorCalloutTextWarning);
+  background-color: var(--colorCalloutBackgroundWarningDefault);
 }
 
 .warning::before {
-  background-color: var(--icon-color-warning);
+  background-color: var(--colorCalloutIconWarning);
   mask-image: url('../assets/icons/exclamation-triangle.svg');
 }
 
 .problem {
-  --callout-title-color: var(--color-problem);
-  background-color: var(--bg-color-problem);
+  --callout-title-color: var(--colorCalloutTextDanger);
+  background-color: var(--colorCalloutBackgroundDangerDefault);
 }
 
 .problem::before {
-  background-color: var(--icon-color-problem);
+  background-color: var(--colorCalloutIconDanger);
   mask-image: url('../assets/icons/exclamation-circle.svg');
 }
 
 .question {
-  background: var(--bg-color-hint);
+  background: var(--colorCalloutBackgroundInfoDefault);
   border-radius: var(--standard-radius);
   margin: var(--space24) 0;
   padding: 1.5rem;
@@ -690,7 +690,7 @@ nav.skip-links {
 }
 
 nav.skip-links a {
-  background-color: var(--color-base-primary);
+  background-color: var(--colorBackgroundPrimaryDefault);
   clip: rect(0 0 0 0);
   min-width: 20vw;
   overflow: hidden;
@@ -716,11 +716,11 @@ nav.skip-links a:focus {
   background-color: var(--colorIconPrimary);
 }
 
-html[data-theme='light'] .top-nav__theme-icon {
+html[data-theme='slateLight'] .top-nav__theme-icon {
   mask: url('../assets/icons/moon.svg') center / contain no-repeat;
 }
 
-html[data-theme='dark'] .top-nav__theme-icon {
+html[data-theme='slateDark'] .top-nav__theme-icon {
   mask: url('../assets/icons/sun.svg') center / contain no-repeat;
 }
 
@@ -739,7 +739,7 @@ html[data-signed-in='false'] [data-signed-in-only] {
 .separator {
   width: 100%;
   height: 0.0625rem;
-  background-color: var(--separator-color);
+  background-color: var(--colorBorderPrimary);
   margin: 3rem 0 3.75rem;
   transition: background-color var(--duration-default) ease-in-out;
 
@@ -754,7 +754,7 @@ html[data-signed-in='false'] [data-signed-in-only] {
   gap: 1rem;
   text-decoration: none;
   color: var(--colorTextLinkDefault);
-  font-family: var(--fontFamilySystem-ui);
+  font-family: var(--fontFamilyDefault);
   font-size: var(--fontSizeLarge);
   line-height: var(--lineHeightMedium);
   font-weight: var(--fontWeight500);
@@ -993,7 +993,7 @@ img.card__icon {
 /* Default-color icons keep whatever color is baked into the source file, so on a
    dark background a dark icon (e.g. a brand logo drawn for a light background)
    can disappear. Force the light theme's card background behind it so it stays visible. */
-html[data-theme='dark'] img.card__icon {
+html[data-theme='slateDark'] img.card__icon {
   background-color: var(--white);
   border-radius: var(--borderRadiusSmall);
 }
@@ -1049,7 +1049,7 @@ html[data-theme='dark'] img.card__icon {
   padding-block: var(--space16) 0;
   padding-inline: var(--space16) 0;
   background-color: var(--colorBackgroundPrimaryDefault);
-  border-inline-end: 1px solid var(--border-default-color);
+  border-inline-end: 1px solid var(--colorBorderPrimary);
   transition-property: background-color, border-color;
   transition-duration: var(--duration-default);
   transition-timing-function: ease-in-out;
@@ -1080,7 +1080,7 @@ html[data-theme='dark'] img.card__icon {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-color) transparent;
+  scrollbar-color: var(--colorScrollbarHandle) transparent;
 }
 
 .site-nav__list .site-nav__list {
@@ -1194,7 +1194,7 @@ html[data-theme='dark'] img.card__icon {
   padding-block-end: var(--space48);
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-color) transparent;
+  scrollbar-color: var(--colorScrollbarHandle) transparent;
 }
 
 @media (max-width: 1130px) {
@@ -1272,7 +1272,7 @@ html[data-theme='dark'] img.card__icon {
 }
 
 .header__title {
-  color: var(--color-text);
+  color: var(--colorTextPrimary);
   transition: color var(--duration-default) ease-in-out;
 
   @media (prefers-reduced-motion: reduce) {
@@ -1281,7 +1281,7 @@ html[data-theme='dark'] img.card__icon {
 }
 
 .header__subtitle {
-  color: var(--color-subtitle);
+  color: var(--colorTextSecondary);
   font-size: var(--fontSizeLarge);
   line-height: var(--lineHeightMedium);
   transition: color var(--duration-default) ease-in-out;
@@ -1391,7 +1391,7 @@ html[data-theme='dark'] img.card__icon {
 
 .page-toc li a.highlight {
   font-weight: var(--fontWeight700);
-  color: var(--color-menu-link-alt);
+  color: var(--colorTextLinkDefault);
 }
 
 .page-toc .toc-lev-3 {
@@ -1442,7 +1442,7 @@ html[data-theme='dark'] img.card__icon {
 
 .author-list time {
   font-size: var(--fontSizeBase);
-  color: var(--grey);
+  color: var(--colorTextSecondary);
 }
 
 @media (max-width: 860px) {
@@ -1453,49 +1453,6 @@ html[data-theme='dark'] img.card__icon {
   .post-meta .author-image {
     margin: 0 auto var(--block-gap) auto;
     display: block;
-  }
-}
-
-/* Search dialog */
-
-.search-dialog {
-  margin: auto;
-  padding: 2rem 3rem;
-  border-radius: var(--standard-radius);
-  box-shadow: var(--box-shadow);
-  height: calc(90vh - 4em);
-  width: calc(80vw - 6em);
-  max-width: 860px;
-}
-
-.search-dialog::backdrop {
-  background-color: #000;
-  opacity: 0.5;
-}
-
-.search-dialog form {
-  margin-top: 2rem;
-}
-
-#site-search-close {
-  float: right;
-  position: relative;
-  top: -1rem;
-  left: 2.5rem;
-  background: none;
-  cursor: pointer;
-  font-size: var(--fontSize2xLarge);
-  stroke: var(--color-menu-link);
-}
-
-@media (max-width: 860px) {
-  .search-dialog {
-    /* Fallback */
-    height: calc(100vh - 4rem);
-    width: calc(100vw - 6rem);
-    /* Ideal units */
-    height: calc(100dvh - 4rem);
-    width: calc(100dvw - 6rem);
   }
 }
 
@@ -1581,13 +1538,7 @@ html[data-theme='dark'] img.card__icon {
   background-size: cover;
   border-radius: var(--standard-radius);
   box-shadow: var(--octo-shadow-standard-box);
-  color: var(--fore-link);
   font-size: 5em;
-}
-
-.yt-video:hover .title,
-.yt-video:focus .title {
-  background-color: var(--funk);
 }
 
 .yt-iframe {
@@ -1681,20 +1632,6 @@ a[data-youtube] {
   }
 }
 
-/* Overlay (Mobile Navigation, Search) */
-
-.overlay {
-  position: fixed;
-  top: 0;
-  background-color: var(--content-bg);
-  width: calc(100% - 1em - 1em);
-  height: calc(100% - 5rem - 2rem);
-  padding: 110px 1em 2rem 1em;
-  max-height: 100vh;
-  overflow-y: auto;
-  z-index: 1;
-}
-
 /* Site Search */
 
 .site-search__wrapper {
@@ -1737,7 +1674,7 @@ a[data-youtube] {
   height: var(--search-height);
   border-radius: var(--search-border-radius);
   border: var(--search-border);
-  background-color: var(--color-base-primary);
+  background-color: var(--colorBackgroundPrimaryDefault);
   position: relative;
   z-index: 1;
   transition: background-color var(--duration-default) ease-in-out;
@@ -1747,53 +1684,10 @@ a[data-youtube] {
   }
 }
 
-.site-search-results {
-  background-color: var(--color-base-primary);
-  position: absolute;
-  top: var(--search-height);
-  width: 100%;
-  padding: 0;
-  border-radius: var(--search-border-radius);
-  border-radius: 0.9375rem;
-  list-style-type: none;
-  overflow-y: scroll;
-  transition-property: opacity, padding, transform, visibility;
-  transition-duration: var(--search-dropdown-duration);
-  transition-timing-function: ease-in-out;
-  visibility: hidden;
-  transform: translateY(0) scaleY(0);
-  z-index: 1;
-  max-height: var(--search-dropdown-height);
-  transform-origin: top;
-  will-change: transform;
-  opacity: 0;
-}
-
-.site-search.is-active + .site-search-results {
-  opacity: 1;
-  padding: 1rem 0;
-  transform: translateY(1.37rem) scaleY(1);
-  visibility: visible;
-}
-
-.site-search-results ul {
-  list-style-type: none;
-  margin-inline-start: 0;
-}
-
-.site-search-results .show-more {
-  border-radius: 4.0625rem;
-  background: #00ffa3;
-  padding: 0.5rem 0.75rem;
-  display: block;
-  margin: 1rem auto 0;
-  cursor: pointer;
-}
-
 .site-search__overlay {
   opacity: 0;
   visibility: hidden;
-  background: var(--search-overlay);
+  background: var(--colorOverlayPrimary);
   position: fixed;
   top: 0;
   left: 0;
@@ -1812,10 +1706,10 @@ a[data-youtube] {
    that strip showing the undimmed page color once the scrollbar goes. Painting
    the same wash onto the canvas carries the dimming across it. */
 html:has(.site-search__wrapper.is-active) {
-  background-color: var(--color-base-primary);
+  background-color: var(--colorBackgroundPrimaryDefault);
   background-image: linear-gradient(
-    var(--search-overlay),
-    var(--search-overlay)
+    var(--colorOverlayPrimary),
+    var(--colorOverlayPrimary)
   );
 }
 
@@ -1829,114 +1723,11 @@ html:has(.site-search__wrapper.is-active) {
   height: 100%;
   padding: 0 1rem;
   width: calc(100% - 2rem);
-  color: var(--color-text);
+  color: var(--colorTextPrimary);
 }
 
 .site-search-query::placeholder {
   color: var(--colorTextFieldTextSecondary);
-}
-
-.search-results__heading {
-  visibility: hidden;
-  padding: 1.5rem 3.6rem 1.75rem;
-}
-
-.site-search.is-active + .site-search-results > .search-results__heading {
-  visibility: visible;
-}
-
-.site-search-results__item {
-  background-color: transparent;
-  transition-property: background-color, border-color;
-  transition-duration: var(--search-dropdown-duration);
-  transition-timing-function: ease-in-out;
-  border-bottom: 0.0625rem solid;
-  border-color: var(--colorBorderPrimary);
-  position: relative;
-  cursor: pointer;
-}
-
-.site-search-results__item:hover {
-  --hover-color: rgba(13, 128, 216, 0.07);
-  background-color: var(--hover-color);
-  border-color: var(--hover-color);
-}
-
-.site-search-results__item::after {
-  content: '';
-  display: inline-block;
-  width: 0.75rem;
-  height: 1.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20' viewBox='0 0 12 20' fill='none'%3E%3Cpath d='M2 18L10 10L2 2' stroke='%230D80D8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-size: 0.75rem 1.25rem;
-  background-repeat: no-repeat;
-  position: absolute;
-  right: 2rem;
-  top: 50%;
-  transform: translateY(-50%) translateX(-1rem);
-  opacity: 0;
-  transition-property: opacity, transform;
-  transition-duration: var(--search-dropdown-duration);
-  transition-timing-function: ease-in-out;
-}
-
-.site-search-results__item:hover::after {
-  opacity: 1;
-  transform: translateY(-50%) translateX(0);
-}
-
-@media (max-width: 930px) {
-  .site-search-results__item {
-    padding: 1rem;
-  }
-}
-
-.result-wrapper {
-  display: flex;
-  padding: 1.5rem 3.6rem 1.75rem;
-  text-decoration: none;
-  flex-direction: column;
-  gap: 0.56rem;
-}
-
-@media (max-width: 930px) {
-  .result-wrapper {
-    padding: 1rem;
-  }
-}
-
-.site-search-results__item:hover .result-wrapper {
-  color: initial;
-}
-
-.result-wrapper mark {
-  color: var(--octo-blue);
-}
-
-.result-path {
-  color: var(--colorTextTertiary);
-  font-size: var(--fontSizeMedium);
-  font-weight: var(--fontWeight400);
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.result-path__segment:last-child {
-  color: var(--color-menu-link-active);
-}
-
-.result-title {
-  color: var(--color-text);
-  font-size: var(--fontSizeLarge);
-  line-height: var(--lineHeightMedium);
-  font-weight: var(--fontWeight700);
-}
-
-.result-description {
-  color: var(--color-heading);
-  font-size: var(--fontSizeBase);
-  font-weight: var(--fontWeight400);
 }
 
 .site-search > fieldset {
@@ -1969,49 +1760,6 @@ html:has(.site-search__wrapper.is-active) {
 
 .site-search__mobile {
   display: none;
-}
-
-.site-search .show-more {
-  display: inline-block;
-  font-size: var(--fontSizeMedium);
-  border-radius: 100px;
-  text-decoration: none;
-  text-align: center;
-  padding: 0.2em 0.6em 0.3em 0.6em;
-  color: var(--button-primary-text);
-  background-color: var(--bg-color-hint);
-}
-
-.result-headings li {
-  display: none;
-}
-
-.result-headings li:nth-child(-n + 3) {
-  display: block;
-}
-
-.result-headings:has(li:nth-child(n + 4))::after {
-  content: 'See more >';
-  color: var(--octo-blue);
-  text-decoration: underline;
-}
-
-.result-headings:focus-within li {
-  display: block;
-}
-
-.result-headings:focus-within::after {
-  display: none;
-}
-
-.show-more {
-  display: inline-block;
-  border-radius: 100px;
-  text-decoration: none;
-  text-align: center;
-  padding: 0.2em 1.6em 0.3em 1.6em;
-  color: var(--button-primary-text);
-  background-color: var(--bg-color-hint);
 }
 
 @media (max-width: 860px) {
@@ -2404,7 +2152,8 @@ ol.col-3 {
   }
 }
 
-/* Buttons */
+/* Buttons written directly in page content (`<a class="button">`). These use
+   the same colors as the loud `Button` component (see button.css). */
 
 a.button {
   text-decoration: none;
@@ -2412,46 +2161,39 @@ a.button {
   padding: 0.75rem 1.875rem;
   justify-content: center;
   align-items: center;
-  font-family: var(--fontFamilySystem-ui);
+  font-family: var(--fontFamilyDefault);
   font-size: var(--fontSizeBase);
   font-weight: var(--fontWeight700);
   line-height: 1.38rem;
   border-radius: 0.5rem;
-  border-width: 0.0625rem;
-  color: var(--button-primary-text);
-  background: var(--button-primary);
+  border: var(--borderWidth1) solid transparent;
+  color: var(--colorButtonTextLoud);
+  background: var(--colorButtonBackgroundLoudDefault);
   max-width: fit-content;
-  transition-duration: 250ms;
-  transition-property: background, border-color, box-shadow, color;
+  transition-property: background-color, color;
+  transition-duration: var(--theme-transition-duration);
   transition-timing-function: ease-in-out;
 }
 
-a.button,
-a.button.button--primary {
-  color: var(--button-primary-text);
-  background: var(--button-primary);
-  border-color: var(--button-primary);
-}
-
-a.button:focus,
-a.button.button--primary:focus {
-  background: var(--button-primary-focus);
-  border-color: var(--button-ring-color);
-  outline: 0.1875rem solid var(--button-ring-color);
-  box-shadow: none;
-}
-
 a.button:hover,
-a.button.button--primary:hover {
-  background: var(--button-primary-focus);
-  border-color: var(--button-primary-focus);
+a.button:focus-visible {
+  background: var(--colorButtonBackgroundLoudHover);
 }
 
-a.button:active,
-a.button.button--primary:active {
-  background: var(--button-primary);
-  border-color: var(--button-primary-focus);
-  box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.35) inset;
+a.button:focus-visible {
+  outline: var(--borderWidth2) solid var(--colorBorderSelected);
+  outline-offset: var(--borderWidth1);
+}
+
+a.button:active {
+  background: var(--colorButtonBackgroundLoudPressed);
+}
+
+/* MDX renders a button on a line of its own as a bare inline <span> at the
+   top level of the page. Block-end margins don't apply to inline elements, so
+   without this the button sits flush against the paragraph that follows. */
+.page-content > span:has(> a.button) {
+  display: block;
 }
 
 /* Tooltip. Put the label in data-tooltip; the host positions the bubble above
@@ -2628,7 +2370,7 @@ a.button.button--primary:active {
   overflow-x: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-color) transparent;
+  scrollbar-color: var(--colorScrollbarHandle) transparent;
   gap: var(--space0);
   background-color: var(--colorBackgroundSecondaryDefault);
 }
