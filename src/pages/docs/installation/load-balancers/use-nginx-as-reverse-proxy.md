@@ -250,11 +250,7 @@ DB_CONNECTION_STRING=Server=db,1433;Database=OctopusDeploy;User=sa;Password=REPL
 # under Configuration > License. Get a license at https://octopus.com/free-signup
 OCTOPUS_SERVER_BASE64_LICENSE=CONVERT YOUR LICENSE TO BASE 64
 
-# Master key used to encrypt sensitive data in the Octopus database.
-# Generate one before first start and keep it safe - it's required every time Octopus starts against this database.
-#   Linux/macOS:  openssl rand 32 | base64
-#   PowerShell:   $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
-# If you're using an existing Octopus database, supply the master key it was created with.
+# Octopus Deploy uses a Master Key for encryption of your database. If you're using an external database that's already been setup for Octopus Deploy, you can supply the Master Key to use it. If left blank, a new Master Key will be generated with the database creation.
 MASTER_KEY=
 
 # The API Key to set for the administrator. If this is set and no password is provided then a service account user will be created. If this is set and a password is also set then a standard user will be created.
