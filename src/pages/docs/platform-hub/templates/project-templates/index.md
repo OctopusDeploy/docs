@@ -316,11 +316,11 @@ After you publish and share a template, users in a space can create a new projec
 
 ## Feedback
 
-We're actively shaping how project templates work. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
+We're always looking for feedback on project templates. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
 
 ## Version notes
 
-- Project templates are available to Enterprise customers on Octopus Cloud and to self-hosted customers from Octopus Server 2026.2.
+- Project templates are available on Octopus Cloud, and on self-hosted Octopus Server from 2027.0.
 - Creating a parameter or variable from a step in the process editor is available from Octopus Server 2026.4.11453.
 
 - [Channels](#channels) and [Lifecycles](#lifecycles) in Project Templates are available from Octopus Server 2026.4.4005.

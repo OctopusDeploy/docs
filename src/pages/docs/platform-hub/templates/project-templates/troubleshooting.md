@@ -21,7 +21,6 @@ Project templates don't support the following features yet. We're planning them 
 - Creating and managing project templates through the REST API, CLI, or Terraform provider
 - Runbooks
 - Import and export of templated projects
-- Inline variable configuration within the deployment process editor
 - Scoping Insights reports to channels in a templated project (you can still scope a report to the templated project itself)
 - Templated projects in compliance reports
 
@@ -116,18 +115,3 @@ You can't clone a project template through the Octopus UI. To clone a template:
 ## Public API
 
 Project templates don't support creating and managing templates through the REST API yet. We're planning REST API support for a future release.
-
-## Losing access to an Octopus Enterprise license
-
-Project templates and all Platform Hub features require an Enterprise license. When you no longer have an Enterprise license, project templates behave differently.
-
-### What will continue to work
-
-- Existing deployments can be redeployed.
-- Auto-scheduled deployments will continue to run.
-
-### What will no longer work
-
-- Users will lose access to Platform Hub, including the ability to create and manage project templates.
-- You can no longer update or publish project templates.
-- You can no longer create new projects from project templates.

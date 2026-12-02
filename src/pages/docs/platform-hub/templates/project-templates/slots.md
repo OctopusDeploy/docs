@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-11-24
-modDate: 2026-11-26
+modDate: 2026-12-01
 title: Using slots in project templates
 subtitle: Let projects add their own steps to a project template's deployment process
 icon: fa-solid fa-layer-group

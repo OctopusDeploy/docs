@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-10-29
-modDate: 2026-11-04
+modDate: 2026-12-01
 title: Restricting what AI agents can do
 navTitle: Restricting AI agents
 sidebarLabel: Restricting AI agents
@@ -155,7 +155,7 @@ This table lists the controls that block or pause deployments and runbook runs s
 | --- | --- | --- | --- | --- |
 | [AI agent access](#block-ai-agents-from-running-a-runbook) | Rejects every agent run of the runbook | One runbook | When the run is created | None |
 | [Block AI agents on a required manual intervention](#require-a-person-to-approve-ai-agent-runs) | Pauses the run until a person actions the intervention | One step in a deployment process or runbook | When the step runs | None |
-| [Policy using the `Actor` input](#block-ai-agent-runs-with-a-policy) | Blocks or warns on agent runs that match the policy's scope | Any projects, environments, or runbooks in the policy's scope | When the run's task starts | Enterprise tier and Platform Hub |
+| [Policy using the `Actor` input](#block-ai-agent-runs-with-a-policy) | Blocks or warns on agent runs that match the policy's scope | Any projects, environments, or runbooks in the policy's scope | When the run's task starts | Platform Hub |
 
 ## Block AI agents from running a runbook
 
@@ -209,7 +209,7 @@ Octopus evaluates policies when the run's task starts, not when the run is creat
 
 You'll need:
 
-- The Octopus Enterprise tier, with [Platform Hub](/docs/platform-hub) configured
+- [Platform Hub](/docs/platform-hub) configured
 - Permission to edit Platform Hub
 
 To block AI agent runs with a policy:

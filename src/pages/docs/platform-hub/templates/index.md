@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-03-06
+modDate: 2026-12-01
 title: Templates
 subtitle: Reusable templates for processes and projects in Platform Hub
 icon: fa-solid fa-layer-group
