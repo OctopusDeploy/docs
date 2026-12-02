@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-12-01
+modDate: 2026-12-02
 title: Project templates
 subtitle: An overview of project templates
 icon: fa-solid fa-layer-group
@@ -248,6 +248,10 @@ After you've configured your project template, see [Publishing and sharing templ
 
 After you publish and share a template, users in a space can create a new project from it. For details on creating and managing templated projects, see [Templated projects](/docs/platform-hub/templates/project-templates/using-project-templates).
 
+## Deleting a project template
+
+When you no longer need a project template, you can delete it along with its published versions. You must remove the projects created from it first. To see them, select the template's **Usage** column in the **Project Templates** list. See [Deleting templates](/docs/platform-hub/templates/deleting-templates).
+
 ## Feedback
 
 We're always looking for feedback on project templates. If you run into something unexpected or have thoughts on how parameters, variables, scoping, or anything else should work, we'd love to hear from you. [Share your feedback](https://oc.to/feedback) to help us build this the right way.
@@ -260,3 +264,4 @@ We're always looking for feedback on project templates. If you run into somethin
 - [Channels](#channels) and [Lifecycles](#lifecycles) in Project Templates are available from Octopus Server 2026.4.4005.
 - Retention policies in project template lifecycles are applied from Octopus Server 2026.4.7884.
 - [Slots](/docs/platform-hub/templates/project-templates/slots) in project templates are available from Octopus Server 2027.1.759.
+- [Deleting a project template](/docs/platform-hub/templates/deleting-templates) is available from Octopus Server 2027.1.x.

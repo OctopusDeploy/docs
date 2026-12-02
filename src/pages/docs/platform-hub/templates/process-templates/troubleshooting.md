@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2025-09-23
-modDate: 2026-12-01
+modDate: 2026-12-02
 title: Troubleshooting
 subtitle: Known issues that you may run into
 icon: fa-solid fa-layer-group
@@ -100,6 +100,17 @@ When deploying to the **Development** environment, **Account-124** would be used
 - When deploying to the **Staging** environment, **Account-124** would be used.
 
 <br>
+
+### Sensitive default value not found
+
+A process template's sensitive parameter default values are stored in Octopus, not in the template's OCL file. If the stored value is missing, the process template shows **Sensitive default value not found** and names the parameters affected. You can't publish the process template until you fix them.
+
+This can happen when:
+
+- The process template was [deleted](/docs/platform-hub/templates/deleting-templates) from another branch, and no published versions were left
+- The process template's OCL file was copied to a new name or another repository
+
+To fix it, enter a new default value for each parameter or remove the default, then commit and publish.
 
 ### Step specific issues
 
