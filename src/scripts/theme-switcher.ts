@@ -2,6 +2,8 @@ import {
   COLOR_SCHEME_QUERY,
   isTheme,
   THEME_ATTRIBUTE,
+  THEME_ATTRIBUTE_VALUES,
+  themeFromAttribute,
   THEME_CHANGE_EVENT,
   THEME_PREFERENCE_ATTRIBUTE,
   THEME_STORAGE_KEY,
@@ -53,7 +55,7 @@ function resolve(preference: ThemePreference): Theme {
 }
 
 function currentTheme(): Theme {
-  return root.getAttribute(THEME_ATTRIBUTE) === 'dark' ? 'dark' : 'light';
+  return themeFromAttribute(root.getAttribute(THEME_ATTRIBUTE));
 }
 
 let transitionTimer: ReturnType<typeof setTimeout> | undefined;
@@ -83,7 +85,7 @@ function syncImageVariants(preference: ThemePreference) {
 function apply(preference: ThemePreference) {
   const theme = resolve(preference);
   if (theme !== currentTheme()) markTransition();
-  root.setAttribute(THEME_ATTRIBUTE, theme);
+  root.setAttribute(THEME_ATTRIBUTE, THEME_ATTRIBUTE_VALUES[theme]);
   root.setAttribute(THEME_PREFERENCE_ATTRIBUTE, preference);
   syncImageVariants(preference);
   root.dispatchEvent(

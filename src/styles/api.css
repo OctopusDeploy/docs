@@ -146,7 +146,7 @@ section so its examples can sit beside it. */
 /* A deprecated endpoint keeps its badge and its row, and reads as secondary
    until the reader opens it. The page itself carries the warning in full. */
 .site-nav__link--deprecated .site-nav__label {
-  color: var(--color-text-tertiary);
+  color: var(--colorTextTertiary);
   text-decoration: line-through;
 }
 
@@ -170,7 +170,7 @@ section so its examples can sit beside it. */
   border: var(--borderWidth1) solid;
   border-radius: var(--borderRadiusSmall);
   max-width: fit-content;
-  font-family: var(--fontFamilySystem-ui-monospace);
+  font-family: var(--fontFamilyCode);
   font-size: var(--fontSizeXSmall);
   font-weight: 400;
   line-height: var(--lineHeightXSmall);

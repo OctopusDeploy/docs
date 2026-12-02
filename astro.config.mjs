@@ -33,7 +33,7 @@ export default defineConfig({
     markdown: {
         shikiConfig: {
             // Every token carries both sets. main.css picks the dark one up
-            // under html[data-theme='dark']
+            // under html[data-theme='slateDark']
             themes: {
                 light: 'light-plus',
                 dark: 'dark-plus'
