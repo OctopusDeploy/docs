@@ -33,16 +33,11 @@
   /* TODO: remove green-400 as it's being used in one place only */
   --green-400: var(--colorScalesGreen400);
   --green-500: var(--colorScalesGreen500);
-  /* Brand greens, no scale equivalent */
-  --green: #00e693ff;
-  --light-green: #00ffa3ff;
 
   --red-500: var(--colorScalesRed500);
 
   --orange-400: var(--colorScalesOrange400);
   --orange-500: var(--colorScalesOrange500);
-
-  --blue-grey-medium: var(--brandGrey);
 
   /* #777777 is low contrast (WCAG) */
   --grey-500: var(--colorScalesGrey500);
@@ -53,12 +48,6 @@
 
   --duration-default: 300ms;
   --theme-transition-duration: 0s;
-
-  /* Button */
-  --button-primary: var(--green);
-  --button-primary-focus: var(--light-green);
-  --button-primary-text: var(--blue-grey-medium);
-  --button-ring-color: rgba(0, 255, 163, 0.5);
 
   /* Search variables */
   --search-height: 3rem;

@@ -2152,7 +2152,8 @@ ol.col-3 {
   }
 }
 
-/* Buttons */
+/* Buttons written directly in page content (`<a class="button">`). These use
+   the same colors as the loud `Button` component (see button.css). */
 
 a.button {
   text-decoration: none;
@@ -2165,41 +2166,34 @@ a.button {
   font-weight: var(--fontWeight700);
   line-height: 1.38rem;
   border-radius: 0.5rem;
-  border-width: 0.0625rem;
-  color: var(--button-primary-text);
-  background: var(--button-primary);
+  border: var(--borderWidth1) solid transparent;
+  color: var(--colorButtonTextLoud);
+  background: var(--colorButtonBackgroundLoudDefault);
   max-width: fit-content;
-  transition-duration: 250ms;
-  transition-property: background, border-color, box-shadow, color;
+  transition-property: background-color, color;
+  transition-duration: var(--theme-transition-duration);
   transition-timing-function: ease-in-out;
 }
 
-a.button,
-a.button.button--primary {
-  color: var(--button-primary-text);
-  background: var(--button-primary);
-  border-color: var(--button-primary);
-}
-
-a.button:focus,
-a.button.button--primary:focus {
-  background: var(--button-primary-focus);
-  border-color: var(--button-ring-color);
-  outline: 0.1875rem solid var(--button-ring-color);
-  box-shadow: none;
-}
-
 a.button:hover,
-a.button.button--primary:hover {
-  background: var(--button-primary-focus);
-  border-color: var(--button-primary-focus);
+a.button:focus-visible {
+  background: var(--colorButtonBackgroundLoudHover);
 }
 
-a.button:active,
-a.button.button--primary:active {
-  background: var(--button-primary);
-  border-color: var(--button-primary-focus);
-  box-shadow: 0px 2px 2px 0px rgba(0, 0, 0, 0.35) inset;
+a.button:focus-visible {
+  outline: var(--borderWidth2) solid var(--colorBorderSelected);
+  outline-offset: var(--borderWidth1);
+}
+
+a.button:active {
+  background: var(--colorButtonBackgroundLoudPressed);
+}
+
+/* MDX renders a button on a line of its own as a bare inline <span> at the
+   top level of the page. Block-end margins don't apply to inline elements, so
+   without this the button sits flush against the paragraph that follows. */
+.page-content > span:has(> a.button) {
+  display: block;
 }
 
 /* Tooltip. Put the label in data-tooltip; the host positions the bubble above
