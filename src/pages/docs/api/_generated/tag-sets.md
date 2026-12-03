@@ -11,7 +11,7 @@ title: Tag Sets
 
 Also reachable at `/api/spaces/{spaceIdentifier}/tagsets`, `/api/tagsets`.
 
-Lists all of the Tag Sets in the supplied Octopus Space. The results will be sorted alphabetically by the `SortOrder` field on each tag set.
+Lists all of the Tag Sets in the supplied Octopus Deploy Space. The results will be sorted alphabetically by the `SortOrder` field on each tag set.
 
 **Path Parameters**
 
@@ -254,7 +254,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/tagsets`, `/api/tagsets`.
 
 Also reachable at `/api/spaces/{spaceIdentifier}/tagsets/all`, `/api/tagsets/all`.
 
-Lists the details of all of the Tag Sets in the supplied Octopus Space. The results will be sorted by the `SortOrder` field on each Tag Set.
+Lists the details of all of the Tag Sets in the supplied Octopus Deploy Space. The results will be sorted by the `SortOrder` field on each Tag Set.
 
 **Path Parameters**
 

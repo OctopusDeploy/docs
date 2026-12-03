@@ -5,7 +5,7 @@ modDate: 2026-09-04
 title: Migrations
 ---
 
-Octopus includes a migration API that provides the ability to back-up and restore parts of an Octopus instance remotely.
+Octopus includes a migration API that provides the ability to back-up and restore parts of an Octopus Deploy instance remotely.
 
 The API currently includes support for both the [partial-export](/docs/administration/octopus.migrator.exe-command-line/partial-export/) and [import](/docs/administration/octopus.migrator.exe-command-line/import/) commands. The API uses the same [Migrator.exe command line tool](/docs/administration/octopus.migrator.exe-command-line) that you'd typically use to migrate data manually, but the API gives you some additional parameters to orchestrate the process between remote servers.
 
@@ -40,7 +40,7 @@ The typical process for migrating projects between a source and destination serv
 
 ### Spaces
 
-If you are using the Spaces feature of Octopus on the source server, you should supply the appropriate SpaceID values in the example below. The destination Space cannot be specified; it will match the Source. There are two values to supply:
+If you are using the Spaces feature of Octopus Deploy on the source server, you should supply the appropriate SpaceID values in the example below. The destination Space cannot be specified; it will match the Source. There are two values to supply:
 
 1. The location to look for the Projects in the source Space.
 2. The Space that has the feed we'll be pushing the exported package to.
