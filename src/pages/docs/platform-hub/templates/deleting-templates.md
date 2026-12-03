@@ -151,4 +151,4 @@ Octopus stops you deleting a Platform Hub certificate that a published template 
 
 ## Version notes
 
-- Deleting process templates and project templates with their published versions is available from Octopus Server 2027.1.x.
+- Deleting process templates and project templates with their published versions is available from Octopus Server 2027.1.1326

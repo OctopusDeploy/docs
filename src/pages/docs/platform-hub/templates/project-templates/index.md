@@ -264,4 +264,4 @@ We're always looking for feedback on project templates. If you run into somethin
 - [Channels](#channels) and [Lifecycles](#lifecycles) in Project Templates are available from Octopus Server 2026.4.4005.
 - Retention policies in project template lifecycles are applied from Octopus Server 2026.4.7884.
 - [Slots](/docs/platform-hub/templates/project-templates/slots) in project templates are available from Octopus Server 2027.1.759.
-- [Deleting a project template](/docs/platform-hub/templates/deleting-templates) is available from Octopus Server 2027.1.x.
+- [Deleting a project template](/docs/platform-hub/templates/deleting-templates) is available from Octopus Server 2027.1.1326

@@ -109,4 +109,4 @@ After you delete the last policy with versions published from a removed branch o
 
 ## Version notes
 
-- Deleting policies with their published versions is available from Octopus Server 2027.1.x.
+- Deleting policies with their published versions is available from Octopus Server 2027.1.1326.

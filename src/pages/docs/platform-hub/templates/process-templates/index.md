@@ -176,4 +176,4 @@ You can now deploy this process to say "Hello, World!".
 ## Version notes
 
 - Creating a parameter from a step in the process editor is available in Octopus Deploy versions `>= 2026.4.11453`.
-- Seeing where a process template is used, and [deleting a process template](/docs/platform-hub/templates/deleting-templates) with its published versions, are available from Octopus Server 2027.1.x.
+- Seeing where a process template is used, and [deleting a process template](/docs/platform-hub/templates/deleting-templates) with its published versions, are available from Octopus Server 2027.1.1326.
