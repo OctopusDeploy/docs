@@ -21,9 +21,9 @@ Consequently, this information is provided as guidance information only and does
 | Level of Disaster                              | Impact                     | Data Redundancy                        | Data durability | RTO       | RPO                                                | Parties involved             |
 | ---------------------------------------------- | -------------------------- | -------------------------------------- | --------------- | --------- | -------------------------------------------------- | ---------------------------- |
 | Failure of a Node                              | Minor service interruption | Local copies plus geo-redundant backup | 16 9's          | 30s       | 5s                                                 | Microsoft                    |
-| Individual customer breach / data corruption   | Service interruption       | Restore from a geo-redundant backup    | 12 9's          | 1 hr      | 1 hour or to the customer specified restore point. | Microsoft and Octopus |
-| Data Center failure (single Availability zone) | Service interruption       | Restore from a geo-redundant backup    | 12 9's          | 12 hrs    | 1 hour or to the customer specified restore point. | Microsoft and Octopus |
-| Region failure                                 | Service interruption       | Restore from a geo-redundant backup    | 12 9's          | 24 hrs ** | 1 hour or to the customer specified restore point. | Microsoft and Octopus |
+| Individual customer breach / data corruption   | Service interruption       | Restore from a geo-redundant backup    | 12 9's          | 1 hr      | 1 hour or to the customer specified restore point. | Microsoft and Octopus        |
+| Data Center failure (single Availability zone) | Service interruption       | Restore from a geo-redundant backup    | 12 9's          | 12 hrs    | 1 hour or to the customer specified restore point. | Microsoft and Octopus        |
+| Region failure                                 | Service interruption       | Restore from a geo-redundant backup    | 12 9's          | 24 hrs ** | 1 hour or to the customer specified restore point. | Microsoft and Octopus        |
 
 ** *Region failure is a special case where the best path to recovery may vary. Learn more below in the Azure Region Failure section.*
 
@@ -38,9 +38,9 @@ Note: The portal is hosted in a separate Azure region from customer instances an
 | Level of Disaster                              | Impact                                 | Data Redundancy                        | Data durability | RTO       | RPO                                                | Parties involved             |
 | ---------------------------------------------- | -------------------------------------- | -------------------------------------- | --------------- | --------- | -------------------------------------------------- | ---------------------------- |
 | Failure of a Node                              | No customer impact                     | Local copies plus geo-redundant backup | 16 9's          | 30s       | 5s                                                 | Microsoft                    |
-| Portal data corruption or compromise           | No customer impact, portal unavailable | Restore from a geo-redundant backup    | 12 9's          | 1 hr      | 1 hour or to the appropriate restore point.        | Microsoft and Octopus |
-| Data Center failure (single Availability zone) | No customer impact, portal unavailable | Restore from a geo-redundant backup    | 12 9's          | 12 hrs    | 1 hour or to the appropriate restore point.        | Microsoft and Octopus |
-| Region failure                                 | Service interruption                   | Restore from a geo-redundant backup    | 12 9's          | 24 hrs ** | 1 hour or to the customer specified restore point. | Microsoft and Octopus |
+| Portal data corruption or compromise           | No customer impact, portal unavailable | Restore from a geo-redundant backup    | 12 9's          | 1 hr      | 1 hour or to the appropriate restore point.        | Microsoft and Octopus        |
+| Data Center failure (single Availability zone) | No customer impact, portal unavailable | Restore from a geo-redundant backup    | 12 9's          | 12 hrs    | 1 hour or to the appropriate restore point.        | Microsoft and Octopus        |
+| Region failure                                 | Service interruption                   | Restore from a geo-redundant backup    | 12 9's          | 24 hrs ** | 1 hour or to the customer specified restore point. | Microsoft and Octopus        |
 
 ** *Region failure is a special case where the best path to recovery may vary. Learn more below in the Azure Region Failure section.*
 

@@ -35,9 +35,9 @@ The details of an Octopus instance are required to run all Octopus Codefresh ste
 | Variable name          | Description                                                                                                         |
 |------------------------|---------------------------------------------------------------------------------------------------------------------|
 | `OCTOPUS_URL`          | The Octopus Server URL you wish to run your steps on                                                                |
-| `OCTOPUS_API_KEY`      | The Octopus API Key required for authentication                                                              |
+| `OCTOPUS_API_KEY`      | The Octopus API Key required for authentication                                                                     |
 | `OCTOPUS_ACCESS_TOKEN` | This value is set by the **octopusdeploy-login** step, and should be passed as an argument to all following steps   |
-| `AUDIENCE`             | The Octopus audience or service account ID required for authentication                                       |
+| `AUDIENCE`             | The Octopus audience or service account ID required for authentication                                              |
 | `OCTOPUS_SPACE`        | The Space to run steps on                                                                                           |
 
 #### Authentication to Octopus server
