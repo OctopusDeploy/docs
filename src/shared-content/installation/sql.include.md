@@ -10,7 +10,7 @@ SQL Server can be hosted on [Linux](https://learn.microsoft.com/en-us/sql/linux/
 
 The requirements are:
 
-- Must be running SQL Server 2016+ or Azure SQL
+- Must be running SQL Server 2017+ or Azure SQL
 - Must be located in the same data center as the servers/container hosts that host Octopus Deploy.
 
 Below are some configuration guidelines for various options:
@@ -40,5 +40,6 @@ The following table outlines the minimum SQL Server version required by older Oc
 
 | Octopus Server    | Minimum SQL Server version | Azure SQL |
 | ----------------- | -------------------------- | --------- |
-| 2020.2.x ➜ latest | SQL Server 2016+           | Supported |
+| 2027.0 ➜ latest   | SQL Server 2017+           | Supported |
+| 2020.2 ➜ 2026.x   | SQL Server 2016+           | Supported |
 | 3.0  ➜ 2019.13    | SQL Server 2008+           | Supported |
