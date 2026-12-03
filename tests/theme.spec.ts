@@ -9,8 +9,14 @@ const toggleIcon = `${toggle} .btn__icon`;
 const drawerToggleIcon = '.top-nav__drawer-theme .btn__icon';
 
 // Auto-retrying so a slow style/attribute write can never make these flaky.
-function expectTheme(page: Page, value: string) {
-  return expect(page.locator('html')).toHaveAttribute('data-theme', value);
+// data-theme carries the slate token theme's name for each theme
+const themeAttribute = { light: 'slateLight', dark: 'slateDark' } as const;
+
+function expectTheme(page: Page, theme: 'light' | 'dark') {
+  return expect(page.locator('html')).toHaveAttribute(
+    'data-theme',
+    themeAttribute[theme]
+  );
 }
 
 function expectPreference(page: Page, value: string) {
@@ -114,7 +120,7 @@ test.describe('theme', () => {
   });
 
   // The design token stylesheets define their custom properties only under
-  // [data-theme='light'] / [data-theme='dark'] and nothing at :root, so a page
+  // [data-theme='slateLight'] / [data-theme='slateDark'] and nothing at :root, so a page
   // with no attribute resolves no tokens at all. The server-rendered default in
   // layouts/Default.astro is what keeps that from happening without scripting.
   test.describe('with scripting disabled', () => {

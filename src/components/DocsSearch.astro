@@ -239,7 +239,7 @@ const listboxId = `${name}-search-listbox`;
   }
 
   .docs-search::backdrop {
-    background: var(--search-overlay);
+    background: var(--colorOverlayPrimary);
   }
 
   /* The UA rule for `[hidden]` loses to a class selector, and the regions below
@@ -379,7 +379,7 @@ const listboxId = `${name}-search-listbox`;
     /* The default scrollbar keeps its light chrome in dark mode. Same treatment
        as the other scroll containers in main.css. */
     scrollbar-width: thin;
-    scrollbar-color: var(--scrollbar-color) transparent;
+    scrollbar-color: var(--colorScrollbarHandle) transparent;
   }
 
   .docs-search__results {
@@ -401,13 +401,13 @@ const listboxId = `${name}-search-listbox`;
   }
 
   .docs-search__row:hover {
-    background: var(--colorMenuListBackgroundHover);
+    background: var(--colorSearchBackgroundResultHover);
   }
 
   /* Focus never leaves the input, so the active row is the only thing telling
      you where Enter will take you. It has to be the loudest state here. */
   .docs-search__row[data-active] {
-    background: var(--colorMenuListBackgroundActive);
+    background: var(--colorSearchBackgroundResultPressed);
   }
 
   .docs-search__row-icon {
@@ -495,7 +495,7 @@ const listboxId = `${name}-search-listbox`;
   }
 
   .docs-search__section[data-active] {
-    background: var(--colorMenuListBackgroundActive);
+    background: var(--colorSearchBackgroundResultPressed);
   }
 
   .docs-search__section-mark {

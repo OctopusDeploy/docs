@@ -2,6 +2,7 @@
 import {
   COLOR_SCHEME_QUERY,
   THEME_ATTRIBUTE,
+  THEME_ATTRIBUTE_VALUES,
   THEME_PREFERENCE_ATTRIBUTE,
   THEME_STORAGE_KEY,
   THEME_VARIANT_ATTRIBUTE,
@@ -27,6 +28,7 @@ const VARIANT_MEDIA = {
   define:vars={{
     COLOR_SCHEME_QUERY,
     THEME_ATTRIBUTE,
+    THEME_ATTRIBUTE_VALUES,
     THEME_PREFERENCE_ATTRIBUTE,
     THEME_STORAGE_KEY,
     THEME_VARIANT_ATTRIBUTE,
@@ -51,7 +53,7 @@ const VARIANT_MEDIA = {
         : preference;
 
     const root = document.documentElement;
-    root.setAttribute(THEME_ATTRIBUTE, theme);
+    root.setAttribute(THEME_ATTRIBUTE, THEME_ATTRIBUTE_VALUES[theme]);
     root.setAttribute(THEME_PREFERENCE_ATTRIBUTE, preference);
 
     // Themed :img{src-dark=...} pictures follow the OS setting as written. When
