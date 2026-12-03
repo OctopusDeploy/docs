@@ -25,8 +25,8 @@ importers:
         specifier: ^8.1.2
         version: 8.1.2(@astrojs/markdown-satteri@0.4.6)(astro@7.4.5(@types/node@24.10.1)(esbuild@0.28.2)(yaml@2.9.1))
       '@octopusdeploy/design-system-tokens':
-        specifier: ^2026.3.9109
-        version: 2026.3.9109
+        specifier: ^2027.1.1253
+        version: 2027.1.1253
       astro:
         specifier: ^7.4.5
         version: 7.4.5(@types/node@24.10.1)(esbuild@0.28.2)(yaml@2.9.1)
@@ -834,8 +834,8 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2
 
-  '@octopusdeploy/design-system-tokens@2026.3.9109':
-    resolution: {integrity: sha512-d5iwzww6Y/FV1188Db9Yz/9VDFKx4+evKbGNhv153iPIFU25PFz44bBIlZrR0yjZc9zXVmiZPcXnGYvcZiqMyw==}
+  '@octopusdeploy/design-system-tokens@2027.1.1253':
+    resolution: {integrity: sha512-Z/v7zYEr1Zu1Lp6t4Nx6t6EjX7BZ/BoPLYetpQVDO6a+UooOnY7elmB4GomPqMXfHHrp3S4DVADrL3tOGM1fpA==, tarball: https://packages.octopushq.com/artifactory/api/npm/octopusdeploy-npm-ga-public/@octopusdeploy/design-system-tokens/-/@octopusdeploy/design-system-tokens-2027.1.1253.tgz}
 
   '@oslojs/encoding@1.1.0':
     resolution: {integrity: sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ==}
@@ -3474,7 +3474,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.3
     optional: true
 
-  '@octopusdeploy/design-system-tokens@2026.3.9109': {}
+  '@octopusdeploy/design-system-tokens@2027.1.1253': {}
 
   '@oslojs/encoding@1.1.0': {}
 
