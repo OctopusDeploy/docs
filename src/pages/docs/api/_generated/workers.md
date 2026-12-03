@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-09-18
+modDate: 2026-11-30
 title: Workers
 ---
 
@@ -11,7 +11,7 @@ title: Workers
 
 Also reachable at `/api/spaces/{spaceIdentifier}/workers`, `/api/workers`.
 
-List all of the registered worker machines in the supplied Octopus Space. The results will be sorted alphabetically by name.
+List all of the registered worker machines in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -165,7 +165,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workers`, `/api/workers`.
 - **`Endpoint`** :span[object]{.type-label} *(required)*
   - **`CommunicationStyle`** :span[enum]{.type-label}  
     This is for legacy support in client. Server no longer uses this for determining endpoint types, it uses DeploymentTargetType.  
-    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `StepPackage`, `KubernetesTentacle`, `AwsEcsCluster`.
+    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `KubernetesTentacle`, `AwsEcsCluster`.
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
   - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -221,7 +221,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workers`, `/api/workers`.
 - **`Endpoint`** :span[object]{.type-label}
   - **`CommunicationStyle`** :span[enum]{.type-label}  
     This is for legacy support in client. Server no longer uses this for determining endpoint types, it uses DeploymentTargetType.  
-    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `StepPackage`, `KubernetesTentacle`, `AwsEcsCluster`.
+    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `KubernetesTentacle`, `AwsEcsCluster`.
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
   - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -328,7 +328,7 @@ Lists all of the Workers in the supplied Space. The results will be sorted alpha
 - **`Endpoint`** :span[object]{.type-label}
   - **`CommunicationStyle`** :span[enum]{.type-label}  
     This is for legacy support in client. Server no longer uses this for determining endpoint types, it uses DeploymentTargetType.  
-    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `StepPackage`, `KubernetesTentacle`, `AwsEcsCluster`.
+    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `KubernetesTentacle`, `AwsEcsCluster`.
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
   - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -440,7 +440,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workers/discover`, `/api/worker
 - **`Endpoint`** :span[object]{.type-label}
   - **`CommunicationStyle`** :span[enum]{.type-label}  
     This is for legacy support in client. Server no longer uses this for determining endpoint types, it uses DeploymentTargetType.  
-    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `StepPackage`, `KubernetesTentacle`, `AwsEcsCluster`.
+    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `KubernetesTentacle`, `AwsEcsCluster`.
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
   - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -569,7 +569,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workers/operatingsystem/shells/
 
 Also reachable at `/api/spaces/{spaceIdentifier}/workers/v2`, `/api/workers/v2`.
 
-List all of the registered worker machines in the supplied Octopus Space. The results will be sorted alphabetically by name.
+List all of the registered worker machines in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -686,7 +686,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workers/{id}`, `/api/workers/{i
 - **`Endpoint`** :span[object]{.type-label}
   - **`CommunicationStyle`** :span[enum]{.type-label}  
     This is for legacy support in client. Server no longer uses this for determining endpoint types, it uses DeploymentTargetType.  
-    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `StepPackage`, `KubernetesTentacle`, `AwsEcsCluster`.
+    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `KubernetesTentacle`, `AwsEcsCluster`.
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
   - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -783,7 +783,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workers/{id}`, `/api/workers/{i
 - **`Endpoint`** :span[object]{.type-label} *(required)*
   - **`CommunicationStyle`** :span[enum]{.type-label}  
     This is for legacy support in client. Server no longer uses this for determining endpoint types, it uses DeploymentTargetType.  
-    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `StepPackage`, `KubernetesTentacle`, `AwsEcsCluster`.
+    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `KubernetesTentacle`, `AwsEcsCluster`.
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
   - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -840,7 +840,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workers/{id}`, `/api/workers/{i
 - **`Endpoint`** :span[object]{.type-label}
   - **`CommunicationStyle`** :span[enum]{.type-label}  
     This is for legacy support in client. Server no longer uses this for determining endpoint types, it uses DeploymentTargetType.  
-    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `StepPackage`, `KubernetesTentacle`, `AwsEcsCluster`.
+    Allowed values: `None`, `TentaclePassive`, `TentacleActive`, `Ssh`, `OfflineDrop`, `AzureWebApp`, `Ftp`, `AzureCloudService`, `AzureServiceFabricCluster`, `Kubernetes`, `KubernetesTentacle`, `AwsEcsCluster`.
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
   - **`LastModifiedBy`** :span[string]{.type-label}  

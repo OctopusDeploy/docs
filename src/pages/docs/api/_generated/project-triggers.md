@@ -560,7 +560,7 @@ Also reachable at `/api/projects/{projectId}/triggers/{id}`, `/api/spaces/{space
 
 Also reachable at `/api/projecttriggers`, `/api/spaces/{spaceIdentifier}/projecttriggers`.
 
-Gets all the Project Triggers in the supplied Octopus Space, sorted by Id
+Gets all the Project Triggers in the supplied Octopus Deploy Space, sorted by Id
 
 **Path Parameters**
 

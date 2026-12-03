@@ -1004,7 +1004,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/projects/{projectId}/git/refs`.
 
 :endpoint{method="GET" path="/api/spaces"}
 
-Lists all of the Spaces in the supplied Octopus Space. The results will be sorted alphabetically by name.
+Lists all of the Spaces in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Query Parameters**
 
@@ -1603,7 +1603,7 @@ Modifies the logo associated with the space.
 
 `200` — Success
 
-## Search in the supplied Octopus Space using the given keyword
+## Search in the supplied Octopus Deploy Space using the given keyword
 
 :endpoint{method="GET" path="/api/\{spaceId\}/spaces/\{id\}/search"}
 

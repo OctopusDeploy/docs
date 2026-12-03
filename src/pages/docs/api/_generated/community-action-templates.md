@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-09-04
+modDate: 2026-10-15
 title: Community Action Templates
 ---
 
@@ -124,8 +124,6 @@ title: Community Action Templates
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -165,7 +163,6 @@ title: Community Action Templates
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
@@ -257,7 +254,6 @@ Also reachable at `/api/communityactiontemplates/{id}/actiontemplate`.
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -279,8 +275,6 @@ Also reachable at `/api/communityactiontemplates/{id}/actiontemplate`.
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -311,8 +305,7 @@ Also reachable at `/api/communityactiontemplates/{id}/actiontemplate`.
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
   "Id": "string",
@@ -334,7 +327,6 @@ Also reachable at `/api/communityactiontemplates/{id}/actiontemplate`.
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
@@ -425,7 +417,6 @@ Also reachable at `/api/communityactiontemplates/{id}/installation`.
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -447,8 +438,6 @@ Also reachable at `/api/communityactiontemplates/{id}/installation`.
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -479,8 +468,7 @@ Also reachable at `/api/communityactiontemplates/{id}/installation`.
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
   "Id": "string",
@@ -502,7 +490,6 @@ Also reachable at `/api/communityactiontemplates/{id}/installation`.
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
@@ -593,7 +580,6 @@ Also reachable at `/api/communityactiontemplates/{id}/installation`.
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -615,8 +601,6 @@ Also reachable at `/api/communityactiontemplates/{id}/installation`.
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -647,8 +631,7 @@ Also reachable at `/api/communityactiontemplates/{id}/installation`.
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
   "Id": "string",
@@ -670,7 +653,6 @@ Also reachable at `/api/communityactiontemplates/{id}/installation`.
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],

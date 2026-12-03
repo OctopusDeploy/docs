@@ -11,7 +11,7 @@ title: Runbook Runs
 
 Also reachable at `/api/projects/{projectId}/runbookRuns`, `/api/spaces/{spaceIdentifier}/projects/{projectId}/runbookRuns`.
 
-Lists all of the runbookRuns in the supplied Octopus Space, from projects, snapshots and environments accessible by the current user. The results will be sorted from most recent to least recent runbookRun.
+Lists all of the runbookRuns in the supplied Octopus Deploy Space, from projects, snapshots and environments accessible by the current user. The results will be sorted from most recent to least recent runbookRun.
 
 **Path Parameters**
 
@@ -1147,7 +1147,7 @@ Also reachable at `/api/runbook-runs/create/v1`, `/api/spaces/{spaceIdentifier}/
 
 Also reachable at `/api/runbookRuns`, `/api/spaces/{spaceIdentifier}/runbookRuns`.
 
-Lists all of the runbookRuns in the supplied Octopus Space, from projects, snapshots and environments accessible by the current user. The results will be sorted from most recent to least recent runbookRun.
+Lists all of the runbookRuns in the supplied Octopus Deploy Space, from projects, snapshots and environments accessible by the current user. The results will be sorted from most recent to least recent runbookRun.
 
 **Path Parameters**
 

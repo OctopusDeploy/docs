@@ -11,7 +11,7 @@ title: Proxies
 
 Also reachable at `/api/proxies`, `/api/spaces/{spaceIdentifier}/proxies`.
 
-Lists all of the Proxies in the supplied Octopus Space. The results will be sorted alphabetically by name.
+Lists all of the Proxies in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -202,7 +202,7 @@ Also reachable at `/api/proxies`, `/api/spaces/{spaceIdentifier}/proxies`.
 
 Also reachable at `/api/proxies/all`, `/api/spaces/{spaceIdentifier}/proxies/all`.
 
-Lists the name and ID of all of the Proxies in the supplied Octopus Space. The results will be sorted by name.
+Lists the name and ID of all of the Proxies in the supplied Octopus Deploy Space. The results will be sorted by name.
 
 **Path Parameters**
 
@@ -211,7 +211,7 @@ Lists the name and ID of all of the Proxies in the supplied Octopus Space. The r
 
 **Response**
 
-`200` — The name and ID of all Proxies in the supplied Octopus Space, sorted by name.
+`200` — The name and ID of all Proxies in the supplied Octopus Deploy Space, sorted by name.
 
 - **`Host`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
