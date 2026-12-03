@@ -136,4 +136,4 @@ These are two simple cases, take a look at [environment recommendations](/docs/i
 
 Now you have a list of releases created and waiting to be deployed. This isn't very useful if no one knows about it.
 
-Octopus deploy offers a quick and easy notification service through [subscriptions](/docs/administration/managing-infrastructure/subscriptions) that allow you to send the right people an email or message whenever a release is created in a particular project.
+Octopus offers a quick and easy notification service through [subscriptions](/docs/administration/managing-infrastructure/subscriptions) that allow you to send the right people an email or message whenever a release is created in a particular project.

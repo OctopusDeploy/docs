@@ -130,7 +130,7 @@ Queue the build to push the artifact to the Octopus Server:
 
 ## Create the Octopus project
 
-Now that the build server has been configured to push the artifact to the Octopus Server, we need to create a project in Octopus deploy to deploy the package.
+Now that the build server has been configured to push the artifact to the Octopus Server, we need to create a project in Octopus to deploy the package.
 
 1. From the Octopus Web Portal, click the **Projects** tab.
 2. Select the Project Group and click the **ADD PROJECT**.
