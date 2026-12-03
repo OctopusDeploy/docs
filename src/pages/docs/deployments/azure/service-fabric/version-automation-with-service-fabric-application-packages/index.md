@@ -3,11 +3,11 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Version automation with Service Fabric application packages
-description: Octopus Deploy can help you automate versioning of your Service Fabric application packages.
+description: Octopus can help you automate versioning of your Service Fabric application packages.
 navOrder: 30
 ---
 
-In this section, we will discuss some ways Octopus Deploy can help with versioning your Service Fabric applications. Versioning in Service Fabric is a complex topic and the ideas discussed here are suggestions and possible options, not hard and fast rules.
+In this section, we will discuss some ways Octopus can help with versioning your Service Fabric applications. Versioning in Service Fabric is a complex topic and the ideas discussed here are suggestions and possible options, not hard and fast rules.
 
 ## Application and Service Versions
 
@@ -15,11 +15,11 @@ A Service Fabric application is not a single physical "thing". It is the combina
 
 ### Code and config versioning
 
-As mentioned above, each service that makes up an application can be versioned independently. One strategy for managing these versions is to have the developers manually update them in the solution's manifest files. This is how the [Visual Studio based deployment model](https://docs.microsoft.com/en-us/azure/service-fabric/service-fabric-application-upgrade-tutorial) works, and is the default behavior you will get from Octopus Deploy if no other action is taken.
+As mentioned above, each service that makes up an application can be versioned independently. One strategy for managing these versions is to have the developers manually update them in the solution's manifest files. This is how the [Visual Studio based deployment model](https://docs.microsoft.com/en-us/azure/service-fabric/service-fabric-application-upgrade-tutorial) works, and is the default behavior you will get from Octopus if no other action is taken.
 
 When using an automated build system as part of a Continuous Delivery pipeline, it is common to stamp all binaries in the build as a set, with the same version number. Mature build tools will have a mechanism for easily managing the version number and assigning it to the assemblies during the build.
 
-The service code versions in the manifest XML files should also be assigned the same version number. The build tools are less likely to have an easy way to manage this. Fortunately, Octopus Deploy has a way to manage this, as we'll see below.
+The service code versions in the manifest XML files should also be assigned the same version number. The build tools are less likely to have an easy way to manage this. Fortunately, Octopus has a way to manage this, as we'll see below.
 
 The first step to setting this up is to update the service's manifest with specific variable names that we'll define in Octopus later. Repeat this for each service, using `Service_CodeVersion` for all services and varying `MyStatelessService_ConfigVersion` per service:
 
@@ -64,7 +64,7 @@ Using this approach, the service's overall version is always a combination of it
  ...
 ```
 
-If you have multiple services, you'll probably want a more efficient abbreviation scheme to keep the version strings to a reasonable length. From the code side, that's all there is to do. Next, let's look at the Octopus Deploy variables we now need to define:
+If you have multiple services, you'll probably want a more efficient abbreviation scheme to keep the version strings to a reasonable length. From the code side, that's all there is to do. Next, let's look at the Octopus variables we now need to define:
 
 | Name | Value | Scope |
 | ---- | ----- | ----- |

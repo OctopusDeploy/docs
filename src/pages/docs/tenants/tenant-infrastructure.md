@@ -26,7 +26,7 @@ Learn more about the differences between [tenanted and untenanted deployments](/
 
 ## Configuring targets for tenanted deployments {#configuring-targets-tenanted-deploy}
 
-By default, deployment targets in Octopus Deploy aren't configured for tenanted deployments.  To configure the target for tenanted deployments, Select **Deployment Targets** from the main navigation.
+By default, deployment targets in Octopus aren't configured for tenanted deployments.  To configure the target for tenanted deployments, Select **Deployment Targets** from the main navigation.
 
 :::figure
 ![The Deployment Targets page in the main navigation](/docs/img/tenants/images/octopus-deployment-targets.png)

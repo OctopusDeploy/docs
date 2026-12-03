@@ -1,4 +1,4 @@
-- **[octopus](/docs/cli/octopus)**:  Octopus Deploy CLI.
+- **[octopus](/docs/cli/octopus)**:  Octopus CLI.
 - **[octopus account](/docs/cli/octopus-account)**:  Manage accounts.
 - **[octopus account aws](/docs/cli/octopus-account-aws)**:  Manage AWS accounts.
 - **[octopus account aws create](/docs/cli/octopus-account-aws-create)**:  Create an AWS account.
@@ -32,7 +32,7 @@
 - **[octopus build-information bulk-delete](/docs/cli/octopus-build-information-bulk-delete)**:  Bulk delete build information.
 - **[octopus build-information delete](/docs/cli/octopus-build-information-delete)**:  Delete a build information.
 - **[octopus build-information list](/docs/cli/octopus-build-information-list)**:  List build information.
-- **[octopus build-information upload](/docs/cli/octopus-build-information-upload)**:  upload build information for one or more packages to Octopus Deploy.
+- **[octopus build-information upload](/docs/cli/octopus-build-information-upload)**:  upload build information for one or more packages to Octopus.
 - **[octopus build-information view](/docs/cli/octopus-build-information-view)**:  View a build information.
 - **[octopus channel](/docs/cli/octopus-channel)**:  Manage channels.
 - **[octopus channel create](/docs/cli/octopus-channel-create)**:  Create a channel.
@@ -86,7 +86,7 @@
 - **[octopus package list](/docs/cli/octopus-package-list)**:  List packages.
 - **[octopus package nuget](/docs/cli/octopus-package-nuget)**:  Package as NuPkg.
 - **[octopus package nuget create](/docs/cli/octopus-package-nuget-create)**:  Create nuget.
-- **[octopus package upload](/docs/cli/octopus-package-upload)**:  Upload one or more packages to Octopus Deploy.
+- **[octopus package upload](/docs/cli/octopus-package-upload)**:  Upload one or more packages to Octopus.
 - **[octopus package versions](/docs/cli/octopus-package-versions)**:  List versions of a package.
 - **[octopus package zip](/docs/cli/octopus-package-zip)**:  Package as zip.
 - **[octopus package zip create](/docs/cli/octopus-package-zip-create)**:  Create zip.
@@ -131,7 +131,7 @@
 - **[octopus runbook](/docs/cli/octopus-runbook)**:  Manage runbooks.
 - **[octopus runbook delete](/docs/cli/octopus-runbook-delete)**:  Delete a runbook.
 - **[octopus runbook list](/docs/cli/octopus-runbook-list)**:  List runbooks.
-- **[octopus runbook run](/docs/cli/octopus-runbook-run)**:  Run runbooks in Octopus Deploy.
+- **[octopus runbook run](/docs/cli/octopus-runbook-run)**:  Run runbooks in Octopus.
 - **[octopus runbook snapshot](/docs/cli/octopus-runbook-snapshot)**:  Manage runbook snapshots.
 - **[octopus runbook snapshot create](/docs/cli/octopus-runbook-snapshot-create)**:  Create a runbook snapshot.
 - **[octopus runbook snapshot list](/docs/cli/octopus-runbook-snapshot-list)**:  List runbook snapshots.

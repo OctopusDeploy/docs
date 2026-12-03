@@ -14,7 +14,7 @@ Octopus supports using [OpenID Connect (OIDC)](https://openid.net/) to access th
 :::div{.hint}
 OIDC to access the Octopus API is used for machine-to-machine scenarios such as automating release creation in CI servers.
 
-See [authentication providers](/docs/security/authentication) for information on configuring user authentication into Octopus Deploy.
+See [authentication providers](/docs/security/authentication) for information on configuring user authentication into Octopus.
 :::
 
 ## What is OpenID Connect and how is it used in Octopus?

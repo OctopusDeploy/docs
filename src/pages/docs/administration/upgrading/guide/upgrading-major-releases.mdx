@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
-title: Upgrading major releases of Octopus Deploy
-description: Information on how to upgrade major releases of Octopus Deploy.
+title: Upgrading major releases of Octopus
+description: Information on how to upgrade major releases of Octopus.
 navOrder: 3
 ---
 import OctopusBackupMasterKey from 'src/shared-content/upgrade/upgrade-octopus-backup-master-key.include.md';
@@ -16,7 +16,7 @@ import UpgradeRestoreBackup from 'src/shared-content/upgrade/upgrade-restore-bac
 import UpgradeFindPreviousVersion from 'src/shared-content/upgrade/upgrade-find-previous-version.include.md';
 import UpgradeRollbackFolders from 'src/shared-content/upgrade/upgrade-rollback-folders.include.md';
 
-A major release of Octopus Deploy is when the first number in the version is incremented.  For example, 2020.x.x to 2021.x.x.  Major releases require a bit more planning than minor or patch releases.  This guide will help minimize risk.
+A major release of Octopus is when the first number in the version is incremented.  For example, 2020.x.x to 2021.x.x.  Major releases require a bit more planning than minor or patch releases.  This guide will help minimize risk.
 
 ## System Integrity Check
 
@@ -34,7 +34,7 @@ Except in rare cases, a standard in-place upgrade will work.  However, there are
 In general, the process looks like this:
 
 1. Create a test instance using the same version as your main instance.
-1. Upgrade the test instance to the latest version of Octopus Deploy.
+1. Upgrade the test instance to the latest version of Octopus.
 1. Verify the test instance works as expected along with testing integrations.
 1. Upgrade the main instance.
 
@@ -57,7 +57,7 @@ The standard upgrade process is an in-place upgrade.  In-place upgrades update t
 
 The steps for this are:
 
-1. Download the latest version of Octopus Deploy.
+1. Download the latest version of Octopus.
 1. Enable maintenance mode.
 1. Backup the database.
 1. Do an in-place upgrade.
@@ -80,7 +80,7 @@ While unlikely, an upgrade may fail.  It could fail on a database upgrade script
 
 1. Restore the database backup.
 1. Restore the folders.
-1. Download and install the previously installed version of Octopus Deploy.
+1. Download and install the previously installed version of Octopus.
 1. Do some sanity checks.
 1. If maintenance mode is enabled, disable it.
 

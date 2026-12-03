@@ -51,7 +51,7 @@ Also reachable at `/api/actionTemplates/{id}/v1`, `/api/spaces/{spaceIdentifier}
 
 Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiontemplates`.
 
-Lists all of the Action Templates in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
+Lists all of the Action Templates in the supplied Octopus Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -485,7 +485,7 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
 
 Also reachable at `/api/actiontemplates/all`, `/api/spaces/{spaceIdentifier}/actiontemplates/all`.
 
-Lists the all of the action templates in the supplied Octopus Deploy Space. The results will be sorted by name.
+Lists the all of the action templates in the supplied Octopus Space. The results will be sorted by name.
 
 **Path Parameters**
 
@@ -668,7 +668,7 @@ Also reachable at `/api/actiontemplates/categories`, `/api/spaces/{spaceIdentifi
 
 Also reachable at `/api/actiontemplates/search`, `/api/spaces/{spaceIdentifier}/actiontemplates/search`.
 
-Lists all the Action Templates in the supplied Octopus Deploy Space that fit the search criteria. Includes built-in, custom and community contributed step templates.
+Lists all the Action Templates in the supplied Octopus Space that fit the search criteria. Includes built-in, custom and community contributed step templates.
 
 **Path Parameters**
 

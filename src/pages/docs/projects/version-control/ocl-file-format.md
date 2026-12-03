@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: OCL Syntax for Config as Code
-description: A description of Octopus Deploy's OCL file format.
+description: A description of Octopus's OCL file format.
 icon: fa-solid fa-code
 navOrder: 70
 ---
@@ -244,7 +244,7 @@ value "<VARIABLE_VALUE>" {
 
 ### `variable.value.type`
 
-Defines the variable type. If omitted, the type is `String` (text). Valid values are `AzureAccount`, `GoogleCloudAccount`, `AmazonWebServicesAccount`, `Certificate`, `WorkerPool`, `Sensitive`, and `String`. Sensitive values should not be stored in the `variables.ocl` file - they should be stored in the database by using the Octopus Deploy UI instead.
+Defines the variable type. If omitted, the type is `String` (text). Valid values are `AzureAccount`, `GoogleCloudAccount`, `AmazonWebServicesAccount`, `Certificate`, `WorkerPool`, `Sensitive`, and `String`. Sensitive values should not be stored in the `variables.ocl` file - they should be stored in the database by using the Octopus UI instead.
 
 #### Example: value type
 

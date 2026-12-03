@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
 title: Backup SQL database
-description: With Octopus Deploy you can backup a MSSQL database with a Runbook.
+description: With Octopus you can backup a MSSQL database with a Runbook.
 navOrder: 10
 ---
 

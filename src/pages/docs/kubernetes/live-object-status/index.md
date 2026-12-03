@@ -10,7 +10,7 @@ navOrder: 45
 hideInThisSectionHeader: true
 ---
 
-Kubernetes Live Object Status shows the live status of your Kubernetes objects after they have been deployed. This allows you to monitor and safely troubleshoot your Kubernetes application directly from within Octopus Deploy.
+Kubernetes Live Object Status shows the live status of your Kubernetes objects after they have been deployed. This allows you to monitor and safely troubleshoot your Kubernetes application directly from within Octopus.
 
 :::figure
 ![The Kubernetes Live Status tab for Production, listing each object's kind, namespace, sync status, and health status](/docs/img/projects/environment-status/environment-status-kubernetes-live-status.png)
@@ -20,7 +20,7 @@ Kubernetes Live Object Status shows the live status of your Kubernetes objects a
 
 Using Kubernetes Live Object Status requires the following:
 
-- Octopus Deploy 2025.3+
+- Octopus 2025.3+
 - A [Kubernetes Agent](/docs/kubernetes/targets/kubernetes-agent) target
 - A project with a deployment process containing Kubernetes steps
 

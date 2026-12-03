@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-12-02
 title: Octopus Server Linux Container
-description: Run Octopus Deploy in the official Docker Linux container. Pull the image, configure environment variables, connect a SQL Server database, and get started.
+description: Run Octopus in the official Docker Linux container. Pull the image, configure environment variables, connect a SQL Server database, and get started.
 navOrder: 8
 hideInThisSection: true
 ---
@@ -88,7 +88,7 @@ Read the Docker [docs](https://docs.docker.com/engine/reference/commandline/run/
 |--|--|
 |**DB_CONNECTION_STRING**|Connection string to the database to use|
 |**MASTER_KEY**|The Master Key to connect to an existing database. If not supplied, and the database does not exist, it will generate a new one. The Master Key is mandatory if the database exists.|
-|**OCTOPUS_<wbr />SERVER_<wbr />BASE64_<wbr />LICENSE**|Your license key for Octopus Deploy. If left empty, Octopus starts unlicensed, and you can add a license later under **Configuration ➜ License**.|
+|**OCTOPUS_<wbr />SERVER_<wbr />BASE64_<wbr />LICENSE**|Your license key for Octopus. If left empty, Octopus starts unlicensed, and you can add a license later under **Configuration ➜ License**.|
 |**ADMIN_USERNAME**|The admin user to create for the Octopus Server|
 |**ADMIN_PASSWORD**|The password for the admin user for the Octopus Server|
 |**ADMIN_EMAIL**|The email associated with the admin user account|
@@ -178,5 +178,5 @@ If you're having trouble with the Octopus Server Linux Container, please use our
  - [Docker blog posts](https://octopus.com/blog/tag/docker/1)
  - [Linux blog posts](https://octopus.com/blog/tag/linux/1)
  - [Introducing the Octopus Server Linux Docker image](https://octopus.com/blog/introducing-linux-docker-image)
- - [Octopus Deploy on Docker Hub](https://hub.docker.com/r/octopusdeploy/octopusdeploy)
+ - [Octopus on Docker Hub](https://hub.docker.com/r/octopusdeploy/octopusdeploy)
  - [Octopus Tentacle on Docker Hub](https://hub.docker.com/r/octopusdeploy/tentacle/)

@@ -13,7 +13,7 @@ Octopus Approvals is currently in Public Preview. It is currently being rolled o
 
 ## Overview
 
-Octopus Approvals is a built-in change approval system for Octopus Deploy. Octopus gates deployments until designated approvers sign off directly within Octopus. This means you don't need any external ITSM tools to manage your changes.
+Octopus Approvals is a built-in change approval system for Octopus. Octopus gates deployments until designated approvers sign off directly within Octopus. This means you don't need any external ITSM tools to manage your changes.
 
 When a deployment to a change controlled environment triggers, Octopus automatically creates a change request and prevents execution. Designated users or team members can then approve or reject the request. Once the minimum number of approvals is reached, Octopus allows execution to proceed. If any approver rejects the request, Octopus terminates the task.
 

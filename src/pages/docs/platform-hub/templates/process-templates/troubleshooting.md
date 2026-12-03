@@ -126,7 +126,7 @@ You cannot clone a process template in Platform Hub through the Octopus UI.  The
 2. Change the name of the cloned OCL file to the desired name.
 3. Change the name of the process template in the OCL file.
 4. Commit and push the changes.
-5. Refresh the process template list in the Octopus Deploy UI and find the newly created template.
+5. Refresh the process template list in the Octopus UI and find the newly created template.
 6. Publish the template and configure the Spaces that have access to it.
 
 ### Platform Hub account limitations

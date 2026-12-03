@@ -2,12 +2,12 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
-title: Cross-Site Scripting (XSS) and Octopus Deploy
+title: Cross-Site Scripting (XSS) and Octopus
 description: Octopus Server actively prevents Cross-Site Scripting (XSS) using a number of preventative measures.
 navOrder: 1
 ---
 
-We take every reasonable effort to make Octopus Deploy secure against well-known vulnerabilities. One such vulnerability is Cross-Site Scripting (XSS) in web browsers.
+We take every reasonable effort to make Octopus secure against well-known vulnerabilities. One such vulnerability is Cross-Site Scripting (XSS) in web browsers.
 
 ## What is XSS?
 
@@ -16,13 +16,13 @@ Using an XSS attack a malicious actor could potentially trick a user's web brows
 - [Cross-Site Scripting according to OWASP](https://owasp.org/www-community/attacks/xss/)
 - [Cross-Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 
-## Does Octopus Deploy prevent XSS attacks?
+## Does Octopus prevent XSS attacks?
 
 Yes. The Octopus Server, its HTTP API, and browser-based user interface are designed to actively prevent a wide variety of XSS attacks, including stored XSS, reflected XSS, and DOM based XSS.
 
 The responsibility for protecting against XSS attacks is shared between us as the software vendor, and you as the customer.
 
-### What is Octopus Deploy responsible for?
+### What is Octopus responsible for?
 
 We take responsibility to provide commercially reasonable protection against XSS attacks. If you [find and report](https://octopus.com/security/disclosure) a specific XSS vulnerability, we will follow our practice of [responsible disclosure](https://octopus.com/security/disclosure).
 
@@ -34,11 +34,11 @@ XSS is a browser-based vulnerability. The Octopus Server and its browser applica
 
 Learn about [supported web browsers](/docs/installation/requirements/#supported-browsers).
 
-## How Octopus Deploy prevents XSS attacks {#prevention}
+## How Octopus prevents XSS attacks {#prevention}
 
-The only perfect way to prevent every possible XSS attack would be if Octopus Deploy didn't use a web browser. We have taken great care to design Octopus Deploy to strike a balance between enabling our customers to do what Octopus Deploy was designed to do, and preventing harm via XSS.
+The only perfect way to prevent every possible XSS attack would be if Octopus didn't use a web browser. We have taken great care to design Octopus to strike a balance between enabling our customers to do what Octopus was designed to do, and preventing harm via XSS.
 
-At the time of writing, Octopus Deploy actively follows these XSS prevention rules from the [OWASP XSS (Cross Site Scripting) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html):
+At the time of writing, Octopus actively follows these XSS prevention rules from the [OWASP XSS (Cross Site Scripting) Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html):
 
 - RULE #0 - Never Insert Untrusted Data Except in Allowed Locations.
 - RULE #1 - HTML Escape Before Inserting Untrusted Data into HTML Element Content.
@@ -56,7 +56,7 @@ At the time of writing, Octopus Deploy actively follows these XSS prevention rul
 
 ### Content is sanitized by default
 
-The Octopus Deploy web user interface is built using modern web frameworks, where the default behavior is to sanitize data before it is added to the DOM.
+The Octopus web user interface is built using modern web frameworks, where the default behavior is to sanitize data before it is added to the DOM.
 
 - **Octopus 2.0** to **Octopus 3.17** is built using [AngularJS](https://angularjs.org/) which employs [strict contextual escaping by default](https://docs.angularjs.org/api/ng/service/$sce).
 - **Octopus 4.0**+ is built using [React](https://reactjs.org/) which employs a similar technique.
@@ -65,13 +65,13 @@ This doesn't make our web user interface perfect, but it is easier for our devel
 
 ### Markdown is preferred over HTML
 
-Some places in Octopus Deploy allow a user to add rich content, like descriptions for most things. In these cases the supported format is [markdown](http://commonmark.org/) instead of HTML.
+Some places in Octopus allow a user to add rich content, like descriptions for most things. In these cases the supported format is [markdown](http://commonmark.org/) instead of HTML.
 
 ### Session cookie is protected from malicious scripts
 
-When you sign in to the Octopus Deploy web user interface, the server will send back an encrypted cookie called `OctopusIdentificationToken` in the response header with the `HttpOnly=true` cookie flag set. Even if an attacker could successfully execute a malicious script, the browser will prevent that script from accessing the session cookie.
+When you sign in to the Octopus web user interface, the server will send back an encrypted cookie called `OctopusIdentificationToken` in the response header with the `HttpOnly=true` cookie flag set. Even if an attacker could successfully execute a malicious script, the browser will prevent that script from accessing the session cookie.
 
-In the worst case where an attacker could steal the session cookie, Octopus Deploy actively prevents against [Cross-Site Request Forgery](/docs/security/cve/csrf-and-octopus-deploy).
+In the worst case where an attacker could steal the session cookie, Octopus actively prevents against [Cross-Site Request Forgery](/docs/security/cve/csrf-and-octopus-deploy).
 
 ### A strict content security policy (CSP) is configured
 
@@ -79,13 +79,13 @@ By default, your Octopus Server implements a strict Content Security Policy (CSP
 
 You can see the `Content-Security-Policy` of your Octopus Server by inspecting any of the HTTP responses sent to your browser.
 
-Learn about [HTTP security headers used by Octopus Deploy](/docs/security/http-security-headers).
+Learn about [HTTP security headers used by Octopus](/docs/security/http-security-headers).
 
 ### Built-in XSS filters are enforced in modern browsers
 
 The Octopus Server forces modern browsers to enable their built-in XSS filters, even if these filters were disabled by the user, by adding the `X-XSS-Protection` header to every HTTP response.
 
-Learn about [HTTP security headers used by Octopus Deploy](/docs/security/http-security-headers).
+Learn about [HTTP security headers used by Octopus](/docs/security/http-security-headers).
 
 ## Frequently asked questions {#faq}
 
@@ -93,13 +93,13 @@ These are some questions we get asked frequently by security conscious customers
 
 ### Why isn't the content of API responses HTML encoded?
 
-Octopus Deploy is built "API-first". The web browser is not the only client of the Octopus Server. People frequently use command-line tools or scripts to automated the Octopus Server's HTTP API: it doesn't make sense to HTML-encode API responses when the client is not an HTML client.
+Octopus is built "API-first". The web browser is not the only client of the Octopus Server. People frequently use command-line tools or scripts to automated the Octopus Server's HTTP API: it doesn't make sense to HTML-encode API responses when the client is not an HTML client.
 
 The Octopus Server performs content-negotiation, and will encode the response appropriately for the content-type supported by the client:
 
 - If the response is sent as `text/html` the data in the response will be HTML-encoded.
 - If the response is sent as `text/json` and the data will not be HTML-encoded.
 
-### Which web browsers are supported by Octopus Deploy?
+### Which web browsers are supported by Octopus?
 
 The quick answer is "all modern browsers". Learn more about [supported browsers](/docs/installation/requirements).

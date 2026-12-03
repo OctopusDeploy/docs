@@ -7,7 +7,7 @@ description: Recommendations on backing up and rolling back a database during a 
 navOrder: 25
 ---
 
-A common question we get asked is, "how does Octopus Deploy handle rollbacks?"  For stateless components of your application, such as Web UIs, Web APIs, and services, rollbacks are accomplished by various means. The most straightforward approach is to deploy the previous version of those components. You can also leverage more advanced patterns such as [Blue/Green, Red/Black](/docs/deployments/patterns/blue-green-deployments-with-octopus), or [Canary deployments](/docs/deployments/patterns/canary-deployments-with-octopus).
+A common question we get asked is, "how does Octopus handle rollbacks?"  For stateless components of your application, such as Web UIs, Web APIs, and services, rollbacks are accomplished by various means. The most straightforward approach is to deploy the previous version of those components. You can also leverage more advanced patterns such as [Blue/Green, Red/Black](/docs/deployments/patterns/blue-green-deployments-with-octopus), or [Canary deployments](/docs/deployments/patterns/canary-deployments-with-octopus).
 
 For stateful components, such as a relational database, rollbacks are much more complex. This page focuses on database rollbacks.
 
@@ -80,16 +80,16 @@ Databases often contain personally identifiable (PII) data, along with credit ca
 1. Use a designated backup service account to perform backups. That backup service account is different than the deployment service account.
 2. At the very least, use a different backup service account per environment. Ideally, use a different account per database per environment to reduce the attack surface area.
 3. Store database backups in a secure file location. Only the backup service account should have access to that file location.
-4. If you are storing credentials (username/password) in Octopus Deploy, mark the values as [sensitive](/docs/projects/variables/sensitive-variables). Sensitive variables are write-only through the Octopus Deploy API. The only time they are decrypted is during a deployment.
+4. If you are storing credentials (username/password) in Octopus, mark the values as [sensitive](/docs/projects/variables/sensitive-variables). Sensitive variables are write-only through the Octopus API. The only time they are decrypted is during a deployment.
 5. If the database server supports it, use integrated security. The Tentacles will [run as a specific user account](/docs/infrastructure/deployment-targets/tentacle/windows/running-tentacle-under-a-specific-user-account).
 
 ## Leveraging runbook for backup and restore
 
-Runbooks were added to Octopus Deploy in version: **2019.11**.
+Runbooks were added to Octopus in version: **2019.11**.
 
 Runbooks were designed for several use cases; one of them is for the backup and restore of a database. There are several advantages in using runbook over the built-in database server's built-in job functionality:
 
-1. Visibility. The status of a backup and restore can be seen by anyone with an Octopus Deploy login.
+1. Visibility. The status of a backup and restore can be seen by anyone with an Octopus login.
 2. Reduced access to the database. Fewer people need to log in to the database to check on the status of a job.
 3. Auditing. Everything about the runbook, be it an update to the process or a run, is audited. No more guesswork as to who last changed a job.
 4. More complex processes, A runbook contains 1 to N steps, with the ability to disable/enable based on environment or via the use of a variable.

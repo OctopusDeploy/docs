@@ -3,16 +3,16 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-09-17
 title: Editing a project with version control enabled
-description: What to expect when using the Configuration as Code feature in Octopus Deploy
+description: What to expect when using the Configuration as Code feature in Octopus
 navOrder: 30
 icon: fa-brands fa-git-alt
 ---
 
-Once an Octopus Project is configured to be version-controlled, your experience making changes to a project will change. With the configuration as code feature, you can either edit the resources via the Octopus Deploy UI or your favorite file editing tool. This page will walk through what to expect.
+Once an Octopus Project is configured to be version-controlled, your experience making changes to a project will change. With the configuration as code feature, you can either edit the resources via the Octopus UI or your favorite file editing tool. This page will walk through what to expect.
 
 ## Editing via the Octopus UI
 
-Editing via the Octopus Deploy UI works the same whether you are saving to a git repository or to SQL Server. You can add steps, update processes, and remove steps, just like before. When you enable version control on a project, you get additional functionality.
+Editing via the Octopus UI works the same whether you are saving to a git repository or to SQL Server. You can add steps, update processes, and remove steps, just like before. When you enable version control on a project, you get additional functionality.
 
 ### Branch switcher
 
@@ -62,7 +62,7 @@ Any changes made to an OCL file via a text editor will not be reflected in the O
 Octopus will periodically fetch from the remote, so you might have to wait a short time for the changes to appear. To see the changes immediately, simply reload the page.
 
 :::div{.hint}
-The Octopus Deploy Web Portal will only add non-default properties to the OCL files. For example, if a step isn't scoped to run for a specific environment(s), that property will not show up when you view the deployment process there.
+The Octopus Web Portal will only add non-default properties to the OCL files. For example, if a step isn't scoped to run for a specific environment(s), that property will not show up when you view the deployment process there.
 :::
 
 ### OCL versus Octopus Terraform Provider

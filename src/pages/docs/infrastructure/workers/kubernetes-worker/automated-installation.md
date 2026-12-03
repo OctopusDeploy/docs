@@ -9,11 +9,11 @@ navOrder: 50
 
 ## Automated installation via Terraform
 
-The Kubernetes Worker can be installed and managed using a combination of the [Helm chart >= v2.2.1](https://hub.docker.com/r/octopusdeploy/kubernetes-agent), [Octopus Deploy >= v0.30.0 Terraform provider](https://registry.terraform.io/providers/OctopusDeployLabs/octopusdeploy/latest) and/or [Helm Terraform provider](https://registry.terraform.io/providers/hashicorp/helm).
+The Kubernetes Worker can be installed and managed using a combination of the [Helm chart >= v2.2.1](https://hub.docker.com/r/octopusdeploy/kubernetes-agent), [Octopus >= v0.30.0 Terraform provider](https://registry.terraform.io/providers/OctopusDeployLabs/octopusdeploy/latest) and/or [Helm Terraform provider](https://registry.terraform.io/providers/hashicorp/helm).
 
-### Octopus Deploy & Helm
+### Octopus & Helm
 
-Using a combination of the Octopus Deploy and Helm providers you can completely manage the Kubernetes Worker via Terraform.
+Using a combination of the Octopus and Helm providers you can completely manage the Kubernetes Worker via Terraform.
 
 :::div{.info}
 

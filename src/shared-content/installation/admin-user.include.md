@@ -1,5 +1,5 @@
 
-If you are installing a clean instance of Octopus Deploy you will need to *seed* it with at least one admin user. This user will have access to create and configure other users as required. To add a user, execute the following command
+If you are installing a clean instance of Octopus you will need to *seed* it with at least one admin user. This user will have access to create and configure other users as required. To add a user, execute the following command
 
 ```powershell
 Octopus.Server.exe admin --username USERNAME --email EMAIL

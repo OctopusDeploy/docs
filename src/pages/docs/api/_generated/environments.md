@@ -11,7 +11,7 @@ title: Environments
 
 Also reachable at `/api/environments`, `/api/spaces/{spaceIdentifier}/environments`.
 
-Lists all of the environments in the supplied Octopus Deploy Space. The results will be sorted by the `SortOrder` field on each environment.
+Lists all of the environments in the supplied Octopus Space. The results will be sorted by the `SortOrder` field on each environment.
 
 **Path Parameters**
 
@@ -716,7 +716,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/environments/summary/v2`.
 
 Also reachable at `/api/environments/v1`, `/api/spaces/{spaceIdentifier}/environments/v1`.
 
-Lists all of the environments in the supplied Octopus Deploy Space. The results will be sorted by the `SortOrder` field on each environment.
+Lists all of the environments in the supplied Octopus Space. The results will be sorted by the `SortOrder` field on each environment.
 
 **Path Parameters**
 
@@ -804,7 +804,7 @@ Lists all of the environments in the supplied Octopus Deploy Space. The results 
 
 Also reachable at `/api/spaces/{spaceIdentifier}/environments/v2`.
 
-List Static, Parent and Ephemeral Environments in the supplied Octopus Deploy Space. The results will be sorted by the `SortOrder` field on each environment (which is set to a MaxValue integer for Ephemeral Environments).
+List Static, Parent and Ephemeral Environments in the supplied Octopus Space. The results will be sorted by the `SortOrder` field on each environment (which is set to a MaxValue integer for Ephemeral Environments).
 
 **Path Parameters**
 

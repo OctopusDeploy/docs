@@ -8,7 +8,7 @@ description: Information on how to use alternate Azure environments.
 navOrder: 6
 ---
 
-The vast majority of Azure users and subscriptions operate in the AzureCloud environment.  There are also an increasing number of other Azure environments, for example Azure Germany, Azure China, Azure US Gov, Azure US DoD.  These are designed to be isolated from other cloud environments, and as such have their own hosting and API endpoints etc.  In order to deploy to these environments from Octopus Deploy the endpoint configuration must therefore be overridden.  This page describes how to go about overriding the values.
+The vast majority of Azure users and subscriptions operate in the AzureCloud environment.  There are also an increasing number of other Azure environments, for example Azure Germany, Azure China, Azure US Gov, Azure US DoD.  These are designed to be isolated from other cloud environments, and as such have their own hosting and API endpoints etc.  In order to deploy to these environments from Octopus the endpoint configuration must therefore be overridden.  This page describes how to go about overriding the values.
 
 The defaults for all settings related to the environment are blank, which denotes the use of the AzureCloud environment.
 
@@ -24,7 +24,7 @@ You'll usually see a number of entries displayed.  Below is the details for one 
 ![Azure Germany cloud details](/docs/img/deployments/azure/images/de.png)
 :::
 
-Armed with that information you now need to head over to the Azure Account page in Octopus Deploy.  Depending on the authentication method (Management Certificate or Service Principal) the UI will look slightly different.  Service Principal accounts will appear as follows:
+Armed with that information you now need to head over to the Azure Account page in Octopus.  Depending on the authentication method (Management Certificate or Service Principal) the UI will look slightly different.  Service Principal accounts will appear as follows:
 
 :::figure
 ![Service Principal fields](/docs/img/deployments/azure/images/sp.png)

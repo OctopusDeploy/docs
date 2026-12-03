@@ -3,13 +3,13 @@ layout: src/layouts/Default.astro
 pubDate: 2026-08-29
 modDate: 2026-09-08
 title: Buildkite
-description: Buildkite pipelines can create releases in Octopus Deploy, authenticating with OpenID Connect so no API key is stored in the pipeline.
+description: Buildkite pipelines can create releases in Octopus, authenticating with OpenID Connect so no API key is stored in the pipeline.
 navOrder: 45
 ---
 
 [Buildkite](https://buildkite.com/) is a continuous integration platform that runs builds on agents you host yourself, or on Buildkite-hosted agents.
 
-Buildkite pipelines integrate with Octopus using the [`octopus` CLI](/docs/octopus-rest-api/cli) and the [Octopus Deploy Create Release](https://github.com/OctopusDeploy/create-release-buildkite-plugin) plugin.
+Buildkite pipelines integrate with Octopus using the [`octopus` CLI](/docs/octopus-rest-api/cli) and the [Octopus Create Release](https://github.com/OctopusDeploy/create-release-buildkite-plugin) plugin.
 
 ## Installing the Octopus CLI
 
@@ -114,7 +114,7 @@ Where OpenID Connect is not available, use an [API key](/docs/octopus-rest-api/h
 
 ## Creating a release
 
-The [Octopus Deploy Create Release](https://github.com/OctopusDeploy/create-release-buildkite-plugin) plugin wraps `octopus release create`:
+The [Octopus Create Release](https://github.com/OctopusDeploy/create-release-buildkite-plugin) plugin wraps `octopus release create`:
 
 ```yml
 steps:

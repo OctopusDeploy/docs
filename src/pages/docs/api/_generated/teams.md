@@ -11,7 +11,7 @@ title: Teams
 
 Also reachable at `/api/spaces/{spaceIdentifier}/teams`, `/api/teams`.
 
-Lists all of the Teams in the system or Octopus Deploy Space (if provided). The results will be sorted alphabetically by name.
+Lists all of the Teams in the system or Octopus Space (if provided). The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -241,7 +241,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/teams`, `/api/teams`.
 
 Also reachable at `/api/spaces/{spaceIdentifier}/teams/all`, `/api/teams/all`.
 
-Lists all of the Teams in the supplied Octopus Deploy Space. The results will be sorted by name.
+Lists all of the Teams in the supplied Octopus Space. The results will be sorted by name.
 
 **Path Parameters**
 

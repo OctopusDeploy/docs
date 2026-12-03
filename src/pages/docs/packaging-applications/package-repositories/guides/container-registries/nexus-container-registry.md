@@ -55,7 +55,7 @@ Click **Create repository** when you are done.
 
 When the repository has been created, click on the entry in the list to bring up the repository properties.
 
-Optionally push a container to the feed to make sure the feed works when added to Octopus Deploy.
+Optionally push a container to the feed to make sure the feed works when added to Octopus.
 
 ## Adding an Nexus Docker repository as an Octopus External Feed
 

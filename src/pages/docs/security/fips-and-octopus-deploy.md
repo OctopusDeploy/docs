@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
-title: FIPS and Octopus Deploy
-description: Details of using Octopus Deploy in a FIPS compliant environment.
+title: FIPS and Octopus
+description: Details of using Octopus in a FIPS compliant environment.
 navOrder: 80
 ---
 
@@ -19,7 +19,7 @@ You can configure a Windows Server to enforce the use of FIPS 140 compliant cryp
 
 ## Known issues {#FIPSandOctopusDeploy-Knownissues}
 
-Some of the features in Octopus Deploy depend on third-party libraries to work correctly. The following features are known to be non-FIPS compliant and will fail, or degrade gracefully, when FIPS-compliance is required:
+Some of the features in Octopus depend on third-party libraries to work correctly. The following features are known to be non-FIPS compliant and will fail, or degrade gracefully, when FIPS-compliance is required:
 
 - Parts of the **Azure** Service Management SDK are non-compliant:
   a. Deployments to **Azure Cloud Services** will not work.

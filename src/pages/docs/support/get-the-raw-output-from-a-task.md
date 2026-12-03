@@ -7,7 +7,7 @@ description: How to get the raw output from a task to help the Octopus team reso
 navOrder: 0
 ---
 
-When you contact Octopus Deploy support with a deployment-related issue, we'll sometimes ask you to send the full task log so that we can understand what went wrong.
+When you contact Octopus support with a deployment-related issue, we'll sometimes ask you to send the full task log so that we can understand what went wrong.
 
 To download the task log do the following:
 

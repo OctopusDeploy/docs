@@ -8,20 +8,20 @@ navOrder: 30
 description: This guide outlines the benefits of Octopus Cloud, the effort involved in migrating, and step-by-step instructions to help you have a smooth transition
 ---
 
-Migrating from a self-hosted instance of Octopus Deploy to Octopus Cloud can streamline your deployment processes by removing infrastructure overhead while ensuring you continue to enjoy the robust capabilities of Octopus.
+Migrating from a self-hosted instance of Octopus to Octopus Cloud can streamline your deployment processes by removing infrastructure overhead while ensuring you continue to enjoy the robust capabilities of Octopus.
 This guide outlines the benefits of Octopus Cloud, the effort involved in migrating, and step-by-step instructions to help you have a smooth transition.
 
 For large or complex migrations, unsupported scenarios or any questions, we strongly recommend contacting our [Sales team](mailto:sales@octopus.com). We’re always happy to help, and we can provide more specific information when you are ready to migrate.
 
 ## Benefits of migrating to Octopus Cloud
 
-Before diving into the migration process, it’s worth evaluating the benefits of Octopus Cloud. Octopus Cloud is the easiest way to run Octopus Deploy. It has the same functionality as Octopus Server, delivered as a highly available, scalable, secure SaaS application hosted for you. You get the best Octopus experience from the experts in hosting, maintaining, scaling, and securing Octopus Deploy. We recommend Octopus Cloud over Octopus Server for the following reasons:
+Before diving into the migration process, it’s worth evaluating the benefits of Octopus Cloud. Octopus Cloud is the easiest way to run Octopus. It has the same functionality as Octopus Server, delivered as a highly available, scalable, secure SaaS application hosted for you. You get the best Octopus experience from the experts in hosting, maintaining, scaling, and securing Octopus. We recommend Octopus Cloud over Octopus Server for the following reasons:
 
 - **Minimize downtime and increase resilience**
   - We handle backups, upgrades, and maintenance so you don’t have to worry about downtime, data loss, or disruptions
 - **Secure and compliant out-of-the-box**
   - Peace of mind with internationally recognized security standards (ISO 27001 and SOC II certifications), ensuring business compliance and protecting your reputation.
-- **Faster Feature Updates**: Access the latest Octopus Deploy features automatically.
+- **Faster Feature Updates**: Access the latest Octopus features automatically.
   - Automatic upgrades to the latest version of Octopus, including improvements, bug fixes, security enhancements, and new features
 - **Effortlessly scale your deployments**
   - Your teams can scale their use without the hassle of resource management and additional infrastructure costs
@@ -121,7 +121,7 @@ We recommend making a backup of your self-hosted DB including historical data sh
 **Before starting your migration to Octopus Cloud, you will need to address the following:**
 
 1. Understand the differences between Octopus Cloud and your Octopus Server.
-1. Upgrading your Octopus Server instance to the latest release of Octopus Deploy.
+1. Upgrading your Octopus Server instance to the latest release of Octopus.
 1. Determine whether you need to convert your [Listening tentacles to Polling Tentacles](https://octopus.com/docs/infrastructure/deployment-targets/tentacle/tentacle-communication) for your deployment targets and workers.
 1. Creating your Octopus Cloud instance.
 1. Configuring any firewall settings for your tentacles.
@@ -145,9 +145,9 @@ Octopus Cloud and Octopus Server are built on the same code base. The difference
 
 Before starting your migration, please ensure you are familiar with these fundamental differences (and limitations). Depending on your requirements, Octopus Cloud, in its current form, might not be suitable for you. If any of these limitations are deal-breakers, we’d love to know; please contact our [Sales team](mailto:sales@octopus.com). We are constantly improving Octopus Cloud; a current limit has a strong likelihood of changing in the future.
 
-### 2. Upgrading your Octopus Server instance to the latest release of Octopus Deploy
+### 2. Upgrading your Octopus Server instance to the latest release of Octopus
 
-You must be running Octopus **2021.1.x** or higher to leverage the [Export/Import Projects](https://octopus.com/docs/projects/export-import) feature in order to migrate your projects. We recommend upgrading to the latest version of Octopus Deploy prior to starting your upgrade.
+You must be running Octopus **2021.1.x** or higher to leverage the [Export/Import Projects](https://octopus.com/docs/projects/export-import) feature in order to migrate your projects. We recommend upgrading to the latest version of Octopus prior to starting your upgrade.
 
 ### 3. Determine whether you need to convert your [Listening tentacles to Polling Tentacles](https://octopus.com/docs/infrastructure/deployment-targets/tentacle/tentacle-communication) for your deployment targets and workers
 
@@ -258,8 +258,8 @@ For the project(s) you have migrated, update the corresponding build configurati
 After the build server has been updated, create a small change to trigger your CI/CD pipeline for that application to test:
 
 - The build server to Octopus Cloud connection is working.
-- Octopus Deploy can connect to your deployment targets and workers.
-- Octopus Deploy can successfully deploy to your deployment targets.
+- Octopus can connect to your deployment targets and workers.
+- Octopus can successfully deploy to your deployment targets.
 
 ### 6. Disable the project in your Octopus Server instance
 
@@ -287,11 +287,11 @@ In our experience, most people turn off their Octopus Server in about three to s
 
 ## Older versions
 
-- The **Export/Import Projects** feature is available from Octopus Deploy **2021.1** onwards.
+- The **Export/Import Projects** feature is available from Octopus **2021.1** onwards.
 - Prior to version **2025.2.5601**, Config-as-Code projects were not supported by the **Export/Import Projects** feature.
 
 ## No longer offered or supported
 
 Please note that our existing [Migration API](/docs/api/migrations) is **not supported** for migrations to cloud instances due to configuration differences between self-hosted and cloud installations.
 
-The legacy [Data Migration](https://octopus.com/docs/administration/data/data-migration) included with Octopus Deploy is **not supported** for migrations to cloud instances. That tool is a Windows command-line application that must be run directly on the server hosting Octopus Deploy via an RDP session. Octopus Cloud runs on our Linux Container image on a Kubernetes Cluster and therefore access to the Container is not permitted for security reasons.
+The legacy [Data Migration](https://octopus.com/docs/administration/data/data-migration) included with Octopus is **not supported** for migrations to cloud instances. That tool is a Windows command-line application that must be run directly on the server hosting Octopus via an RDP session. Octopus Cloud runs on our Linux Container image on a Kubernetes Cluster and therefore access to the Container is not permitted for security reasons.

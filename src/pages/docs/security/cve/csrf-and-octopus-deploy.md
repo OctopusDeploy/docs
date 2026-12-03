@@ -2,12 +2,12 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
-title: Cross-Site Request Forgery (CSRF) and Octopus Deploy
+title: Cross-Site Request Forgery (CSRF) and Octopus
 description: Octopus Server actively prevents Cross-Site Request Forgery (CSRF) using anti-forgery tokens.
 navOrder: 1
 ---
 
-We take every reasonable effort to make Octopus Deploy secure against known vulnerabilities, mainly related to browser vulnerabilities. One such browser vulnerability is Cross-Site Request Forgery (CSRF).
+We take every reasonable effort to make Octopus secure against known vulnerabilities, mainly related to browser vulnerabilities. One such browser vulnerability is Cross-Site Request Forgery (CSRF).
 
 ## What is CSRF?
 
@@ -15,9 +15,9 @@ Using a CSRF attack a malicious actor could potentially simulate requests to the
 
 - [Cross-Site Request Forgery according to OWASP](https://owasp.org/www-community/attacks/csrf)
 
-## Does Octopus Deploy prevent CSRF attacks?
+## Does Octopus prevent CSRF attacks?
 
-Yes. The Octopus HTTP API is protected from CSRF attacks out of the box by requiring an anti-forgery token using a combination of the [Synchronizer Token Pattern](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#synchronizer-token-pattern) and the [Encrypted Token Pattern](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#encryption-based-token-pattern). If you are using any tools provided by Octopus Deploy, including the Web Portal, and Client SDK, this is all done for you automatically and transparently.
+Yes. The Octopus HTTP API is protected from CSRF attacks out of the box by requiring an anti-forgery token using a combination of the [Synchronizer Token Pattern](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#synchronizer-token-pattern) and the [Encrypted Token Pattern](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#encryption-based-token-pattern). If you are using any tools provided by Octopus, including the Web Portal, and Client SDK, this is all done for you automatically and transparently.
 
 ### Headers, cookies, and HttpOnly
 
@@ -31,7 +31,7 @@ After authenticating, your HTTP request should contain these headers to prove th
 - Cookies header containing the ​`OctopusIdentificationToken`
 - `X-Octopus-Csrf-Token header` - this header contains the encrypted synchronizer token which proves the request is legitimate
 
-If you are using any tools provided by Octopus Deploy, including the Web Portal, and Client SDK, this is all done for you automatically and transparently.
+If you are using any tools provided by Octopus, including the Web Portal, and Client SDK, this is all done for you automatically and transparently.
 
 ## Troubleshooting
 
@@ -66,7 +66,7 @@ Octopus requires two cookies when using a web browser: the authentication cookie
 
 ### Using the Octopus REST API with raw HTTP
 
-If you use raw HTTP to access Octopus Deploy we recommend using an [API Key](/docs/api/authentication/create-an-api-key/) to authenticate your requests. Learn about the [Octopus REST API](/docs/octopus-rest-api) including [authenticating with the Octopus REST API](/docs/api/#authentication).
+If you use raw HTTP to access Octopus we recommend using an [API Key](/docs/api/authentication/create-an-api-key/) to authenticate your requests. Learn about the [Octopus REST API](/docs/octopus-rest-api) including [authenticating with the Octopus REST API](/docs/api/#authentication).
 
 ### Contact Octopus support {#support}
 
@@ -74,11 +74,11 @@ If none of these troubleshooting steps work, please get in contact with our [sup
   a. Which browser and version are you using? (Help > About in your browser is the best place to get this information).
   b. Does the same thing happen with other browsers, like Internet Explorer, Google Chrome, Firefox?
   c. Does the same thing happen for other people/users?
-  d. Does the same thing happen when you access Octopus Deploy over another network, like from home or over your cellular network?
+  d. Does the same thing happen when you access Octopus over another network, like from home or over your cellular network?
   e. Does the same thing happen if you use InPrivate/Incognito mode in your browser?
   f. Does the same thing happen after clearing all browser data for the Octopus Server (including cookies, history, local data, stored credentials)?
-  g. Have you used any other versions of Octopus Deploy in this browser before?
+  g. Have you used any other versions of Octopus in this browser before?
   h. Do you have other web applications hosted on the same server?
   i. Do you have other web applications hosted on the same domain? (for example: `octopus.mycompany.com` and `myapp.mycompany.com`?)
   j. Do you have any intermediary network devices (like proxies or web application firewalls) which may be stripping custom HTTP headers or cookies from your requests?
-  k. Please [record the problem occurring in your web browser](/docs/support/record-a-problem-with-your-browser) and send the recording to us for analysis. Please record the following steps: Sign out of Octopus Deploy, sign back in again, and then try to do the action that fails.
+  k. Please [record the problem occurring in your web browser](/docs/support/record-a-problem-with-your-browser) and send the recording to us for analysis. Please record the following steps: Sign out of Octopus, sign back in again, and then try to do the action that fails.

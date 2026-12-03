@@ -8,6 +8,6 @@ navOrder: 90
 hideInThisSectionHeader: true
 ---
 
-You can use the REST API to review events on Octopus Deploy. Typical tasks might include:
+You can use the REST API to review events on Octopus. Typical tasks might include:
 
 - [Find events by date](/docs/api/examples/events/find-events-by-date)

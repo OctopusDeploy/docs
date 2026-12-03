@@ -7,7 +7,7 @@ description: Octopus users can be organized in to teams and given various permis
 navOrder: 60
 ---
 
-Octopus Deploy provides the most value when it is used by your whole team. Developers and testers might be allowed to deploy specific projects to pre-production environments, but not production environments. Stakeholders might be permitted to view certain projects, but not modify or deploy them. To support these scenarios, Octopus supports a permissions system based around the concept of **Teams**.
+Octopus provides the most value when it is used by your whole team. Developers and testers might be allowed to deploy specific projects to pre-production environments, but not production environments. Stakeholders might be permitted to view certain projects, but not modify or deploy them. To support these scenarios, Octopus supports a permissions system based around the concept of **Teams**.
 
 [Getting Started - Users, Roles & Teams](https://www.youtube.com/watch?v=f_JPU7sAE8M)
 
@@ -24,10 +24,10 @@ You can manage users and teams in the Octopus Web Portal:
 
 **User accounts** are allowed to use both the Octopus Web Portal and the Octopus API, and can authenticate with a username and password, [Active Directory credentials](/docs/security/authentication/active-directory/), or an [Octopus API key](/docs/api/authentication/create-an-api-key).
 
-[Service accounts](/docs/security/users-and-teams/service-accounts/) are **API-only accounts** that should be used for automated services that integrate with Octopus Deploy, and can only authenticate with an [Octopus API key](/docs/api/authentication/create-an-api-key/). For more information refer to [Service accounts](/docs/security/users-and-teams/service-accounts).
+[Service accounts](/docs/security/users-and-teams/service-accounts/) are **API-only accounts** that should be used for automated services that integrate with Octopus, and can only authenticate with an [Octopus API key](/docs/api/authentication/create-an-api-key/). For more information refer to [Service accounts](/docs/security/users-and-teams/service-accounts).
 
 :::div{.success}
-You should create a different User account for each person that will use Octopus Deploy. You should create a different [Service account](/docs/security/users-and-teams/service-accounts) for each service that will integrate with Octopus Deploy.
+You should create a different User account for each person that will use Octopus. You should create a different [Service account](/docs/security/users-and-teams/service-accounts) for each service that will integrate with Octopus.
 :::
 
 ### User API Key Management
@@ -118,7 +118,7 @@ You can learn more about User Roles in our [documentation](/docs/security/users-
 
 ## System teams
 
-Octopus Deploy comes with several built-in teams.
+Octopus comes with several built-in teams.
 
 The **Everyone** team always contains all users, but you can assign different roles to members of this Team (for example, you might allow everyone to view all projects and environments, but not edit anything). Out of the box, **Everyone** members can do nothing.
 

@@ -8,7 +8,7 @@ navOrder: 50
 ---
 
 
-## Octopus Deploy HA Cluster
+## Octopus HA Cluster
 
 Similarly to Polling Tentacles, the Kubernetes agent polls Octopus Server for work, so in an HA Cluster it must be able to receive commands from every node. There are two ways to do this:
 
@@ -33,7 +33,7 @@ If you turn off multi-node support for Polling Tentacles, configure every agent 
 
 This section is for HA Clusters that do not use multi-node support for Polling Tentacles.
 
-### Octopus Deploy 2024.3+
+### Octopus 2024.3+
 
 To make things easier, Octopus will detect when it's running HA and show an extra configuration page in the Kubernetes agent creation wizard which asks you to give a unique URL for each cluster node.
 
@@ -43,9 +43,9 @@ To make things easier, Octopus will detect when it's running HA and show an extr
 
 Once these values are provided the generated helm upgrade command will configure your new agent to receive commands from all nodes.
 
-### Octopus Deploy 2024.2
+### Octopus 2024.2
 
-To install the agent with Octopus Deploy 2024.2 you need to adjust the Helm command produced by the wizard before running it.
+To install the agent with Octopus 2024.2 you need to adjust the Helm command produced by the wizard before running it.
 
 1. Use the wizard to produce the Helm command to install the agent.
    1. You may need to provide a ServerCommsAddress: you can just provide any valid URL to progress the wizard.

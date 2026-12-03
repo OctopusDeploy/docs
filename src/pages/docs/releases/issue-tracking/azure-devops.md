@@ -26,7 +26,7 @@ Azure work items aren't currently supported unless the `BuildEnvironment` is Azu
     - Edit a pull request in Azure DevOps, and use the **Work Items** panel to select a work item.
     - Edit a work item in Azure DevOps, and use the **Development** panel to add a pull request link (before build), or a commit link, or a build link.
     - When you commit code. If you enable the repository setting: **[Automatically create links for work items mentioned in a commit comment](https://docs.microsoft.com/en-us/azure/devops/repos/git/repository-settings?view=azure-devops#automatically-create-links-for-work-items-mentioned-in-a-commit-comment)** under Project Settings (Repositories), you can include `#` followed by a valid work item ID in the commit message. For example, `git commit -a -m "Fixing bug #42 in the web client"`.
-2. The Octopus Deploy [plugin](/docs/packaging-applications/build-servers) for your build server [pushes the commits to Octopus](/docs/packaging-applications/build-servers/build-information/#passing-build-information-to-octopus).  These are associated with a package ID and version (The package can be in the built-in Octopus repository or an external repository).
+2. The Octopus [plugin](/docs/packaging-applications/build-servers) for your build server [pushes the commits to Octopus](/docs/packaging-applications/build-servers/build-information/#passing-build-information-to-octopus).  These are associated with a package ID and version (The package can be in the built-in Octopus repository or an external repository).
 3. The Azure DevOps Issue Tracker extension in Octopus uses the build information to request work item references from Azure DevOps.
 
     :::figure
@@ -46,7 +46,7 @@ The ability to push the build information to Octopus, which is required for Azur
  - [JetBrains TeamCity](https://plugins.jetbrains.com/plugin/9038-octopus-deploy-integration)
  - [Atlassian Bamboo](https://marketplace.atlassian.com/apps/1217235/octopus-deploy-bamboo-add-on?hosting=server&tab=overview)
  - [Azure DevOps](https://marketplace.visualstudio.com/items?itemName=octopusdeploy.octopus-deploy-build-release-tasks)
- - [Jenkins Octopus Deploy Plugin](https://plugins.jenkins.io/octopusdeploy/).
+ - [Jenkins Octopus Plugin](https://plugins.jenkins.io/octopusdeploy/).
 
 ### Deployment updates not supported {#deployment-updates-unsupported}
 
@@ -57,7 +57,7 @@ The Azure DevOps integration does **not support** the ability to have Octopus re
 The following steps explain how to integrate Octopus with Azure DevOps:
 
 1. [Configure your build server to push build information to Octopus.](#configure-your-build-server) This is required to allow Octopus to know which work items are associated with a release.  
-2. [Configure the Azure DevOps connection in Octopus Deploy.](#connect-octopus-to-azure-devops)
+2. [Configure the Azure DevOps connection in Octopus.](#connect-octopus-to-azure-devops)
 
 ## Configure your build server to push build information to Octopus {#configure-your-build-server}
 
@@ -76,7 +76,7 @@ If you had previously been using the older functionality on the Create Octopus R
 
 ## Connect Octopus to Azure DevOps {#connect-octopus-to-azure-devops}
 
-1. Configure the Azure DevOps Issue Tracker extension in Octopus Deploy.
+1. Configure the Azure DevOps Issue Tracker extension in Octopus.
 
     In the Octopus Web Portal, navigate to **Configuration ➜ Settings ➜ Azure DevOps Issue Tracker**
 

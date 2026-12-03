@@ -7,7 +7,7 @@ description: Everything you need to know about upgrading a modern version of Oct
 navOrder: 1
 ---
 
-A modern version of Octopus Deploy is any version running on SQL Server.  When Octopus Deploy was originally introduced, it ran on RavenDB.  Octopus Deploy 3.x migrated from RavenDB to Microsoft SQL Server.  This section contains guides to covering various use cases you might encounter when upgrading a modern version of Octopus Deploy.
+A modern version of Octopus is any version running on SQL Server.  When Octopus was originally introduced, it ran on RavenDB.  Octopus 3.x migrated from RavenDB to Microsoft SQL Server.  This section contains guides to covering various use cases you might encounter when upgrading a modern version of Octopus.
 
 ## Upgrade scenarios
 
@@ -15,7 +15,7 @@ The default upgrade scenario is an in-place upgrade.  Thousands of customers upg
 
 - Compatibility Errors: Upgrading to a new version isn't supported by a license limitation, host OS version deprecation, or SQL Server version deprecation.
 - Hyper-specific use cases: Windows runs a specific version of Windows without a random patch of .NET Framework installed.
-- Breaking changes introduced in the product: we do our best to minimize these, but they can happen.  For example, Octopus Deploy 2019.1.0 introduced spaces and how teams and roles were assigned.  Any API scripts manipulating teams had to be updated.
+- Breaking changes introduced in the product: we do our best to minimize these, but they can happen.  For example, Octopus 2019.1.0 introduced spaces and how teams and roles were assigned.  Any API scripts manipulating teams had to be updated.
 
 Please choose from one of five common upgrade scenarios:
 

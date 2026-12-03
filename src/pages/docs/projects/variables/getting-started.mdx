@@ -4,7 +4,7 @@ pubDate: 2024-03-06
 modDate: 2026-11-04
 title: Getting started with variables
 icon: fa-solid fa-play
-description: A guide to getting started with variables in Octopus Deploy.
+description: A guide to getting started with variables in Octopus.
 navOrder: 10
 ---
 import Card from 'src/components/Card.astro';
@@ -12,7 +12,7 @@ import Card from 'src/components/Card.astro';
 You can manage the variables for your projects, by navigating to your project in Octopus and selecting Project Variables:
 
 :::figure
-![Project variables in Octopus Deploy](/docs/img/projects/variables/images/project-variables.png)
+![Project variables in Octopus](/docs/img/projects/variables/images/project-variables.png)
 :::
 
 ## Create a variable from the process editor \{#create-from-process-editor}
@@ -42,7 +42,7 @@ To create a variable from the process editor:
 6. Select **Create “Greeting” Variable**. The **Create Variable** drawer opens with *Greeting* already in **Variable name**.
 
     :::figure
-    ![Using a variable in a Hello World script in Octopus Deploy](/docs/img/projects/variables/images/hello-world-greeting-script-process.png)
+    ![Using a variable in a Hello World script in Octopus](/docs/img/projects/variables/images/hello-world-greeting-script-process.png)
     :::
 
 7. In **Type**, keep **Text** selected.
@@ -55,7 +55,7 @@ To create a variable from the process editor:
 14. In **Environments**, select *Production*.
 
     :::figure
-    ![Using a variable in a Hello World script in Octopus Deploy](/docs/img/projects/variables/images/hello-world-greeting-script-process-creation.png)
+    ![Using a variable in a Hello World script in Octopus](/docs/img/projects/variables/images/hello-world-greeting-script-process-creation.png)
     :::
 
 15. Select **Create and Insert**.
@@ -83,7 +83,7 @@ This example builds the same Hello World script as the previous section by using
 6. Define the scope for this value, for instance, by selecting the *Production* environment.
 
    :::figure
-   ![Adding a project variable in Octopus Deploy](/docs/img/projects/variables/images/add-project-variable.png)
+   ![Adding a project variable in Octopus](/docs/img/projects/variables/images/add-project-variable.png)
    :::
 
 7. Save the variable by clicking **Save**.
@@ -97,7 +97,7 @@ This example builds the same Hello World script as the previous section by using
 10. Select the variable Greeting from the insert variable tool (**#\{\}**) in the script editor, and click **Save**.
 
     :::figure
-    ![Using a variable in a Hello World script in Octopus Deploy](/docs/img/projects/variables/images/hello-world-greeting-script.png)
+    ![Using a variable in a Hello World script in Octopus](/docs/img/projects/variables/images/hello-world-greeting-script.png)
     :::
 
 When a release of the project is deployed, the script step will run with the string *Hello, Test* on the Test environment, and with the string *Hello, Production*, on the Production environment.
@@ -128,7 +128,7 @@ During deployment, Octopus will try to select the most specifically scoped varia
 You can set the scope of variable values when you are creating or editing your variables, either from the **Project Variable** section of the project, or in the **Variable Sets** section. However, when you assign scope to variables that are part of a variable set, the variables cannot be scoped to deployment steps or channels.
 
 :::figure
-![Variable Sets in Octopus Deploy](/docs/img/projects/variables/images/library-variable-sets-scoping.png)
+![Variable Sets in Octopus](/docs/img/projects/variables/images/library-variable-sets-scoping.png)
 :::
 
 ### Using multiple scopes
@@ -235,13 +235,13 @@ Let's say you have the following targets with their respective tags:
 You want to deploy the same package on each server but the deployment path will be different between servers. In this case you can set the same variable (we'll call it *DeployPath*) with a different value for each tag:
 
 :::figure
-![Using variables to control the deployment path in Octopus Deploy](/docs/img/projects/variables/images/deploy-path-variable.png)
+![Using variables to control the deployment path in Octopus](/docs/img/projects/variables/images/deploy-path-variable.png)
 :::
 
 Then, on your deployment step, you can set the **[Custom Install Directory](/docs/projects/steps/configuration-features/custom-installation-directory)** to `#{DeployPath}`.
 
 :::figure
-![Using the DeployPath variable in Octopus Deploy](/docs/img/projects/variables/images/custom-install-path.png)
+![Using the DeployPath variable in Octopus](/docs/img/projects/variables/images/custom-install-path.png)
 :::
 
 ### Variables and permissions
@@ -307,7 +307,7 @@ If the answer to either question is yes, consider an external store for your var
 
 ## Version notes
 
-- Creating a project variable from the process editor is available in Octopus Deploy versions `>= 2026.4.11453`.
+- Creating a project variable from the process editor is available in Octopus versions `>= 2026.4.11453`.
 
 ## Learn more
 

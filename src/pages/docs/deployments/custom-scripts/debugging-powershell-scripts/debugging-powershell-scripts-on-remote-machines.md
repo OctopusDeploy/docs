@@ -4,12 +4,12 @@ pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Debugging PowerShell scripts on remote machines with Octopus
 navTitle: Debugging PowerShell scripts on remote machines
-description: This guide provides details on debugging PowerShell scripts with Octopus Deploy.
+description: This guide provides details on debugging PowerShell scripts with Octopus.
 icon: fa-solid fa-file-code
 navOrder: 13
 ---
 
-This guide provides details on how to debug PowerShell scripts while they are being deployed by Octopus Deploy to remote machines. This guide demonstrates connecting via IP address to an untrusted machine on a public network. Some steps may be omitted when connecting to machines on the same subnet or domain.
+This guide provides details on how to debug PowerShell scripts while they are being deployed by Octopus to remote machines. This guide demonstrates connecting via IP address to an untrusted machine on a public network. Some steps may be omitted when connecting to machines on the same subnet or domain.
 
 ## Configuring PowerShell remoting
 
