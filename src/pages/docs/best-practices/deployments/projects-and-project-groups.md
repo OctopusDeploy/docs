@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
 title: Projects and Project Groups Structure
-description: Guidelines and recommendations for configuring projects and project groups in Octopus Deploy.
+description: Guidelines and recommendations for configuring projects and project groups in Octopus.
 navOrder: 50
 hideInThisSection: true
 ---
@@ -29,7 +29,7 @@ All the components in a single "solution" or built in the same configuration sho
 If you want to have a project per component, you need to ensure each component is decoupled from one another and can be deployed on a separate schedule.  
 
 :::div{.hint}
-Previous versions of this guide recommended having a project per component.  Octopus Deploy now includes new features, including ITSM integration, Config as Code, and more options for variable run conditions.  There is also a logistical overhead with a project per component.  That recommendation was made in 2021.  At that time, a project per component made sense.  It is no longer applicable with the 2023 version of Octopus Deploy.
+Previous versions of this guide recommended having a project per component.  Octopus now includes new features, including ITSM integration, Config as Code, and more options for variable run conditions.  There is also a logistical overhead with a project per component.  That recommendation was made in 2021.  At that time, a project per component made sense.  It is no longer applicable with the 2023 version of Octopus.
 :::
 
 ## Antipatterns to avoid
@@ -42,7 +42,7 @@ A project should deploy all the coupled components of an application (WebUI, Web
 
 ## Cumulative changes
 
-Octopus Deploy expects any application component it deploys to contain everything that the component needs.  If you are deploying a web application, the deployment should include all the JavaScript, CSS, binaries, HTML files, etc., needed to run that web application.  It shouldn't just be a delta change of a few HTML files or binaries.  Octopus Deploy expects that for a variety of reasons.
+Octopus expects any application component it deploys to contain everything that the component needs.  If you are deploying a web application, the deployment should include all the JavaScript, CSS, binaries, HTML files, etc., needed to run that web application.  It shouldn't just be a delta change of a few HTML files or binaries.  Octopus expects that for a variety of reasons.
 
 - All releases will need to be deployed to all environments.  
 - Deploying only delta changes requires you to always deploy all versions in a specific order.  
@@ -52,7 +52,7 @@ Octopus Deploy expects any application component it deploys to contain everythin
 
 ## Further reading
 
-For further reading on projects and project groups in Octopus Deploy, please see:
+For further reading on projects and project groups in Octopus, please see:
 
 - [Projects](/docs/projects)
 - [Multi-Tenancy](/docs/tenants)

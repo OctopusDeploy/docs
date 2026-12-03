@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
-title: Spectre (Speculative Execution Side-Channel Vulnerabilities), Meltdown, and Octopus Deploy
-description: How the Spectre (speculative execution side-channel vulnerabilities) and meltdown vulnerabilities impact Octopus Deploy
+title: Spectre (Speculative Execution Side-Channel Vulnerabilities), Meltdown, and Octopus
+description: How the Spectre (speculative execution side-channel vulnerabilities) and meltdown vulnerabilities impact Octopus
 navOrder: 1
 ---
 
@@ -17,9 +17,9 @@ So far, there are three known variants of the issue:
 - Variant 2: branch target injection ([CVE-2017-5715](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5715)).
 - Variant 3: rogue data cache load ([CVE-2017-5754](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2017-5754)).
 
-## Impact on Octopus Deploy
+## Impact on Octopus
 
-Octopus Deploy is not directly affected by these vulnerabilities. However, since the host operating system and underlying hardware can be vulnerable, any application running on affected systems can be affected. For your Octopus installation, this would include servers hosting:
+Octopus is not directly affected by these vulnerabilities. However, since the host operating system and underlying hardware can be vulnerable, any application running on affected systems can be affected. For your Octopus installation, this would include servers hosting:
 
 - Octopus Server.
 - Microsoft SQL Server which is hosting your Octopus database.
@@ -27,7 +27,7 @@ Octopus Deploy is not directly affected by these vulnerabilities. However, since
 
 ## Mitigation
 
-The mitigation for these vulnerabilities are all related to the host operating system and underlying hardware. There is no specific mitigation for Octopus Deploy.
+The mitigation for these vulnerabilities are all related to the host operating system and underlying hardware. There is no specific mitigation for Octopus.
 
 For Microsoft operating systems follow these security advisories to ensure your host operating system and underlying hardware are protected against these vulnerabilities:
 

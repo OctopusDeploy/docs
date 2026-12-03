@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-05-22
-title: GCP file storage for Octopus Deploy
-description: Store Octopus Deploy files on Google Cloud using Filestore with NFS v3 mounts. Follow the setup steps for both Linux and Windows Server hosts to get connected.
+title: GCP file storage for Octopus
+description: Store Octopus files on Google Cloud using Filestore with NFS v3 mounts. Follow the setup steps for both Linux and Windows Server hosts to get connected.
 navOrder: 40
 hideInThisSection: true
 ---
@@ -21,7 +21,7 @@ You can see the different file server options Google Cloud has in their [File St
 
 Once you have [created a Filestore instance](https://cloud.google.com/filestore/docs/creating-instances), the best option is to mount the NFS share using the `LocalSystem` account, and then create a [symbolic link](https://en.wikipedia.org/wiki/Symbolic_link) pointing at a local folder, for example `C:\OctopusShared\` for the Artifacts, Packages, TaskLogs, Imports, and EventExports folders which need to be available to all nodes.
 
-See more information about [Windows NFS and Octopus Deploy](/docs/installation/file-storage/windows-nfs).
+See more information about [Windows NFS and Octopus](/docs/installation/file-storage/windows-nfs).
 
 ## High Availability
 

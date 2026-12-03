@@ -2,12 +2,12 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
-title: ZipBombs and Octopus Deploy
+title: ZipBombs and Octopus
 description: Octopus Server actively prevents ZipBomb-based denial-of-service attacks using a number of preventative measures.
 navOrder: 1
 ---
 
-We take every reasonable effort to make Octopus Deploy secure against well-known vulnerabilities. One such vulnerability is denial-of-service attacks via ZipBombs.
+We take every reasonable effort to make Octopus secure against well-known vulnerabilities. One such vulnerability is denial-of-service attacks via ZipBombs.
 
 ## What is a ZipBomb?
 
@@ -16,13 +16,13 @@ Using a specially crafted archive file (eg .zip, .jar, .tar.gz), a malicious act
 - [ZipBombs according to OWASP](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/10-Business_Logic_Testing/09-Test_Upload_of_Malicious_Files#zip-bombs)
 - [ZipBombs according to Security Researcher, David Fifield](https://www.bamsoftware.com/hacks/zipbomb/)
 
-## Does Octopus Deploy prevent ZipBomb attacks?
+## Does Octopus prevent ZipBomb attacks?
 
 Yes. The Octopus Server, and deployment agents that run on Workers and Deployment Targets, are designed to detect and prevent extraction of potentially malicious archives.
 
 The responsibility for protecting against ZipBomb attacks is shared between us as the software vendor, and you as the customer.
 
-### What is Octopus Deploy responsible for?
+### What is Octopus responsible for?
 
 We take responsibility to provide commercially reasonable protection against ZipBomb attacks. If you [find and report](https://octopus.com/security/disclosure) a specific ZipBomb vulnerability, we will follow our practice of [responsible disclosure](https://octopus.com/security/disclosure).
 
@@ -34,11 +34,11 @@ As the customer, you are responsible for granting access to people you trust, an
 
 Octopus Server ensures that archives can only be uploaded for processing by authenticated users with specific permissions, which means that the only potential attackers are users whose access to the Octopus instance has been specifically granted by the customer.
 
-For self-hosted Octopus Deploy instances, the customer is responsible for determining an appropriate risk position and adjusting [the available configuration settings](#self-hosted-limits) if the defaults are not appropriate to their deployment requirements.
+For self-hosted Octopus instances, the customer is responsible for determining an appropriate risk position and adjusting [the available configuration settings](#self-hosted-limits) if the defaults are not appropriate to their deployment requirements.
 
-## How Octopus Deploy prevents ZipBomb attacks {#prevention}
+## How Octopus prevents ZipBomb attacks {#prevention}
 
-The only perfect way to prevent every possible ZipBomb attack would be if Octopus Deploy didn't extract archives uploaded by users. As deployment packages are almost always archives, this is obviously not a viable solution. We have taken great care to design Octopus Deploy to strike a balance between enabling our customers to do what Octopus Deploy was designed to do, and preventing harm via ZipBombs.
+The only perfect way to prevent every possible ZipBomb attack would be if Octopus didn't extract archives uploaded by users. As deployment packages are almost always archives, this is obviously not a viable solution. We have taken great care to design Octopus to strike a balance between enabling our customers to do what Octopus was designed to do, and preventing harm via ZipBombs.
 
 ### Octopus Cloud default archive limits {#cloud-limits}
 

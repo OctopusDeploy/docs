@@ -1,7 +1,7 @@
 
-We built Octopus Deploy with the core concept of consistency across all environments.  The process used to deploy to your development environment is the same process used to deploy to your production environment. You can enable or disable specific steps, but it's the same process, and therefore the same parts, deployed to development or testing environments, that will make it to production.  The production deployment will be a non-event because you've tested the process many times, once for each environment in the lifecycle before production.
+We built Octopus with the core concept of consistency across all environments.  The process used to deploy to your development environment is the same process used to deploy to your production environment. You can enable or disable specific steps, but it's the same process, and therefore the same parts, deployed to development or testing environments, that will make it to production.  The production deployment will be a non-event because you've tested the process many times, once for each environment in the lifecycle before production.
 
-Knowing the underlying concept of Octopus Deploy is consistency; here are our project recommendations.
+Knowing the underlying concept of Octopus is consistency; here are our project recommendations.
 
 ## Set up projects as single units of deployment
 
@@ -66,7 +66,7 @@ The workflow would be as follows:
 9. Automated tests are run in Staging.
 10. Assuming tests pass, promote to Production.  If tests don't pass, then a new branch is created, and this process starts all over.
 
-Octopus Deploy provides the capability for dynamic package / Docker image selection.  This allows you to have a different package per environment.  The intended use case is when using a third-party external feed and the feed changes between environments.  The external feed provides the capabilities to "promote" packages ready for deployment.
+Octopus provides the capability for dynamic package / Docker image selection.  This allows you to have a different package per environment.  The intended use case is when using a third-party external feed and the feed changes between environments.  The external feed provides the capabilities to "promote" packages ready for deployment.
 
 We don't recommend having a single lifecycle with all environments.  When that happens, we have seen customers create a single release and change the package or package version from QA to Staging.  Such an approach is challenging to audit and track.  
 
@@ -103,8 +103,8 @@ These conditions allow you to have a greater degree of control over your deploym
 
 A typical scenario we see is that application deployments are automated, but the database deployment is manual.  This means a DBA must run the scripts on the night of deployment to production.  After they finish, the automated process can be kicked off.  Because this is manual, there's a good chance one or more of the scripts were not included in the deployments to dev, testing or staging.  Without prior testing, the likelihood of success decreases and the deployment time increases.
 
-Essentially, this great automated process takes a few minutes to finish, but it depends on a manual process that takes anywhere from ten minutes to an hour to complete.  Every component of the application needs to be automated, even the database.  Octopus Deploy integrates with many [database deployment](/docs/deployments/databases) tools to help with this sort of automation.
+Essentially, this great automated process takes a few minutes to finish, but it depends on a manual process that takes anywhere from ten minutes to an hour to complete.  Every component of the application needs to be automated, even the database.  Octopus integrates with many [database deployment](/docs/deployments/databases) tools to help with this sort of automation.
 
 ## Conclusion
 
-Just like setting up environments, projects form another critical element in Octopus Deploy. Getting them modeled right is very important in helping your Octopus Deploy instance scale. We've talked to customers who have projects with 200+ steps deploying 80+ packages, and each deployment takes well over an hour. That is very prone to error and doesn't scale all that well. Hopefully, with these suggestions, you can avoid a similar setup!
+Just like setting up environments, projects form another critical element in Octopus. Getting them modeled right is very important in helping your Octopus instance scale. We've talked to customers who have projects with 200+ steps deploying 80+ packages, and each deployment takes well over an hour. That is very prone to error and doesn't scale all that well. Hopefully, with these suggestions, you can avoid a similar setup!

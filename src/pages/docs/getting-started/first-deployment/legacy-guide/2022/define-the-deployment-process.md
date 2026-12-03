@@ -4,7 +4,7 @@ pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Defining the deployment process in Octopus
 navTitle: Defining the deployment process
-description: Step by step guide on how to define a deployment process in Octopus Deploy
+description: Step by step guide on how to define a deployment process in Octopus
 navOrder: 30
 hideInThisSection: true
 ---
@@ -52,7 +52,7 @@ The next step will [create a release and deploy it](/docs/getting-started/first-
 
 **Further Reading:**
 
-For further reading on defining a deployment process in Octopus Deploy please see:
+For further reading on defining a deployment process in Octopus please see:
 
 - [Deployment Process Documentation](/docs/projects/deployment-process)
 - [Deployment Documentation](/docs/deployments)

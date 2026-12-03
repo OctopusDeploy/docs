@@ -7,7 +7,7 @@ description: Configuring GitHub repositories as Octopus Feeds
 navOrder: 30
 ---
 
-GitHub exposes a set of APIs that allow Octopus to treat it as a feed of packages. In this scenario an Octopus package maps to a specific GitHub repository (e.g the <https://github.com/OctopusDeploy/Calamari> repository is referred to in Octopus as `OctopusDeploy/Calamari`). Git tags are used to denote [package versions](/docs/packaging-applications/create-packages/versioning/). Tags that can be parsed as [SemVer 2.0](http://semver.org/spec/v2.0.0.html) can be treated as candidates for an Octopus Deploy release. If a tag is also linked to a specific [GitHub Release](https://help.github.com/articles/about-releases), then those release notes will be treated as the release notes for the package.
+GitHub exposes a set of APIs that allow Octopus to treat it as a feed of packages. In this scenario an Octopus package maps to a specific GitHub repository (e.g the <https://github.com/OctopusDeploy/Calamari> repository is referred to in Octopus as `OctopusDeploy/Calamari`). Git tags are used to denote [package versions](/docs/packaging-applications/create-packages/versioning/). Tags that can be parsed as [SemVer 2.0](http://semver.org/spec/v2.0.0.html) can be treated as candidates for an Octopus release. If a tag is also linked to a specific [GitHub Release](https://help.github.com/articles/about-releases), then those release notes will be treated as the release notes for the package.
 
 When searching for a package, either through the package selector on a deployment step, or when testing a feed, the package naming scheme allows for several different ways to search through the GitHub repositories.
 
@@ -39,9 +39,9 @@ For authorization, it is recommended that you create a [Personal access tokens](
 
 ![GitHub Personal Access Token](/docs/img/packaging-applications/package-repositories/images/github-personalaccesstoken2.png)
 
-Give the token a meaningful name and enable the **repo** scope if you want to be able to access private repositories from Octopus Deploy.
+Give the token a meaningful name and enable the **repo** scope if you want to be able to access private repositories from Octopus.
 
-Copy the token that is generated and use this value as the password for the GitHub feed in Octopus Deploy.
+Copy the token that is generated and use this value as the password for the GitHub feed in Octopus.
 
 :::div{.hint}
 **Note:** Octopus can make use of [GitHub's fine-grained tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#fine-grained-personal-access-tokens) should you wish to have more control over the repositories that can be accessed. These can be created in the same way as the steps above, but selecting the **Fine-grained tokens** from the navigation menu. From there individual repository access can be added for further security.
@@ -76,9 +76,9 @@ git push --tags
 ![GitHub release notes](/docs/img/packaging-applications/package-repositories/images/github-releasenotes.png)
 :::
 
-If Octopus can link a particular version (which in the context of GitHub feeds refers to a tag) to a release, then the release notes will be exposed through the Octopus Deploy portal. At this point in time the `This is a pre-release` check-box on the GitHub Release will be ignored in favor of the pre-release state indicated in the version itself. Additionally, artifacts are not currently retrieved as part of an Octopus deployment, however this may become available in the future.
+If Octopus can link a particular version (which in the context of GitHub feeds refers to a tag) to a release, then the release notes will be exposed through the Octopus portal. At this point in time the `This is a pre-release` check-box on the GitHub Release will be ignored in favor of the pre-release state indicated in the version itself. Additionally, artifacts are not currently retrieved as part of an Octopus deployment, however this may become available in the future.
 
-3. *(Note: Any steps that currently support zips and NuGet packages can also use GitHub as the feed source, but for the purpose of this example we will run a script)*  From within Octopus Deploy, create a project with a [`Run a Script`](/docs/deployments/custom-scripts/run-a-script-step/#choosing-where-to-source-scripts) step. Under `Script Source` check the `Package` option. Select the GitHub feed source as the package feed and enter the full name of the repository where the required files are located. In the case of <https://github.com/OctopusDeploy/Calamari> this would be represented as `OctopusDeploy/Calamari`. Under `Script File` provide the path to the script that you want to run along with any parameters that you want to pass in.
+3. *(Note: Any steps that currently support zips and NuGet packages can also use GitHub as the feed source, but for the purpose of this example we will run a script)*  From within Octopus, create a project with a [`Run a Script`](/docs/deployments/custom-scripts/run-a-script-step/#choosing-where-to-source-scripts) step. Under `Script Source` check the `Package` option. Select the GitHub feed source as the package feed and enter the full name of the repository where the required files are located. In the case of <https://github.com/OctopusDeploy/Calamari> this would be represented as `OctopusDeploy/Calamari`. Under `Script File` provide the path to the script that you want to run along with any parameters that you want to pass in.
 
  ![GitHub Script Source](/docs/img/packaging-applications/package-repositories/images/github-scriptsource.png)
 

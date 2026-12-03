@@ -8,7 +8,7 @@ navOrder: 10
 hideInThisSectionHeader: true
 ---
 
-Octopus Deploy fetches application, cluster and log data from your Argo CD Instance. This data is used in the Octopus UI to provide
+Octopus fetches application, cluster and log data from your Argo CD Instance. This data is used in the Octopus UI to provide
 a rich integration, and also during step execution to determine which applications are to be updated.
 
 To request this data, Octopus must authenticate with Argo CD as a user with appropriate permissions.

@@ -9,11 +9,11 @@ navOrder: 40
 
 ## Automated installation via Terraform
 
-The Kubernetes Agent can be installed and managed using a combination of the Kubernetes Agent [Helm chart >= v2.2.1](https://hub.docker.com/r/octopusdeploy/kubernetes-agent), [Octopus Deploy >= v0.30.0 Terraform provider](https://registry.terraform.io/providers/OctopusDeployLabs/octopusdeploy/latest) and/or [Helm Terraform provider](https://registry.terraform.io/providers/hashicorp/helm).
+The Kubernetes Agent can be installed and managed using a combination of the Kubernetes Agent [Helm chart >= v2.2.1](https://hub.docker.com/r/octopusdeploy/kubernetes-agent), [Octopus >= v0.30.0 Terraform provider](https://registry.terraform.io/providers/OctopusDeployLabs/octopusdeploy/latest) and/or [Helm Terraform provider](https://registry.terraform.io/providers/hashicorp/helm).
 
-### Octopus Deploy & Helm
+### Octopus & Helm
 
-Using a combination of the Octopus Deploy and Helm providers you can completely manage the Kubernetes Agent via Terraform.
+Using a combination of the Octopus and Helm providers you can completely manage the Kubernetes Agent via Terraform.
 
 :::div{.info}
 

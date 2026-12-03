@@ -8,7 +8,7 @@ navOrder: 10
 hideInThisSection: true
 ---
 
-There are a number of tools Octopus Deploy integrates with to deploy to SQL Server, and it can be a bit overwhelming to get started.  This section will help get started on automating deployments to SQL Server.
+There are a number of tools Octopus integrates with to deploy to SQL Server, and it can be a bit overwhelming to get started.  This section will help get started on automating deployments to SQL Server.
 
 We have written a number of "iteration zero" blog posts that examine the benefits and approaches to automating database deployments:
 
@@ -33,7 +33,7 @@ Learn more about [user permissions for SQL Server](/docs/deployments/databases/s
 
 ## Guides
 
-We have written a number of guides and blog posts on the various tooling Octopus Deploy interacts with.  
+We have written a number of guides and blog posts on the various tooling Octopus interacts with.  
 
 - [Docs: Deploying to SQL Server with Redgate SQL Change Automation](/docs/deployments/databases/sql-server/redgate)
 - [Docs: Deploying to SQL Server with a DacPac](/docs/deployments/databases/sql-server/dacpac)

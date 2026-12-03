@@ -7,7 +7,7 @@ description: Considerations for selecting a versioning scheme for the applicatio
 navOrder: 10
 ---
 
-The [Package ID](/docs/packaging-applications/#package-id), version number, and [package format](/docs/packaging-applications/#support-formats) uniquely identify your packages, so it's important to choose the right versioning scheme, but it can be a tricky balance between pragmatism and strictness. This page should help you understand how Octopus Deploy handles versions in [packages](/docs/packaging-applications/#supported-formats), [releases](/docs/releases/), and [channels](/docs/releases/channels), which will help you design a versioning scheme that suits your needs.
+The [Package ID](/docs/packaging-applications/#package-id), version number, and [package format](/docs/packaging-applications/#support-formats) uniquely identify your packages, so it's important to choose the right versioning scheme, but it can be a tricky balance between pragmatism and strictness. This page should help you understand how Octopus handles versions in [packages](/docs/packaging-applications/#supported-formats), [releases](/docs/releases/), and [channels](/docs/releases/channels), which will help you design a versioning scheme that suits your needs.
 
 ## Choosing a versioning scheme {#choose-version-scheme}
 
@@ -19,7 +19,7 @@ Consider the following factors when deciding on the versioning scheme you'll use
 
 1. Can you trace a version back to the commit/check-in the application/package was built from?
 
-   *For example: We stamp the SHA hash of the git commit into the metadata component of the Semantic Version for Octopus Deploy which makes it easier to find and fix bugs. We also tag the commit with the version of Octopus Deploy it produced so you can quickly determine which commit produced a particular version of Octopus Deploy.*
+   *For example: We stamp the SHA hash of the git commit into the metadata component of the Semantic Version for Octopus which makes it easier to find and fix bugs. We also tag the commit with the version of Octopus it produced so you can quickly determine which commit produced a particular version of Octopus.*
 
 2. Can your users easily report a version to the development team that supports #1?
 3. Will your version numbers be confusing, or will they help people understand the changes that have been made to the software?
@@ -56,7 +56,7 @@ If you are using [deployment changes](/docs/releases/deployment-changes), note t
 
 Learn more about Semantic Version at [semver.org](http://semver.org/).
 
-### How Octopus Deploy treats semantic versions {#semantic-version-treatment}
+### How Octopus treats semantic versions {#semantic-version-treatment}
 
 Octopus uses a string-based approach to version numbers. These are the decisions we made on handling versions:
 

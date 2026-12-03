@@ -4,7 +4,7 @@ pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Installing Apache runbook in Octopus
 navTitle: Installing Apache
-description: With Octopus Deploy you can install Apache with a runbook as part of a routine operations task.
+description: With Octopus you can install Apache with a runbook as part of a routine operations task.
 navOrder: 80
 ---
 

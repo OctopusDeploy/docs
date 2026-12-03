@@ -11,7 +11,7 @@ title: Subscriptions
 
 Also reachable at `/api/spaces/{spaceIdentifier}/subscriptions`, `/api/subscriptions`.
 
-Lists all of the Subscriptions in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
+Lists all of the Subscriptions in the supplied Octopus Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -441,7 +441,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/subscriptions`, `/api/subscript
 
 Also reachable at `/api/spaces/{spaceIdentifier}/subscriptions/all`, `/api/subscriptions/all`.
 
-Lists all the Subscriptions in the supplied Octopus Deploy Space
+Lists all the Subscriptions in the supplied Octopus Space
 
 **Path Parameters**
 

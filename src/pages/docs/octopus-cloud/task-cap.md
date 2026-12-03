@@ -8,7 +8,7 @@ navOrder: 60
 description: How to increase the task cap on an Octopus Cloud Instance
 ---
 
-Every Octopus Deploy instance has set number of concurrent tasks it can process.  That number of concurrent tasks is known as the Octopus Task Cap.  
+Every Octopus instance has set number of concurrent tasks it can process.  That number of concurrent tasks is known as the Octopus Task Cap.  
 
 A task can be:
 
@@ -34,7 +34,7 @@ The default task cap for Octopus Cloud instances is based on the license tier:
 - Professional: 5
 - Enterprise: 20
 
-Self-hosted customers have more control over their task cap.  As such, every self-hosted instance starts out with a task cap of 5.  A higher task cap requires more hosting resources.  Self-hosted customers can change their instance's task cap via the Octopus Deploy UI.  That is because self-hosted customers take on the responsibility of allocating resources, and paying any additional Azure, AWS, or GCP fees.  
+Self-hosted customers have more control over their task cap.  As such, every self-hosted instance starts out with a task cap of 5.  A higher task cap requires more hosting resources.  Self-hosted customers can change their instance's task cap via the Octopus UI.  That is because self-hosted customers take on the responsibility of allocating resources, and paying any additional Azure, AWS, or GCP fees.  
 
 ## Increasing the Task Cap for Octopus Cloud
 

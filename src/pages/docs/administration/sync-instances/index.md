@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-08-27
 title: Sync multiple instances
-description: How to keep two or more Octopus Deploy instances in sync.
+description: How to keep two or more Octopus instances in sync.
 navOrder: 45
 hideInThisSection: true
 ---
 
-Syncing instances involves copying projects and all required scaffolding data between Octopus Deploy instances with different environments, targets, tenants, or even variable values.  Each instance has a separate database, storage, and URL.
+Syncing instances involves copying projects and all required scaffolding data between Octopus instances with different environments, targets, tenants, or even variable values.  Each instance has a separate database, storage, and URL.
 
 Keeping multiple instances in sync is a complex task involving dozens if not hundreds of decisions across all the projects.  This guide will walk you through suitable scenarios, unsuitable scenarios, tooling available, and how to design a syncing process.  
 
@@ -19,7 +19,7 @@ TL;DR; copying projects between instances should be done when all other options 
 
 ## Unsuitable Scenarios
 
-We know of a very small subset of customers who have successfully split their instances and sync between the processes between them.  Almost universally those customers started on older versions (pre-2021) and did so to address limitations of Octopus Deploy at that time.  Today, the most common scenario we hear for splitting an instance is:
+We know of a very small subset of customers who have successfully split their instances and sync between the processes between them.  Almost universally those customers started on older versions (pre-2021) and did so to address limitations of Octopus at that time.  Today, the most common scenario we hear for splitting an instance is:
 
 - An instance per environment for example one instance in **Development**, another in **Test**, and another in **Production**.  
 - Releases are promoted between environments. For example, a release starts in the **Development** instance, is promoted to the **Test** instance, and finally the **Production** instance.
@@ -30,20 +30,20 @@ Typically the concerns are:
 - Separate VLANs or networks for each environment.
 - Specific steps are included for every **Production** deployment.
 
-Octopus Deploy includes functionality to mitigate those concerns.  That enables large banks, hospitals, retail companies, software vendors, insurance agencies, and government clients to have all environments on the same instance.  This page includes details on how to mitigate those concerns.
+Octopus includes functionality to mitigate those concerns.  That enables large banks, hospitals, retail companies, software vendors, insurance agencies, and government clients to have all environments on the same instance.  This page includes details on how to mitigate those concerns.
 
 Other unsuitable use cases for splitting instance include:
 
 - You want to move a project from the default space to another space on the same instance (or different instance).  Please see our documentation on our [Export/Import Projects feature](/docs/projects/export-import).
 - You want to create a test instance to test out upgrades or try out new processes.  Please see our guide on [creating a test instance](/docs/administration/upgrading/guide/creating-test-instance)
-- You want to upgrade the underlying VM hosting Octopus Deploy from Windows Server 2012 to Windows Server 2019.  Please see our guide on [moving the Octopus Server](/docs/administration/managing-infrastructure/moving-your-octopus/move-the-server).
+- You want to upgrade the underlying VM hosting Octopus from Windows Server 2012 to Windows Server 2019.  Please see our guide on [moving the Octopus Server](/docs/administration/managing-infrastructure/moving-your-octopus/move-the-server).
 - You want to move the SQL Server database from SQL Server 2012 to SQL Server 2019.  Please see our guide on [moving the Octopus Database](/docs/administration/managing-infrastructure/moving-your-octopus/move-the-server).
 - You want to migrate from self-hosted Octopus to Octopus Cloud.  Please see our [migration guide](/docs/octopus-cloud/migrations/) on how to leverage the [Export/Import Projects feature](/docs/projects/export-import) to accomplish this.
-- You want to consolidate multiple Octopus Deploy instances into a single Octopus Deploy instance.  Please see our documentation on our [Export/Import Projects feature](/docs/projects/export-import).
+- You want to consolidate multiple Octopus instances into a single Octopus instance.  Please see our documentation on our [Export/Import Projects feature](/docs/projects/export-import).
 
 ## Suitable scenarios  
 
-With the capabilities available in Octopus Deploy today, the only suitable scenarios for splitting an instance and syncing them are true "air-gapped" networks.  
+With the capabilities available in Octopus today, the only suitable scenarios for splitting an instance and syncing them are true "air-gapped" networks.  
 
 For example:
 
@@ -64,7 +64,7 @@ If you wish to do a one-time split of an instance and have no desire to keep any
 
 ## Avoiding syncing multiple instances
 
-The syncing process is complex an requires constant care and maintenance.  Even if we provided a built-in tool, you'd still need to monitor and maintain the process.  It is not something we recommend, encourage, or can easily support.  In addition, Octopus Deploy includes functionality that mitigates most needs to split and sync instances.
+The syncing process is complex an requires constant care and maintenance.  Even if we provided a built-in tool, you'd still need to monitor and maintain the process.  It is not something we recommend, encourage, or can easily support.  In addition, Octopus includes functionality that mitigates most needs to split and sync instances.
 
 :::div{.hint}
 We've been asked if splitting environments, tenants or deployment targets by space is a safer alternative.  [Spaces](/docs/administration/spaces) are hard walls and do not allow the sharing of environments, projects, variable sets, step templates, script modules, deployment targets and more.  For all intents and purposes, a space is a unique instance.  Any problems you encounter when syncing instances will happen when trying to sync spaces.
@@ -72,7 +72,7 @@ We've been asked if splitting environments, tenants or deployment targets by spa
 
 ### Built-in role-based access control
 
-Octopus Deploy provides fine-grained RBAC controls to allow for these common compliance scenarios:
+Octopus provides fine-grained RBAC controls to allow for these common compliance scenarios:
 
 - Developers can modify the deployment process, deploy to **Development**, **Test**, and **Staging** but not **Production**.
 - System admins can modify deployment targets in Octopus and deploy to **Production**, but cannot modify a deployment process.
@@ -88,15 +88,15 @@ Often **Development**, **Testing**, **Staging** and **Production** deployment ta
 
 To mitigate cross-boundary connections:
 
-- Host Octopus Deploy in a "neutral" internal network.  
+- Host Octopus in a "neutral" internal network.  
 - Have a worker pools for each environment's network.  Those worker pools can only see the "neutral" network and targets in their environment.  
 - Create a [variable set](/docs/projects/variables/library-variable-sets), a worker pool variable, and scope each environment's worker pool to the appropriate environment.
 
-To mitigate misconfigurations, leverage Octopus Deploy's built-in RBAC controls.  A person lacking **Production** permissions cannot add a new **Development** deployment target to **Production**.  They can only add and edit targets in environments where they have permissions.
+To mitigate misconfigurations, leverage Octopus's built-in RBAC controls.  A person lacking **Production** permissions cannot add a new **Development** deployment target to **Production**.  They can only add and edit targets in environments where they have permissions.
 
 To mitigate misconfigurations:
 
-- A deployment targets using scripts instead of using the Octopus Deploy UI.
+- A deployment targets using scripts instead of using the Octopus UI.
 - Use an API Key or Token of a [service account](/docs/security/users-and-teams/service-accounts) scoped to specific environments.
 - Limit who can modify deployment targets in all environments to a centralized administration team.
 
@@ -108,7 +108,7 @@ If an approval is required for any deployment process going to **Production** th
 
 Requiring specific steps and ITSM approval is very common.  A separate **Production** instance that is "locked down" where only a handful of people can change the deployment process is no longer necessary with addition of Platform Hub.  
 
-- [Process templates](/docs/platform-hub/templates/process-templates) enables centralized teams to create reusable sets of deployment steps that can be shared across multiple spaces in Octopus Deploy.
+- [Process templates](/docs/platform-hub/templates/process-templates) enables centralized teams to create reusable sets of deployment steps that can be shared across multiple spaces in Octopus.
 - [Project templates](/docs/platform-hub/templates/project-templates) enables centralized teams to create compliant reusable project blueprints that teams can use as a starting point for new projects. Teams supply the required parameter values but can't modify the deployment process.
 - [Policies](/docs/platform-hub/policies) ensure required steps and templates are present along with ITSM approval.  They will fail any deployment that attempts to start that is noncompliant.
 
@@ -125,7 +125,7 @@ The final reason we hear about is to "speed up the deployment."  We typically he
 
 Syncing is not the same as cloning.  Cloning an instance will result in an exact replica (or copy) of data from the source.  In addition to having all the same targets, environments, variables, tenants, projects, etc., the unique identifiers stored in the Octopus database will be the same; including the Server thumbprint and database master key.  Cloning is typically a one-time operation, such as standing up a new server.  
 
-Syncing instances involves copying projects and all required scaffolding data between Octopus Deploy instances with different environments, accounts, lifecycles, targets, tenants, or even variable values.  Each instance will have different ids, Server thumbprint, and database master key.
+Syncing instances involves copying projects and all required scaffolding data between Octopus instances with different environments, accounts, lifecycles, targets, tenants, or even variable values.  Each instance will have different ids, Server thumbprint, and database master key.
 
 ## Tools and features to avoid
 
@@ -148,8 +148,8 @@ You can write a tool to compare files between instances automatically and make t
 We recommend creating a custom tool that leverages:
 
 - The [Octopus Terraform Provider](https://registry.terraform.io/providers/OctopusDeploy/octopusdeploy/latest) to store the desired state of the deployment process and other Octopus resources in git.
-- Or, the [Octopus Deploy REST API](/docs/octopus-rest-api), or one of the API wrappers, such as the [Octopus.Client .NET library](https://github.com/OctopusDeploy/OctopusClients), [Octopus Go API Client](https://github.com/OctopusDeploy/go-octopusdeploy), or the [TypeScript API Client](https://github.com/OctopusDeploy/api-client.ts).  
+- Or, the [Octopus REST API](/docs/octopus-rest-api), or one of the API wrappers, such as the [Octopus.Client .NET library](https://github.com/OctopusDeploy/OctopusClients), [Octopus Go API Client](https://github.com/OctopusDeploy/go-octopusdeploy), or the [TypeScript API Client](https://github.com/OctopusDeploy/api-client.ts).  
 
 If you opt to use the API, the Octopus team has written a sample PowerShell tool, [SpaceCloner](https://github.com/OctopusDeployLabs/SpaceCloner).  You can use it as a reference or example for your syncing process.  Keep in mind to use it as a reference as it was created with specific use cases in mind and probably won't support your hyper-specific use case.
 
-Each new major/minor release of Octopus Deploy will require significant testing of your syncing process.  Along with fixing any bugs found because of an unexpected edge case.\
+Each new major/minor release of Octopus will require significant testing of your syncing process.  Along with fixing any bugs found because of an unexpected edge case.\

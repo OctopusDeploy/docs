@@ -97,7 +97,7 @@ Common options:
 
 ## Basic example
 
-This example pushes a package to the built-in Octopus Deploy repository:
+This example pushes a package to the built-in Octopus repository:
 
 Windows:
 

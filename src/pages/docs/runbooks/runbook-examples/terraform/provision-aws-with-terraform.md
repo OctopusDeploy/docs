@@ -264,7 +264,7 @@ terraform {
 
 ## installTentacle.sh
 
-This contains a bash script to automatically install the Octopus Deploy Tentacle on the Linux EC2 instance being created:
+This contains a bash script to automatically install the Octopus Tentacle on the Linux EC2 instance being created:
 
 <details>
 <summary>installTentacle.sh</summary>

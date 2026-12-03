@@ -2,12 +2,12 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-07-30
-title: Windows NFS file storage for Octopus Deploy
-description: Configure a Windows NFS share for Octopus Deploy file storage across nodes. Review prerequisites, share setup steps, and how to connect your Octopus instance.
+title: Windows NFS file storage for Octopus
+description: Configure a Windows NFS share for Octopus file storage across nodes. Review prerequisites, share setup steps, and how to connect your Octopus instance.
 navOrder: 80
 hideInThisSection: true
 ---
-Follow the steps below to configure NFS on a Windows Server for Octopus Deploy to use.
+Follow the steps below to configure NFS on a Windows Server for Octopus to use.
 
 1. Install NFS on the Windows VM
 

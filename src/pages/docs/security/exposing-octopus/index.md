@@ -11,7 +11,7 @@ Your entire Octopus installation and all targets you deploy to could be containe
 
 ## Security and encryption
 
-We take security very seriously at Octopus Deploy and have gone to great lengths to protect your privacy and security.
+We take security very seriously at Octopus and have gone to great lengths to protect your privacy and security.
 
 Learn more about [how Octopus handles security and encryption of your data](/docs/security/data-encryption).
 

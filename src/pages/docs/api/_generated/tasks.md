@@ -5,7 +5,7 @@ modDate: 2026-09-18
 title: Tasks
 ---
 
-## List all of the tasks in the supplied Octopus Deploy Space. The results will be sorted from newest to oldest
+## List all of the tasks in the supplied Octopus Space. The results will be sorted from newest to oldest
 
 :endpoint{method="GET" path="/api/\{spaceId\}/tasks"}
 

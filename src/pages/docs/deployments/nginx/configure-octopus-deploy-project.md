@@ -2,12 +2,12 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-06-27
-title: Configure Octopus Deploy project
+title: Configure Octopus project
 description: This guide describes how to configure your Octopus project to deploy an ASP.NET Core project together with an Angular CLI project and configuring NGINX to a Linux deployment target.
 navOrder: 2
 ---
 
-Assuming you are starting with a clean install of Octopus Deploy, the following steps will configure the server to deploy your [NGINX Sample Web App](/docs/deployments/nginx/create-and-push-asp.net-core-project) ASP.NET Core project to a Linux machine.
+Assuming you are starting with a clean install of Octopus, the following steps will configure the server to deploy your [NGINX Sample Web App](/docs/deployments/nginx/create-and-push-asp.net-core-project) ASP.NET Core project to a Linux machine.
 
 ## Configure environment
 

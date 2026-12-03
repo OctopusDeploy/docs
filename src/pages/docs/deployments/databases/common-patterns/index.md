@@ -12,7 +12,7 @@ Databases are the lifeblood of most applications.  One missing column can bring 
 
 ## Manual approvals
 
-Most database tooling provides the ability to create a *what-if* report.  Octopus Deploy can take that report and upload it as an artifact that DBAs, database developers, or anyone else can review and approve.  This section walks through some common techniques for notifications, approvals, and process in general.
+Most database tooling provides the ability to create a *what-if* report.  Octopus can take that report and upload it as an artifact that DBAs, database developers, or anyone else can review and approve.  This section walks through some common techniques for notifications, approvals, and process in general.
 
 Learn more about [manual approvals](/docs/deployments/databases/common-patterns/manual-approvals).
 

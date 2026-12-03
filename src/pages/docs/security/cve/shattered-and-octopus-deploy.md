@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
-title: SHA1 "Shattered" collision and Octopus Deploy
-description: How the SHA1 "Shattered" Collision impacts Octopus Deploy
+title: SHA1 "Shattered" collision and Octopus
+description: How the SHA1 "Shattered" Collision impacts Octopus
 navOrder: 1
 ---
 

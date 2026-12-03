@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2025-11-18
 modDate: 2025-12-10
 title: Configuring Keycloak
-description: How to configure Octopus Deploy and Keycloak to authenticate and identify users with OpenID Connect authentication.
+description: How to configure Octopus and Keycloak to authenticate and identify users with OpenID Connect authentication.
 navTitle: Keycloak
 navOrder: 5
 ---
@@ -13,17 +13,17 @@ Authentication using [Keycloak](https://keycloak.org), a self-hosted identity ma
 
 To use Keycloak authentication with Octopus you will need to:
 
-1. Configure Keycloak to trust your Octopus Deploy instance (by setting it up as an app in Keycloak).
-2. Configure your Octopus Deploy instance to trust and use Keycloak as an Identity Provider.
+1. Configure Keycloak to trust your Octopus instance (by setting it up as an app in Keycloak).
+2. Configure your Octopus instance to trust and use Keycloak as an Identity Provider.
 
 ## Configure Keycloak
 
 1. [Install Keycloak](https://www.keycloak.org/guides#getting-started) using one of the many supported installation methods.
 1. Open the **Keycloak Administration Console** in your web browser.
-1. Navigate to **Manage Realms** and open or create the realm you wish to add Octopus Deploy to.
+1. Navigate to **Manage Realms** and open or create the realm you wish to add Octopus to.
 
     :::div{.hint}
-    Keycloak supports multiple realms, where each realm contains applications, users and groups. The `master` realm is typically used just for managing Keycloak and creating other realms, and we recommend that you [create a new realm](https://www.keycloak.org/docs/latest/server_admin/#proc-creating-a-realm_server_administration_guide) for managing other applications, including Octopus Deploy.
+    Keycloak supports multiple realms, where each realm contains applications, users and groups. The `master` realm is typically used just for managing Keycloak and creating other realms, and we recommend that you [create a new realm](https://www.keycloak.org/docs/latest/server_admin/#proc-creating-a-realm_server_administration_guide) for managing other applications, including Octopus.
     :::div
 1. If you want Keycloak to provide group membership information, you'll first need to create a new client scope. Under **Client scopes**, click **Create client scope**. Enter the following values:
     - **Name**: `groups`
@@ -36,11 +36,11 @@ To use Keycloak authentication with Octopus you will need to:
 
     ![Add Predefined Groups Mapper](/docs/img/security/authentication/keycloak/add-predefined-groups-mapper.png)
 
-1. Navigate to **Clients** and click **Create client** to create a new client that represents Octopus Deploy:
+1. Navigate to **Clients** and click **Create client** to create a new client that represents Octopus:
 
     - **Client Type**: `OpenID Connect`
-    - **Client ID**: can be anything, the domain name of the Octopus Deploy server is a good option
-    - **Name**: `Octopus Deploy` or the domain name of the Octopus Deploy server is a good option
+    - **Client ID**: can be anything, the domain name of the Octopus server is a good option
+    - **Name**: `Octopus Deploy` or the domain name of the Octopus server is a good option
 
     ![Create Client General Settings](/docs/img/security/authentication/keycloak/create-client-general-settings.png)
 
@@ -48,11 +48,11 @@ To use Keycloak authentication with Octopus you will need to:
 
     ![Create Client Capability Config](/docs/img/security/authentication/keycloak/create-client-capability-config.png)
 
-1. On the **Login settings** screen, configure the URLs for Octopus Deploy. The **Root**, **Home**, **Post Logout** and **Web Origins** URLs should all be the URL of the Octopus Deploy server. The **Valid redirect URIs** should be `https://your-octopus-url/api/users/authenticatedToken/GenericOidc` (replacing `https://your-octopus-url` with the URL of your Octopus Server). Click **Save**.
+1. On the **Login settings** screen, configure the URLs for Octopus. The **Root**, **Home**, **Post Logout** and **Web Origins** URLs should all be the URL of the Octopus server. The **Valid redirect URIs** should be `https://your-octopus-url/api/users/authenticatedToken/GenericOidc` (replacing `https://your-octopus-url` with the URL of your Octopus Server). Click **Save**.
 
     ![Create Client Login Settings](/docs/img/security/authentication/keycloak/create-client-login-settings.png)
 
-1. Navigate to **Client scopes**, click **Add client scope** and check the box beside `groups`, to allow Octopus Deploy to request group membership information. Click **Add**.
+1. Navigate to **Client scopes**, click **Add client scope** and check the box beside `groups`, to allow Octopus to request group membership information. Click **Add**.
 1. Now collect the details you'll need for configuring Octopus Server:
     - **Issuer URL**: the root URL for your Keycloak server, followed by `/realms/` and the name of the realm, eg: `https://keycloak-server/realms/company` if the name of the realm is `company`.
     - **Client ID**: as configured above, and shown on the client page on the **Settings** tab
@@ -66,15 +66,15 @@ To use Keycloak authentication with Octopus you will need to:
    - **Username Claim Type** should be set to `preferred_username`.
    - **Resource** should be left unset.
    - **Scopes** should be left as the default of `openid profile email`.
-   - **Display Name** can be used to customize the appearance of the button on the Octopus Deploy login screen. Use a name that your users will recognize for this identity provider.
+   - **Display Name** can be used to customize the appearance of the button on the Octopus login screen. Use a name that your users will recognize for this identity provider.
    - **Issuer**, **Client ID** and **Client Secret** should be the values you noted when creating the application.
-   - **Allow Auto User Creation** determines if Octopus Deploy should automatically create user accounts, or only allow authentication for users that already exist in Octopus Deploy.
+   - **Allow Auto User Creation** determines if Octopus should automatically create user accounts, or only allow authentication for users that already exist in Octopus.
 2. Click **Save** to apply the changes.
-3. If you sign out of Octopus Deploy, you should now see a new button on the login screen to authenticate with the OIDC provider.
+3. If you sign out of Octopus, you should now see a new button on the login screen to authenticate with the OIDC provider.
 
 ### Assign external groups to Octopus teams (optional)
 
-If you want to use groups in Keycloak to manage permissions in Octopus Deploy, you can assign those groups to **Teams** in the Octopus Portal.
+If you want to use groups in Keycloak to manage permissions in Octopus, you can assign those groups to **Teams** in the Octopus Portal.
 
 1. Open the Octopus Portal and select **Configuration ➜ Teams**.
 

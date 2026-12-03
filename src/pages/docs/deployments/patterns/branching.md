@@ -3,15 +3,15 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-08-25
 title: Branching
-description: Implementing branching strategies with Octopus Deploy.
+description: Implementing branching strategies with Octopus.
 navOrder: 60
 ---
 
-This section describes how to best model branching strategies for Octopus Deploy.
+This section describes how to best model branching strategies for Octopus.
 
 ## Branching strategies
 
-When thinking about branching and Octopus Deploy, keep these rules in mind:
+When thinking about branching and Octopus, keep these rules in mind:
 
 1. The main or primary branch must always be in a production deployable state.
 2. Make any changes in a short-lived branch.  Merge those changes into the main or primary branch using a pull request (PR).
@@ -21,7 +21,7 @@ When thinking about branching and Octopus Deploy, keep these rules in mind:
 
 ### Recommended branching strategies
 
-The recommended branching strategies for Octopus Deploy are:
+The recommended branching strategies for Octopus are:
 
 - [Trunk Based Development](https://trunkbaseddevelopment.com)
 - [GitHub Flow](https://docs.github.com/en/get-started/using-github/github-flow)
@@ -29,7 +29,7 @@ The recommended branching strategies for Octopus Deploy are:
 Both encourage short-lived branches, a single primary or main branch, and pull requests into that single primary or main branch.
 
 :::div{.hint}
-Don't confuse GitHub Flow with [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/).  GitFlow is significantly more complex.  It requires multiple primary branches (develop and main), long-running feature branches, and complex merging strategies.  While possible to use GitFlow with Octopus Deploy, it is not recommended nor encouraged.
+Don't confuse GitHub Flow with [GitFlow](https://nvie.com/posts/a-successful-git-branching-model/).  GitFlow is significantly more complex.  It requires multiple primary branches (develop and main), long-running feature branches, and complex merging strategies.  While possible to use GitFlow with Octopus, it is not recommended nor encouraged.
 :::
 
 ### Feature flags for unfinished changes
@@ -42,7 +42,7 @@ Feature flags also enable the incremental building of new features.  Each increm
 
 This example uses four environments, development, test, staging, and production.  The development environment is for applications who cannot use the ephemeral environments feature.
 
-The overall workflow of the build server and Octopus Deploy is:
+The overall workflow of the build server and Octopus is:
 
 :::figure
 
@@ -59,7 +59,7 @@ To accomplish that, first create two [lifecycles](/docs/releases/lifecycles/):
 
 :::figure
 
-:img{ src="/docs/img/deployments/patterns/images/recommended-octopus-lifecycles.png" alt="Screenshot of Octopus Deploy interface showing the recommended lifecycles of default and release." loading="lazy" }
+:img{ src="/docs/img/deployments/patterns/images/recommended-octopus-lifecycles.png" alt="Screenshot of Octopus interface showing the recommended lifecycles of default and release." loading="lazy" }
 
 :::
 
@@ -72,7 +72,7 @@ The screenshot below uses ephemeral environments instead of the default lifecycl
 
 :::figure
 
-:img{ src="/docs/img/deployments/patterns/images/recommended-octopus-channels.png" alt="Screenshot of Octopus Deploy interface showing the recommended default and release channels for a specific project." loading="lazy" }
+:img{ src="/docs/img/deployments/patterns/images/recommended-octopus-channels.png" alt="Screenshot of Octopus interface showing the recommended default and release channels for a specific project." loading="lazy" }
 
 :::
 
@@ -127,7 +127,7 @@ Sometimes a new feature introduces a new component requiring a change to the dep
 2. Create test releases and deploy them to an ephemeral environment or static development environment.
 3. Merge those changes into the main or primary branch via a pull request.
 
-Store the Octopus Deploy configuration in the same repository as the source code.  Often a change to the deployment process has a corresponding code change.  By using project config-as-code, both code and deployment changes are made in a branch and merged in the same pull request.
+Store the Octopus configuration in the same repository as the source code.  Often a change to the deployment process has a corresponding code change.  By using project config-as-code, both code and deployment changes are made in a branch and merged in the same pull request.
 
 ### Hotfix lifecycles
 
@@ -181,7 +181,7 @@ There are three options when this happens.
 2. Create a project for each component and a orchestration project.  The orchestration project skips component unchanged component projects.
 3. Have a single deployment process, but use [script steps](/docs/deployments/custom-scripts), [output variables](/docs/projects/variables/output-variables), and [variable run conditions](/docs/projects/steps/conditions/#variable-expressions) to skip unnecessary steps.  The script steps run on the deployment targets and pre-check for version differences.
 
-There are pros and cons with each approach.  For example, a channel component allows for a single deployment process.  With four components, that means 16 channels for all the possible component combinations.  The build server will need extremely complex scripts to pick the right channel.  A project eliminates the need for 16 channels, but introduces complexity when orchestrating each of the component's projects.  Permissions and approvals become more complex.  Both of those approaches assume Octopus Deploy is the truth center for what is running in production.  But the actual truth center are the application hosts themselves.
+There are pros and cons with each approach.  For example, a channel component allows for a single deployment process.  With four components, that means 16 channels for all the possible component combinations.  The build server will need extremely complex scripts to pick the right channel.  A project eliminates the need for 16 channels, but introduces complexity when orchestrating each of the component's projects.  Permissions and approvals become more complex.  Both of those approaches assume Octopus is the truth center for what is running in production.  But the actual truth center are the application hosts themselves.
 
 The recommended approach is a single deployment process using [script steps](/docs/deployments/custom-scripts), [output variables](/docs/projects/variables/output-variables) and [variable run conditions](/docs/projects/steps/conditions/#variable-expressions) to skip unneeded steps.  For example, have a step create a delta script for all the database changes.  If no database changes are discovered then skip the database deployment step.  
 

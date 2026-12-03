@@ -3,27 +3,27 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
 title: Java applications
-description: Deploy to WildFly, Red Hat JBoss EAP and Tomcat using Octopus Deploy
+description: Deploy to WildFly, Red Hat JBoss EAP and Tomcat using Octopus
 navOrder: 110
 hideInThisSectionHeader: true
 ---
 
-Octopus Deploy comes with a number of steps that allow you to deploy and modify the state of Java applications for popular Java application servers.
+Octopus comes with a number of steps that allow you to deploy and modify the state of Java applications for popular Java application servers.
 
-In addition, Java packages like `jar`, `war`, `ear` and `rar` files can be managed as part of the Octopus Deploy library.
+In addition, Java packages like `jar`, `war`, `ear` and `rar` files can be managed as part of the Octopus library.
 
 ## Supported application servers
 
-The following application servers are supported by Octopus Deploy:
+The following application servers are supported by Octopus:
 
 - Tomcat 7 and above
 - Red Hat JBoss EAP 6 and above
 - WildFly 10 and above
 
 :::div{.hint}
-The `Deploy Java Archive` step deploys a Java package to a location on the target machine's filesystem. This means that any Java application server that can deploy applications with a file copy can make use of Octopus Deploy.
+The `Deploy Java Archive` step deploys a Java package to a location on the target machine's filesystem. This means that any Java application server that can deploy applications with a file copy can make use of Octopus.
 
-The application servers listed above are those that are tested with Octopus Deploy, and have custom steps for deploying and managing the state of applications.
+The application servers listed above are those that are tested with Octopus, and have custom steps for deploying and managing the state of applications.
 :::
 
 ## Deploying Java applications via Octopus
@@ -88,7 +88,7 @@ The target machine must have Java 1.8 installed, and the `java` executable must 
 
 ## Deploying to Tomcat via the Manager
 
-The `Deploy to Tomcat via Manager` step takes advantage of the [Manager application](https://tomcat.apache.org/tomcat-7.0-doc/manager-howto.html) shipped with Tomcat to deploy Java applications. The following steps describe the process of deploying a web application (a WAR package) to Tomcat through Octopus Deploy.
+The `Deploy to Tomcat via Manager` step takes advantage of the [Manager application](https://tomcat.apache.org/tomcat-7.0-doc/manager-howto.html) shipped with Tomcat to deploy Java applications. The following steps describe the process of deploying a web application (a WAR package) to Tomcat through Octopus.
 
 ### 1. Configure Tomcat {#configure_tomcat}
 
@@ -152,7 +152,7 @@ The `Deploy to Tomcat via Manager` step is used to deploy a package from the Oct
 
 ## Deploying to WildFly/JBoss EAP
 
-The `Deploy to WildFly or Red Hat JBoss EAP` step uses the management API to deploy applications and change their state. The following steps describe the process of deploying a web application (a WAR package) to WildFly or JBoss EAP through Octopus Deploy.
+The `Deploy to WildFly or Red Hat JBoss EAP` step uses the management API to deploy applications and change their state. The following steps describe the process of deploying a web application (a WAR package) to WildFly or JBoss EAP through Octopus.
 
 ### 1. Configure authentication
 

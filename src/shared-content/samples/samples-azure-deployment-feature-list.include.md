@@ -56,7 +56,7 @@
 
 **Target - Serverless**
 
-- <a href="https://samples.octopus.app/app#/Spaces-1/projects/Projects-1824/deployments/process" target="_blank">Azure OctoSubscriber</a>: <i>Azure Functions that accept and process an Octopus Deploy Subscription and notify users via slack when a variable has changed. [Build definition](https://github.com/OctopusSamples/OctoSubscriber/blob/main/.github/workflows/AzureFunctions.yml)</i>
+- <a href="https://samples.octopus.app/app#/Spaces-1/projects/Projects-1824/deployments/process" target="_blank">Azure OctoSubscriber</a>: <i>Azure Functions that accept and process an Octopus Subscription and notify users via slack when a variable has changed. [Build definition](https://github.com/OctopusSamples/OctoSubscriber/blob/main/.github/workflows/AzureFunctions.yml)</i>
 - <a href="https://samples.octopus.app/app#/Spaces-1/projects/Projects-66/deployments/process" target="_blank">Sample Azure Function</a>: <i>A sample project that deploys an Azure function using the `Deploy to Azure App Service` step.</i>
 
 **Target - Tomcat**
