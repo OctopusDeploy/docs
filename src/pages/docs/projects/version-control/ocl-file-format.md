@@ -10,7 +10,7 @@ navOrder: 70
 
 ## About OCL
 
-Octopus Configuration Language (OCL) is based on a subset of Hashicorp Configuration Language (HCL). OCL files use the `.ocl` file extension, and are located in the base path defined in the projects version control settings.
+Octopus Configuration Language (OCL) is based on a subset of Hashicorp Configuration Language (HCL). OCL files use the `.ocl` file extension, and are located in the base path defined in the project's version control settings.
 
 General information about the OCL format is available in the [OCL repository](https://github.com/OctopusDeploy/Ocl), including the [EBNF notation](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form).
 
@@ -62,7 +62,7 @@ Default: `StartAfterPrevious`
 
 ### `step.action` block
 
-Steps generally contain a single action. However, there are some cases where they can contain multiple steps.
+Steps generally contain a single action. However, there are some cases where they can contain multiple actions.
 Actions are also defined as OCL blocks.
 
 ```ocl
@@ -230,7 +230,7 @@ variable "<LABEL>" {
 }
 ```
 
-Each variable block has a label, which is the name of the variable. Although not recommended, there can be multiple variable blocks with the same label value. They will be treated a single variable and the contents of each block will be merged.
+Each variable block has a label, which is the name of the variable. Although not recommended, there can be multiple variable blocks with the same label value. They will be treated as a single variable and the contents of each block will be merged.
 
 The variable block contains one or more value blocks.
 
@@ -274,7 +274,7 @@ variable "Logging.Level" {
 
 ### `variable.value.prompt` block
 
-The `value` block can optional contain a `prompt` block. This allows for values to be set manually during deployment.
+The `value` block can optionally contain a `prompt` block. This allows for values to be set manually during deployment.
 
 #### Example: prompted value
 
@@ -342,7 +342,7 @@ Defines one or more environments that the value will apply to.
 variable "API.Key" {
 
     value "20f5cb22-a4f1-493f-a327-a2206f39edd0" {
-        channel = ["production"]
+        environment = ["production"]
     }
 }
 ```
