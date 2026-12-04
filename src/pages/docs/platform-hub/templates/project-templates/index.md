@@ -315,4 +315,4 @@ We're always looking for feedback on project templates. If you run into somethin
 - [Slots](/docs/platform-hub/templates/project-templates/slots) in project templates are available from Octopus Server 2027.1.759.
 - Choosing [who manages channels and lifecycles](#who-manages-channels-and-lifecycles) in Project Templates is available from Octopus Server 2027.1.x.
 
-Some of these features are released to Octopus Cloud behind feature flags. If your Cloud instance is on the listed version but doesn't have a feature yet, it hasn't been turned on for your instance.
+Some of these features are released to Octopus Cloud behind feature flags. If your Cloud instance is on the listed version but doesn't have a feature yet, it'll be available soon.
