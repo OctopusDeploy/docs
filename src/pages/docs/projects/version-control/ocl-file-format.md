@@ -63,7 +63,7 @@ Default: `StartAfterPrevious`
 ### `step.action` block
 
 Steps generally contain a single action. However, there are some cases where they can contain multiple actions.
-Actions are also defined as OCL blocks. Each action contains one label, which is the slug of the action.
+Actions are also defined as OCL blocks. The action's label is its slug.
 
 ```ocl
 action "<action-slug>" {
@@ -85,7 +85,7 @@ step "<step-slug>" {
 
 ### `step.action.name`
 
-The name of the action. If the step has a single action and this is omitted, the name defaults to the step's name.
+The name of the action. This is required when the step has more than one action. If the step has a single action and this is omitted, the name defaults to the step's name.
 
 ### `step.action.action_type`
 
@@ -178,6 +178,7 @@ container {
 Actions can reference packages using one or more `packages` blocks. The primary package has no label. Any additional packages are labeled with the package reference name.
 
 ```ocl
+# Omit the label for the primary package
 packages "<PACKAGE_REFERENCE_NAME>" {
     acquisition_location = "Server|ExecutionTarget|NotAcquired"
     feed = "<FEED_SLUG>"
