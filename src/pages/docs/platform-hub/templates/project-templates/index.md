@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-12-01
+modDate: 2026-12-04
 title: Project templates
 subtitle: An overview of project templates
 icon: fa-solid fa-layer-group
@@ -314,3 +314,5 @@ We're always looking for feedback on project templates. If you run into somethin
 - Retention policies in project template lifecycles are applied from Octopus Server 2026.4.7884.
 - [Slots](/docs/platform-hub/templates/project-templates/slots) in project templates are available from Octopus Server 2027.1.759.
 - Choosing [who manages channels and lifecycles](#who-manages-channels-and-lifecycles) in Project Templates is available from Octopus Server 2027.1.x.
+
+Some of these features are released to Octopus Cloud behind feature flags. If your Cloud instance is on the listed version but doesn't have a feature yet, it hasn't been turned on for your instance.

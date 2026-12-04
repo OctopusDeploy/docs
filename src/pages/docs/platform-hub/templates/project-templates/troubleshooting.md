@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-12-01
+modDate: 2026-12-04
 title: Troubleshooting
 subtitle: Known issues and limitations for project templates
 icon: fa-solid fa-layer-group
@@ -68,14 +68,12 @@ Octopus checks a template before publishing when you change who manages its chan
 - **The default lifecycle doesn't exist**: Set the template's default lifecycle to a lifecycle the template has.
 - **A step or variable is scoped to a channel, but the template doesn't manage channels and lifecycles**: Octopus removes these scopes when you commit the change in the UI, so this usually only happens after editing the template's OCL in Git. Remove the channel scope. For steps, use a Channels parameter in the run condition instead.
 
-## Package version rules stop working after a template update
+## Package version rules after a template update
 
-If a template update renames or removes a step that a channel's package version rule references, the rule stops working without an error:
+If a template update renames or removes a step that a channel's package version rule references, what happens depends on who manages channels and lifecycles:
 
-- **Channels managed by each project**: Octopus removes the rule when the project updates. Editing the channel then fails until you remove the rule from it.
-- **Channels managed by the template**: The rule stops applying in projects that use the template.
-
-After renaming or removing a step in a template, check the package version rules that reference it.
+- **Channels managed by each project**: The **Review template update** drawer warns which channels have version rules that reference steps the new version doesn't have. Updating removes those steps from the rules, and deletes any rule left without steps. Check the channel's remaining rules after you update, and add rules for any renamed steps.
+- **Channels managed by the template**: The rule stops applying in projects that use the template, without a warning or error. After renaming or removing a step in a template, check the package version rules that reference it.
 
 ## Retention isn't applied to a templated project
 
@@ -96,6 +94,12 @@ When selecting projects for a global deployment freeze, filtering by environment
 ## Viewing recent deployments
 
 Recent deployments for templated projects are shown on the projects page like other projects. Unlike non-templated projects, the environments shown for templated projects are determined by the latest release in each channel. This means the projects page won't reflect the exact up-to-date environment configuration set in your templated project if you've updated environment parameter values but haven't created a new release.
+
+## Duplicate channels on the project dashboard
+
+After an update that changes who manages channels and lifecycles, releases created before the update stay on the channels they were created in. If the old and new channels have the same name, such as **Default**, the project dashboard can show what looks like the same channel twice when grouped by channel. Each group is a different channel: one holds releases from before the update, and the other holds releases created after it.
+
+To tell them apart, check the release versions in each group, or open a release to see its channel. For more about what changes, see [Updates that change who manages channels and lifecycles](/docs/platform-hub/templates/project-templates/using-project-templates#updates-that-change-who-manages-channels-and-lifecycles).
 
 ## Cloud target discovery
 

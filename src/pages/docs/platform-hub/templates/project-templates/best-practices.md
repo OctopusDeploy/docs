@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-12-01
+modDate: 2026-12-04
 title: Project template best practices
 subtitle: Best practices for creating project templates in Platform Hub
 icon: fa-solid fa-layer-group
