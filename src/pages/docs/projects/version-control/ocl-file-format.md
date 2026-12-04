@@ -30,7 +30,7 @@ step "<step-slug>" {
 
 ### `step.name`
 
-The name of the step. If omitted, the name will default to the slug.
+The name of the step. This is required.
 
 ### `step.condition`
 
@@ -63,13 +63,29 @@ Default: `StartAfterPrevious`
 ### `step.action` block
 
 Steps generally contain a single action. However, there are some cases where they can contain multiple actions.
-Actions are also defined as OCL blocks.
+Actions are also defined as OCL blocks. Each action contains one label, which is the slug of the action.
 
 ```ocl
 action "<action-slug>" {
     ...
 }
 ```
+
+When a step has a single action with the same slug as the step, the label is omitted:
+
+```ocl
+step "<step-slug>" {
+    name = "<step-name>"
+
+    action {
+        ...
+    }
+}
+```
+
+### `step.action.name`
+
+The name of the action. If the step has a single action and this is omitted, the name defaults to the step's name.
 
 ### `step.action.action_type`
 
@@ -106,13 +122,13 @@ excluded_environments = ["production", "staging"]
 
 ### `step.action.is_disabled`
 
-Valid values: `True`, `False`
-Default: `False`
+Valid values: `true`, `false`
+Default: `false`
 
 ### `step.action.is_required`
 
-Valid values: `True`, `False`
-Default: `False`
+Valid values: `true`, `false`
+Default: `false`
 
 ### `step.action.notes`
 
@@ -121,10 +137,6 @@ This field allows for any custom notes.
 ### `step.action.properties`
 
 Same as the Step `properties`.
-
-### `step.action.step_package_version`
-
-<!-- Todo -->
 
 ### `step.action.tenant_tags`
 
@@ -155,17 +167,18 @@ worker_pool_variable = "WorkerPoolVariable"
 If the action should be executed in a container, the `container` block can be used to specify the container.
 
 ```ocl
-container "<IMAGE_NAME>" {
+container {
     feed = "<CONTAINER_FEED_SLUG>"
+    image = "<IMAGE_NAME>"
 }
 ```
 
-### `step.action.package` block
+### `step.action.packages` block
 
-Actions can reference packages using one or more `package` blocks.
+Actions can reference packages using one or more `packages` blocks. The primary package has no label. Any additional packages are labeled with the package reference name.
 
 ```ocl
-packages "<PACKAGE_NAME>" {
+packages "<PACKAGE_REFERENCE_NAME>" {
     acquisition_location = "Server|ExecutionTarget|NotAcquired"
     feed = "<FEED_SLUG>"
     package_id = "<PACKAGE_ID>"
@@ -174,16 +187,14 @@ packages "<PACKAGE_NAME>" {
     properties = {
         <PROPERTY NAME> = "<VALUE>"
     }
-
-    # Optional: Todo
-    step_package_inputs_reference_id = "<VALUE>"
 }
 ```
 
 #### Example: deployment process steps
 
 ```ocl
-step "Hello world (using PowerShell)" {
+step "hello-world-using-powershell" {
+    name = "Hello world (using PowerShell)"
 
     action {
         action_type = "Octopus.Script"
@@ -198,7 +209,8 @@ step "Hello world (using PowerShell)" {
     }
 }
 
-step "Hello world (using Bash)" {
+step "hello-world-using-bash" {
+    name = "Hello world (using Bash)"
     start_trigger = "StartWithPrevious"
 
     action {
