@@ -2,17 +2,17 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2025-11-19
-title: How to automate Octopus Deploy upgrades
-description: A how-to guide on how to automate Octopus Deploy upgrades
+title: How to automate Octopus upgrades
+description: A how-to guide on how to automate Octopus upgrades
 navOrder: 4
 ---
 import OctopusBackupMasterKey from 'src/shared-content/upgrade/upgrade-octopus-backup-master-key.include.md';
 
-Automating the Octopus Deploy upgrade ensures all essential steps are executed during an upgrade and can reduce the outage window to be around 5-10 minutes.   This guide provides the steps necessary to automate the upgrade process.
+Automating the Octopus upgrade ensures all essential steps are executed during an upgrade and can reduce the outage window to be around 5-10 minutes.   This guide provides the steps necessary to automate the upgrade process.
 
 ## Overview
 
-This guide was written for upgrading Octopus Deploy on Windows.
+This guide was written for upgrading Octopus on Windows.
 
 ## System Integrity Check
 
@@ -27,9 +27,9 @@ Before going down the automation path, it is critical to back up the master key 
 
 <OctopusBackupMasterKey />
 
-## Upgrading single node Octopus Deploy instances
+## Upgrading single node Octopus instances
 
-A single node Octopus Deploy instance is an instance not configured for [high availability](/docs/administration/high-availability).  The instance is running on a single Windows Server, and as such, you can run this script to:
+A single node Octopus instance is an instance not configured for [high availability](/docs/administration/high-availability).  The instance is running on a single Windows Server, and as such, you can run this script to:
 
 1. Check for a new version (exit if the current version is the newest version).
 1. Enable [maintenance mode](/docs/administration/managing-infrastructure/maintenance-mode).
@@ -167,11 +167,11 @@ Write-Output "Server MSI installer returned exit code $msiExitCode"
 Remove-Item "$downloadDirectory\$msiFilename"
 ```
 
-## Upgrading High Availability Octopus Deploy instances
+## Upgrading High Availability Octopus instances
 
-Automating the upgrade of a Highly Available Octopus Deploy instance requires more than a single script.  A degree of coordination is required to update all the nodes.  In addition, specific actions, backing up the database, upgrading the database, enabling / disabling maintenance mode should only happen once.
+Automating the upgrade of a Highly Available Octopus instance requires more than a single script.  A degree of coordination is required to update all the nodes.  In addition, specific actions, backing up the database, upgrading the database, enabling / disabling maintenance mode should only happen once.
 
-The recommendation is to use an Octopus Deploy runbook on another instance to upgrade the High Availability instance.  You can get started with a [free Octopus Cloud account](https://octopus.com/free-signup) to do this.
+The recommendation is to use an Octopus runbook on another instance to upgrade the High Availability instance.  You can get started with a [free Octopus Cloud account](https://octopus.com/free-signup) to do this.
 
 :::figure
 ![Diagram of a runbook on a separate instance upgrading a High Availability instance](/docs/img/administration/upgrading/guide/images/upgrade-diagram.png)
@@ -196,7 +196,7 @@ As this is a runbook, you'll want to create variables to share across the variou
 - `Upgrade.Octopus.ApiKey` - the API key of a service account with permissions to turn on and off maintenance mode.  Please be sure to make this a sensitive variable!
 - `Upgrade.Download.Folder` - The network location of the shared folder to download the MSI to, for example `\\YOUR-NAS\ShareName`
 - `Upgrade.Database.Backup.Folder` -  The network location of the shared folder to backup the database to, for example `\\YOUR-NAS\DatabaseBackupShare`
-- `Upgrade.Database.Name` - The name of your Octopus Deploy database.  This is used for the backup script.
+- `Upgrade.Database.Name` - The name of your Octopus database.  This is used for the backup script.
 - `Upgrade.File.Backup.Folder` - The folder name to store the file backups in.  For example `\\YOUR-NAS\FileBackupShare`
 - `Upgrade.Octopus.HasNewVersion` - Output variable set in the first step.  All other steps will use this variable as a run condition.  Example value: `#{unless Octopus.Deployment.Error}#{Octopus.Action[Check for new Octopus Version to Download].Output.UpgradeFound}#{/unless}`
 - `Upgrade.Download.Msi` - Output variable storing the MSI name that is being downloaded.  Example value: `#{Octopus.Action[Check for new Octopus Version to Download].Output.MSIToDownload}`

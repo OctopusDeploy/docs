@@ -20,9 +20,9 @@ Before you can add your Rancher managed cluster, you must first create a means o
 
 After you click create, you will be shown the API Key information:
 
-- Access Key (username): Used for Username/Password accounts in Octopus Deploy.
-- Secret Key (password): Used for Username/Password accounts in Octopus Deploy.
-- Bearer Token: Used for Token accounts in Octopus Deploy.
+- Access Key (username): Used for Username/Password accounts in Octopus.
+- Secret Key (password): Used for Username/Password accounts in Octopus.
+- Bearer Token: Used for Token accounts in Octopus.
 
 **Save this information, you will not be able to retrieve it later.**
 
@@ -36,15 +36,15 @@ A quick way to find the correct URL is to grab it from the provided Kubeconfig f
 ![Rancher Kubeconfig file](/docs/img/infrastructure/deployment-targets/kubernetes-target/rancher/rancher-kubeconfig-file.png)
 :::
 
-The next screen has the Kubeconfig file which contains the specific URL you need to use to connect your cluster to Octopus Deploy:
+The next screen has the Kubeconfig file which contains the specific URL you need to use to connect your cluster to Octopus:
 
 :::figure
 ![Rancher cluster URL](/docs/img/infrastructure/deployment-targets/kubernetes-target/rancher/rancher-cluster-url.png)
 :::
 
-## Add the account to Octopus Deploy
+## Add the account to Octopus
 
-In order for Octopus Deploy to deploy to the cluster, it needs credentials to log in with. In the Octopus Web Portal, navigate to the **Infrastructure** tab and click **Accounts**.
+In order for Octopus to deploy to the cluster, it needs credentials to log in with. In the Octopus Web Portal, navigate to the **Infrastructure** tab and click **Accounts**.
 
 Use one of the methods Rancher provided you with, *Username and Password* or *Token*.
 

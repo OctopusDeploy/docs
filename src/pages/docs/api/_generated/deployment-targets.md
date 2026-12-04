@@ -11,7 +11,7 @@ title: Deployment Targets
 
 Also reachable at `/api/machines`, `/api/spaces/{spaceIdentifier}/machines`.
 
-List all the registered machines in the supplied Octopus Deploy Space, from all environments. The results will be sorted alphabetically by name.
+List all the registered machines in the supplied Octopus Space, from all environments. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -749,7 +749,7 @@ Also reachable at `/api/machines/operatingsystem/shells/all`, `/api/spaces/{spac
 
 Also reachable at `/api/spaces/{spaceIdentifier}/machines/summary`.
 
-Counts the deployment targets in the supplied Octopus Deploy Space, grouped by deployment target type, with a breakdown by health status. Accepts the same filters as listing machines.
+Counts the deployment targets in the supplied Octopus Space, grouped by deployment target type, with a breakdown by health status. Accepts the same filters as listing machines.
 
 **Path Parameters**
 
@@ -833,7 +833,7 @@ Counts the deployment targets in the supplied Octopus Deploy Space, grouped by d
 
 Also reachable at `/api/machines/v2`, `/api/spaces/{spaceIdentifier}/machines/v2`.
 
-List all of the registered machines in the supplied Octopus Deploy Space, from all environments. The results are sorted by health status, healthiest first, then alphabetically by name.
+List all of the registered machines in the supplied Octopus Space, from all environments. The results are sorted by health status, healthiest first, then alphabetically by name.
 
 **Path Parameters**
 

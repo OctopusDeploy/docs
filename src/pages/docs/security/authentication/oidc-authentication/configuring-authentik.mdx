@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2025-11-18
 modDate: 2025-12-10
 title: Configuring Authentik
-description: How to configure Octopus Deploy and Authentik to authenticate and identify users with OpenID Connect authentication.
+description: How to configure Octopus and Authentik to authenticate and identify users with OpenID Connect authentication.
 navTitle: Authentik
 navOrder: 3
 ---
@@ -13,17 +13,17 @@ Authentication using [Authentik](https://goauthentik.io), a self-hosted identity
 
 To use Authentik authentication with Octopus you will need to:
 
-1. Configure Authentik to trust your Octopus Deploy instance (by setting it up as an app in Authentik).
-2. Configure your Octopus Deploy instance to trust and use Authentik as an Identity Provider.
+1. Configure Authentik to trust your Octopus instance (by setting it up as an app in Authentik).
+2. Configure your Octopus instance to trust and use Authentik as an Identity Provider.
 
 ## Configure Authentik
 
 1. [Install Authentik](https://docs.goauthentik.io/install-config/) using one of the many supported installation methods and complete the initial setup steps.
 1. Open the **Authentik Console** in your web browser, and make sure that you're in the **Admin interface** (check the button in the top right beside your profile picture).
-1. Navigate to **Applications** and click **Create with Provider** to create a new client that represents Octopus Deploy:
-    - **Name**: `Octopus Deploy` or the domain name of the Octopus Deploy server is a good option
-    - **Slug**: can be anything, the domain name of the Octopus Deploy server is a good option
-    - **UI Settings** -> **Launch URL**: the URL of your Octopus Deploy server, so that users of Authentik can click through to Octopus from the user interface
+1. Navigate to **Applications** and click **Create with Provider** to create a new client that represents Octopus:
+    - **Name**: `Octopus Deploy` or the domain name of the Octopus server is a good option
+    - **Slug**: can be anything, the domain name of the Octopus server is a good option
+    - **UI Settings** -> **Launch URL**: the URL of your Octopus server, so that users of Authentik can click through to Octopus from the user interface
 
     ![New Application](/docs/img/security/authentication/authentik/new-application.png)
 
@@ -38,11 +38,11 @@ To use Authentik authentication with Octopus you will need to:
 
     ![New Application Configure Provider](/docs/img/security/authentication/authentik/new-application-configure-provider.png)
 
-1. Note down both the **Client ID** and **Client Secret** to configure in Octopus Deploy later.
-1. Choose an existing **Signing Key** to be used for signing the JSON Web Tokens (JWTs), but leave **Encryption Key** empty as Octopus Deploy does not support encrypted tokens. Click **Next**.
+1. Note down both the **Client ID** and **Client Secret** to configure in Octopus later.
+1. Choose an existing **Signing Key** to be used for signing the JSON Web Tokens (JWTs), but leave **Encryption Key** empty as Octopus does not support encrypted tokens. Click **Next**.
 1. If you want to bind a policy, group or user to control who is allowed to authenticate, you can configure this here, otherwise leave the page empty and click **Next**.
 1. Review the application configuration, then click **Submit**.
-1. Navigate to **Applications**, then **Providers** and open the settings for the new provider. Note down the **OpenID Configure Issuer** URL, this will be the **Issuer** value in Octopus Deploy.
+1. Navigate to **Applications**, then **Providers** and open the settings for the new provider. Note down the **OpenID Configure Issuer** URL, this will be the **Issuer** value in Octopus.
 
 ## Configure Octopus Server
 
@@ -52,15 +52,15 @@ To use Authentik authentication with Octopus you will need to:
    - **Username Claim Type** should be set to `preferred_username`.
    - **Resource** should be left unset.
    - **Scopes** should be set to `openid profile email groups`, by adding `groups` to the list.
-   - **Display Name** can be used to customize the appearance of the button on the Octopus Deploy login screen. Use a name that your users will recognize for this identity provider.
+   - **Display Name** can be used to customize the appearance of the button on the Octopus login screen. Use a name that your users will recognize for this identity provider.
    - **Issuer**, **Client ID** and **Client Secret** should be the values you noted when creating the application.
-   - **Allow Auto User Creation** determines if Octopus Deploy should automatically create user accounts, or only allow authentication for users that already exist in Octopus Deploy.
+   - **Allow Auto User Creation** determines if Octopus should automatically create user accounts, or only allow authentication for users that already exist in Octopus.
 1. Click **Save** to apply the changes.
-1. If you sign out of Octopus Deploy, you should now see a new button on the login screen to authenticate with the OIDC provider.
+1. If you sign out of Octopus, you should now see a new button on the login screen to authenticate with the OIDC provider.
 
 ### Assign external groups to Octopus teams (optional)
 
-If you want to use groups in Authentik to manage permissions in Octopus Deploy, you can assign those groups to **Teams** in the Octopus Portal.
+If you want to use groups in Authentik to manage permissions in Octopus, you can assign those groups to **Teams** in the Octopus Portal.
 
 1. Open the Octopus Portal and select **Configuration ➜ Teams**.
 
@@ -107,7 +107,7 @@ Unfortunately security-related configuration is sensitive to everything. Make su
 
 ### Check OpenID Connect metadata is working
 
-If you open the provider settings in the Authentik console, the **OpenID Configuration URL** specifies where the configuration metadata is hosted. Make sure that you can open this URL in a web browser and that this URL is reachable from your Octopus Deploy server.
+If you open the provider settings in the Authentik console, the **OpenID Configuration URL** specifies where the configuration metadata is hosted. Make sure that you can open this URL in a web browser and that this URL is reachable from your Octopus server.
 
 ### Contact Octopus Support
 

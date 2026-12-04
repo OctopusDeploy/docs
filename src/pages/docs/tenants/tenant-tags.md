@@ -60,7 +60,7 @@ When paired with a well-structured tag design, this logic will enable you to tai
 
 ## Referencing tenant tags {#referencing-tenant-tags}
 
-If you want to use tenant tags to automate Octopus Deploy you should use the **canonical name** for the tag which looks like this: `Tag Set Name/Tag Name`
+If you want to use tenant tags to automate Octopus you should use the **canonical name** for the tag which looks like this: `Tag Set Name/Tag Name`
 
 Consider an example deploying a release to the tenants tagged with the **Alpha** tag in the **Release Ring** tag set.
 

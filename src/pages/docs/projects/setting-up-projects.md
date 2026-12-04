@@ -85,7 +85,7 @@ Customize your project logo to make it easily identifiable amongst other project
 4. Click **Save**.
 
 :::div{.hint}
-For custom images, in addition to supporting .jpg and .png files, we also support .gif files. This means you can have an animated icon to add a little flair to your Octopus Deploy instance!
+For custom images, in addition to supporting .jpg and .png files, we also support .gif files. This means you can have an animated icon to add a little flair to your Octopus instance!
 :::
 
 ## Project group \{#project-group}
@@ -101,8 +101,6 @@ The *Default Project* group contains all projects that have not been added to an
 1. From the **Projects** tab, click **ADD GROUP**.
 1. Give the group a name and description.
 1. Click **SAVE**.
-
-When the group is first created and doesn't have any projects associated with it, you will need to click **SHOW EMPTY GROUPS** on the projects page to see the group.
 
 ## Add projects to a group
 

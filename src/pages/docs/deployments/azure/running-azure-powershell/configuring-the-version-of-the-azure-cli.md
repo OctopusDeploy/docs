@@ -4,14 +4,14 @@ pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Configuring the version of the Azure CLI with Octopus
 navTitle: Configuring the version of the Azure CLI
-description: A version of Azure CLI is bundled with Octopus Deploy and it's possible to configure which version you wish to use in your deployments.
+description: A version of Azure CLI is bundled with Octopus and it's possible to configure which version you wish to use in your deployments.
 ---
 
 :::div{.warning}
-Using the Azure tools bundled with Octopus Deploy is not recommended. Octopus bundles versions of the Azure Resource Manager PowerShell modules (AzureRM) and Azure CLI. These were originally provided as convenience mechanisms for users wanting to run scripts against Azure targets. The versions bundled are now out of date, and we will not be updating them further.
+Using the Azure tools bundled with Octopus is not recommended. Octopus bundles versions of the Azure Resource Manager PowerShell modules (AzureRM) and Azure CLI. These were originally provided as convenience mechanisms for users wanting to run scripts against Azure targets. The versions bundled are now out of date, and we will not be updating them further.
 :::
 
-We recommend you configure Octopus Deploy to use your own version of the Azure CLI.
+We recommend you configure Octopus to use your own version of the Azure CLI.
 
 To determine the version of the bundled CLI is installed on your worker, add the command below to an Azure Script Step:
 
@@ -23,7 +23,7 @@ If you wish to use a different version, you can install the Azure CLI on your wo
 
 To be compatible with Octopus's automated Azure CLI login behavior, the Azure CLI version you install must be 2.0 or above.
 
-The procedure to configure this differs depending on which version of Octopus Deploy you are using:
+The procedure to configure this differs depending on which version of Octopus you are using:
 
 ## Octopus 2020.1 or newer {#Configuring-Octopus2020-1}
 
@@ -33,7 +33,7 @@ The Azure Script step has an option called "Azure Tools". Toggle the setting to 
 
 Create a [variable](/docs/projects/variables) named **OctopusUseBundledAzureCLI** and set its value to **False**.
 
-With this value set, Octopus Deploy will not load the bundled Azure CLI.
+With this value set, Octopus will not load the bundled Azure CLI.
 
 If you need to disable the Azure CLI altogether due to errors or the added time to login to the CLI, use **OctopusDisableAzureCLI** and set its value to **True**.
 

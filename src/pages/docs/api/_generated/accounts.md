@@ -11,7 +11,7 @@ title: Accounts
 
 Also reachable at `/api/accounts`, `/api/spaces/{spaceIdentifier}/accounts`.
 
-Lists accounts in the supplied Octopus Deploy Space in pages. The results will be sorted alphabetically by name.
+Lists accounts in the supplied Octopus Space in pages. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -224,7 +224,7 @@ Also reachable at `/api/accounts`, `/api/spaces/{spaceIdentifier}/accounts`.
 
 Also reachable at `/api/accounts/all`, `/api/spaces/{spaceIdentifier}/accounts/all`.
 
-Lists all of the accounts in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
+Lists all of the accounts in the supplied Octopus Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 

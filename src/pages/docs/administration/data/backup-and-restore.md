@@ -7,7 +7,7 @@ description: Information on where Octopus data is stored and how to backup and r
 navOrder: 10
 ---
 
-A successful disaster recovery plan for Octopus Deploy requires the ability to restore both:
+A successful disaster recovery plan for Octopus requires the ability to restore both:
 
 1. The Octopus [SQL Server Database](/docs/administration/data).
 2. The Octopus [data stored on the file system](/docs/administration/managing-infrastructure/server-configuration-and-file-storage).

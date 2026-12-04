@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-10-13
 title: Deployment and Runbook Processes
-description: Guidelines and recommendations for configuring deployment and runbook processes in Octopus Deploy.
+description: Guidelines and recommendations for configuring deployment and runbook processes in Octopus.
 navOrder: 90
 hideInThisSection: true
 ---
@@ -45,7 +45,7 @@ Both the task log and artifacts can be downloaded; there is no need to create ar
 
 You can never have too much logging when running custom PowerShell, Python, or Bash scripts in your deployment or runbook process.
 
-[Octopus Deploy](/docs/deployments/custom-scripts/logging-messages-in-scripts) supplies built-in logging utilities you can leverage in your scripts.  This is one of the few areas where it is okay to directly reference these functions instead of passing them in as parameters.
+[Octopus](/docs/deployments/custom-scripts/logging-messages-in-scripts) supplies built-in logging utilities you can leverage in your scripts.  This is one of the few areas where it is okay to directly reference these functions instead of passing them in as parameters.
 
 We also recommend leveraging the different logging levels as Octopus treats each one differently.
 
@@ -61,9 +61,9 @@ Putting information required for approvals in a log file can make it difficult t
 
 We recommend having clear, concise names for your steps.  The step name is what appears in the task log.
 
-By default, Octopus Deploy will only run a step if the previous step is successful.  You can override that behavior, so it always runs, only runs on failure, or runs on a variable condition.  If you override that default behavior, then the name should include that in the step name.
+By default, Octopus will only run a step if the previous step is successful.  You can override that behavior, so it always runs, only runs on failure, or runs on a variable condition.  If you override that default behavior, then the name should include that in the step name.
 
-Starting in **Octopus Deploy 2020.5**, you can add a description field to each step.  We highly recommend using that to help other users of your deployment process understand what each step is doing.
+Starting in **Octopus 2020.5**, you can add a description field to each step.  We highly recommend using that to help other users of your deployment process understand what each step is doing.
 
 An example representing the deployment process is:
 
@@ -73,7 +73,7 @@ An example representing the deployment process is:
 
 ## Running a runbook from a deployment
 
-With the [Run Octopus Deploy Runbook step template](https://library.octopus.com/step-templates/0444b0b3-088e-4689-b755-112d1360ffe3/actiontemplate-run-octopus-deploy-runbook), you can trigger a runbook run from a deployment.  We recommend doing this when you need to perform non-deployment maintenance tasks.  Some examples include:
+With the [Run Octopus Runbook step template](https://library.octopus.com/step-templates/0444b0b3-088e-4689-b755-112d1360ffe3/actiontemplate-run-octopus-deploy-runbook), you can trigger a runbook run from a deployment.  We recommend doing this when you need to perform non-deployment maintenance tasks.  Some examples include:
 
 - Ensuring all the deployment targets have the necessary software installed (node.js, JRE, etc.).
 - Spinning up or down new testing infrastructure.
@@ -88,11 +88,11 @@ The deployment and runbook processes should be the same for all environments, ex
 
 When defining your runbook or deployment process, you can configure a run condition based on a variable.  Generally, that feature is used to skip over a specific step when a particular condition occurs.  For example, skip over a testing step if only .css or image files were deployed.
 
-Octopus Deploy provides [conditional variable syntax](/docs/projects/variables/variable-substitutions/#conditionals) that includes support for if/elseif/else/then statements.  While it is possible to have a complex if/then statement in run condition, we don't recommend it.  Instead, we recommend you run a script and set an [output variable](/docs/projects/variables/output-variables).  Use that output variable in the run condition.  Having the decision made in a script means you can easily test and debug it.
+Octopus provides [conditional variable syntax](/docs/projects/variables/variable-substitutions/#conditionals) that includes support for if/elseif/else/then statements.  While it is possible to have a complex if/then statement in run condition, we don't recommend it.  Instead, we recommend you run a script and set an [output variable](/docs/projects/variables/output-variables).  Use that output variable in the run condition.  Having the decision made in a script means you can easily test and debug it.
 
 ## Further reading
 
-For further reading on deployment and runbook processes in Octopus Deploy please see:
+For further reading on deployment and runbook processes in Octopus please see:
 
 - [Deployment Patterns](/docs/deployments/patterns)
 - [Runbooks vs Deployments](/docs/runbooks/runbooks-vs-deployments)

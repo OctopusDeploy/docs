@@ -680,7 +680,7 @@ Also reachable at `/api/projects/{projectId}/releases/{version}`, `/api/spaces/{
 
 Also reachable at `/api/releases`, `/api/spaces/{spaceIdentifier}/releases`.
 
-Lists all of the Releases in the supplied Octopus Deploy Space, from all projects. The results will be sorted from most recent to least recent release.
+Lists all of the Releases in the supplied Octopus Space, from all projects. The results will be sorted from most recent to least recent release.
 
 **Path Parameters**
 

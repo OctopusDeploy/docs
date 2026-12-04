@@ -7,7 +7,7 @@ description: Octopus Server comes with a built-in worker which enables you to co
 navOrder: 2
 ---
 
-Octopus Server comes with a built-in worker which enables you to conveniently run parts of your deployment process on the Octopus Server without the need to install a Tentacle or other deployment target. This is very convenient when you are getting started with Octopus Deploy, but it does come with several security implications.
+Octopus Server comes with a built-in worker which enables you to conveniently run parts of your deployment process on the Octopus Server without the need to install a Tentacle or other deployment target. This is very convenient when you are getting started with Octopus, but it does come with several security implications.
 
 This page describes how to configure the built-in worker for a variety of scenarios.
 

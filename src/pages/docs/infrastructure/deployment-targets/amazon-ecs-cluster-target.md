@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-06-27
 title: Amazon ECS cluster
-description: How to configure an Amazon ECS cluster target in Octopus Deploy
+description: How to configure an Amazon ECS cluster target in Octopus
 navOrder: 40
 ---
 

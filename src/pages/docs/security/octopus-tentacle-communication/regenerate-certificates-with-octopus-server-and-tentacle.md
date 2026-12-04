@@ -38,7 +38,7 @@ At a high level, changing the certificate on an Octopus Server involves the foll
 At present, this process is more manual than we would prefer, but we aim to improve it over time.
 :::
 
-1. Backup your existing certificate by executing the following statement at an elevated command line on the server, from the directory where Octopus Deploy is installed (`C:\Program Files\Octopus Deploy\Octopus` by default):
+1. Backup your existing certificate by executing the following statement at an elevated command line on the server, from the directory where Octopus is installed (`C:\Program Files\Octopus Deploy\Octopus` by default):
 
     <details data-group="regenerate-certificate-configure-new">
     <summary>Windows</summary>

@@ -14,8 +14,8 @@ As you work with the Octopus API, you may need some guidance on how to perform c
 - PowerShell using Octopus.Client.
 - C# using Octopus.Client.
 - Python using the REST API.
-- Go using the [Go API Client for Octopus Deploy](https://github.com/OctopusDeploy/go-octopusdeploy).
-- TypeScript using the [TypeScript API Client for Octopus Deploy](https://github.com/OctopusDeploy/api-client.ts).
+- Go using the [Go API Client for Octopus](https://github.com/OctopusDeploy/go-octopusdeploy).
+- TypeScript using the [TypeScript API Client for Octopus](https://github.com/OctopusDeploy/api-client.ts).
 
 In addition, we also have a wide range of some of the more common examples here as well.
 
@@ -41,7 +41,7 @@ The Python examples are written using **Python 3** and use the [Requests](https:
 
 ### Go examples
 
-The Go examples are written using the [Go API Client for Octopus Deploy](https://github.com/OctopusDeploy/go-octopusdeploy).
+The Go examples are written using the [Go API Client for Octopus](https://github.com/OctopusDeploy/go-octopusdeploy).
 
 ### Java examples
 
@@ -51,7 +51,7 @@ The Java Client library requires **Java 1.8** or above.
 
 ### TypeScript examples
 
-The TypeScript examples are written using the [TypeScript API Client for Octopus Deploy](https://github.com/OctopusDeploy/api-client.ts).
+The TypeScript examples are written using the [TypeScript API Client for Octopus](https://github.com/OctopusDeploy/api-client.ts).
 
 ## Bulk operations
 

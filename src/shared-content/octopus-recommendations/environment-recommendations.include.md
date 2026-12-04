@@ -1,4 +1,4 @@
-In this section, we will walk through our recommendations for configuring your environments to better prepare you to scale your Octopus Deploy instance up and out as you add more projects.
+In this section, we will walk through our recommendations for configuring your environments to better prepare you to scale your Octopus instance up and out as you add more projects.
 
 ## Environment terminology
 

@@ -55,7 +55,7 @@ There is no reliance on domain-trust or OS accounts.
 <td>
 Uses the SSH protocol with public-key cryptography.
 
-Octopus Deploy proves identity with a configured key, either:
+Octopus proves identity with a configured key, either:
 
 - SSH private key
 - Username + password

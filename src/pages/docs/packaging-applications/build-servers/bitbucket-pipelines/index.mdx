@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: BitBucket Pipelines
-description: Octopus Deploy can be integrated with your BitBucket Pipelines build chain with the help of the Octopus CLI.
+description: Octopus can be integrated with your BitBucket Pipelines build chain with the help of the Octopus CLI.
 navOrder: 40
 ---
 
@@ -17,16 +17,16 @@ As Bitbucket Pipelines is only available as a cloud offering, your Octopus Serve
 
 ## Integrating with Bitbucket Pipelines
 
-When using Octopus Deploy with BitBucket, BitBucket Pipelines will be responsible for:
+When using Octopus with BitBucket, BitBucket Pipelines will be responsible for:
 
 - Checking for changes in source control.
 - Compiling the code.
 - Running unit tests.
 - Creating packages for deployment.
 
-Octopus Deploy will be used to take those packages and to push them to development, test, and production environments.
+Octopus will be used to take those packages and to push them to development, test, and production environments.
 
-Octopus Deploy can be integrated with BitBucket Pipelines in two ways:
+Octopus can be integrated with BitBucket Pipelines in two ways:
 
 - Using the up-to-date [Octopus CLI Docker image](https://hub.docker.com/r/octopusdeploy/octo/) of the [Octopus CLI](/docs/cli/octopus-cli) command-line tool.
 - Using the new **experimental** BitBucket Pipe called [octopus-cli-run](https://bitbucket.org/octopusdeploy/octopus-cli-run/src/master/README/).
@@ -44,14 +44,14 @@ However, if you need full control over integrating your Bitbucket Pipeline with 
 
 ## BitBucket Pipelines environment variables
 
-You can use [environment variables](https://confluence.atlassian.com/bitbucket/variables-in-pipelines-794502608.html) in your Pipelines (available from the **Settings ➜ Environment Variables** menu of your BitBucket repository), which is a great place to store sensitive information such as your Octopus Deploy API keys (which is ideally not something you store in your source control).
+You can use [environment variables](https://confluence.atlassian.com/bitbucket/variables-in-pipelines-794502608.html) in your Pipelines (available from the **Settings ➜ Environment Variables** menu of your BitBucket repository), which is a great place to store sensitive information such as your Octopus API keys (which is ideally not something you store in your source control).
 
 For example:
 
 | Variable name | Description |
 | ------------- | ------- |
 | OCTOPUS_SERVER | The Octopus Server URL you wish to push the final package to |
-| OCTOPUS_APIKEY | The Octopus Deploy API Key required for authentication |
+| OCTOPUS_APIKEY | The Octopus API Key required for authentication |
 
 ## BitBucket Pipeline configuration
 
@@ -59,7 +59,7 @@ When you enable BitBucket Pipelines for your repository, BitBucket stores all th
 
 ### Docker CLI Example of packing and pushing
 
-Here's an example pipeline step that demonstrates using the `octo` CLI Docker image, which packs the current state of your repository into a zip file and then pushes that package to Octopus Deploy.
+Here's an example pipeline step that demonstrates using the `octo` CLI Docker image, which packs the current state of your repository into a zip file and then pushes that package to Octopus.
 
 ```yaml
 pipelines:
@@ -109,6 +109,6 @@ See the corresponding Octopus project on our [samples instance](https://samples.
 ## Learn more
 
 - [Bitbucket feature documentation](https://bitbucket.org/product/features/pipelines)
-- [Bitbucket Pipe for Octopus Deploy: octopus-cli-run](https://octopus.com/blog/octopus-bitbucket-pipe)
-- [Bitbucket Pipelines: Pipes and integrating with Octopus Deploy](https://octopus.com/blog/bitbucket-pipes-and-octopus-deploy)
-- [Webinar: Integrating your Atlassian Cloud Pipeline with Octopus Deploy](https://youtube.com/embed/yPjooXDJUA0)
+- [Bitbucket Pipe for Octopus: octopus-cli-run](https://octopus.com/blog/octopus-bitbucket-pipe)
+- [Bitbucket Pipelines: Pipes and integrating with Octopus](https://octopus.com/blog/bitbucket-pipes-and-octopus-deploy)
+- [Webinar: Integrating your Atlassian Cloud Pipeline with Octopus](https://youtube.com/embed/yPjooXDJUA0)

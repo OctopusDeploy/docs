@@ -99,7 +99,7 @@ Licensing requirements of software installed on workers may mean that the softwa
 
 ## Older versions
 
-- Worker pool variables are available from Octopus Deploy **2020.1.0** onwards.
+- Worker pool variables are available from Octopus **2020.1.0** onwards.
 
 ## Learn more
 

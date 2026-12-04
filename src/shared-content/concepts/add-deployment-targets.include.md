@@ -1,6 +1,6 @@
 [Getting Started - Deployment Targets](https://www.youtube.com/watch?v=CBws8yDaN4w)
 
-With Octopus Deploy, you can deploy software to Windows servers, Linux servers, Microsoft Azure, AWS, Kubernetes clusters, cloud regions, or an offline package drop. Regardless of where you're deploying your software, these machines and services are known as your deployment targets.  Octopus organizes your deployment targets (the VMs, servers, and services where you deploy your software) into [environments](/docs/infrastructure/environments).
+With Octopus, you can deploy software to Windows servers, Linux servers, Microsoft Azure, AWS, Kubernetes clusters, cloud regions, or an offline package drop. Regardless of where you're deploying your software, these machines and services are known as your deployment targets.  Octopus organizes your deployment targets (the VMs, servers, and services where you deploy your software) into [environments](/docs/infrastructure/environments).
 
 1. Navigate to **Infrastructure ➜ Deployment Targets** and click **Add Deployment Target**.
 1. Select the type of deployment target you are adding.

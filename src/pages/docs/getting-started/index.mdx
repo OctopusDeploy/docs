@@ -2,23 +2,23 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-05-24
-title: Get started with Octopus Deploy
-subtitle: An overview of Octopus Deploy concepts
+title: Get started with Octopus
+subtitle: An overview of Octopus concepts
 icon: fa-solid fa-octopus
 navTitle: Overview
 navSection: Getting started
-description: Learn Octopus Deploy from scratch. Explore core concepts, complete your first deployment, run a runbook, and find best practices to help set up your team.
+description: Learn Octopus from scratch. Explore core concepts, complete your first deployment, run a runbook, and find best practices to help set up your team.
 navOrder: 5
 hideInThisSectionHeader: true
 ---
 
-Getting started with Octopus Deploy is straightforward, and the product will guide you through most of the initial setup and get you deploying in minutes. However, to truly take advantage of Octopus, it helps to have some background on the key concepts.
+Getting started with Octopus is straightforward, and the product will guide you through most of the initial setup and get you deploying in minutes. However, to truly take advantage of Octopus, it helps to have some background on the key concepts.
 
 When you are ready, create a free account to explore Octopus.
 
 <span><a class="button button--primary" href="https://octopus.com/free-signup?source=docs-getting-started">Start for free</a></span>
 
-Octopus Cloud is the easiest way to get started with Octopus Deploy, and we take care of everything for you. Alternatively, if you require a self-managed CD solution, you can [download Octopus Server](https://octopus.com/downloads) and run it on your own setup. The [installation guide](/docs/installation) provides instructions for downloading, installing, and configuring your Octopus Deploy Server.
+Octopus Cloud is the easiest way to get started with Octopus, and we take care of everything for you. Alternatively, if you require a self-managed CD solution, you can [download Octopus Server](https://octopus.com/downloads) and run it on your own setup. The [installation guide](/docs/installation) provides instructions for downloading, installing, and configuring your Octopus Server.
 
 ## Octopus in your software delivery pipeline
 
@@ -79,7 +79,7 @@ Inside each project, you'll configure a Deployment Process. The deployment proce
 
 Each step contains a specific action (or set of actions) that is executed as part of the deployment process each time your software is deployed. After the initial setup, your deployment process shouldn't change between deployments even though the software being deployed will change as part of the development process.
 
-Octopus Deploy provides a range of built-in step templates that can be included in your deployment processes. You can even create your own custom steps.
+Octopus provides a range of built-in step templates that can be included in your deployment processes. You can even create your own custom steps.
 
 Learn more about the [deployment process](/docs/projects/deployment-process/) and see some example [deployments](/docs/deployments).
 
@@ -97,10 +97,10 @@ Learn more about [variables](/docs/projects/variables/) and advanced [configurat
 
 ## Infrastructure
 
-Octopus Deploy organizes your deployment targets (the machines and services you deploy software to) into groups called environments. Typical environments are **Dev**, **Test**, and **Production**.
+Octopus organizes your deployment targets (the machines and services you deploy software to) into groups called environments. Typical environments are **Dev**, **Test**, and **Production**.
 
 :::figure
-![The infrastructure tab of Octopus Deploy](/docs/img/shared-content/concepts/images/infrastructure.png)
+![The infrastructure tab of Octopus](/docs/img/shared-content/concepts/images/infrastructure.png)
 :::
 
 Organizing your infrastructure into environments lets you define your deployment processes (no matter how many deployment targets are involved) and have Octopus deploy the right versions of your software, with the right configuration, to the right environments at the right time.

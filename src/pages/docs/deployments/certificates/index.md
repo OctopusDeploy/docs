@@ -4,16 +4,16 @@ pubDate: 2023-01-01
 modDate: 2024-08-09
 title: Certificates
 icon: fa-solid fa-lock
-description: Manage X.509 certificates with Octopus Deploy
+description: Manage X.509 certificates with Octopus
 navOrder: 80
 hideInThisSectionHeader: true
 ---
 
-X.509 certificates are a key component of many deployment processes. Octopus Deploy provides the ability to securely store and manage your certificates, and easily use them in your Octopus projects.  
+X.509 certificates are a key component of many deployment processes. Octopus provides the ability to securely store and manage your certificates, and easily use them in your Octopus projects.  
 
 ## Supported certificate file formats
 
-The following certificate formats are supported in Octopus Deploy:
+The following certificate formats are supported in Octopus:
 
 - **[PKCS#12](https://en.wikipedia.org/wiki/PKCS_12)**: .pfx files. May include a private-key.  
 - **[PEM](https://en.wikipedia.org/wiki/Privacy-enhanced_Electronic_Mail)**: Base64-encoded [ASN.1](https://en.wikipedia.org/wiki/Abstract_Syntax_Notation_One). Usually has .pem file extension (though sometimes .cer or .crt on Windows). May include a private-key.

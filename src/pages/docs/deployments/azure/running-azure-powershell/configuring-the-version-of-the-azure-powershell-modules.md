@@ -3,14 +3,14 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Configuring the version of the Azure PowerShell Modules
-description: A version of Azure PowerShell is bundled with Octopus Deploy and it's possible to configure which version you wish to use in your deployments.
+description: A version of Azure PowerShell is bundled with Octopus and it's possible to configure which version you wish to use in your deployments.
 ---
 
 :::div{.warning}
-Using the Azure tools bundled with Octopus Deploy is not recommended. Octopus bundles versions of the Azure Resource Manager PowerShell modules (AzureRM) and Azure CLI. These were originally provided as convenience mechanisms for users wanting to run scripts against Azure targets. The versions bundled are now out of date, and we will not be updating them further.
+Using the Azure tools bundled with Octopus is not recommended. Octopus bundles versions of the Azure Resource Manager PowerShell modules (AzureRM) and Azure CLI. These were originally provided as convenience mechanisms for users wanting to run scripts against Azure targets. The versions bundled are now out of date, and we will not be updating them further.
 :::
 
-We recommend you configure Octopus Deploy to use your own version of the Azure PowerShell cmdlets.
+We recommend you configure Octopus to use your own version of the Azure PowerShell cmdlets.
 
 To determine the versions of the various Azure modules that are present on your worker, add the PowerShell below to an Azure Script Step:
 
@@ -36,7 +36,7 @@ The Azure Script step has an option called "Azure Tools". Toggle the setting to 
 
 We made this configurable by variables in **Octopus 2018.5.5** to be more flexible. Create a [variable](/docs/projects/variables) named **OctopusUseBundledAzureModules** and set its value to **False**.
 
-With this value set, Octopus Deploy will not load the bundled Azure PowerShell modules, and PowerShell will automatically load the Azure modules installed on the Octopus Server.
+With this value set, Octopus will not load the bundled Azure PowerShell modules, and PowerShell will automatically load the Azure modules installed on the Octopus Server.
 
 Now Octopus will attempt to load these modules when executing an Azure step, rather than the version bundled with Octopus.
 

@@ -90,7 +90,7 @@ Updates the features configuration of the current instance
 - **`IsExperimentalUIFeatureEnabled`** :span[boolean]{.type-label}  
   Enable experimental UI feature.
 - **`IsGitHubAppEnabled`** :span[boolean]{.type-label}  
-  Enable the Octopus Deploy GitHub App.
+  Enable the Octopus GitHub App.
 - **`IsHelpSidebarEnabled`** :span[boolean]{.type-label}  
   Enable help sidebar feature.
 - **`IsKubernetesCloudTargetDiscoveryEnabled`** :span[boolean]{.type-label}  

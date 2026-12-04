@@ -2,12 +2,12 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
-title: IIS as a reverse proxy for Octopus Deploy
-description: Run Octopus Deploy behind IIS as a reverse proxy using ARR and URL Rewrite modules. Follow the step-by-step guide to add SSL termination and custom headers.
+title: IIS as a reverse proxy for Octopus
+description: Run Octopus behind IIS as a reverse proxy using ARR and URL Rewrite modules. Follow the step-by-step guide to add SSL termination and custom headers.
 navOrder: 15
 ---
 
-There are scenarios in which you may be required to run Octopus Deploy behind a reverse proxy, such as compliance with specific organization standards, or a need to add custom HTTP headers. This document outlines how to use Microsoft's Internet Information Services (IIS) as that reverse proxy, using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) and [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing) (ARR).
+There are scenarios in which you may be required to run Octopus behind a reverse proxy, such as compliance with specific organization standards, or a need to add custom HTTP headers. This document outlines how to use Microsoft's Internet Information Services (IIS) as that reverse proxy, using [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) and [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing) (ARR).
 
 This example assumes:
 
@@ -16,7 +16,7 @@ This example assumes:
 
 Our starting configuration:
 
-- Octopus Deploy installed and running on <http://servername:8080/>
+- Octopus installed and running on <http://servername:8080/>
    For guidance on this topic, see [Installing Octopus](/docs/installation).
 - Valid SSL certificate installed in the Local Certificate store.
    For guidance on this topic, please follow [Importing your SSL certificate](/docs/security/exposing-octopus/expose-the-octopus-web-portal-over-https/#import-ssl-certificate).
@@ -25,7 +25,7 @@ Our starting configuration:
 
 At the end of this walk-through, you should be able to:
 
-- Communicate with Octopus Deploy over a secure connection.
+- Communicate with Octopus over a secure connection.
 - Set and verify a custom HTTP header with IIS.
 
 :::figure
@@ -105,7 +105,7 @@ There is no need to specify outbound rules, as the Octopus Portal always uses re
 
 Click OK and close down all dialogs.
 
-You should now be able to navigate to `https://servername/` in your browser and log in to Octopus Deploy.
+You should now be able to navigate to `https://servername/` in your browser and log in to Octopus.
 
 :::div{.warning}
 **Polling Tentacles are not supported with this scenario**

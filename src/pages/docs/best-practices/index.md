@@ -5,17 +5,17 @@ modDate: 2024-05-15
 title: Best Practices
 navTitle: Overview
 navSection: Best Practices
-description: Best practices you can adopt to set yourself up for success in using Octopus Deploy. 
+description: Best practices you can adopt to set yourself up for success in using Octopus. 
 navOrder: 25
 ---
 
-This section will provide a set of best practices and implementation guides to use with your Octopus Deploy instance.  Like any best practices guide, it won't cover 100% of all scenarios; adapt and modify them to match your company's requirements.  It is also a living document; it will change as new features are added to Octopus Deploy and we help more customers.  
+This section will provide a set of best practices and implementation guides to use with your Octopus instance.  Like any best practices guide, it won't cover 100% of all scenarios; adapt and modify them to match your company's requirements.  It is also a living document; it will change as new features are added to Octopus and we help more customers.  
 
 ## Whitepapers
 
 For long-form best practices and recommendations please refer to our whitepapers.
 
-- [Best Practices for Self-Hosted Octopus Deploy HA/DR](https://octopus.com/whitepapers/best-practice-for-self-hosted-octopus-deploy-ha-dr)
+- [Best Practices for Self-Hosted Octopus HA/DR](https://octopus.com/whitepapers/best-practice-for-self-hosted-octopus-deploy-ha-dr)
 
 ## Deployments
 
@@ -32,7 +32,7 @@ The topics covered are:
 
 ## Octopus Administration
 
-The Octopus Administration section covers our recommendations and implementation guides for anyone responsible and accountable for administrating Octopus Deploy for their organization.  
+The Octopus Administration section covers our recommendations and implementation guides for anyone responsible and accountable for administrating Octopus for their organization.  
 
 The topics covered are:
 
@@ -43,9 +43,9 @@ The topics covered are:
 - [Offload work onto Workers](/docs/best-practices/octopus-administration/worker-configuration)
 - [Ongoing maintenance](/docs/best-practices/octopus-administration/ongoing-maintenance)
 
-## Self-Hosted Octopus Deploy
+## Self-Hosted Octopus
 
-The self-hosted Octopus Deploy section covers our recommendations and implementation guides for our customers who wish to self-host Octopus Deploy on their infrastructure.  
+The self-hosted Octopus section covers our recommendations and implementation guides for our customers who wish to self-host Octopus on their infrastructure.  
 
 The topics covered are:
 

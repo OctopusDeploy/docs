@@ -1,6 +1,6 @@
-### Installing Octopus Deploy
+### Installing Octopus
 
-Run the MSI you downloaded to install Octopus Deploy.  Once the MSI is finished, the **Octopus Manager** will automatically launch.  Follow the wizard, and on the section where you configure the database, select the pre-existing database.
+Run the MSI you downloaded to install Octopus.  Once the MSI is finished, the **Octopus Manager** will automatically launch.  Follow the wizard, and on the section where you configure the database, select the pre-existing database.
 
 :::figure
 ![Selecting the pre-existing database in the Octopus Manager wizard](/docs/img/shared-content/upgrade/images/select-existing-database.png)

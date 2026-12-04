@@ -13,7 +13,7 @@ To allow access to this information Octopus invokes this command right after cre
 
 :::div{.warning}
 **Inspection timing and relevance**
-Keep in mind when using the results of Octopus Deploy's automatic inspection that this is **invoked just after the resource is created**. This means that
+Keep in mind when using the results of Octopus's automatic inspection that this is **invoked just after the resource is created**. This means that
 
 1. If your container immediately exits then some information such as the IP address used may be out of date.
 2. If your container state changes *after* this point in time, such as a new network or volume is attached, then the information may be out of date.

@@ -15,7 +15,7 @@ The built-in feed can only be consumed by Octopus. Octopus Server provides a wri
 
 It is possible to manually upload a package file from your local machine via the Octopus Web Portal by navigating to **Deploy ➜ Manage ➜ Packages** and clicking the **Upload Package** button.
 
-However, we recommend using a [build server](/docs/packaging-applications/build-servers) to build, test, package and automatically upload your release packages into the Octopus Deploy built-in repository.
+However, we recommend using a [build server](/docs/packaging-applications/build-servers) to build, test, package and automatically upload your release packages into the Octopus built-in repository.
 
 In most cases you simply provide the build server with the URL to your Octopus Server and an [Octopus API key](/docs/api/authentication/create-an-api-key) with the required permissions (see [security considerations](/docs/packaging-applications/package-repositories/built-in-repository/#security-considerations)).
 
@@ -34,7 +34,7 @@ To push packages using these methods, you will need:
 
 ## Using the Octopus CLI {#UsingOctopusCli}
 
-You can upload one or more packages using the [Octopus CLI](/docs/packaging-applications/create-packages/octopus-cli), the command-line tool for Octopus Deploy. The example below will upload `MyApp.Website.1.1.0.zip` and `MyApp.Database.1.1.0.zip` to the built-in repository, automatically replacing existing packages if there are conflicts.
+You can upload one or more packages using the [Octopus CLI](/docs/packaging-applications/create-packages/octopus-cli), the command-line tool for Octopus. The example below will upload `MyApp.Website.1.1.0.zip` and `MyApp.Database.1.1.0.zip` to the built-in repository, automatically replacing existing packages if there are conflicts.
 
 <details data-group="packaging-built-in-repository">
 <summary>PowerShell</summary>
@@ -55,7 +55,7 @@ octopus package upload --package MyApp.Website.1.1.0.zip --package MyApp.Databas
 
 ## Using the Octopus API (HTTP POST) {#UsingTheOctopusAPI(HttpPost)}
 
-You can upload a package via the [Octopus Deploy API](/docs/octopus-rest-api) - `POST /api/packages/raw HTTP 1.1`.
+You can upload a package via the [Octopus API](/docs/octopus-rest-api) - `POST /api/packages/raw HTTP 1.1`.
 
 - [C# example](https://github.com/OctopusDeploy/OctopusDeploy-Api/blob/master/Octopus.Client/Csharp/Feeds/PushPackage.cs)
 - [PowerShell example](https://github.com/OctopusDeploy/OctopusDeploy-Api/blob/master/REST/PowerShell/Feeds/PushPackage.ps1)
@@ -78,7 +78,7 @@ If a package with the same version exists, and you want to force the Octopus Ser
 
 ## Using npm.exe, Grunt or Gulp {#UsingNpm.exe,GruntOrGulp}
 
-You can upload packages using npm.exe or using our grunt or gulp tasks. Take a look at our [guide for packaging and deploying Node.js applications using Octopus Deploy](/docs/deployments/node-js/node-on-linux).
+You can upload packages using npm.exe or using our grunt or gulp tasks. Take a look at our [guide for packaging and deploying Node.js applications using Octopus](/docs/deployments/node-js/node-on-linux).
 
 ## Using Curl {#UsingCurl}
 
@@ -96,7 +96,7 @@ You may need to use the `-k` argument if you are using an untrusted connection.
 
 To add a new package to the built-in feed requires the `BuiltInFeedPush` permission. To delete a package, or replace an existing package requires the `BuiltInFeedAdminister` permission.
 
-For your convenience Octopus Deploy provides a built-in role called **Package Publisher** that has been granted the `BuiltInFeedPush` permission.
+For your convenience Octopus provides a built-in role called **Package Publisher** that has been granted the `BuiltInFeedPush` permission.
 
 :::div{.hint}
 **Consider using a service account**

@@ -11,7 +11,7 @@ title: Scoped User Roles
 
 Also reachable at `/api/scopeduserroles`, `/api/spaces/{spaceIdentifier}/scopeduserroles`.
 
-List the name and ID of all of the scoped user roles in the supplied Octopus Deploy Space. The results will be sorted by name.
+List the name and ID of all of the scoped user roles in the supplied Octopus Space. The results will be sorted by name.
 
 **Path Parameters**
 

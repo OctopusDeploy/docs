@@ -3,41 +3,41 @@ layout: src/layouts/Default.astro
 pubDate: 2024-09-17
 modDate: 2024-09-17
 title: Disaster Recovery
-description: Guideline for configuring a DR instance of Octopus Deploy.
+description: Guideline for configuring a DR instance of Octopus.
 hideInThisSection: true
 navOrder: 30
 ---
 import OctopusInstanceMixedOSWarning from 'src/shared-content/administration/octopus-instance-mixed-os-warning.include.md';
 
-This guide will help you set up a hot/cold disaster recovery configuration for an Octopus Deploy instance.
+This guide will help you set up a hot/cold disaster recovery configuration for an Octopus instance.
 
 :::div{.hint}
-This implementation guide will help set up a hot/cold disaster configuration. In our research, a multi-zonal high-availability instance will cover 90% of disaster recovery cases.  A secondary, or disaster recovery instance, is meant when an entire cloud region goes offline.  If you are looking for more details on our recommendations, please refer to our white paper on [Best Practices for Self-Hosted Octopus Deploy HA/DR](https://octopus.com/whitepapers/best-practice-for-self-hosted-octopus-deploy-ha-dr).
+This implementation guide will help set up a hot/cold disaster configuration. In our research, a multi-zonal high-availability instance will cover 90% of disaster recovery cases.  A secondary, or disaster recovery instance, is meant when an entire cloud region goes offline.  If you are looking for more details on our recommendations, please refer to our white paper on [Best Practices for Self-Hosted Octopus HA/DR](https://octopus.com/whitepapers/best-practice-for-self-hosted-octopus-deploy-ha-dr).
 :::
 
-You must consider a disaster recovery solution for each of the following components of Octopus Deploy.
+You must consider a disaster recovery solution for each of the following components of Octopus.
 
-- **URL / load balancer** The UI, API, and Polling tentacle ingress for the DR Octopus Deploy instance.  Ideally, you'd have two URLs, one specific for the DR instance for testing and a global URL to switch between the primary and secondary data center instances.
+- **URL / load balancer** The UI, API, and Polling tentacle ingress for the DR Octopus instance.  Ideally, you'd have two URLs, one specific for the DR instance for testing and a global URL to switch between the primary and secondary data center instances.
 - **Octopus Server nodes** These run the Octopus Server service. They serve user traffic and orchestrate deployments.  You must create or start these nodes in the secondary data center.
 - **A database** This database stores Most of the data used by the Octopus Server nodes. You'll need a mechanism to back up the database's data to the secondary data center and access it once a DR event occurs.
 - **Shared storage** Similar to the database, you'll need a mechanism to back up the shared storage to the secondary data center and access it once a DR event occurs.
 
 ## High Availability configuration required
 
-For a disaster recovery plan to work, you must configure your Octopus Deploy instance to support high availability.  The default installation of Octopus Deploy will configure SQL Server and the file share to run on the same virtual machine or Kubernetes cluster as the Octopus instance.  Configuring an instance for high availability will require you to:
+For a disaster recovery plan to work, you must configure your Octopus instance to support high availability.  The default installation of Octopus will configure SQL Server and the file share to run on the same virtual machine or Kubernetes cluster as the Octopus instance.  Configuring an instance for high availability will require you to:
 
-- Move the database to an SQL Server hosted on a different server than the Octopus Deploy instance.  
-- Move the files to a network file share hosted on a different server, such as the Octopus Deploy instance.
+- Move the database to an SQL Server hosted on a different server than the Octopus instance.  
+- Move the files to a network file share hosted on a different server, such as the Octopus instance.
 - Leverage a load balancer or network traffic device for user access to the UI and API.
 
 ## High Availability and Disaster Recovery
 
-Before setting up a disaster recovery instance, we recommend following our guide for configuring [High Availability](/docs/best-practices/self-hosted-octopus/high-availability).  If you are hosting your Octopus Deploy instance in a cloud provider, you can leverage availability zones within each cloud region.  Managed services, such as Azure SQL or AWS RDS, often provide zonal redundancy with minimal configuration.  They will automatically fail over to an availability zone if one of the zones were to go offline.
+Before setting up a disaster recovery instance, we recommend following our guide for configuring [High Availability](/docs/best-practices/self-hosted-octopus/high-availability).  If you are hosting your Octopus instance in a cloud provider, you can leverage availability zones within each cloud region.  Managed services, such as Azure SQL or AWS RDS, often provide zonal redundancy with minimal configuration.  They will automatically fail over to an availability zone if one of the zones were to go offline.
 
-We recommend using Octopus Deploy's high availability functionality for a hot/cold configuration between cloud regions or self-managed data centers.
+We recommend using Octopus's high availability functionality for a hot/cold configuration between cloud regions or self-managed data centers.
 
 - Hot/hot configurations between cloud regions or data centers are unsupported.  
-  - Octopus Deploy is sensitive to network latency, so any nodes in the secondary data center will have a degraded experience.  
+  - Octopus is sensitive to network latency, so any nodes in the secondary data center will have a degraded experience.  
   - Expect a nearly unusable experience on the nodes running in the secondary data center if the secondary data center requires a connection via an undersea cable (North America -> Europe, Europe -> Australia, etc.).  
   - Due to latency, Public cloud providers do not provide a hot/hot configuration for their managed services between their cloud regions.
 - Hot/hot configurations between availability zones within a cloud region in a public cloud provider are supported.  That should cover 90% of all possible disaster recovery use cases.
@@ -47,8 +47,8 @@ We recommend using Octopus Deploy's high availability functionality for a hot/co
 
 A disaster recovery event consists of two sub-events.
 
-- Starting the Octopus Deploy instance in the secondary data center or cloud regions.
-- Restarting the Octopus Deploy instance in the primary data center or cloud regions.
+- Starting the Octopus instance in the secondary data center or cloud regions.
+- Restarting the Octopus instance in the primary data center or cloud regions.
 
 The challenge you'll face for either is getting data and files copied between data centers or cloud regions and keeping any data loss to a minimum.  Most tooling and managed services must asynchronously copy data due to latency.  
 
@@ -67,7 +67,7 @@ Below are steps to perform when starting an instance in the secondary data cente
   - If forgoing geo-replication:
     - Create the database and file storage from the most recent backup.
     - [Update the connection string and file storage configuration](/docs/administration/managing-infrastructure/moving-your-octopus/move-the-database#step-by-step-process) entries to the database and file storage in the secondary region.
-- Octopus Deploy
+- Octopus
   - Create or start the Octopus nodes in the secondary region.
   - Enable [maintenance mode](/docs/administration/managing-infrastructure/maintenance-mode).
   - Ensure you remove all the nodes from the primary region by going to **Configuration -> Nodes.**
@@ -78,14 +78,14 @@ Below are steps to perform when starting an instance in the secondary data cente
   - Update the load balancer direct user and polling tentacle traffic to the secondary region
 
 :::div{.hint}
-**Important:** All nodes must run the same version of Octopus Deploy.  During a disaster recovery event, avoid upgrading Octopus Deploy unless directed by our support engineers.  If you upgrade the secondary data center, you'll need to upgrade your nodes in the primary data center when it comes back online.
+**Important:** All nodes must run the same version of Octopus.  During a disaster recovery event, avoid upgrading Octopus unless directed by our support engineers.  If you upgrade the secondary data center, you'll need to upgrade your nodes in the primary data center when it comes back online.
 :::
 
 ### Move back to Primary
 
 Below are steps to perform once the disaster recovery event is over and you can return to the primary data center or region.
 
-- Octopus Deploy:
+- Octopus:
   - Turn off all the nodes in the primary region.
   - Turn off all the nodes in the secondary region.
 - Database:
@@ -94,7 +94,7 @@ Below are steps to perform once the disaster recovery event is over and you can 
 - File Storage:
   - If using geo-replication - follow the cloud provider's documentation to "failover" to the primary region. Wait until the replication has finished.
   - If forgoing geo-replication - copy all the files from the secondary region to the primary region.
-- Octopus Deploy:
+- Octopus:
   - Turn on all the Octopus nodes in the primary region.
   - Enable [maintenance mode](/docs/administration/managing-infrastructure/maintenance-mode).
   - Remove any nodes from the secondary region by going to **Configuration -> Nodes.**
@@ -118,7 +118,7 @@ Using a public cloud provider has multiple benefits. Most managed services nativ
 
 However, what is rarely discussed is what happens if all the zones in a cloud region go offline.  Everyone in that region will start executing their disaster recovery plans.  Some cloud providers, such as Azure, have a preferred secondary region via their region pairs.  That means everyone else using the primary region will attempt to create virtual machines and other resources in the secondary region.  That can delay your recovery time.
 
-If Octopus Deploy is a critical application for your company, we recommend staging the infrastructure.  All the cloud resources are pre-configured but turned off to save costs. When hosting Octopus on Windows virtual machines (VMs), we recommend creating new VMs in the secondary region each time you upgrade the instance. That's preferred over long-lasting VMs. Long-lasting VMs are typically outdated, with older versions of Octopus, or haven't had the latest Windows patches.
+If Octopus is a critical application for your company, we recommend staging the infrastructure.  All the cloud resources are pre-configured but turned off to save costs. When hosting Octopus on Windows virtual machines (VMs), we recommend creating new VMs in the secondary region each time you upgrade the instance. That's preferred over long-lasting VMs. Long-lasting VMs are typically outdated, with older versions of Octopus, or haven't had the latest Windows patches.
 
 When hosting Octopus on Kubernetes, ECS, or ACS containers, you only need to ensure the clusters are running. The Octopus container already has Octopus installed. We do not clean up old versions of images. You can pull them on demand.  If speed is an issue, you can pre-fetch images. How you pre-pull images will depend on the provider. We recommend consulting your provider's documentation.
 
@@ -142,7 +142,7 @@ In the secondary region, create a read-only copy - or read replica - and use asy
 - [AWS - Creating a read-only replica in a second region](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html#USER_ReadRepl.XRgn)
 - [GCP - Cross-region read replica](https://cloud.google.com/sql/docs/postgres/replication/cross-region-replicas#promote-a-replica)
 
-If you wish to learn more about how to configure Octopus Deploy with a specific hosting option, please refer to our installation guides.
+If you wish to learn more about how to configure Octopus with a specific hosting option, please refer to our installation guides.
 
 - [Self-Managed SQL Server](/docs/installation/sql-database/self-managed-sql-server)
 - [AWS RDS](/docs/installation/sql-database/aws-rds)
@@ -164,9 +164,9 @@ We've included guides for the most common file storage options we encounter.
 
 ### Load balancer recommendations
 
-Use a global load balancer to route Octopus Deploy http/https traffic between the primary and secondary regions. You benefit from having a single URL for users to access Octopus. In a DR event, route all traffic to the secondary regions.
+Use a global load balancer to route Octopus http/https traffic between the primary and secondary regions. You benefit from having a single URL for users to access Octopus. In a DR event, route all traffic to the secondary regions.
 
-Octopus Deploy only has two possible inbound connections.
+Octopus only has two possible inbound connections.
 
 1. Web UI / Web API over http/https (ports 80/443)
 2. Polling Tentacles over TCP (port 10943)
@@ -185,7 +185,7 @@ We've created guides for configuring many popular load balancers.
 
 #### Polling Tentacles
 
-Polling Tentacles deserve special attention due to how they work with Octopus Deploy. You must register each node that processes tasks with every Polling Tentacle.
+Polling Tentacles deserve special attention due to how they work with Octopus. You must register each node that processes tasks with every Polling Tentacle.
 
 We recommend a dedicated URL for each node in the primary region and routing all traffic through a load balancer or a traffic manager. When you fail over to the secondary region, update the dedicated URLs to point to a corresponding node in the secondary region.
 
@@ -195,21 +195,21 @@ For example, a unique address per node with the default port of `10943` would be
 - Node2: Octo2.domain.com:10943
 - Node3: Octo3.domain.com:10943
 
-### Octopus Deploy Nodes
+### Octopus Nodes
 
-Generally, during a disaster recovery event, you'll need to add nodes to an existing high availability cluster.  The difference is you will be replacing all the existing nodes from the primary data center or region.  Octopus Deploy stores the nodes in the database.  Because you restored a copy of the database, all the nodes in the primary data center will still be in the database.  Part of the replacement process will remove those pre-existing nodes.  
+Generally, during a disaster recovery event, you'll need to add nodes to an existing high availability cluster.  The difference is you will be replacing all the existing nodes from the primary data center or region.  Octopus stores the nodes in the database.  Because you restored a copy of the database, all the nodes in the primary data center will still be in the database.  Part of the replacement process will remove those pre-existing nodes.  
 
 :::div{.hint}
-**Important:** All nodes must run the same version of Octopus Deploy.  During a disaster recovery event, avoid upgrading Octopus Deploy unless directed by our support engineers.  If you upgrade the secondary data center, you'll need to upgrade your nodes in the primary data center when it comes back online.
+**Important:** All nodes must run the same version of Octopus.  During a disaster recovery event, avoid upgrading Octopus unless directed by our support engineers.  If you upgrade the secondary data center, you'll need to upgrade your nodes in the primary data center when it comes back online.
 :::
 
 The process for replacing a node is:
 
-1. Ensure the new host, Windows or Containers, can connect to the Octopus Deploy database and file storage.
+1. Ensure the new host, Windows or Containers, can connect to the Octopus database and file storage.
 1. Run a script to configure the Octopus Server node instance on a Windows machine or start a new container. You'll need to provide the master key and database connection information. For containers, you'll also need to provide the volume mounts.
 1. Add that new node to the load balancers.
 1. Update the virtual address for the polling tentacles to point to the new node.
-1. Remove the previously existing node from the nodes table by going to **Configuration -> Nodes** in the Octopus Deploy UI (click the overflow menu `...` next to the node to remove).  Failure to do so could result in your instance being out of compliance with your license, and you'll be unable to deploy.
+1. Remove the previously existing node from the nodes table by going to **Configuration -> Nodes** in the Octopus UI (click the overflow menu `...` next to the node to remove).  Failure to do so could result in your instance being out of compliance with your license, and you'll be unable to deploy.
 
 <OctopusInstanceMixedOSWarning />
 

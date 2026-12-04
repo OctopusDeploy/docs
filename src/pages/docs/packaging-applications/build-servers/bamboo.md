@@ -3,23 +3,23 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2025-12-01
 title: Bamboo
-description: Octopus Deploy and Bamboo can work together to make automated, continuous delivery easy.
+description: Octopus and Bamboo can work together to make automated, continuous delivery easy.
 navOrder: 30
 ---
 
 :::div{.warning}
-As of December 2025 the Octopus Deploy add-on for Bamboo has reached end of life (EOL), in line with Atlassian's end of life timeline plans for [Data Center products](https://www.atlassian.com/software/bamboo/download-archives).
+As of December 2025 the Octopus add-on for Bamboo has reached end of life (EOL), in line with Atlassian's end of life timeline plans for [Data Center products](https://www.atlassian.com/software/bamboo/download-archives).
 
 Alternative features to flow artifacts from your CI system into Octopus are; [external feed triggers](/docs/projects/project-triggers/external-feed-triggers) and [Built-in package repository triggers](/docs/projects/project-triggers/built-in-package-repository-triggers).
 
 If you are an Atlassian Data Center user and Octopus customer and need help reach out to [Octopus Support](https://octopus.com/support).
 :::
 
-The Octopus Deploy add-on for Bamboo allowed packages to be uploaded to an Octopus Server, as well as creating, deploying and promoting releases to your Octopus Deploy [environments](/docs/infrastructure/environments/). The add-on does this by running the [Octopus CLI](/docs/cli/octopus-cli).
+The Octopus add-on for Bamboo allowed packages to be uploaded to an Octopus Server, as well as creating, deploying and promoting releases to your Octopus [environments](/docs/infrastructure/environments/). The add-on does this by running the [Octopus CLI](/docs/cli/octopus-cli).
 
 ## Getting started
 
-The plugin relies on a local copy of the [Octopus CLI](/docs/cli/octopus-cli) being available to the build agent. The command line tool can be downloaded from the [Octopus Deploy Download page](https://octopus.com/downloads).
+The plugin relies on a local copy of the [Octopus CLI](/docs/cli/octopus-cli) being available to the build agent. The command line tool can be downloaded from the [Octopus Download page](https://octopus.com/downloads).
 
 Note that while the command line tool package is largely self-contained, some Linux distributions require additional libraries to be installed before .NET Core applications will run. These packages are documented at the [Get started with .NET Core](https://www.microsoft.com/net/core) website.
 
@@ -27,17 +27,17 @@ To verify that the command line tool can be run, execute it from a terminal. Whe
 
 ## Installing the add-on
 
-Follow the instructions at [Installing add-ons](https://confluence.atlassian.com/upm/installing-marketplace-apps-273875715.html) to install the Octopus Deploy Bamboo add-on.
+Follow the instructions at [Installing add-ons](https://confluence.atlassian.com/upm/installing-marketplace-apps-273875715.html) to install the Octopus Bamboo add-on.
 
 ## A typical workflow for pushing packages and deploying releases
 
-There are a number of typical steps that are required to push a package to Octopus Deploy and deploy a release:
+There are a number of typical steps that are required to push a package to Octopus and deploy a release:
 
 1. Build the application with Bamboo.
 2. Create a package that contains the application files.
-3. Push the package to Octopus Deploy.
-4. Create a release in Octopus Deploy.
-5. Deploy a release with Octopus Deploy.
+3. Push the package to Octopus.
+4. Create a release in Octopus.
+5. Deploy a release with Octopus.
 
 ## 1. Build the application
 
@@ -45,7 +45,7 @@ We'll assume that there is already a Bamboo build plan in place that successfull
 
 ## 2. Create the package
 
-With the application built, we need to add it to an archive that complies with the Octopus Deploy [versioning requirements](/docs/packaging-applications/create-packages/versioning). In this example we will stick to a simple `AppName.Major.Minor.Patch` SemVer format.
+With the application built, we need to add it to an archive that complies with the Octopus [versioning requirements](/docs/packaging-applications/create-packages/versioning). In this example we will stick to a simple `AppName.Major.Minor.Patch` SemVer format.
 
 Creating the package is done with the `Octopus Deploy: Pack Packages` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the name of the package, the type of package to create, the version number of the package, the base folder containing the files to be packaged, paths to be included in the package, and enabling any existing package files to be overwritten.
 
@@ -95,13 +95,13 @@ Selecting the `Overwrite existing package` option means that any existing local 
 
 ## 3. Push the packages
 
-Pushing the package to Octopus Deploy is done with the `Octopus Deploy: Push Packages` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the paths to the packages to be pushed and forcing package uploads.
+Pushing the package to Octopus is done with the `Octopus Deploy: Push Packages` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the paths to the packages to be pushed and forcing package uploads.
 
 This step runs the [push command](/docs/cli/octopus-cli/push) on the command line tool.
 
 ### Package paths
 
-The `Package paths` field defines the [Ant paths](https://ant.apache.org/manual/dirtasks.html) that are used to match packages to be pushed to Octopus Deploy. The Ant path `**/*${bamboo.buildNumber}.zip` matches the zip file created with during the previous step.
+The `Package paths` field defines the [Ant paths](https://ant.apache.org/manual/dirtasks.html) that are used to match packages to be pushed to Octopus. The Ant path `**/*${bamboo.buildNumber}.zip` matches the zip file created with during the previous step.
 
 :::div{.hint}
 Note that it is recommended that the package paths defined here are specific to the build. While the Ant path `**/*.zip` does match the package, it also match any old packages that might have been created in previous builds and not cleaned up. This means these less specific paths can result in old packages being uploaded, which is usually not the desired result.
@@ -117,23 +117,23 @@ The `Overwrite mode` option can be used to control what should happen if the pac
 
 ## 4. Create a release
 
-Creating a release is done with the `Octopus Deploy: Create Release` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the Octopus Deploy project to create the release for and the version number of the release.
+Creating a release is done with the `Octopus Deploy: Create Release` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the Octopus project to create the release for and the version number of the release.
 
 This steps runs the [create-release command](/docs/cli/octopus-cli/create-release) on the command line tool.
 
 ### Project
 
-The `Project` field defines the name of the [Octopus Deploy project](/docs/projects) that the release will be created for.
+The `Project` field defines the name of the [Octopus project](/docs/projects) that the release will be created for.
 
 ### Release number
 
 The `Release Number` field defines the version number for the release.
 
-Although this field is optional, it is highly recommended that the release number be tied to the Bamboo build number e.g. `0.0.${bamboo.buildNumber}`. The reason for this is Bamboo allows you to rebuild old builds, and if the `Release number` is not defined it will be assigned a default version number in Octopus Deploy. This can lead to a situation where build number 10 in Bamboo is rebuilt, and release number like 0.0.128 is created in Octopus Deploy, which is almost certainly not the desired result.
+Although this field is optional, it is highly recommended that the release number be tied to the Bamboo build number e.g. `0.0.${bamboo.buildNumber}`. The reason for this is Bamboo allows you to rebuild old builds, and if the `Release number` is not defined it will be assigned a default version number in Octopus. This can lead to a situation where build number 10 in Bamboo is rebuilt, and release number like 0.0.128 is created in Octopus, which is almost certainly not the desired result.
 
 ### Environment(s)
 
-The `Environment(s)` field defines the [Octopus Deploy environments](/docs/infrastructure/environments) that the new release is to be deployed to.
+The `Environment(s)` field defines the [Octopus environments](/docs/infrastructure/environments) that the new release is to be deployed to.
 
 It is recommended that this field be left blank, because the `Ignore existing releases` option needs to be enabled to allow builds to be rebuilt, and if the environment already exists and the `Ignore existing releases` option is enabled no deployments will take place. We'll use a dedicated step to handle deployments.
 
@@ -149,17 +149,17 @@ Tick this option, as it allows builds to be rebuilt. Otherwise, rebuilds will at
 
 ## 5. Deploy a release
 
-Releases can be deployed with the `Octopus Deploy: Deploy Release` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the Octopus Deploy project to deploy, the environments to deploy to, and the release number to deploy.
+Releases can be deployed with the `Octopus Deploy: Deploy Release` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the Octopus project to deploy, the environments to deploy to, and the release number to deploy.
 
 This steps runs the [deploy-release command](/docs/cli/octopus-cli/deploy-release) on the command line tool.
 
 ### Project
 
-The `Project` field defines the name of the [Octopus Deploy project](/docs/projects) that the deployment will be done for.
+The `Project` field defines the name of the [Octopus project](/docs/projects) that the deployment will be done for.
 
 ### Environment(s)
 
-The `Environment(s)` field defines the [Octopus Deploy environments](/docs/infrastructure/environments) that the release is to be deployed to.
+The `Environment(s)` field defines the [Octopus environments](/docs/infrastructure/environments) that the release is to be deployed to.
 
 ### Release number
 
@@ -171,7 +171,7 @@ The `Release Number` field defines the release version number to deploy. This sh
 
 ## Promote a release (optional, and not recommended)
 
-Releases can be promoted to new environments with the `Octopus Deploy: Promote Release` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the Octopus Deploy project to deploy, the environment to promote from, and the environment to promote to.
+Releases can be promoted to new environments with the `Octopus Deploy: Promote Release` task. In addition to the [common configuration fields](#commonConfiguration), this task requires the Octopus project to deploy, the environment to promote from, and the environment to promote to.
 
 This steps runs the [promote-release command](/docs/cli/octopus-cli/promote-release) on the command line tool.
 
@@ -181,7 +181,7 @@ Because the promotion from one environment to another is not tied to any particu
 
 ### Project
 
-The `Project` field defines the name of the [Octopus Deploy project](/docs/projects) that the deployment will be done for.
+The `Project` field defines the name of the [Octopus project](/docs/projects) that the deployment will be done for.
 
 ### Promote from
 
@@ -195,7 +195,7 @@ This `Promote to` field defines the environment whose release will be promoted f
 
 ## Common configuration
 
-All Octopus Deploy tasks share a number of common configuration fields.
+All Octopus tasks share a number of common configuration fields.
 
 ### Octopus URL
 
@@ -207,7 +207,7 @@ The `API key` field defines the API key that is used to authenticate with the Oc
 
 ### Octopus CLI
 
-The `Octopus CLI` field references a [Bamboo capability](https://confluence.atlassian.com/bamboo/capability-289277445.html) that defines the path to the Octopus Deploy Command Line tool.
+The `Octopus CLI` field references a [Bamboo capability](https://confluence.atlassian.com/bamboo/capability-289277445.html) that defines the path to the Octopus Command Line tool.
 
 Click the `Add new executable` link to specify the location of the command line tool. The `Executable label` can be anything you want, and the `Path` is the full path to the command line tool executable file.
 
@@ -227,9 +227,9 @@ You can find more information on the arguments accepted by the command line tool
 
 ## Using Bamboo deployment plans
 
-The Octopus Deploy add-on tasks can be used either in Bamboo build or deployment plans. Where you use these tasks is up to you.
+The Octopus add-on tasks can be used either in Bamboo build or deployment plans. Where you use these tasks is up to you.
 
-If you already have a number of environments set up in Bamboo, it may make sense to create and deploy Octopus Deploy releases from the Bamboo deployment plan. Doing so allows you to retain the familiar Bamboo build and deployment workflow, while having Octopus Deploy do the actual deployment.
+If you already have a number of environments set up in Bamboo, it may make sense to create and deploy Octopus releases from the Bamboo deployment plan. Doing so allows you to retain the familiar Bamboo build and deployment workflow, while having Octopus do the actual deployment.
 
 The recommended task sequence for a deployment project in Bamboo is this:
 
@@ -243,14 +243,14 @@ These steps will allow packages to be pushed and re-pushed, and new releases to 
 
 ### Unexpected behavior in deployment plans
 
-There are some issues to keep in mind when using the Octopus Deploy add-on tasks from a Bamboo deployment project.
+There are some issues to keep in mind when using the Octopus add-on tasks from a Bamboo deployment project.
 
 The first issue is that the `Octopus Deploy: Create Release` task is only suitable for creating and optionally deploying new releases, not rolling back to previous releases. Consider these following scenarios:
 
-1. The create release task is defined with no release number. Each time it is run, or rerun via a rollback initiated via the Bamboo deployment project, this task will create a new release in Octopus Deploy. This is not appropriate behavior for a Bamboo deployment project.
+1. The create release task is defined with no release number. Each time it is run, or rerun via a rollback initiated via the Bamboo deployment project, this task will create a new release in Octopus. This is not appropriate behavior for a Bamboo deployment project.
 2. The create release task is defined with a fixed release number related to the Bamboo build. To allow this task to be rerun without error, the `Ignore existing releases` option needs to be selected. When `Ignore existing releases` is selected, the create release task is essentially skipped during a rerun, meaning no deployment is done. This is not the expected behavior of a rollback initiated via the Bamboo deployment project.
 
-The second issue is that the `Octopus Deploy: Promote Release` task may not work as you expect when used with a Bamboo deployment plan. Because the promotion from one environment to another is not dependent on any release versions, every time this step is run it will attempt to promote a release forward in Octopus Deploy, even if the task was run as part of a rollback.
+The second issue is that the `Octopus Deploy: Promote Release` task may not work as you expect when used with a Bamboo deployment plan. Because the promotion from one environment to another is not dependent on any release versions, every time this step is run it will attempt to promote a release forward in Octopus, even if the task was run as part of a rollback.
 
 For this reason it is recommended that the promote release task not be used as part of either a Bamboo build or deployment plan.
 
@@ -294,7 +294,7 @@ Error conditions encountered by the add-on have unique error codes, which are li
 
 | Error Code | Description |
 | ------------ | ------------- |
-| OCTOPUS-BAMBOO-INPUT-ERROR-0001 | No matching files could be found to push to Octopus Deploy. Check that the file pattern matches a file in the Bamboo working directory. |
+| OCTOPUS-BAMBOO-INPUT-ERROR-0001 | No matching files could be found to push to Octopus. Check that the file pattern matches a file in the Bamboo working directory. |
 | OCTOPUS-BAMBOO-INPUT-ERROR-0002 | A required field was empty. |
 | OCTOPUS-BAMBOO-INPUT-ERROR-0003 | The server capability that defines the path to the Octopus CLI has an incorrect path. Make sure The path you assigned to the Octopus CLI is correct. |
 

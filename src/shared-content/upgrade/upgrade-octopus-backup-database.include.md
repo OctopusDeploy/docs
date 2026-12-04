@@ -4,7 +4,7 @@ Maintenance mode prevents non-Octopus Administrators from doing deployments or m
 
 ### Backup the SQL Server database
 
-Always back up the database before upgrading Octopus Deploy.  The most straightforward backup possible is a full database backup.  Execute the below T-SQL command to save a backup to a NAS or file share.
+Always back up the database before upgrading Octopus.  The most straightforward backup possible is a full database backup.  Execute the below T-SQL command to save a backup to a NAS or file share.
 
 ```text
 BACKUP DATABASE [OctopusDeploy]

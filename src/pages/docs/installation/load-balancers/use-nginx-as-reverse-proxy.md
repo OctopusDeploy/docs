@@ -2,12 +2,12 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-12-02
-title: NGINX as a reverse proxy for Octopus Deploy
-description: Run Octopus Deploy behind an NGINX reverse proxy to add SSL termination or custom HTTP response headers. Follow the configuration guide to get set up.
+title: NGINX as a reverse proxy for Octopus
+description: Run Octopus behind an NGINX reverse proxy to add SSL termination or custom HTTP response headers. Follow the configuration guide to get set up.
 navOrder: 10
 ---
 
-There are scenarios in which you may be required to run Octopus Deploy behind a reverse proxy, such as compliance with specific organization standards or a need to add custom HTTP headers. This document outlines how to use NGINX as that reverse proxy.
+There are scenarios in which you may be required to run Octopus behind a reverse proxy, such as compliance with specific organization standards or a need to add custom HTTP headers. This document outlines how to use NGINX as that reverse proxy.
 
 This example assumes:
 
@@ -16,13 +16,13 @@ This example assumes:
 
 Our starting configuration:
 
-- Octopus Deploy installed and running on <http://servername:8080/>
+- Octopus installed and running on <http://servername:8080/>
    For guidance on this topic, see [Installing Octopus](/docs/installation).
 - Valid SSL certificate NGINX recognizes with a .key file.
 
 At the end of this walk-through, you should be able to:
 
-- Communicate with Octopus Deploy over a secure connection.
+- Communicate with Octopus over a secure connection.
 - Use NGINX as a load balancer.
 
 Unlike a web server such as Microsoft's Internet Information Services (IIS), NGINX doesn't have a user interface.  All configuration in NGINX is done via a configuration file such as the `nginx.conf` file.  An SSL certificate doesn't have to be "installed" in a certificate store.  They are placed in a folder, and the configuration file references them.  See [NGINX's documentation](https://docs.nginx.com/nginx/admin-guide/) for more details.
@@ -262,7 +262,7 @@ TASK_CAP=20
 
 ## NGINX as a Load Balancer
 
-NGINX can be used as a load balancer for Octopus Deploy configured for [High Availability](/docs/administration/high-availability).  To do so, add all the HA nodes to this section.
+NGINX can be used as a load balancer for Octopus configured for [High Availability](/docs/administration/high-availability).  To do so, add all the HA nodes to this section.
 
 ```nginx
 upstream octopusdeploy {
@@ -295,4 +295,4 @@ http {
 }
 ```
 
-By default, NGINX uses round-robin.  The Octopus Deploy UI is stateless; round-robin should work without issues.  Another option is the least connections, where the server routes the request with the least amount of active connections.  See the [NGINX documentation](https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/#choosing-a-load-balancing-method) for more details on load balancing.
+By default, NGINX uses round-robin.  The Octopus UI is stateless; round-robin should work without issues.  Another option is the least connections, where the server routes the request with the least amount of active connections.  See the [NGINX documentation](https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/#choosing-a-load-balancing-method) for more details on load balancing.

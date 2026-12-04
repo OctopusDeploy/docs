@@ -20,7 +20,7 @@ The currently supported Azure targets are:
 - Azure VM via [Tentacle using Desired State Configuration (DSC)](/docs/infrastructure/deployment-targets/tentacle/windows/azure-virtual-machines/via-an-arm-template-with-dsc).
 
 :::div{.warning}
-Azure Cloud Services are no longer supported in Octopus Deploy as of `2025.1`.
+Azure Cloud Services are no longer supported in Octopus as of `2025.1`.
 
 Microsoft has deprecated these Azure services, and as of October 1st 2024 shut down existing Cloud Service deployments. ([Source](https://learn.microsoft.com/en-us/azure/cloud-services/cloud-services-choose-me))
 :::

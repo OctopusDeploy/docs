@@ -74,7 +74,7 @@ After configuring the proxy, restart the Octopus Server to apply your changes.
 
 ## Choosing a proxy server {#choosing-a-proxy-server}
 
- **Any** HTTP proxy should work as long as it supports HTTPS/SSL. We recommend selecting and configuring the HTTP proxy server which best suits your security requirements. Every release of Octopus Deploy is automatically tested against a [squid proxy](http://www.squid-cache.org/), and has been proven to work with [CCProxy](http://www.youngzsoft.net/ccproxy/) and [WinGate Proxy Server](http://www.wingate.com/products/wingate/index.php) to name just a few options.
+ **Any** HTTP proxy should work as long as it supports HTTPS/SSL. We recommend selecting and configuring the HTTP proxy server which best suits your security requirements. Every release of Octopus is automatically tested against a [squid proxy](http://www.squid-cache.org/), and has been proven to work with [CCProxy](http://www.youngzsoft.net/ccproxy/) and [WinGate Proxy Server](http://www.wingate.com/products/wingate/index.php) to name just a few options.
 
 :::div{.hint}
 Do not enable SSL offloading for Tentacle Communication - the Tentacle communication protocol uses Client Certificate Authentication and requires an uninterrupted TLS tunnel.
@@ -82,7 +82,7 @@ Do not enable SSL offloading for Tentacle Communication - the Tentacle communica
 
 ## Which proxy should I configure?
 
-Depending on the context of the operation you are trying to perform, you will need to configure different components in your Octopus Deploy installation.
+Depending on the context of the operation you are trying to perform, you will need to configure different components in your Octopus installation.
 
 ### Working with Azure
 

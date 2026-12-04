@@ -8,7 +8,7 @@ navTitle: Microsoft Entra ID
 navOrder: 10
 ---
 
-Octopus Deploy supports [SCIM](./) 2 as a feature of the Entra ID authentication provider. This allows users and groups created and managed in Entra ID to be synchronized with users and teams in Octopus Deploy, rather than manually provisioning users or provisioning them just-in-time via **Allow Auto User Creation**.
+Octopus supports [SCIM](./) 2 as a feature of the Entra ID authentication provider. This allows users and groups created and managed in Entra ID to be synchronized with users and teams in Octopus, rather than manually provisioning users or provisioning them just-in-time via **Allow Auto User Creation**.
 
 This guide has 2 parts, and we recommend confirming each works before moving to the next:
 
@@ -18,8 +18,8 @@ This guide has 2 parts, and we recommend confirming each works before moving to 
 ## Requirements
 
 - [Entra ID authentication](/docs/security/authentication/azure-ad-authentication) configured and working
-- An Octopus Deploy license that includes the SCIM feature, such as an Enterprise license
-- Network access to allow inbound HTTPS API requests from Entra ID to Octopus Deploy.
+- An Octopus license that includes the SCIM feature, such as an Enterprise license
+- Network access to allow inbound HTTPS API requests from Entra ID to Octopus.
 
     :::div{.info}
 
@@ -31,23 +31,23 @@ This guide has 2 parts, and we recommend confirming each works before moving to 
 
 ### Review existing Octopus users
 
-Review your existing Octopus Deploy users and make sure their email addresses match the details recorded in Entra ID.
+Review your existing Octopus users and make sure their email addresses match the details recorded in Entra ID.
 
 Entra ID authentication matches users by email address. If the addresses don't match, Entra ID creates new users instead of linking to your existing ones.
 
     :::div{.info}
 
-    SCIM makes Entra ID the source of truth for any users and teams it provisions. Octopus Deploy has no way to push changes back to Entra ID, so any edits made to these users or teams in Octopus Deploy get overwritten the next time Entra ID syncs.
+    SCIM makes Entra ID the source of truth for any users and teams it provisions. Octopus has no way to push changes back to Entra ID, so any edits made to these users or teams in Octopus get overwritten the next time Entra ID syncs.
 
-    Once a user or team is provisioned via SCIM, make any changes to it in Entra ID rather than Octopus Deploy.
+    Once a user or team is provisioned via SCIM, make any changes to it in Entra ID rather than Octopus.
 
     :::
 
 ### Configure user authentication and enable SCIM support
 
-1. Configure [Entra ID authentication](/docs/security/authentication/azure-ad-authentication) in Octopus Deploy, without [external group mappings](/docs/security/authentication/azure-ad-authentication#mapping-microsoft-entra-id-users-into-octopus-teams-optional).
-1. Confirm you can sign in as an Entra ID user, using the **Sign in with Microsoft** button on the Octopus Deploy login page.
-1. Go to **Configuration** ➜ **Settings** ➜ **Entra ID** in Octopus Deploy.
+1. Configure [Entra ID authentication](/docs/security/authentication/azure-ad-authentication) in Octopus, without [external group mappings](/docs/security/authentication/azure-ad-authentication#mapping-microsoft-entra-id-users-into-octopus-teams-optional).
+1. Confirm you can sign in as an Entra ID user, using the **Sign in with Microsoft** button on the Octopus login page.
+1. Go to **Configuration** ➜ **Settings** ➜ **Entra ID** in Octopus.
 1. Uncheck **Allow Auto User Creation**.
 1. Check **Enable SCIM**.
 1. Select **Save**.
@@ -56,7 +56,7 @@ Entra ID now creates and manages users for you, so neither external group mappin
 
     :::div{.hint}
 
-    If you can't see an option for **Enable SCIM** in the **Entra ID** settings, check that you're running a recent version of Octopus Deploy and that you have an Enterprise license.
+    If you can't see an option for **Enable SCIM** in the **Entra ID** settings, check that you're running a recent version of Octopus and that you have an Enterprise license.
 
     If you have any questions about licensing, reach out to us at [sales@octopus.com](mailto:sales@octopus.com).
 
@@ -72,7 +72,7 @@ Entra ID needs its own Octopus identity to call the SCIM API on your behalf. We 
 
     :::div{.info}
 
-    The Octopus Deploy account used by Entra ID needs to have Octopus permissions of the same level or greater than the permissions of the users that it is managing. This is required by Octopus Deploy to avoid escalation of privilege, for example to prevent a low-privilege user from creating an administrator account.
+    The Octopus account used by Entra ID needs to have Octopus permissions of the same level or greater than the permissions of the users that it is managing. This is required by Octopus to avoid escalation of privilege, for example to prevent a low-privilege user from creating an administrator account.
 
     :::
 
@@ -85,7 +85,7 @@ Entra ID needs its own Octopus identity to call the SCIM API on your behalf. We 
 ### Create new provisioning configuration
 
 1. Open the **Azure Portal**.
-1. Navigate to the **Enterprise Application** you created for Octopus Deploy when you configured Entra ID authentication for your instance.
+1. Navigate to the **Enterprise Application** you created for Octopus when you configured Entra ID authentication for your instance.
 
     If you're on the **App Registration Overview** page instead, select **Managed application in local directory** to get to the matching **Enterprise Application**.
 
@@ -100,7 +100,7 @@ Entra ID needs its own Octopus identity to call the SCIM API on your behalf. We 
     If the test is not successful, double-check that:
     - SCIM is enabled in the Entra ID authentication provider settings, and the changes are saved
     - the Tenant URL has the `/api/scim/v2/entraid/` suffix
-    - the Octopus Deploy instance is reachable from the Entra ID IP addresses
+    - the Octopus instance is reachable from the Entra ID IP addresses
     - the service account API key is valid and has sufficient permissions
 
     :::
@@ -124,7 +124,7 @@ Entra ID needs its own Octopus identity to call the SCIM API on your behalf. We 
 
 ### Map user attributes
 
-**Provision Microsoft Entra ID Users** includes many attributes that Octopus Deploy doesn't use, such as phone numbers, addresses, and job titles.
+**Provision Microsoft Entra ID Users** includes many attributes that Octopus doesn't use, such as phone numbers, addresses, and job titles.
 
 1. Within the new provisioning configuration, navigate to **Manage** ➜ **Attribute mapping**.
 1. Select **Provision Microsoft Entra ID Users**.
@@ -147,7 +147,7 @@ Entra ID needs its own Octopus identity to call the SCIM API on your behalf. We 
 
     :::div{.hint}
 
-    Mapping `externalId` to `objectId` matches the identifier used by the Entra ID authentication provider, so Octopus Deploy can find the same user via either sign-in or SCIM.
+    Mapping `externalId` to `objectId` matches the identifier used by the Entra ID authentication provider, so Octopus can find the same user via either sign-in or SCIM.
 
     :::
 
@@ -161,15 +161,15 @@ Entra ID needs its own Octopus identity to call the SCIM API on your behalf. We 
 
 1. Navigate back to the provisioning configuration page, then **Manage** ➜ **Provisioning**.
 1. Expand the **Settings** group and review the options, such as email notifications on failure and the **Scope**.
-1. If **Scope** is set to `Sync only assigned users and groups`, navigate to **Users and groups** and select which users and groups to provision in Octopus Deploy.
+1. If **Scope** is set to `Sync only assigned users and groups`, navigate to **Users and groups** and select which users and groups to provision in Octopus.
 
 ### Test the configuration
 
 1. Within the new provisioning configuration, navigate to **Provision on demand**.
-1. Select a single Entra ID user to provision in Octopus Deploy.
+1. Select a single Entra ID user to provision in Octopus.
 1. Select **Provision**.
 1. Confirm the results page shows the provisioning was successful.
-1. Within Octopus Deploy, navigate to **Configuration** ➜ **Users** and confirm the new user appears. If it's an existing user, their profile now shows an **Azure AD** login.
+1. Within Octopus, navigate to **Configuration** ➜ **Users** and confirm the new user appears. If it's an existing user, their profile now shows an **Azure AD** login.
 
     :::div{.warning}
 
@@ -184,7 +184,7 @@ Entra ID needs its own Octopus identity to call the SCIM API on your behalf. We 
 
     :::div{.info}
 
-    **Start provisioning** queues an initial sync job in Entra ID which may take a few minutes to start. The default provisioning interval is 40 minutes, so any changes to users or groups can take up to 40 minutes to be reflected in Octopus Deploy.
+    **Start provisioning** queues an initial sync job in Entra ID which may take a few minutes to start. The default provisioning interval is 40 minutes, so any changes to users or groups can take up to 40 minutes to be reflected in Octopus.
 
     :::
 
@@ -194,11 +194,11 @@ Entra ID needs its own Octopus identity to call the SCIM API on your behalf. We 
     ![Provisioning sync completed](/docs/img/security/authentication/scim/entraid/provisioning-sync-complete.png)
     :::
 
-Entra ID will now reach out to Octopus Deploy regularly via the SCIM API whenever a user or group needs to be created, updated or deleted.
+Entra ID will now reach out to Octopus regularly via the SCIM API whenever a user or group needs to be created, updated or deleted.
 
     :::div{.warning}
 
-    From this point on, avoid making changes in Octopus Deploy to any users or teams provisioned via SCIM. Entra ID is the source of truth for them, and any changes made in Octopus Deploy get overwritten the next time Entra ID syncs. Make changes in Entra ID instead.
+    From this point on, avoid making changes in Octopus to any users or teams provisioned via SCIM. Entra ID is the source of truth for them, and any changes made in Octopus get overwritten the next time Entra ID syncs. Make changes in Entra ID instead.
 
     :::
 
@@ -214,6 +214,6 @@ Entra ID will now reach out to Octopus Deploy regularly via the SCIM API wheneve
 
 ## Known Limitations
 
-- Octopus Deploy does not support nested groups. Any requests from Entra ID to add a group as a member of another group will be ignored.
-- Any groups provisioned by Entra ID will be global teams, rather than space-scoped teams, because Entra ID authentication applies to the whole Octopus Deploy instance. You can still apply space-scoped permissions to these teams, but the teams will be visible to all spaces.
-- Octopus Deploy only supports a single email address for each user, whereas Entra ID supports many. Octopus Deploy will ignore any email addresses other than the **Work** email address, ie: `emails[type eq "work"].value`.
+- Octopus does not support nested groups. Any requests from Entra ID to add a group as a member of another group will be ignored.
+- Any groups provisioned by Entra ID will be global teams, rather than space-scoped teams, because Entra ID authentication applies to the whole Octopus instance. You can still apply space-scoped permissions to these teams, but the teams will be visible to all spaces.
+- Octopus only supports a single email address for each user, whereas Entra ID supports many. Octopus will ignore any email addresses other than the **Work** email address, ie: `emails[type eq "work"].value`.

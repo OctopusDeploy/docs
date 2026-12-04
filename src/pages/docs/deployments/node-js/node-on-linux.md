@@ -73,13 +73,13 @@ In this section we will package and publish a Node.js application to your Octopu
 
 You need [Node.js](https://nodejs.org) and [Git](https://git-scm.com/) installed on your development machine with an Octopus Server instance available.
 
-The sample project for this guide is a Node.js app that hosts the [expressjs](http://expressjs.com/) web server to serve some static content as well as return config variables that will be used by the client. There are several npm modules that you can use in a Node.js process to package your project and push it to an Octopus Deploy instance.
+The sample project for this guide is a Node.js app that hosts the [expressjs](http://expressjs.com/) web server to serve some static content as well as return config variables that will be used by the client. There are several npm modules that you can use in a Node.js process to package your project and push it to an Octopus instance.
 
 - [@octopusdeploy/octopackjs](https://github.com/OctopusDeploy/octopackjs): A module that packages resources into a number of package formats that can be saved to disk or returned as a stream.
 - [@octopusdeploy/gulp-octo](https://github.com/OctopusDeploy/gulp-octo): A gulp wrapper for octojs to integrate into Gulp based tasks.
 - [@octopusdeploy/grunt-octo](https://github.com/OctopusDeploy/grunt-octo): A grunt wrapper for octojs to integrate into Grunt based tasks.
 
-To avoid confusion with the other *octo* themed npm packages and to provide guidance on those supported directly by Octopus Deploy, we've published these packages as [scoped packages](https://docs.npmjs.com/misc/scope).
+To avoid confusion with the other *octo* themed npm packages and to provide guidance on those supported directly by Octopus, we've published these packages as [scoped packages](https://docs.npmjs.com/misc/scope).
 
 Scoped packages require npm version 2.7.0 or greater. The npm [getting started guide](https://docs.npmjs.com/getting-started/scoped-packages) provides further information.
 
@@ -125,7 +125,7 @@ Using the task runner of your choice, pick one of the following steps that you a
 
 Ensure you have checked out the **gulp** branch with the initial build tasks already configured, and install the **gulp-octojs** package that will package and push the application.
 
-Install the external [gulp-bump](https://github.com/stevelacy/gulp-bump) library to increase the patch version number before each publish. That way the server will retain previous builds, and we can easily manage and deploy each version in Octopus Deploy independently:
+Install the external [gulp-bump](https://github.com/stevelacy/gulp-bump) library to increase the patch version number before each publish. That way the server will retain previous builds, and we can easily manage and deploy each version in Octopus independently:
 
 ```bash
 git checkout gulp
@@ -171,7 +171,7 @@ You can now execute the publish command directly through npm even if the task ru
 
 Ensure that you have checked out the **grunt** branch with the initial build tasks already configured, and install the **grunt-octojs** package that will package and push the application.
 
-Install the external [grunt-bump](https://github.com/vojtajina/grunt-bump) library to increase the patch version number before each publish. That way the server will retain previous builds and we can easily manage and deploy each version in Octopus Deploy independently.
+Install the external [grunt-bump](https://github.com/vojtajina/grunt-bump) library to increase the patch version number before each publish. That way the server will retain previous builds and we can easily manage and deploy each version in Octopus independently.
 
 We will also install the [grunt-contrib-clean](https://github.com/gruntjs/grunt-contrib-clean) library to clean the build output directory to avoid pushing the same packages on each publish:
 
@@ -233,13 +233,13 @@ Next, publish the project package to the Octopus Server with the following comma
 npm run publish
 ```
 
-The command can be run as many times as you like. With each invocation the minor version will be bumped up and a new package will be ready to be deployed from the built-in package feed in your Octopus Deploy instance.
+The command can be run as many times as you like. With each invocation the minor version will be bumped up and a new package will be ready to be deployed from the built-in package feed in your Octopus instance.
 
 :::div{.success}
 While this guide executes the publish task from your local machine, we recommend configuring your [build server](/docs/packaging-applications/build-servers) to automate the process.
 :::
 
-## Configure Octopus Deploy project
+## Configure Octopus project
 
 Next, you need to configure your Octopus project to deploy a Node.js application to your Linux deployment target.
 

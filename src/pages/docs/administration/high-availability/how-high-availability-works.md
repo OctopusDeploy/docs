@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: How High Availability Works
-description: Understanding the inner workings on how high availability works in Octopus Deploy.
+description: Understanding the inner workings on how high availability works in Octopus.
 hideInThisSection: true
 navOrder: 5
 ---
@@ -15,7 +15,7 @@ High Availability (HA) in Octopus enables you to run multiple Octopus Server nod
 
 ## Tasks
 
-Deploying a release or triggering a runbook run places that work into a first-in, first-out (FIFO) task queue.  You can view the task queue by navigating to the **TASKS** page on your Octopus Deploy instance.  Deployments and runbook runs are not the only items placed into the task queue.  
+Deploying a release or triggering a runbook run places that work into a first-in, first-out (FIFO) task queue.  You can view the task queue by navigating to the **TASKS** page on your Octopus instance.  Deployments and runbook runs are not the only items placed into the task queue.  
 
 Some other examples of tasks include (but are not limited to):
 
@@ -33,7 +33,7 @@ Some other examples of tasks include (but are not limited to):
 - Tentacle upgrade
 - Update Calamari
 
-By default, each Octopus Deploy node is configured to process five (5) tasks concurrently.  That is known as the task cap.  It is possible to [change the task cap on each node](/docs/support/increase-the-octopus-server-task-cap).  
+By default, each Octopus node is configured to process five (5) tasks concurrently.  That is known as the task cap.  It is possible to [change the task cap on each node](/docs/support/increase-the-octopus-server-task-cap).  
 
 While it is possible to increase the task cap on a single node to 50, 75, or even 100, you'll eventually run into the underlying host OS and .NET limits.  A server can only open up so many network connections, transport so many files, and run so many concurrent threads.  High Availability solves that problem by scaling the task cap horizontally.  Each node will pull items from the task queue and process them.  
 
@@ -71,7 +71,7 @@ The task queue is a first-in, first-out (FIFO) queue.  The node does not conside
 
 ### Restarting the server during an active deployment
 
-Restarting the Octopus Deploy Windows service or the underlying host OS will (eventually) cause any active tasks to fail.  At first, the tasks will look like they are still in process.  Once the node comes back online, it will cancel all active tasks.  If the node doesn't come back online within an hour, one of the other nodes will cancel those tasks.
+Restarting the Octopus Windows service or the underlying host OS will (eventually) cause any active tasks to fail.  At first, the tasks will look like they are still in process.  Once the node comes back online, it will cancel all active tasks.  If the node doesn't come back online within an hour, one of the other nodes will cancel those tasks.
 
 For planned outages, the recommendation is to enable drain mode.  That will tell the node to finish up all active tasks and not pick up any new ones.  That can be achieved by:
 
@@ -96,7 +96,7 @@ If you are hosting your virtual machines on a cloud provider, the cost differenc
 
 ## User Interface
 
-Octopus Deploy provides two main interfaces for our users.
+Octopus provides two main interfaces for our users.
 
 - Web Portal
 - REST API
