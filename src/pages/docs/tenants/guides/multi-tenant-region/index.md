@@ -4,7 +4,7 @@ pubDate: 2023-01-01
 modDate: 2024-08-29
 title: Multi-tenant regions
 icon: fa-solid fa-earth-americas
-description: A guide showing you how to use tenants to deploy an application to regions using different release rings in Octopus.
+description: A guide showing you how to use tenants to deploy an application to regions using different release rings in Octopus Deploy.
 navOrder: 10
 hideInThisSectionHeader: true
 ---
@@ -152,7 +152,7 @@ The *MySQL - Create Database If Not Exists* step of the Car Rental deployment pr
 ![The MySQL - Create Database If Not Exists step configured to run on a worker using the Project.Worker.Pool variable](/docs/img/tenants/guides/multi-tenant-region/images/car-rental-mysql-step.png)
 :::
 
-Because the tenants for the Car Rental application have been assigned their appropriate Azure Region tag, Octopus will automatically select the correct worker when performing a deployment to the tenant.
+Because the tenants for the Car Rental application have been assigned their appropriate Azure Region tag, Octopus Deploy will automatically select the correct worker when performing a deployment to the tenant.
 
 ## Deploying to a release ring
 
@@ -166,4 +166,4 @@ If you deploy to the Development environment, you'll notice that only Des Moines
 ![Beta release ring test deployment](/docs/img/tenants/guides/multi-tenant-region/images/beta-release-ring-test-deployment.png)
 :::
 
-Because we assigned the infrastructure to their respective tenants, Octopus already knows what targets to deploy to. Deploying to Staging and Production would yield the same results as Test as `Des Moines` and `Norfolk` are the only two locations who are participating in the `Beta` tag.
+Because we assigned the infrastructure to their respective tenants, Octopus Deploy already knows what targets to deploy to. Deploying to Staging and Production would yield the same results as Test as `Des Moines` and `Norfolk` are the only two locations who are participating in the `Beta` tag.

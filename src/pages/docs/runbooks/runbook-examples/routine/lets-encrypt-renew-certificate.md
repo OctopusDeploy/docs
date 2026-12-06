@@ -32,7 +32,7 @@ To create a runbook to renew your Let's Encrypt certificate:
 | PFX Password | Password to use when converting to / from PFX. | `your-secret-password` |
 | Replace expiring certificate before N days | Replace the certificate if it expiries within N days. | `30` |
 | Azure account | An [Azure Account variable](/docs/projects/variables/azure-account-variables) that has API access to make DNS changes. | `#{Project.Azure.Account}` |
-| Octopus API key | An Octopus API key with access to change Certificates in the Certificate Store. | `API-XXXXX` |
+| Octopus Deploy API key | An Octopus Deploy API key with access to change Certificates in the Certificate Store. | `API-XXXXX` |
 | Use Lets Encrypt Staging | Generate certificate using Let's Encrypt Staging? | `False` |
 | Contact Email Address | Email address associated with the TLS Certificate. | `your-email@example.com` |
 

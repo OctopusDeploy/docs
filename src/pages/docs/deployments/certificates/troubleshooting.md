@@ -4,13 +4,13 @@ pubDate: 2023-01-01
 modDate: 2024-08-09
 title: Troubleshooting invalid certificates
 icon: fa-solid fa-lock
-description: How to troubleshoot invalid certificates that won't load in Octopus
+description: How to troubleshoot invalid certificates that won't load in Octopus Deploy
 navOrder: 110
 ---
 
 Some certificate generation libraries can generate certificates that are invalid. Some tools will allow you to work with them, and some won't.
 
-Octopus uses a common certificate library called [Bouncy Castle](https://github.com/bcgit/bc-csharp) to parse and work with certificates. Recent versions of this have improved validation of certificates, which has, unfortunately, limited the usability of some certificates that don't strictly comply with the specification.
+Octopus Deploy uses a common certificate library called [Bouncy Castle](https://github.com/bcgit/bc-csharp) to parse and work with certificates. Recent versions of this have improved validation of certificates, which has, unfortunately, limited the usability of some certificates that don't strictly comply with the specification.
 
 ## Common errors
 

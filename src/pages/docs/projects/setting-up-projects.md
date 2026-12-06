@@ -85,7 +85,7 @@ Customize your project logo to make it easily identifiable amongst other project
 4. Click **Save**.
 
 :::div{.hint}
-For custom images, in addition to supporting .jpg and .png files, we also support .gif files. This means you can have an animated icon to add a little flair to your Octopus instance!
+For custom images, in addition to supporting .jpg and .png files, we also support .gif files. This means you can have an animated icon to add a little flair to your Octopus Deploy instance!
 :::
 
 ## Project group \{#project-group}

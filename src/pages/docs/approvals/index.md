@@ -7,7 +7,7 @@ subtitle: Defining your change approval process
 icon: fa-solid fa-square-check
 navTitle: Overview
 navSection: Approvals
-description: Octopus can integrate with supported ITSM tools for deployment control using Change Request approvals
+description: Octopus Deploy can integrate with supported ITSM tools for deployment control using Change Request approvals
 navOrder: 110
 hideInThisSection: true
 ---
@@ -16,7 +16,7 @@ Managing deployment pipelines at scale is complex and time-consuming for DevOps 
 
 When CI/CD systems create change requests automatically, you can work towards best practices with less friction. We want to make change management easier by helping you integrate Octopus with IT service management (ITSM) systems to reduce friction and simplify your development teams' lives.
 
-Octopus includes ITSM integrations for ServiceNow and Jira Service Management that let you balance audit and compliance requirements with team productivity.
+Octopus Deploy includes ITSM integrations for ServiceNow and Jira Service Management that let you balance audit and compliance requirements with team productivity.
 
 Our support focuses on:
 

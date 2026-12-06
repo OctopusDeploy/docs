@@ -142,7 +142,7 @@ In the following figure, the **Key values** source value for the **drink** key w
 
 ## Separating image updates from Helm chart updates
 
-Application updates are often rolled up into full Helm chart version updates because that is the only mechanism provided. When deploying Helm charts with Octopus, a values file can be used for container image tags so that your Helm charts only get updated when your infrastructure definition changes.
+Application updates are often rolled up into full Helm chart version updates because that is the only mechanism provided. When deploying Helm charts with Octopus Deploy, a values file can be used for container image tags so that your Helm charts only get updated when your infrastructure definition changes.
 
 ### Setting up referenced images with Helm chart deployments
 

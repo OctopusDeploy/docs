@@ -7,7 +7,7 @@ description: Octopus can ensure that deployment targets are kept up to date with
 navOrder: 2
 ---
 
-Octopus can ensure that deployment targets are kept up to date with the relevant releases. This can be useful when [deploying to transient targets](/docs/deployments/patterns/elastic-and-transient-environments/deploying-to-transient-targets) or when new deployment targets are added to an environment.
+Octopus Deploy can ensure that deployment targets are kept up to date with the relevant releases. This can be useful when [deploying to transient targets](/docs/deployments/patterns/elastic-and-transient-environments/deploying-to-transient-targets) or when new deployment targets are added to an environment.
 
 ## Triggers {#triggers}
 

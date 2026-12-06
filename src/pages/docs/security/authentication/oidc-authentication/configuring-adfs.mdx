@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2025-11-07
 modDate: 2025-12-10
 title: Configuring Active Directory Federation Services
-description: How to configure Octopus and Active Directory Federation Services (AD FS) to authenticate and identify users with OpenID Connect authentication.
+description: How to configure Octopus Deploy and Active Directory Federation Services (AD FS) to authenticate and identify users with OpenID Connect authentication.
 navTitle: AD FS
 navOrder: 2
 ---
@@ -11,13 +11,13 @@ import AdminUser from 'src/shared-content/installation/admin-user.include.md';
 
 You can use Active Directory Federation Services (AD FS) to authenticate when logging in to Octopus Server. To use AD FS authentication with Octopus, you will need to do the following:
 
-1. Configure AD FS to trust your Octopus instance by setting it up as a client application in your AD FS configuration tool.
-2. Optionally, configure the claims that will be sent back from AD FS to Octopus (for creating or locating the Octopus user).
-3. Configure your Octopus instance to trust and use AD FS as an Identity Provider.
+1. Configure AD FS to trust your Octopus Deploy instance by setting it up as a client application in your AD FS configuration tool.
+2. Optionally, configure the claims that will be sent back from AD FS to Octopus Deploy (for creating or locating the Octopus user).
+3. Configure your Octopus Deploy instance to trust and use AD FS as an Identity Provider.
 
 ## Configure AD FS
 
-You need to configure AD FS to trust your instance of Octopus by configuring a client application in the AD FS configuration tool.
+You need to configure AD FS to trust your instance of Octopus Deploy by configuring a client application in the AD FS configuration tool.
 
 :::div{.info}
 This guide assumes that you have Active Directory Federation Services installed and running on a server that you have administrative access to.
@@ -33,7 +33,7 @@ For more information, see the [Microsoft documentation on AD FS](https://learn.m
     ![AD FS Management](/docs/img/security/authentication/oidc-authentication/images/adfs-start-menu.png)
     :::
 
-2. Expand "AD FS", select "Application Groups", and choose "Add Application Group". Choose "Server application" and give the group a useful name (e.g., "Octopus").
+2. Expand "AD FS", select "Application Groups", and choose "Add Application Group". Choose "Server application" and give the group a useful name (e.g., "Octopus Deploy").
 
     :::figure
     ![Add an Application Group](/docs/img/security/authentication/oidc-authentication/images/adfs-add-application-group.png)
@@ -45,7 +45,7 @@ For more information, see the [Microsoft documentation on AD FS](https://learn.m
     ![Add an Application](/docs/img/security/authentication/oidc-authentication/images/adfs-add-application.png)
     :::
 
-4. Click "Next". This page specifies the credentials that Octopus will use to authenticate with AD FS. Select "Generate a shared secret". Securely retain this **Client Secret**; you will need it later.
+4. Click "Next". This page specifies the credentials that Octopus Deploy will use to authenticate with AD FS. Select "Generate a shared secret". Securely retain this **Client Secret**; you will need it later.
 
     :::figure
     ![Generate a shared secret](/docs/img/security/authentication/oidc-authentication/images/adfs-generate-shared-secret.png)
@@ -60,8 +60,8 @@ By default, AD FS returns only the `userinfo` profile unless the `resource` indi
 If you require more, you will need to customize the claims in the ID token by:
 
 1. Creating a "Relying Party Trust" with a "Claims Issuance Policy"
-2. Authorizing the client application that represents Octopus for the relying party trust, and
-3. Specifying the identifier of the relying party trust as the **Resource** in the OpenID Connect configuration in Octopus
+2. Authorizing the client application that represents Octopus Deploy for the relying party trust, and
+3. Specifying the identifier of the relying party trust as the **Resource** in the OpenID Connect configuration in Octopus Deploy
 
 #### Creating a Relying Party Trust
 
@@ -75,19 +75,19 @@ Microsoft defines ["Relying Party Trust" here](https://learn.microsoft.com/en-us
 4. Specify a display name and click "Next".
 5. Click "Next" to skip providing a token encryption certificate.
 6. Click "Next" to skip providing optional protocol URLs.
-7. Enter `https://your-octopus-url` as the "Relying party trust identifier". This must be an absolute URL, and should resolve to your Octopus instance. Click "Next".
+7. Enter `https://your-octopus-url` as the "Relying party trust identifier". This must be an absolute URL, and should resolve to your Octopus Deploy instance. Click "Next".
 
-8. Select a suitable access control policy for the users in Active Directory that will be allowed to sign in to Octopus, and click "Next"
+8. Select a suitable access control policy for the users in Active Directory that will be allowed to sign in to Octopus Deploy, and click "Next"
 
 9. Review the settings you have selected and click "Next" if they are correct.
 
-The relying party trust is now created. To customize the claims that will be sent to Octopus, you can leave "Configure claims issuance policy for this application" checked when you press close.
+The relying party trust is now created. To customize the claims that will be sent to Octopus Deploy, you can leave "Configure claims issuance policy for this application" checked when you press close.
 
 #### Creating a Claims Issuance Policy
 
-This example will show how to include the user's full name in the `name` claim so that Octopus can set it as the user's display name.
+This example will show how to include the user's full name in the `name` claim so that Octopus Deploy can set it as the user's display name.
 
-If you need to send other claims to Octopus, refer to the [AD FS documentation on configuring claims](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-claim-rules).
+If you need to send other claims to Octopus Deploy, refer to the [AD FS documentation on configuring claims](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/operations/configure-claim-rules).
 
 1. In "AD FS Management", expand "AD FS", and select "Relying Party Trusts". Right-click on the appropriate relying party trust and select "Edit Claim Issuance Policy".
 2. Click "Add Rule..."
@@ -107,7 +107,7 @@ If you need to send other claims to Octopus, refer to the [AD FS documentation o
 
 ### Authorizing the client application for the relying party trust
 
-For Octopus to specify the `resource` indicator of the relying party trust and receive the customized claims, the client application representing Octopus needs to be permitted to use the relying party trust with the scope `allatclaims`.
+For Octopus Deploy to specify the `resource` indicator of the relying party trust and receive the customized claims, the client application representing Octopus Deploy needs to be permitted to use the relying party trust with the scope `allatclaims`.
 
 On the AD FS server, run the following PowerShell command:
 
@@ -115,7 +115,7 @@ On the AD FS server, run the following PowerShell command:
 Grant-AdfsApplicationPermission -ClientRoleIdentifier ClientId -ServerRoleIdentifier "https://your-octopus-url" -ScopeNames @("openid", "profile", "email", "allatclaims")
 ```
 
-- `ServerRoleIdentifier` is the "Relying party trust identifier", and will be used for the **Resource** in the Octopus configuration.
+- `ServerRoleIdentifier` is the "Relying party trust identifier", and will be used for the **Resource** in the Octopus Deploy configuration.
 - `ClientRoleIdentifier` is the **Client ID** of the client application.
 
 You can double-check that it was applied correctly by running:
@@ -135,7 +135,7 @@ Get-AdfsApplicationPermission -ServerRoleIdentifier "https://your-octopus-url"
      - To use the user's SID, set `sid`
    - **Resource** should be `https://your-octopus-url`. This is the relying party trust identifier that you assigned to the relying party trust.
    - **Scopes** should be left as the default of `openid profile email`.
-   - **Display Name** can be used to customize the appearance of the button on the Octopus login screen. Use a name that your users will recognize for this identity provider.
+   - **Display Name** can be used to customize the appearance of the button on the Octopus Deploy login screen. Use a name that your users will recognize for this identity provider.
    - **Issuer** should be a URL like `https://adfs.your-domain.com/adfs`
    - **Client ID** and **Client Secret** should be the values you noted when creating the client application. **Client Secret** can't be retrieved from AD FS - if you lose it, you will need to assign a new one.
 
@@ -143,9 +143,9 @@ Get-AdfsApplicationPermission -ServerRoleIdentifier "https://your-octopus-url"
         Note that the value of **Client Secret** cannot be retrieved once set - it can only be changed or deleted.
         :::
 
-   - **Allow Auto User Creation** determines if Octopus should automatically create user accounts, or only allow authentication for users that already exist in Octopus.
+   - **Allow Auto User Creation** determines if Octopus Deploy should automatically create user accounts, or only allow authentication for users that already exist in Octopus Deploy.
 2. Click **Save** to apply the changes.
-3. If you sign out of Octopus, you should now see a new button on the login screen to authenticate with the OIDC provider.
+3. If you sign out of Octopus Deploy, you should now see a new button on the login screen to authenticate with the OIDC provider.
 
 ### Getting permissions
 

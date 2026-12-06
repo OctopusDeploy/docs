@@ -9,7 +9,7 @@ navOrder: 40
 
 By default, most distros will require the user to provide a password when executing a command with the security privileges of another user. This behavior takes place typically when a user wishes to execute some command as the superuser or root by using the `sudo` command.
 
-The scripts run by Octopus run in the background with no opportunity for a password prompt; so executing an innocuous sudo command such as:
+The scripts run by Octopus Deploy run in the background with no opportunity for a password prompt; so executing an innocuous sudo command such as:
 
 ```bash
 sudo echo "I HAVE THE POWER"
@@ -39,7 +39,7 @@ Running the following command (from a shell with interactive mode so you can ent
 sudo visudo -f /etc/sudoers.d/octopus
 ```
 
-Add the following line to this file, substituting `<username>` with the appropriate user used by the Octopus deployment target or worker:
+Add the following line to this file, substituting `<username>` with the appropriate user used by the Octopus Deploy deployment target or worker:
 
 ```bash
 <username\> ALL=(ALL) NOPASSWD:ALL
@@ -75,7 +75,7 @@ Alternatively you can make this configuration more precise by targeting specific
 :::div{.problem}
 
 **Be Selective with Permissions**
-Ideally your Octopus SSH endpoint should be configured with a special user solely for the purposes of running deployments. In this case you should consider configuring just that user's sudo capabilities to be limited to those commands needed to execute the deployment scripts.
+Ideally your Octopus Deploy SSH endpoint should be configured with a special user solely for the purposes of running deployments. In this case you should consider configuring just that user's sudo capabilities to be limited to those commands needed to execute the deployment scripts.
 :::
 
 ## Different Distributions use Different Conventions

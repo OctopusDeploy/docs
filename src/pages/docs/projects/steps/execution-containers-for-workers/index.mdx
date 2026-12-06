@@ -28,7 +28,7 @@ You need Docker installed and running on the [worker](/docs/infrastructure/worke
 
 ## How to use execution containers for workers
 
-- Configure a [feed](/docs/packaging-applications/package-repositories/docker-registries) in Octopus for a Docker registry.
+- Configure a [feed](/docs/packaging-applications/package-repositories/docker-registries) in Octopus Deploy for a Docker registry.
   - [Add Docker Hub as an external feed](https://octopus.com/blog/build-a-real-world-docker-cicd-pipeline#add-docker-hub-as-an-external-feed).
 - Add a project and define a deployment process (or add a [runbook](/docs/runbooks)).
 - Set the **Execution Location** for your step to **Run on a worker**.
@@ -80,7 +80,7 @@ The canonical source for what is contained in the `octopusdeploy/worker-tools` i
 
 Some of the tools included are:
 
-- Octopus CLI and .NET client library
+- Octopus Deploy CLI and .NET client library
 - .NET Core
 - Java (JDK)  
 - NodeJS

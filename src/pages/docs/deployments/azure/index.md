@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Azure
-description: Octopus can help you perform repeatable and controlled deployments of your applications into Azure.
+description: Octopus Deploy can help you perform repeatable and controlled deployments of your applications into Azure.
 navOrder: 40
 hideInThisSectionHeader: true
 ---
 
-Octopus can help you perform repeatable and controlled deployments of your applications into Azure.
+Octopus Deploy can help you perform repeatable and controlled deployments of your applications into Azure.
 
 Out-of-the-box, Octopus provides built-in steps to deploy to the following Azure products:
 

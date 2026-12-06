@@ -249,7 +249,7 @@ oci://registry-1.docker.io/octopusdeploy/kubernetes-agent
 Server certificate support was added in Kubernetes agent 1.7.0
 :::
 
-It is common for organizations to have their Octopus server hosted in an environment where it has an SSL/TLS certificate that is not part of the global certificate trust chain. As a result, the Kubernetes agent will fail to register with the target server due to certificate errors. A typical error looks like this:
+It is common for organizations to have their Octopus Deploy server hosted in an environment where it has an SSL/TLS certificate that is not part of the global certificate trust chain. As a result, the Kubernetes agent will fail to register with the target server due to certificate errors. A typical error looks like this:
 
 ```log
 2024-06-21 04:12:01.4189 | ERROR | The following certificate errors were encountered when establishing the HTTPS connection to the server: RemoteCertificateNameMismatch, RemoteCertificateChainErrors
@@ -320,7 +320,7 @@ To override these automatically resolved tooling images, you can set the helm ch
 In Octopus Server versions prior to `2024.3.7669`, the Kubernetes agent erroneously used container images defined in *all* Kubernetes steps, not just the `Run a kubectl script` step.
 :::
 
-This image contains the minimum required tooling to run Kubernetes workloads for Octopus, namely:
+This image contains the minimum required tooling to run Kubernetes workloads for Octopus Deploy, namely:
 
 - `kubectl`
 - `helm`
@@ -389,7 +389,7 @@ helm rollback --namespace NAMESPACE HELM_RELEASE_NAME
 
 ## Uninstalling the Kubernetes agent
 
-To fully remove the Kubernetes agent, you need to delete the agent from the Kubernetes cluster as well as delete the deployment target from Octopus
+To fully remove the Kubernetes agent, you need to delete the agent from the Kubernetes cluster as well as delete the deployment target from Octopus Deploy
 
 The deployment target deletion confirmation dialog will provide you with the commands to delete the agent from the cluster.Once these have been successfully executed, you can then click **Delete** and delete the deployment target.
 

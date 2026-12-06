@@ -10,7 +10,7 @@ navOrder: 90
 
 Project triggers allow you to automate your deployments by responding to events, for example, changes in your deployment targets or time-based schedules.
 
-Choose from a subset of **events** that can occur in Octopus, apply a **filter** to those events, and decide what **action** you want performed after the trigger fires.
+Choose from a subset of **events** that can occur in Octopus Deploy, apply a **filter** to those events, and decide what **action** you want performed after the trigger fires.
 
 ## Trigger example
 

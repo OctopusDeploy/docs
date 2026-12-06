@@ -7,14 +7,14 @@ description: How to configure an OpenShift Kubernetes cluster as a deployment ta
 navOrder: 40
 ---
 
-[OpenShift](https://www.openshift.com/) is a popular Kubernetes (K8s) management platform by Red Hat.  OpenShift provides an interface to manage and deploy containers to your K8s cluster as well as centrally manage security.  The OpenShift Container Platform rides on top of standard Kubernetes, this means that it can easily be integrated with Octopus as a deployment target.
+[OpenShift](https://www.openshift.com/) is a popular Kubernetes (K8s) management platform by Red Hat.  OpenShift provides an interface to manage and deploy containers to your K8s cluster as well as centrally manage security.  The OpenShift Container Platform rides on top of standard Kubernetes, this means that it can easily be integrated with Octopus Deploy as a deployment target.
 
 ## Authentication
 
-To connect your OpenShift K8s cluster to Octopus, you must first create a means to authenticate with. We recommend that you create a [Service Account](https://docs.openshift.com/container-platform/4.4/authentication/understanding-and-creating-service-accounts.html) for Octopus to use.
+To connect your OpenShift K8s cluster to Octopus Deploy, you must first create a means to authenticate with. We recommend that you create a [Service Account](https://docs.openshift.com/container-platform/4.4/authentication/understanding-and-creating-service-accounts.html) for Octopus Deploy to use.
 
 :::div{.hint}
-Service Accounts in OpenShift are project specific.  You will need to create a Service Account per project (namespace) for Octopus in OpenShift.
+Service Accounts in OpenShift are project specific.  You will need to create a Service Account per project (namespace) for Octopus Deploy in OpenShift.
 :::
 
 ### Create service account
@@ -37,7 +37,7 @@ C:\Users\Shawn.Sesna\.kube>oc.exe policy add-role-to-user cluster-admin -z octop
 
 ### Service Account Token
 
-OpenShift will automatically create a Token for your Service Account.  This Token is how the Service Account authenticates to OpenShift from Octopus.  To retrieve the value of the token:
+OpenShift will automatically create a Token for your Service Account.  This Token is how the Service Account authenticates to OpenShift from Octopus Deploy.  To retrieve the value of the token:
 
 - Click Service Accounts.
 - Click octopusdeploy (or whatever you named yours).

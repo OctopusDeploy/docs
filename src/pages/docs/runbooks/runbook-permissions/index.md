@@ -38,7 +38,7 @@ There are roles we include out-of-the-box to encapsulate these new permissions:
 
 ## Working with Runbooks via the Octopus API
 
-Octopus is built API-first, which means everything you can do through the Octopus UI can be done with the API. In the API, we model the runbook and its process the same way, starting at the project:
+Octopus Deploy is built API-first, which means everything you can do through the Octopus UI can be done with the API. In the API, we model the runbook and its process the same way, starting at the project:
 
 - Project
 - Runbooks *(a project can have many runbooks, with RunbookView/RunbookEdit permissions.)*

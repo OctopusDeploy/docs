@@ -19,10 +19,10 @@ The easiest way to achieve this is to use an [execution container](/docs/project
 If this is not an option in your scenario, we recommend that you provision your own tools on your worker.
 
 :::div{.warning}
-Using the AWS tools bundled with Octopus is not recommended. Octopus bundles versions of the [AWS PowerShell modules](https://aws.amazon.com/powershell/) and [AWS CLI](https://aws.amazon.com/cli/). These were originally provided as convenience mechanisms for users wanting to run scripts against AWS targets. The versions bundled are now out of date, and we will not be updating them further.
+Using the AWS tools bundled with Octopus Deploy is not recommended. Octopus bundles versions of the [AWS PowerShell modules](https://aws.amazon.com/powershell/) and [AWS CLI](https://aws.amazon.com/cli/). These were originally provided as convenience mechanisms for users wanting to run scripts against AWS targets. The versions bundled are now out of date, and we will not be updating them further.
 :::
 
-When executing scripts against AWS, Octopus will configure an environment that authenticates you using the AWS account that was configured for the step.
+When executing scripts against AWS, Octopus Deploy will configure an environment that authenticates you using the AWS account that was configured for the step.
 
 The proceeding instructions can be followed to configure the `Run an AWS CLI Script` step.
 
@@ -134,4 +134,4 @@ If the worker is an EC2 instance and you configure your step to run inside a con
 
 ## Older versions
 
-In Octopus 2021.2 a warning will also appear in the deployment logs if the AWS tools bundled with Octopus are used in a step. Older versions of Octopus will not display this warning.
+In Octopus 2021.2 a warning will also appear in the deployment logs if the AWS tools bundled with Octopus Deploy are used in a step. Older versions of Octopus will not display this warning.

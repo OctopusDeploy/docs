@@ -9,7 +9,7 @@ title: Users
 
 :endpoint{method="GET" path="/api/users"}
 
-Lists all of the Users in the current Octopus instance, from all Teams. The results will be sorted alphabetically by username.
+Lists all of the Users in the current Octopus Deploy instance, from all Teams. The results will be sorted alphabetically by username.
 
 **Query Parameters**
 

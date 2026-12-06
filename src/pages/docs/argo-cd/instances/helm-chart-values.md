@@ -28,12 +28,12 @@ hideInThisSectionHeader: true
 | gateway.debug | `false` | Enable debug logs |
 | gateway.serverCertificateSecretName | `""` | The name of a secret containing one or more base64-encoded public keys of x509 certificates used by Octopus and Argo CD that the Gateway should trust. The secret must be in the same namespace as the Gateway and all certificates must be in the PEM format. |
 | gateway.serverCertificates | `[]` | A list of base64-encoded public key of the self-signed x509 certificates or root CA certificates used by the target Octopus and/or Argo CD Server. Must be in the PEM format. |
-| gateway.octopus.serverGrpcUrl | `""` | The gRPC url (including the port) of the Octopus server to communicate with |
-| gateway.octopus.serverThumbprint | `""` | The thumbprint of the Octopus server the gateway is communicating with. This should only be used if you wish to pin the certificate. |
-| gateway.octopus.plaintext | `false` | Disables TLS on the connection to the Octopus server This should only be used if your Octopus Server is running without a certificate on its gRPC listener. |
+| gateway.octopus.serverGrpcUrl | `""` | The gRPC url (including the port) of the Octopus Deploy server to communicate with |
+| gateway.octopus.serverThumbprint | `""` | The thumbprint of the Octopus Deploy server the gateway is communicating with. This should only be used if you wish to pin the certificate. |
+| gateway.octopus.plaintext | `false` | Disables TLS on the connection to the Octopus Deploy server This should only be used if your Octopus Server is running without a certificate on its gRPC listener. |
 | gateway.octopus.serverCertificate | `""` | DEPRECATED: use gateway.serverCertificates instead - The base64-encoded public key of the self-signed x509 certificate or root CA certificate used by the target Octopus Server. Must be in the PEM format. |
-| gateway.octopus.healthCheck.interval | `"30s"` | Duration between health checks sent to the Octopus server, for example 30s or 1m. Set to 0 to disable health checks, which should only be for troubleshooting (error-recovery is limited when health checks are disabled). |
-| gateway.octopus.healthCheck.giveUpAfter | `"5m"` | Exit once the Octopus server has gone unanswered for this long, so the pod is restarted, for example 5m or 1h. |
+| gateway.octopus.healthCheck.interval | `"30s"` | Duration between health checks sent to the Octopus Deploy server, for example 30s or 1m. Set to 0 to disable health checks, which should only be for troubleshooting (error-recovery is limited when health checks are disabled). |
+| gateway.octopus.healthCheck.giveUpAfter | `"5m"` | Exit once the Octopus Deploy server has gone unanswered for this long, so the pod is restarted, for example 5m or 1h. |
 | gateway.argocd.serverGrpcUrl | `""` | The gRPC url (including the port) of the Argo CD instance to communicate with |
 | gateway.argocd.authenticationToken | `""` | The bearer token used to authenticate with the Argo CD instance. If supplied, a Kubernetes secret is created to hold this token. Mutually exclusive with authenticationTokenSecretName/authenticationTokenSecretKey, and with projectAuthentication/projectAuthenticationSecretName. |
 | gateway.argocd.authenticationTokenSecretName | `""` | Required when authenticationToken is not set: name of an existing secret that contains the Argo CD authentication token. When authenticationToken is set, this overrides the default secret name. Mutually exclusive with projectAuthentication/projectAuthenticationSecretName. |
@@ -54,15 +54,15 @@ hideInThisSectionHeader: true
 
 | Key | Default | Description |
 | ----- | --------- | ------------- |
-| registration.register | `true` | Automatically register the gateway with the Octopus server, if set to false the gateway will not register itself |
+| registration.register | `true` | Automatically register the gateway with the Octopus Deploy server, if set to false the gateway will not register itself |
 | registration.serviceAccount.create | `true` | Specifies whether a service account should be created, if registration.register is set to false this will not be used |
 | registration.serviceAccount.automountServiceAccountToken | `true` | Controls if the service account token should be automatically mounted into the registration pod |
 | registration.serviceAccount.name | `""` | Name of an existing service account to use for the registration pod |
 | registration.serviceAccount.annotations | `{}` | Additional annotations for the service account |
 | registration.octopus.name | `""` | Name of the gateway |
-| registration.octopus.serverApiUrl | `""` | The API URL of Octopus for registration e.g. `https://my-instance.octopus.app` |
-| registration.octopus.serverAccessToken | `""` | The access token to authenticate to Octopus. If supplied, a Kubernetes secret is created to hold this token. Mutually exclusive with authenticationTokenSecretName/authenticationTokenSecretKey. |
-| registration.octopus.serverAccessTokenSecretName | `""` | Required when serverAccessToken is not set: name of an existing secret that contains the Octopus access token. When serverAccessToken is set, this overrides the default secret name. |
+| registration.octopus.serverApiUrl | `""` | The API URL of Octopus Deploy for registration e.g. `https://my-instance.octopus.app` |
+| registration.octopus.serverAccessToken | `""` | The access token to authenticate to Octopus Deploy. If supplied, a Kubernetes secret is created to hold this token. Mutually exclusive with authenticationTokenSecretName/authenticationTokenSecretKey. |
+| registration.octopus.serverAccessTokenSecretName | `""` | Required when serverAccessToken is not set: name of an existing secret that contains the Octopus Deploy access token. When serverAccessToken is set, this overrides the default secret name. |
 | registration.octopus.serverAccessTokenSecretKey | `""` | Required when serverAccessToken is not set: the key within the secret that holds the token. When serverAccessToken is set, this overrides the default key ("token"). |
 | registration.octopus.environments | `[]` | Environment slugs or ids that the gateway should be associated with |
 | registration.octopus.spaceId | `""` | The space id that the gateway is registering with. Merged with spaceIds when both are set. |

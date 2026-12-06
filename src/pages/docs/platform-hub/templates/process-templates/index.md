@@ -12,7 +12,7 @@ navOrder: 150
 ---
 ## Overview
 
-Process templates are reusable sets of deployment steps that can be shared across multiple spaces in Octopus. Instead of copying and pasting deployment processes across teams and applications, which often leads to configuration drift, unnecessary duplication, and operational debt, you create a single source of truth that any project can consume. By abstracting your best practices for deployments into Process Templates, you make it easy for teams to follow standards and accelerate delivery.
+Process templates are reusable sets of deployment steps that can be shared across multiple spaces in Octopus Deploy. Instead of copying and pasting deployment processes across teams and applications, which often leads to configuration drift, unnecessary duplication, and operational debt, you create a single source of truth that any project can consume. By abstracting your best practices for deployments into Process Templates, you make it easy for teams to follow standards and accelerate delivery.
 
 To create or manage your process templates, navigate to Platform Hub. If you haven't set up your Git repository, you must do so first before creating a process template. Similarly, if you've already created templates or are joining an existing team, you'll see the existing templates on the template overview.
 
@@ -175,5 +175,5 @@ You can now deploy this process to say "Hello, World!".
 
 ## Version notes
 
-- Creating a parameter from a step in the process editor is available in Octopus versions `>= 2026.4.11453`.
+- Creating a parameter from a step in the process editor is available in Octopus Deploy versions `>= 2026.4.11453`.
 - Seeing where a process template is used, and [deleting a process template](/docs/platform-hub/templates/deleting-templates) with its published versions, are available from Octopus Server 2027.1.1326.

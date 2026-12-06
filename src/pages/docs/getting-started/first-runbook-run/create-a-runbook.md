@@ -2,13 +2,13 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-07-30
-title: Create a runbook in Octopus
-description: Add a runbook to your Octopus project. Follow the step-by-step guide to create the runbook, name it, and prepare it for defining process steps.
+title: Create a runbook in Octopus Deploy
+description: Add a runbook to your Octopus Deploy project. Follow the step-by-step guide to create the runbook, name it, and prepare it for defining process steps.
 navOrder: 30
 hideInThisSection: true
 ---
 
-A single Octopus Project can have multiple Runbooks.  Each Runbook has a unique runbook process, retention policy, and allowable environments to run in.  For example, a project might have a runbook to spin up additional infrastructure, or restart the server, or perform a daily backup.  
+A single Octopus Deploy Project can have multiple Runbooks.  Each Runbook has a unique runbook process, retention policy, and allowable environments to run in.  For example, a project might have a runbook to spin up additional infrastructure, or restart the server, or perform a daily backup.  
 
 :::figure
 ![example runbook](/docs/img/getting-started/first-runbook-run/images/runbook-overview.png)

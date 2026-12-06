@@ -12,4 +12,4 @@ Lifecycles are managed from the library page by navigating to **Deploy ➜ Lifec
 ![The lifecycles area of the Octopus Web Portal](/docs/img/shared-content/releases/images/lifecycles.png)
 :::
 
-Octopus automatically creates a [default lifecycle](/docs/releases/lifecycles/#default-lifecycle) for you that contains a phase for each environment that you've created in Octopus. When you deploy your software it passes through the phases of the lifecycle in order.
+Octopus automatically creates a [default lifecycle](/docs/releases/lifecycles/#default-lifecycle) for you that contains a phase for each environment that you've created in Octopus Deploy. When you deploy your software it passes through the phases of the lifecycle in order.

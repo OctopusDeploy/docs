@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Create and Deploy a Release
-description: Step by step guide on how to create and deploy a release in Octopus
+description: Step by step guide on how to create and deploy a release in Octopus Deploy
 navOrder: 40
 hideInThisSection: true
 ---
@@ -27,7 +27,7 @@ When you deploy the release, you execute the deployment process with all the ass
 1. To deploy the release, click **Deploy**.
 1. The next screen displays a task summary. If you click the **TASK LOG**, you'll see the steps Octopus took to execute your hello world script.
 
-Because we didn't define any deployment targets for the **Test** environment, Octopus leased a [dynamic worker](/docs/infrastructure/workers/dynamic-worker-pools/#on-demand) (a machine that executes tasks on behalf of the Octopus Server) that was then used to execute the hello world script.  If you are on a self-hosted instance of Octopus, you won't see that message.
+Because we didn't define any deployment targets for the **Test** environment, Octopus leased a [dynamic worker](/docs/infrastructure/workers/dynamic-worker-pools/#on-demand) (a machine that executes tasks on behalf of the Octopus Server) that was then used to execute the hello world script.  If you are on a self-hosted instance of Octopus Deploy, you won't see that message.
 
 :::figure
 ![The results of the Hello world deployment](/docs/img/getting-started/first-deployment/legacy-guide/images/deployed-release.png)
@@ -37,7 +37,7 @@ You have finished your first deployment!  But there is still a bit of work to do
 
 **Further Reading:**
 
-For further reading on creating releases in Octopus please see:
+For further reading on creating releases in Octopus Deploy please see:
 
 - [Releases Documentation](/docs/releases)
 - [Deployment Documentation](/docs/deployments)

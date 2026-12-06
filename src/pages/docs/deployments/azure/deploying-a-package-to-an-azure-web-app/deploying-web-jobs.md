@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Deploying Web Jobs
-description: Octopus can help you perform repeatable and controlled deployments of your applications into Azure Web Jobs.
+description: Octopus Deploy can help you perform repeatable and controlled deployments of your applications into Azure Web Jobs.
 ---
 
 Azure Web Jobs can either be packaged and deployed along with the Web App that they live under, or packaged and deployed independently.

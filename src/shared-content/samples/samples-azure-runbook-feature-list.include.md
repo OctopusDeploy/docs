@@ -62,7 +62,7 @@
 **Pattern-AutoScaling**
 
 - Azure VMSS Orchestration
-   - <a href="https://samples.octopus.app/app#/Spaces-742/projects/Projects-1462/operations/runbooks/Runbooks-1544/process/RunbookProcess-Runbooks-1544" target="_blank">Reconcile VMSS Provisioning</a>: <i>Runbook that will ensure Octopus and the VMSS VMs are in sync.</i>
+   - <a href="https://samples.octopus.app/app#/Spaces-742/projects/Projects-1462/operations/runbooks/Runbooks-1544/process/RunbookProcess-Runbooks-1544" target="_blank">Reconcile VMSS Provisioning</a>: <i>Runbook that will ensure Octopus Deploy and the VMSS VMs are in sync.</i>
    - <a href="https://samples.octopus.app/app#/Spaces-742/projects/Projects-1462/operations/runbooks/Runbooks-1562/process/RunbookProcess-Runbooks-1562" target="_blank">Scale Down VMSS</a>: <i>Step template to scale down the VMSS to be used on a schedule</i>
    - <a href="https://samples.octopus.app/app#/Spaces-742/projects/Projects-1462/operations/runbooks/Runbooks-1561/process/RunbookProcess-Runbooks-1561" target="_blank">Scale VMSS</a>: <i>Runbook to scale a VMSS</i>
    - <a href="https://samples.octopus.app/app#/Spaces-742/projects/Projects-1462/operations/runbooks/Runbooks-1541/process/RunbookProcess-Runbooks-1541" target="_blank">Spin Up VMSS</a>: <i>Runbook to create a new VMSS</i>

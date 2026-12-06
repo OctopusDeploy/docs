@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-10-13
 title: ServiceNow Integration
-description: Octopus can integrate with your ServiceNow instance for deployment control using Change Request approvals
+description: Octopus Deploy can integrate with your ServiceNow instance for deployment control using Change Request approvals
 navOrder: 10
 ---
 
@@ -14,7 +14,7 @@ The ServiceNow Integration feature is available from Octopus **2022.3** onwards 
 
 ## Overview
 
-The Octopus/ServiceNow integration allows you to block the execution of specifically configured deployments or runbooks unless they have a corresponding approved ServiceNow **Change Request** (CR).
+The Octopus Deploy/ServiceNow integration allows you to block the execution of specifically configured deployments or runbooks unless they have a corresponding approved ServiceNow **Change Request** (CR).
 
 To enable this behavior, both the Octopus Project and Environment you are deploying to, or running an enabled runbook in, must be configured and the ServiceNow configuration is set up before the execution can be managed.
 
@@ -47,7 +47,7 @@ Your ServiceNow instance must have the following modules installed and activated
 
 These are typically available as part of the ServiceNow ITSM product
 
-Before you can use the Octopus/ServiceNow integration, you'll need to:
+Before you can use the Octopus Deploy/ServiceNow integration, you'll need to:
 
 1. Configure ServiceNow OAuth credentials (for use by Octopus).
 1. Request an enterprise license which is required to enable the ServiceNow feature.
@@ -61,7 +61,7 @@ Before you can use the Octopus/ServiceNow integration, you'll need to:
 The instructions in this section will require a ServiceNow Administrator.
 :::
 
-The Octopus / ServiceNow integration requires security configuration in your target ServiceNow instance.
+The Octopus Deploy / ServiceNow integration requires security configuration in your target ServiceNow instance.
 
 Follow the [ServiceNow OAuth documentation](https://docs.servicenow.com/bundle/sandiego-platform-security/page/administer/security/task/t_SettingUpOAuth.html) to configure an OAuth endpoint for Octopus to use for authentication. Take note of the OAuth client id and client secret from the configuration.
 
@@ -93,10 +93,10 @@ An enabled license will include a block similar to below:
 ### Configuring ServiceNow connections
 
 :::div{.hint}
-The instructions in this section will require an Octopus Manager or Administrator
+The instructions in this section will require an Octopus Deploy Manager or Administrator
 :::
 
-To connect your Octopus instance to ServiceNow, navigate to **Configuration ➜ Settings ➜ ServiceNow Integration**.
+To connect your Octopus Deploy instance to ServiceNow, navigate to **Configuration ➜ Settings ➜ ServiceNow Integration**.
 
 Check the **Enabled** option
 ![ServiceNow Integration Settings page](/docs/img/approvals/servicenow/images/servicenow-connections-1.png)
@@ -119,7 +119,7 @@ This feature is only available for version 2022.3.1274 and later
 :::
 
 :::div{.hint}
-The instructions in this section will require an Octopus Manager or Administrator
+The instructions in this section will require an Octopus Deploy Manager or Administrator
 :::
 
 If enabled, this feature will result in a linked change request having one or more Work Notes added during the deployment lifecycle which record details about the deployment and its execution status. Work notes include the project name, environment, and version. From **2026.2**, the tenant name and tags are also included for tenanted deployments.

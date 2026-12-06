@@ -13,7 +13,7 @@ navOrder: 160
 ### Get a list of Insights reports
 
 GET: `/api/{spaceId}/insights/reports`
-Returns a paginated list of the Insights reports in the supplied Octopus space.
+Returns a paginated list of the Insights reports in the supplied Octopus Deploy space.
 
 #### Parameters
 

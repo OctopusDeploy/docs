@@ -11,7 +11,7 @@ navOrder: 45
 NPM feeds are supported from version **Octopus 2026.1.7997**.
 :::
 
-NPM repositories can be configured as an external feed in Octopus, allowing you to consume packages from npmjs.com or private NPM registries such as Nexus Repository Manager and JFrog Artifactory.
+NPM repositories can be configured as an external feed in Octopus Deploy, allowing you to consume packages from npmjs.com or private NPM registries such as Nexus Repository Manager and JFrog Artifactory.
 
 ## Adding an external NPM feed
 
@@ -64,7 +64,7 @@ For Artifactory repositories:
 
 ## Referencing NPM packages
 
-When referencing an NPM package in Octopus, use the package name as it appears in the NPM registry. For scoped packages, include the scope in the package name.
+When referencing an NPM package in Octopus Deploy, use the package name as it appears in the NPM registry. For scoped packages, include the scope in the package name.
 
 Examples:
 
@@ -74,7 +74,7 @@ Examples:
 
 ## Versioning with NPM feeds
 
-NPM packages use [semantic versioning (SemVer)](https://semver.org/). Octopus supports the standard SemVer format: `MAJOR.MINOR.PATCH`.
+NPM packages use [semantic versioning (SemVer)](https://semver.org/). Octopus Deploy supports the standard SemVer format: `MAJOR.MINOR.PATCH`.
 
 Pre-release versions are also supported, following the SemVer specification with identifiers such as:
 

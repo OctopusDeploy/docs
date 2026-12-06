@@ -21,7 +21,7 @@ We have also written a series of blog posts on the topic:
 
 ## Third-party tools
 
-Octopus integrates with several third-party database tools:
+Octopus Deploy integrates with several third-party database tools:
 
 - [Redgate Flyway](https://www.red-gate.com/products/flyway/)
 - [grate](https://erikbra.github.io/grate/) (replaced RoundhousE)
@@ -41,7 +41,7 @@ Learn more about [common patterns](/docs/deployments/databases/common-patterns).
 
 ## Databases servers
 
-Octopus is database server agnostics; it calls the command-line interface (CLI) of the tool of your choice. The database server you use (SQL Server, Oracle, MySQL, PostgreSQL, etc.), will determine which tool you can choose.
+Octopus Deploy is database server agnostics; it calls the command-line interface (CLI) of the tool of your choice. The database server you use (SQL Server, Oracle, MySQL, PostgreSQL, etc.), will determine which tool you can choose.
 
 ### SQL Server
 
@@ -51,15 +51,15 @@ If you are deploying to SQL Server, see the [SQL Server section](/docs/deploymen
 
 Oracle might be complicated, but that doesn't mean its deployments have to be.  We have some guides to help you get going.
 
-- [Deploy to Oracle Database using Octopus and Redgate](https://octopus.com/blog/oracle-database-using-redgate)
-- [Add Post Deployment scripts to Oracle database deployments using Octopus, Jenkins and Redgate](https://octopus.com/blog/oracle-database-using-redgate-part-2)
+- [Deploy to Oracle Database using Octopus Deploy and Redgate](https://octopus.com/blog/oracle-database-using-redgate)
+- [Add Post Deployment scripts to Oracle database deployments using Octopus Deploy, Jenkins and Redgate](https://octopus.com/blog/oracle-database-using-redgate-part-2)
 - [Using DbUp and Workers to Automate Database Deployments](https://octopus.com/blog/dbup-database-deployments) (the article uses SQL Server as the example, but DbUp can deploy to Oracle)
 
 ### MySQL
 
 MySQL is one of the most popular databases in the world.  Even better, it is free and open-source.  It is used to power websites that get millions of views per day.  We've started building out our guides to help you deploy to it.
 
-- [Deploying a Java web app with a MySQL backend through Octopus](https://octopus.com/blog/deploying-java-with-mysql)
+- [Deploying a Java web app with a MySQL backend through Octopus Deploy](https://octopus.com/blog/deploying-java-with-mysql)
 - [Using DbUp and Workers to Automate Database Deployments](https://octopus.com/blog/dbup-database-deployments) (the article uses SQL Server as the example, but DbUp can deploy to MySQL).
 
 ## Advanced topics

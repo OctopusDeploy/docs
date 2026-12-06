@@ -19,7 +19,7 @@ Octopus integrates with GitHub issues. The integration includes the ability to:
 :::
 
 1. When you commit code, add a commit message containing one or more [GitHub issue references](#commit-messages).
-2. The Octopus [plugin](/docs/packaging-applications/build-servers) for your build server [pushes the commits to Octopus](/docs/packaging-applications/build-servers/build-information/#passing-build-information-to-octopus).  These are associated with a package ID and version (The package can be in the built-in Octopus repository or an external repository).
+2. The Octopus Deploy [plugin](/docs/packaging-applications/build-servers) for your build server [pushes the commits to Octopus](/docs/packaging-applications/build-servers/build-information/#passing-build-information-to-octopus).  These are associated with a package ID and version (The package can be in the built-in Octopus repository or an external repository).
 3. The GitHub issue-tracker extension in Octopus parses the commit messages and recognizes the issue references.
 4. When creating the release which contains the package version, the issues are associated with the release.  These are available for use in [release notes](/docs/packaging-applications/build-servers/build-information/#build-info-in-release-notes), and will be visible on [deployments](/docs/releases/deployment-changes).  
 
@@ -36,7 +36,7 @@ The ability to push the build information to Octopus, which is required for GitH
  - [JetBrains TeamCity](https://plugins.jetbrains.com/plugin/9038-octopus-deploy-integration)
  - [Atlassian Bamboo](https://marketplace.atlassian.com/apps/1217235/octopus-deploy-bamboo-add-on?hosting=server&tab=overview)
  - [Azure DevOps](https://marketplace.visualstudio.com/items?itemName=octopusdeploy.octopus-deploy-build-release-tasks)
- - [Jenkins Octopus Plugin](https://plugins.jenkins.io/octopusdeploy/)
+ - [Jenkins Octopus Deploy Plugin](https://plugins.jenkins.io/octopusdeploy/)
  - [GitHub Actions](https://github.com/marketplace/actions/push-build-information-to-octopus-deploy)
 
 ## Configuring GitHub integration
@@ -44,7 +44,7 @@ The ability to push the build information to Octopus, which is required for GitH
 The following steps explain how to integrate Octopus with GitHub issues:  
 
 1. [Configure your build server to push build information to Octopus.](#configure-your-build-server) This is required to allow Octopus to know which issues are associated with a release.  
-2. [Configure the GitHub connection in Octopus.](#connect-octopus-to-github)
+2. [Configure the GitHub connection in Octopus Deploy.](#connect-octopus-to-github)
 
 ## Configure your build server to push build information to Octopus {#configure-your-build-server}
 

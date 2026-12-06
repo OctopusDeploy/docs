@@ -51,4 +51,4 @@ The results of the most recent connection operation for a project will be shown 
 
 ## Older versions
 
-The project bulk tenant connection feature is available from Octopus **2023.3** onwards.
+The project bulk tenant connection feature is available from Octopus Deploy **2023.3** onwards.

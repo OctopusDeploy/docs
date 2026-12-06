@@ -23,7 +23,7 @@ Once installed, you can confirm the status of the Kubernetes monitor by looking 
 
 ## Upgrading an existing Kubernetes agent
 
-Coming soon, we are working on a one click upgrade process from within Octopus.
+Coming soon, we are working on a one click upgrade process from within Octopus Deploy.
 
 If you can't wait until then, you can upgrade existing Kubernetes agents by running a Helm command on your cluster.
 

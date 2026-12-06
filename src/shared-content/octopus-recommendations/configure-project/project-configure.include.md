@@ -24,7 +24,7 @@ That group looks a little empty.  Let's add in the three projects we discussed e
 :::
 
 :::div{.hint}
-Adding an image to your project is a useful way to set them apart from other projects visually.  In addition to supporting .jpg and .png files, we also support .gif files; this means you can have an animated icon to add a little flair to your Octopus instance!
+Adding an image to your project is a useful way to set them apart from other projects visually.  In addition to supporting .jpg and .png files, we also support .gif files; this means you can have an animated icon to add a little flair to your Octopus Deploy instance!
 :::
 
 ### Sharing variables between projects
@@ -55,7 +55,7 @@ Before adding steps to the process, we need to add a reference to the variable s
 ![Variable sets referenced by the OctoFX-Database project](/docs/img/shared-content/octopus-recommendations/configure-project/images/projectconfiguration-databasevariablesets.png)
 :::
 
-Next, we are going to add the manual intervention step for the DBAs to approve.  If you are configuring a fresh instance of Octopus, you may not have had the chance to configure a DBA team yet; that's okay. For now, just put in Octopus Administrators or a team that already exists.  You can configure specific teams later.
+Next, we are going to add the manual intervention step for the DBAs to approve.  If you are configuring a fresh instance of Octopus Deploy, you may not have had the chance to configure a DBA team yet; that's okay. For now, just put in Octopus Administrators or a team that already exists.  You can configure specific teams later.
 
 :::figure
 ![A manual intervention step for DBA approval](/docs/img/shared-content/octopus-recommendations/configure-project/images/projectconfiguration-dbaapprovaldatabase.png)
@@ -83,7 +83,7 @@ Keep in mind, all steps being added are occurring before an actual deployment ha
 ![Five steps configured before the database deployment itself](/docs/img/shared-content/octopus-recommendations/configure-project/images/projectconfiguration-databaseprojectbeforedeployment.png)
 :::
 
-Now we are ready to configure the database deployment.  When creating a PoC or other deployment projects, you'll typically need to package up the database into either a NuGet or a Zip file.  So far, in this guide, we haven't configured anything to push the packages to Octopus's internal package feed for it to deploy.  However, the deploy a package step requires us to specify a package.  The way we will short-circuit this chicken/egg scenario is by using variables.  In a later chapter, we will worry about getting the packages uploaded, but we just want to set a variable for now.
+Now we are ready to configure the database deployment.  When creating a PoC or other deployment projects, you'll typically need to package up the database into either a NuGet or a Zip file.  So far, in this guide, we haven't configured anything to push the packages to Octopus Deploy's internal package feed for it to deploy.  However, the deploy a package step requires us to specify a package.  The way we will short-circuit this chicken/egg scenario is by using variables.  In a later chapter, we will worry about getting the packages uploaded, but we just want to set a variable for now.
 
 :::figure
 ![A variable referencing the database package](/docs/img/shared-content/octopus-recommendations/configure-project/images/projectconfiguration-dbprojectvariablepackage.png)
@@ -225,4 +225,4 @@ This section's important takeaway is not necessarily the individual steps, but r
 
 ## Conclusion
 
-We had to cover quite a bit with this chapter; it was only about setting up projects!  Just like setting up environments, projects form another critical element in Octopus.  Getting them started on the right foot is very important in helping your Octopus instance scale.  We have talked to customers who have projects with 200+ steps deploying 80+ packages, and each deployment takes well over an hour.  That is very prone to error and doesn't scale all that well.  Hopefully, with these suggestions, you can avoid a similar setup!
+We had to cover quite a bit with this chapter; it was only about setting up projects!  Just like setting up environments, projects form another critical element in Octopus Deploy.  Getting them started on the right foot is very important in helping your Octopus Deploy instance scale.  We have talked to customers who have projects with 200+ steps deploying 80+ packages, and each deployment takes well over an hour.  That is very prone to error and doesn't scale all that well.  Hopefully, with these suggestions, you can avoid a similar setup!

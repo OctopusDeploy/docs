@@ -3,13 +3,13 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Deploy to SQL Server using Redgate SQL change automation 
-description: Guide to configuring Octopus to deploy to SQL Server with Redgate SQL change automation
+description: Guide to configuring Octopus Deploy to deploy to SQL Server with Redgate SQL change automation
 navOrder: 25
 ---
 
-[Redgate's SQL change automation](https://www.red-gate.com/products/sql-development/sql-change-automation/) is one of many database deployment tooling Octopus integrates with.  This guide walks through configuring Octopus to leverage Redgate's SQL change automation.
+[Redgate's SQL change automation](https://www.red-gate.com/products/sql-development/sql-change-automation/) is one of many database deployment tooling Octopus Deploy integrates with.  This guide walks through configuring Octopus Deploy to leverage Redgate's SQL change automation.
 
-In addition to Octopus, the following items are required.  This guide provides examples using Azure DevOps and TeamCity as the CI too, however, the core concepts are the same with all the tools.  
+In addition to Octopus Deploy, the following items are required.  This guide provides examples using Azure DevOps and TeamCity as the CI too, however, the core concepts are the same with all the tools.  
 
 - Redgate SQL Toolbelt:
     - [14-day free trial](https://www.red-gate.com/dynamic/products/sql-development/sql-toolbelt/download)
@@ -25,9 +25,9 @@ In addition to Octopus, the following items are required.  This guide provides e
     - [SQL Express](https://www.microsoft.com/en-us/sql-server/sql-server-editions-express)
     - [SQL Developer](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
 
-## Octopus preparation work
+## Octopus Deploy preparation work
 
-The following preparation needs to be completed prior to creating and configuring projects in Octopus:  
+The following preparation needs to be completed prior to creating and configuring projects in Octopus Deploy:  
 
 1. [Configure a worker pool](#configure-a-worker-pool) for Redgate SQL change automation to run on.
 2. Install a [Tentacle on a Windows VM](#install-the-tentacle-on-a-windows-server).
@@ -66,7 +66,7 @@ Use the Octopus Web Portal to register a Listening Tentacle.  You will need to d
 Follow the wizard.  The thumbprint for the server for this form can be found on the add worker screen or in **Configuration ➜ Thumbprint**.  This is the thumbprint of the server's certificate.  The server and the Tentacle will exchange the certificates to ensure a two-way trust is established.
 
 :::div{.info}
-The thumbprint in this screenshot is from a sample instance of Octopus.  Your thumbprint will be different.
+The thumbprint in this screenshot is from a sample instance of Octopus Deploy.  Your thumbprint will be different.
 :::
 
 :::figure
@@ -129,14 +129,14 @@ The list of categories is alphabetical.  Find the **Redgate** category, and sele
 Repeat the same process for **Redgate - Deploy Database Release (Worker Friendly)**.  
 
 :::div{.info}
-The non-worker friendly version of these step templates are there for customers using a version of Octopus older than **2019.10.0**.  That version added the ability to provide a package variable in a step template.
+The non-worker friendly version of these step templates are there for customers using a version of Octopus Deploy older than **2019.10.0**.  That version added the ability to provide a package variable in a step template.
 :::
 
 ## Build Server
 
-A build server, such as Jenkins, TeamCity, Azure DevOps, Bamboo, Bitbucket Pipelines, CircleCI, or GitHub actions is required.  A link to a number of build tools were provided at the start of this guide.  The build server will take the database which was saved to source control and create a .NuGet package for Octopus to consume.
+A build server, such as Jenkins, TeamCity, Azure DevOps, Bamboo, Bitbucket Pipelines, CircleCI, or GitHub actions is required.  A link to a number of build tools were provided at the start of this guide.  The build server will take the database which was saved to source control and create a .NuGet package for Octopus Deploy to consume.
 
-Octopus and Redgate provide a number of plugins for several build servers.  
+Octopus Deploy and Redgate provide a number of plugins for several build servers.  
 
 - Jenkins:
     - [Octopus plugin](https://plugins.jenkins.io/octopusdeploy/).
@@ -169,9 +169,9 @@ The full path for this example is:
     $(Build.Repository.LocalPath)\RandomQuotes-SQLChangeAutomation.1.0.$(Build.BuildNumber).nupkg
 ```
 
-The Octopus Server must be configured in Azure DevOps.  The steps to do that are detailed in [this documentation](/docs/packaging-applications/build-servers/tfs-azure-devops/using-octopus-extension/#add-a-connection-to-octopus).
+The Octopus Server must be configured in Azure DevOps.  The steps to do that are detailed in [this documentation](/docs/packaging-applications/build-servers/tfs-azure-devops/using-octopus-extension/#add-a-connection-to-octopus-deploy).
 
-The last step is to create a release in Octopus and deploy it to dev using the plugin.  Select the project from the drop-down list, and enter the same build number as the package.  Expand the **Deployment** section and select an environment to deploy to.  Clicking *Show Deployment Progress* will stop the build and force it to wait for Octopus to complete.
+The last step is to create a release in Octopus Deploy and deploy it to dev using the plugin.  Select the project from the drop-down list, and enter the same build number as the package.  Expand the **Deployment** section and select an environment to deploy to.  Clicking *Show Deployment Progress* will stop the build and force it to wait for Octopus to complete.
 
 :::figure
 ![The release step in Azure DevOps](/docs/img/deployments/databases/sql-server/images/azure-devops-create-octopus-database-release.png)
@@ -209,7 +209,7 @@ The final step is creating and deploying the release.  Very similar to before, p
 ![The release step in TeamCity](/docs/img/deployments/databases/sql-server/images/teamcity-create-database-release.png)
 :::
 
-## Create and configure the Octopus project
+## Create and configure the Octopus Deploy project
 
 This guide will follow the [manual approvals process](/docs/deployments/databases/common-patterns/manual-approvals).  
 
@@ -222,10 +222,10 @@ The deployment process will be:
 5. Notify the team of the deployment status.
 6. On failure, page the DBAs.
 
-In Octopus, that process will look like the following screenshot.  This example uses **Slack** as the notification technology.  Octopus supports a number of different mechanisms to notify users, including email, Slack, Microsoft Teams, and Twilio to name a few.
+In Octopus Deploy, that process will look like the following screenshot.  This example uses **Slack** as the notification technology.  Octopus Deploy supports a number of different mechanisms to notify users, including email, Slack, Microsoft Teams, and Twilio to name a few.
 
 :::figure
-![Deployment process overview in Octopus](/docs/img/deployments/databases/sql-server/images/redgate-octopus-deploy-deployment-process-overview.png)
+![Deployment process overview in Octopus Deploy](/docs/img/deployments/databases/sql-server/images/redgate-octopus-deploy-deployment-process-overview.png)
 :::
 
 Before adding steps to the process, a number of variables need to be created.  We recommend namespacing the variables using [ProjectName].[Component].[Subcomponent].

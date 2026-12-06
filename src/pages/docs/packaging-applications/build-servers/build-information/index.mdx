@@ -4,14 +4,14 @@ pubDate: 2023-01-01
 modDate: 2025-04-03
 title: Passing build information to Octopus
 navTitle: Build information
-description: Integrate your commits and work items with Octopus.
+description: Integrate your commits and work items with Octopus Deploy.
 navOrder: 5
 hideInThisSection: true
 ---
 
 import BuildInformationInReleaseNotesWithArc from 'src/shared-content/build-information/using-build-information-in-release-notes-with-arc.include.md'
 
-When deploying a release, it's useful to know which build produced the artifact, what commits it contained, and which work items it's associated with. Build information allows you to upload these details from your build server, either manually or with the use of a plugin, to Octopus.
+When deploying a release, it's useful to know which build produced the artifact, what commits it contained, and which work items it's associated with. Build information allows you to upload these details from your build server, either manually or with the use of a plugin, to Octopus Deploy.
 
 Build information is associated with a package and includes:
 
@@ -25,11 +25,11 @@ Build information is associated with a package and includes:
 
 ## Passing build information to Octopus \{#passing-build-information-to-octopus}
 
-Build information is passed to Octopus as a file using a custom format. The recommended way to supply the build information is to add the *build information* step from the Octopus plugin to your build server.
+Build information is passed to Octopus as a file using a custom format. The recommended way to supply the build information is to add the *build information* step from the Octopus Deploy plugin to your build server.
 
 ## Build server support \{#build-server-support}
 
-The build information step is currently available in the official Octopus plugins:
+The build information step is currently available in the official Octopus Deploy plugins:
 
 - [GitHub Actions](/docs/packaging-applications/build-servers/github-actions)
 - [TeamCity](/docs/packaging-applications/build-servers/teamcity)

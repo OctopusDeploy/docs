@@ -7,7 +7,7 @@ description: Configuring a GitHub NuGet repository as an Octopus feed.
 navOrder: 30
 ---
 
-GitHub projects come with a built-in NuGet package registry that can be configured as an External Feed for Octopus.  The NuGet package registry is present by default and does not require any configuration on GitHub to be enabled.
+GitHub projects come with a built-in NuGet package registry that can be configured as an External Feed for Octopus Deploy.  The NuGet package registry is present by default and does not require any configuration on GitHub to be enabled.
 
 :::figure
 ![GitHub Project Id](/docs/img/packaging-applications/package-repositories/guides/nuget-repositories/images/github-nuget-package-registry.png)

@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2025-11-05
 modDate: 2026-11-27
 title: Configuring Microsoft Entra ID
-description: How to configure Octopus and Microsoft Entra to authenticate and identify users with OpenID Connect authentication.
+description: How to configure Octopus Deploy and Microsoft Entra to authenticate and identify users with OpenID Connect authentication.
 navTitle: Microsoft Entra ID
 navOrder: 6
 ---
@@ -20,21 +20,21 @@ navOrder: 6
      - **Username Claim Type** set to `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn`.
      - **Resource** should be left unset.
      - **Scopes** should be left as the default of `openid profile email`.
-     - **Display Name** can be used to customize the appearance of the button on the Octopus login screen. Use a name that your users will recognize for this identity provider.
+     - **Display Name** can be used to customize the appearance of the button on the Octopus Deploy login screen. Use a name that your users will recognize for this identity provider.
      - **Issuer** should be a URL like `https://login.microsoftonline.com/GUID` where the `GUID` is a particular GUID identifying your Microsoft Entra ID tenant. This is the **Directory (tenant) ID** in the Azure App Registration Portal.
      - **Client ID** which should be a GUID. This is the **Application (client) ID** in the Azure App Registration Portal.
      - **Client Secret** which should be a long string value. This is the **Value** of a client secret in the Azure App Registration Portal.
          :::div{.hint}
          Note that the value of **Client Secret** cannot be retrieved once set - it can only be changed or deleted
          :::
-     - **Allow Auto User Creation** determines if Octopus should automatically create user accounts, or only allow authentication for users that already exist in Octopus.
+     - **Allow Auto User Creation** determines if Octopus Deploy should automatically create user accounts, or only allow authentication for users that already exist in Octopus Deploy.
      - **Require Email Verified Claim** should be turned off, because Entra ID doesn't send `email_verified`.
      - **Require Email Domain Verified Claim** should be turned on, so Octopus rejects a sign-in unless the security token has an email address and an `xms_edov` claim.
          :::div{.info}
          **Require Email Verified Claim** and **Require Email Domain Verified Claim** are available from Octopus **2027.0.13526**. See [Verified email claims](/docs/security/authentication/oidc-authentication#verified-email-claims) for details, including what happens when you upgrade.
          :::
 2. Click **Save** to apply the changes.
-3. If you sign out of Octopus, you should now see a new button on the login screen to authenticate with the OIDC provider.
+3. If you sign out of Octopus Deploy, you should now see a new button on the login screen to authenticate with the OIDC provider.
 
 You can also set the verified email settings from a command prompt in the folder where you installed Octopus Server:
 

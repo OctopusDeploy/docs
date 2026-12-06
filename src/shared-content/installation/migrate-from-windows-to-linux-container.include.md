@@ -1,6 +1,6 @@
 ## Prep Work
 
-We recommend making the following changes and testing them on your existing Octopus instance before the move.  This prep work will keep the number of changes made during the actual migration low.
+We recommend making the following changes and testing them on your existing Octopus Deploy instance before the move.  This prep work will keep the number of changes made during the actual migration low.
 
 ### Migrate from Active Directory to LDAP
 
@@ -96,14 +96,14 @@ Our recommendation is to keep that risk to a minimum.
 
 ### Copy Files
 
-Octopus stores all the BLOB data (deployment logs, runbook logs, packages, artifacts, event exports etc.) on a file share.  If you are moving from a single server, be it hosting Octopus in a Windows Container or directly on a Windows VM, you will need to copy files to your new storage provider.  Once your shared storage provider has been created, you'll want to copy files over from these folders:
+Octopus Deploy stores all the BLOB data (deployment logs, runbook logs, packages, artifacts, event exports etc.) on a file share.  If you are moving from a single server, be it hosting Octopus in a Windows Container or directly on a Windows VM, you will need to copy files to your new storage provider.  Once your shared storage provider has been created, you'll want to copy files over from these folders:
 
 - TaskLogs
 - Artifacts
 - Packages
 - EventExports
 
-If you are moving from a Windows VM, the default path for those folders is: `C:\Octopus`.  For example, the task logs folder would be `C:\Octopus\TaskLogs`.  If you are unsure of the path, you can find it in the Octopus UI by navigating to **Configuration ➜ Settings ➜ Server Folders**.
+If you are moving from a Windows VM, the default path for those folders is: `C:\Octopus`.  For example, the task logs folder would be `C:\Octopus\TaskLogs`.  If you are unsure of the path, you can find it in the Octopus Deploy UI by navigating to **Configuration ➜ Settings ➜ Server Folders**.
 
 :::div{.warning}
 Failure to copy files over to the new storage location for the Linux Container to access will result in the following:
@@ -138,7 +138,7 @@ Linux:
 
 ## Folder paths
 
-The Dockerfile runs the Octopus Server installer each time the Octopus Server Windows Container or Octopus Server Linux Container starts up.  The installer runs a series of commands to configure Octopus.  The installer will run the [path](/docs/administration/octopus.server.exe-command-line/path) command to update the paths to leverage the different folder structure.
+The Dockerfile runs the Octopus Server installer each time the Octopus Server Windows Container or Octopus Server Linux Container starts up.  The installer runs a series of commands to configure Octopus Deploy.  The installer will run the [path](/docs/administration/octopus.server.exe-command-line/path) command to update the paths to leverage the different folder structure.
 
 For example:
 
@@ -166,7 +166,7 @@ Due to how paths are stored, you cannot run an Octopus Server Windows Container 
 
 ## Database connection string and master key
 
-Just as it is with Octopus Server running on Windows (VM or Container), you will need to provide the database connection string and master key to the Octopus Server Linux Container.  The underlying database technology Octopus relies upon, SQL Server, has not changed.  The connection string format is the same, so you shouldn't need to change anything.
+Just as it is with Octopus Server running on Windows (VM or Container), you will need to provide the database connection string and master key to the Octopus Server Linux Container.  The underlying database technology Octopus Deploy relies upon, SQL Server, has not changed.  The connection string format is the same, so you shouldn't need to change anything.
 
 ## Server thumbprint
 
@@ -178,7 +178,7 @@ Migrating to the Octopus Server Linux Container will require an outage window.  
 
 1. Back up the master key.
 1. Enable [Maintenance Mode](/docs/administration/managing-infrastructure/maintenance-mode) to prevent anyone from deploying or making changes during the transition.
-1. Shut down the existing Octopus instance.
+1. Shut down the existing Octopus Deploy instance.
 1. Perform a final file copy to pick up any new files.
 1. Start up the Octopus Server Linux Container.
 1. Perform some test deployments, verify you can view pre-existing deployment logs and runbook runs.  Verify all images appear.

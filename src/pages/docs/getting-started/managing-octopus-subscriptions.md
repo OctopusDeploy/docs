@@ -170,7 +170,7 @@ Invite a user to manage a subscription group and access all current and future s
 
 The invited user will receive an email invitation.
 
-If they already have an [Octopus ID](/docs/security/authentication/octopusid-authentication) (Octopus account), they just need to click **Accept invite** to gain access to the subscription group and then click **Sign in** to view it.
+If they already have an [Octopus ID](/docs/security/authentication/octopusid-authentication) (Octopus Deploy account), they just need to click **Accept invite** to gain access to the subscription group and then click **Sign in** to view it.
 
 Otherwise, they will first need to **Register** a new account using the email address the invitation was sent to.
 

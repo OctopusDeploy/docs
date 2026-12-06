@@ -9,7 +9,7 @@ navOrder: 10
 
 You can deploy software to the Azure cloud by adding your Azure subscription to Octopus. With an active Azure subscription, you can use Octopus to deploy to [Azure Cloud Service](/docs/infrastructure/deployment-targets/azure/cloud-service-targets/) targets, [Azure Service Fabric](/docs/infrastructure/deployment-targets/azure/service-fabric-cluster-targets/) targets, and [Azure Web App](/docs/infrastructure/deployment-targets/azure/web-app-targets) targets.
 
-Before you can deploy software to Azure, you need to add your Azure subscription to Octopus.
+Before you can deploy software to Azure, you need to add your Azure subscription to Octopus Deploy.
 
 ## Microsoft Entra ID account authentication method {#CreatingAnAzureAccount-AuthenticationMethod}
 
@@ -255,7 +255,7 @@ if ($null -eq $ExistingApplication) {
 </details>
 
 - **Subscription ID**: The ID of the Azure subscription the account will interact with.
-- **Password**: A secret value created by you. Make sure you record it, as you will need to enter it into Octopus.
+- **Password**: A secret value created by you. Make sure you record it, as you will need to enter it into Octopus Deploy.
 - **Tenant ID**: The ID of the Microsoft Entra ID tenant. You can find this in the Azure Portal by navigating to **Microsoft Entra ID ➜ Properties** in the **Tenant ID** field.
 
 The Service Principal will default to expiring in 1 year from the time of creation.
@@ -354,7 +354,7 @@ if ($null -eq $ExistingApplication) {
 </details>
 
 - **Subscription ID**: The ID of the Microsoft Azure subscription the account will interact with.
-- **Password**: A secret value created by you. Make sure you record it, as you will need to enter it into Octopus.
+- **Password**: A secret value created by you. Make sure you record it, as you will need to enter it into Octopus Deploy.
 - **Tenant ID**: The ID of the Active Directory tenant. You can find this in the Azure Portal by navigating to **Microsoft Entra ID ➜ Properties** in the **Tenant ID** field.
 
 The Service Principal will default to expiring in 1 year from the time of creation.
@@ -427,13 +427,13 @@ You can now configure Octopus to deploy to Azure via the Azure Service Managemen
 
 You can access your Azure account from within projects through a variable of type **Azure Account**. Learn more about [Azure Account Variables](/docs/projects/variables/azure-account-variables/) and [Azure Deployments](/docs/deployments/azure).
 
-## Automate Azure Service Principal creation and Octopus account registration {#azure-octopus-account-automate-creation}
+## Automate Azure Service Principal creation and Octopus Deploy account registration {#azure-octopus-account-automate-creation}
 
 The above scripts / steps can result in a lot of clicking back and forth.  Below is a script that will do the following:
 
 1. Create an Azure Service Principal
 1. Assign that Service Principal the role of `contributor` to the desired subscription.
-1. Register that Service Principal and subscription in Octopus.
+1. Register that Service Principal and subscription in Octopus Deploy.
 
 While parameters are present, they are not required.  You will be prompted for each parameter while the script runs.  This script is designed to run multiple times.
 

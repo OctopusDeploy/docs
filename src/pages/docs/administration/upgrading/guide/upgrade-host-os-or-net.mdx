@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Upgrading host OS or .NET
-description: A how-to guide on how to upgrade the host OS or .NET with Octopus.
+description: A how-to guide on how to upgrade the host OS or .NET with Octopus Deploy.
 navOrder: 7
 ---
 import UpgradeDownloadSameVersion from 'src/shared-content/upgrade/upgrade-download-same-version.include.md';
@@ -11,7 +11,7 @@ import UpgradeInstallClonedVersion from 'src/shared-content/upgrade/upgrade-inst
 import UpgradeCopyFilesForClonedInstance from 'src/shared-content/upgrade/upgrade-copy-files-for-cloned-instance.include.md';
 import UpgradeOctopusBackupFolders from 'src/shared-content/upgrade/upgrade-octopus-backup-folders.include.md';
 
-Eventually, the server hosting Octopus or the .NET version installed will reach the end of life.  From both a practical and security point of view, continuing to run Octopus on unsupported software is not recommended.  But upgrades take time, from configuring to testing.  And there is a risk of downtime.  
+Eventually, the server hosting Octopus Deploy or the .NET version installed will reach the end of life.  From both a practical and security point of view, continuing to run Octopus Deploy on unsupported software is not recommended.  But upgrades take time, from configuring to testing.  And there is a risk of downtime.  
 
 ## Recommended approach - leverage high availability
 
@@ -22,7 +22,7 @@ Please see our guide on [configuring high availability](/docs/administration/hig
 Once high availability is configured, the process to upgrade the host OS will be:
 
 1. Create a new VM with the desired OS or .NET installed.
-2. Install Octopus on that new VM and add it as a new node.
+2. Install Octopus Deploy on that new VM and add it as a new node.
 3. In the Octopus UI, go to **Configuration ➜ Nodes**, click the overflow menu (`...`) next to the new node you just created, and set the task cap to 0.
 
 The new node is now part of the HA cluster, but it isn't part of the load balancer, so it doesn't accept UI requests or processing tasks.  At this point, you can slowly bring this new node online.
@@ -31,7 +31,7 @@ The new node is now part of the HA cluster, but it isn't part of the load balanc
 
 The first step is to test the Octopus UI to make sure it is responding correctly.  To do that, you can follow this process.  It is meant to take a little bit of time to reduce risk.  If at any point something isn't working, please contact our [support team](https://octopus.com/support).
 
-1. Navigate directly to the new VM and use Octopus as you'd regularly do for a few hours or days.
+1. Navigate directly to the new VM and use Octopus Deploy as you'd regularly do for a few hours or days.
 2. Assuming everything is working as expected, add the new node into the load balancer.  If possible, configure the load balancer to only use the new node for 10 or 20% of all requests.
 3. Assuming everything is working as expected, and no one is complaining, configure the load balancer to send traffic equally to all nodes.  If you are unsure as to which node returned the UI request, you can check the network trace in your tooling; the node name is returned in the `Octopus-Node` response header.
 4. If, at any point, something isn't working right, remove the new VM from the load balancer to investigate further.
@@ -57,8 +57,8 @@ Configuring High Availability can take time.  Or you might be on a license which
 
 Creating a clone of an existing instance involves:
 
-1. Stop the current instance of Octopus.
-1. Download the same version of Octopus as your current instance.
+1. Stop the current instance of Octopus Deploy.
+1. Download the same version of Octopus Deploy as your current instance.
 1. Installing that version on a new server and configure it to point to the existing database.
 1. Copying all the files from the backed up folders from the source instance.
 1. Test cloned instance.  Verify all API scripts, CI integrations, and deployments work.
@@ -82,15 +82,15 @@ All the sensitive variables, certificates, and other items required to connect t
 
 As you migrate your instance, here are few items to consider.  
 
-1. Will the new instance's domain name be the same or will it change?  For example, will it change from [https://octopusdeploy.mydomain.com](https://octopusdeploy.mydomain.com) to [https://octopus.mydomain.com](https://octopus.mydomain.com).  If it changes and you are using polling Tentacles, you will need to create new Tentacle instances for the new Octopus instance.
-2. What CI, or build servers, integrate with Octopus?  Do those plug-ins need to be updated?  You can find several of the plug-ins on the [downloads page](https://octopus.com/downloads).
+1. Will the new instance's domain name be the same or will it change?  For example, will it change from [https://octopusdeploy.mydomain.com](https://octopusdeploy.mydomain.com) to [https://octopus.mydomain.com](https://octopus.mydomain.com).  If it changes and you are using polling Tentacles, you will need to create new Tentacle instances for the new Octopus Deploy instance.
+2. What CI, or build servers, integrate with Octopus Deploy?  Do those plug-ins need to be updated?  You can find several of the plug-ins on the [downloads page](https://octopus.com/downloads).
 3. Do you have any internally developed tools or scripts that invoke the Octopus API?  We've done our best to maintain backward compatibility, but there might be some changes.  
 4. What components do you use the most?  What does a testing plan look like?
 5. Chances are there are new features and functionality you haven't been exposed to.  How will you train people on the new functionality?  If unsure, please [contact us](https://octopus.com/support) to get pointed in the right direction.
 
 ### Polling Tentacles
 
-A polling Tentacle can only connect to one Octopus instance.  It connects via DNS name or IP address.  If the new instance's DNS name changes - for example, the old instance was [https://octopusdeploy.mydomain.com](https://octopusdeploy.mydomain.com) with the new instance set to [https://octopus.mydomain.com](https://octopus.mydomain.com) - you'll need to clone each polling Tentacle instance.
+A polling Tentacle can only connect to one Octopus Deploy instance.  It connects via DNS name or IP address.  If the new instance's DNS name changes - for example, the old instance was [https://octopusdeploy.mydomain.com](https://octopusdeploy.mydomain.com) with the new instance set to [https://octopus.mydomain.com](https://octopus.mydomain.com) - you'll need to clone each polling Tentacle instance.
 
 Each polling Tentacle will need to be cloned on each deployment target.  To make things easier, we have provided [this script](https://github.com/OctopusDeployLabs/SpaceCloner/blob/master/CloneTentacleInstance.ps1) to help clone a Tentacle instance.  That script will look at the source instance, determine the roles, environments, and tenants, then create a cloned Tentacle and register that cloned Tentacle with your cloned instance.  
 

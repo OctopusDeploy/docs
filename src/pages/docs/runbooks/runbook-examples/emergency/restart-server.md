@@ -4,11 +4,11 @@ pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Restart server runbook in Octopus
 navTitle: Restart server
-description: With Octopus you can restart a server with a runbook.
+description: With Octopus Deploy you can restart a server with a runbook.
 navOrder: 30
 ---
 
-Restarting servers is typically the responsibility of the Operations team as restarting a machine requires elevated permissions.  With a runbook, you can give developers the ability to restart a machine whenever they need.  The auditing feature of Octopus records the identity of the person who initiated the run of the runbook so you can always see who did what and when.
+Restarting servers is typically the responsibility of the Operations team as restarting a machine requires elevated permissions.  With a runbook, you can give developers the ability to restart a machine whenever they need.  The auditing feature of Octopus Deploy records the identity of the person who initiated the run of the runbook so you can always see who did what and when.
 
 Unlike most other runbooks, this type of operation needs to run on a [worker](/docs/infrastructure/workers) machine instead of the machine that needs to be restarted.  This is to ensure communication to the Tentacle isn't interrupted, as it would be when the machine restarts, which would result in a failed run of the runbook.
 

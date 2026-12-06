@@ -3,17 +3,17 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
 title: Glossary
-description: A page containing the definitions of terms used in Octopus.
+description: A page containing the definitions of terms used in Octopus Deploy.
 navOrder: 60
 ---
 
-Octopus is a deployment tool. It takes your build server's packages and artifacts and deploys them to various targets using a safe and consistent process. Targets you can deploy to include Windows, Linux, Azure, AWS, and Kubernetes.
+Octopus Deploy is a deployment tool. It takes your build server's packages and artifacts and deploys them to various targets using a safe and consistent process. Targets you can deploy to include Windows, Linux, Azure, AWS, and Kubernetes.
 
-We do our best to make Octopus as user friendly as possible.  However, it covers such a wide range of technologies, and at times can be complex.  Our recommendation for learning Octopus is similar to learning any tool.
+We do our best to make Octopus Deploy as user friendly as possible.  However, it covers such a wide range of technologies, and at times can be complex.  Our recommendation for learning Octopus Deploy is similar to learning any tool.
 
 1. Start with a Proof of Concept or a POC to understand the core concepts.
 2. Assign a pilot project to learn how to use the tool to deploy to Production.
-3. Bring on other projects and learn how to scale Octopus.
+3. Bring on other projects and learn how to scale Octopus Deploy.
 
 As you proceed through each phase you will need to learn new terms and concepts.  This page breaks down those terms and concepts into each phase we think it is useful to learn.
 
@@ -34,11 +34,11 @@ When first setting up a POC or Hello World project you will become familiar with
     - [**Deployment Process**](/docs/projects/deployment-process): The recipe for deploying your software. You define the recipe by adding steps and variables to a project.
     - [**Deployment Steps**](/docs/projects/steps): The specific action (or set of actions) executed as part of the deployment process each time your software is deployed.
     - [**Release**](/docs/releases): A snapshot of the deployment process and the associated assets (packages, scripts, variables) as they existed when the release was created.
-    - [**Manual Interventions**](/docs/projects/built-in-step-templates/manual-intervention-and-approvals): The approval step in Octopus.  Manual interventions can be scoped to specific teams and environments so they can be skipped on deployments to dev or testing but required for deployments to production.
+    - [**Manual Interventions**](/docs/projects/built-in-step-templates/manual-intervention-and-approvals): The approval step in Octopus Deploy.  Manual interventions can be scoped to specific teams and environments so they can be skipped on deployments to dev or testing but required for deployments to production.
     - [**Variables**](/docs/projects/variables): A value stored in the Octopus Server for use in different phases of your deployments.  Variables can be scoped to environments, steps, and more.  Variables allow you to have a consistent deployment process across your infrastructure without having to hard-code or manually update configuration settings that differ across environments, deployment targets, channels, or tenants.
 - **Library**: where you store build artifacts and other assets that can be used across multiple projects.
     - [**Packages**](/docs/packaging-applications): An archive ([zip, tar, Nuget](/docs/packaging-applications/#supported-formats)) that contains your application assets (binaries, .js files, .css files, .html files, etc.).
-    - [**Feed**](/docs/packaging-applications/package-repositories): The package repository.  Octopus has a built-in feed, as well as support for external feeds such as TeamCity, Azure DevOps, Docker, MyGet, Maven, Artifactory, Cloudsmith, GitHub, and more.
+    - [**Feed**](/docs/packaging-applications/package-repositories): The package repository.  Octopus Deploy has a built-in feed, as well as support for external feeds such as TeamCity, Azure DevOps, Docker, MyGet, Maven, Artifactory, Cloudsmith, GitHub, and more.
 - [**Deployments**](/docs/deployments) are the execution of the deployment process with all the associated details as they existed when the release was created.
     - **Raw Log**: The unfiltered and raw look at the deployment log.  During the deployment Octopus will capture the output of each step and save it for review.
     - **Task Log**: The raw log formatted so it is easier to read on a web page.
@@ -72,9 +72,9 @@ As you move on from the POC phase to the Pilot phase you should familiarize your
 After the pilot phase is successful it is time to start bringing other projects on board.  As you do that you should familiarize yourself with these terms and concepts.
 
 - **Octopus Server**
-    - **Instance**: The database, file share, and 1 to N nodes running the Octopus Server service.  Each self-hosted Octopus license allows for three active instances.
+    - **Instance**: The database, file share, and 1 to N nodes running the Octopus Server service.  Each self-hosted Octopus Deploy license allows for three active instances.
     - [**Node**](/docs/administration/high-availability/maintain/maintain-high-availability-nodes): An individual server running the Octopus Server in an Octopus Instance.
-    - [**High Availability**](/docs/administration/high-availability): High availability is where you run multiple Octopus Servers to distribute load and tasks between them for a single Octopus instance.
+    - [**High Availability**](/docs/administration/high-availability): High availability is where you run multiple Octopus Servers to distribute load and tasks between them for a single Octopus Deploy instance.
 - **Infrastructure**
     - [**Built-in Worker**](/docs/security/built-in-worker): The underlying worker built in to the Octopus Server to allow you to run part of your deployment process without the need to install an external worker.  Please note, this only applies to self-hosted Octopus.  The built-in worker is disabled in Octopus Cloud.
     - [**Health Check**](/docs/infrastructure/deployment-targets/machine-policies/#health-check): A task Octopus periodically runs on deployment targets and workers to ensure that they are available.

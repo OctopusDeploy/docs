@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Azure Service Fabric
-description: Learn how Octopus fits into a Continuous Deployment pipeline for your Azure Service Fabric applications.
+description: Learn how Octopus Deploy fits into a Continuous Deployment pipeline for your Azure Service Fabric applications.
 navOrder: 2
 ---
 
@@ -15,7 +15,7 @@ Octopus provides a built in Deployment Target for Azure Service Fabric clusters.
 
 ## Packaging
 
-Learn how to [package a Service Fabric application](/docs/deployments/azure/service-fabric/packaging) for use with Octopus.
+Learn how to [package a Service Fabric application](/docs/deployments/azure/service-fabric/packaging) for use with Octopus Deploy.
 
 ## Step Templates
 
@@ -36,7 +36,7 @@ Octopus provides two options for connecting to Service Fabric clusters securely:
 ## Versioning
 
 Individual applications in a Service Fabric cluster have their own version numbers while the entire clustered app has a separate version number independent of its constituent parts.
-Octopus does not enforce a particular process for managing application/service versions. Learn more about using Octopus to [automate updates to the application/service versions](/docs/deployments/azure/service-fabric/version-automation-with-service-fabric-application-packages).
+Octopus does not enforce a particular process for managing application/service versions. Learn more about using Octopus Deploy to [automate updates to the application/service versions](/docs/deployments/azure/service-fabric/version-automation-with-service-fabric-application-packages).
 
 ### Overwrite vs rolling upgrades
 

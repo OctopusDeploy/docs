@@ -51,14 +51,14 @@ Both OS methods use the same arguments for deployment.
 
 ## Including Flyway in your build
 
-Flyway itself is already compiled, so there's no need to do anything for building.  However, it can still be included in a build process to package it up for deployment with Octopus.  This guide uses Jenkins as the build platform.  
+Flyway itself is already compiled, so there's no need to do anything for building.  However, it can still be included in a build process to package it up for deployment with Octopus Deploy.  This guide uses Jenkins as the build platform.  
 
 ## Add a package step
 
 Within a Jenkins project, navigate to **Build Environment**, and in the **Build** section, click **Add Build Step** and choose **Octopus Deploy Package application**.
 
 :::div{.hint}
-The [Octopus Jenkins plugin](/docs/packaging-applications/build-servers/jenkins/#install-the-octopus-jenkins-plugin) needs to be installed to use these templates.  You also need to download the [Octopus CLI](/docs/cli/octopus-cli) on to the Jenkins build agent(s).
+The [Octopus Deploy Jenkins plugin](/docs/packaging-applications/build-servers/jenkins/#install-the-octopus-jenkins-plugin) needs to be installed to use these templates.  You also need to download the [Octopus CLI](/docs/cli/octopus-cli) on to the Jenkins build agent(s).
 :::
 
 Fill in the inputs:
@@ -104,14 +104,14 @@ Lastly, set the build name in the **Build Environment** section, by checking the
 
 ## Add a push step
 
-Add an Octopus Push step to your build by navigating to the **Build** tab, click the **Add build step** drop-down list and select **Octopus Deploy: Push packages**, and complete the following fields:
+Add an Octopus Deploy Push step to your build by navigating to the **Build** tab, click the **Add build step** drop-down list and select **Octopus Deploy: Push packages**, and complete the following fields:
 
 - **Octopus Deploy Server**: The values for the drop-down for this come from the Jenkins server configuration.  To configure this, navigate to **Jenkins home screen ➜ Manage Jenkins ➜ Configure System**, and then scroll down to the **Octopus Deploy Plugin** section:
 - **Space**: Select the space to deploy to.  You can leave this blank for the Default space
 - **Package paths**: `/*.nupkg`
 - **Overwrite mode**: Fail if exists.
 
-Those are the only two steps that are needed to package and push a Flyway project to Octopus.  After saving, click on **Build with Parameters**.
+Those are the only two steps that are needed to package and push a Flyway project to Octopus Deploy.  After saving, click on **Build with Parameters**.
 
 The generated Date parameters will display.  Click **Build** to continue:
 
@@ -125,9 +125,9 @@ When the build is complete, you should have something like this:
 ![Jenkins console output](/docs/img/deployments/databases/mysql-flyway/images/jenkins-build-success.png)
 :::
 
-Now that the build is complete, it's time to configure the Octopus project.
+Now that the build is complete, it's time to configure the Octopus Deploy project.
 
-## Octopus
+## Octopus Deploy
 
 From the Octopus Web Portal, navigate to the **Projects** tab:
 
@@ -188,7 +188,7 @@ Fill in the fields:
 Add a `Manual Intervention` step and scope it to the **Production** environment.  This will pause the deployment so you can review what will be executed and determine whether or not to proceed when deploying to **Production**.
 
 :::figure
-![A manual intervention step in Octopus](/docs/img/deployments/databases/mysql-flyway/images/octopus-project-manual-intervention.png)
+![A manual intervention step in Octopus Deploy](/docs/img/deployments/databases/mysql-flyway/images/octopus-project-manual-intervention.png)
 :::
 
 Add the **Flyway Migrate** step.  The fields for this are identical to the **Flyway Info** step that was added previously:
@@ -208,7 +208,7 @@ Add the **Flyway Migrate** step.  The fields for this are identical to the **Fly
 When complete, the deployment process will look like this:
 
 :::figure
-![The complete deployment process in Octopus](/docs/img/deployments/databases/mysql-flyway/images/octopus-project-process.png)
+![The complete deployment process in Octopus Deploy](/docs/img/deployments/databases/mysql-flyway/images/octopus-project-process.png)
 :::
 
 ### Creating the release

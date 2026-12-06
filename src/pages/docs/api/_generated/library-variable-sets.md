@@ -11,7 +11,7 @@ title: Library Variable Sets
 
 Also reachable at `/api/libraryvariablesets`, `/api/spaces/{spaceIdentifier}/libraryvariablesets`.
 
-List all the library variable sets in the supplied Octopus Space. The results will be sorted alphabetically by name.
+List all the library variable sets in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -32,7 +32,7 @@ List all the library variable sets in the supplied Octopus Space. The results wi
 
 **Response**
 
-`200` — All of the library variable sets in the supplied Octopus Space. The results will be sorted alphabetically by name.
+`200` — All of the library variable sets in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.

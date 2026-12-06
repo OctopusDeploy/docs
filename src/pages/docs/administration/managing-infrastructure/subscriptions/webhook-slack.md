@@ -11,7 +11,7 @@ hideInThisSectionHeader: true
 
 You can configure Octopus to send message to a [Slack](https://slack.com/) Workspace with the following process:
 
-- Configure Octopus subscription to send a webhook.
+- Configure Octopus Deploy subscription to send a webhook.
 - Configure a Slack App.
 - Configure a tool to consume the webhook from Octopus and forward a message on to Slack.
 

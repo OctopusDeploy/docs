@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-11-27
 title: Okta authentication
-description: Octopus can use Okta authentication to identify users.
+description: Octopus Deploy can use Okta authentication to identify users.
 navOrder: 25
 ---
 import AdminUser from 'src/shared-content/installation/admin-user.include.md';
@@ -12,12 +12,12 @@ Authentication using [Okta](https://www.okta.com/), a cloud-based identity manag
 
 To use Okta authentication with Octopus you will need to:
 
-1. Configure Okta to trust your Octopus instance (by setting it up as an app in Okta).
-2. Configure your Octopus instance to trust and use Okta as an Identity Provider.
+1. Configure Okta to trust your Octopus Deploy instance (by setting it up as an app in Okta).
+2. Configure your Octopus Deploy instance to trust and use Okta as an Identity Provider.
 
 ## Configure Okta
 
-The first steps are to configure Okta to trust your instance of Octopus by configuring an app in your Okta account.
+The first steps are to configure Okta to trust your instance of Octopus Deploy by configuring an app in your Okta account.
 
 ### Configure an app
 
@@ -37,7 +37,7 @@ After signing up to Okta you will receive your own url to access the Okta portal
 
    ![Choosing OIDC and Web Application for the new Okta app integration](/docs/img/security/authentication/okta/okta-new-app-integration.png)
 
-3. Enter an **App integration name** like Octopus and for the **Sign-in redirect URIs** enter `https://octopus.example.com/api/users/authenticatedToken/Okta` replacing `https://octopus.example.com` with the public URL of your Octopus Server, remove any default **Sign-out redirect URIs** and click the **Save** button.
+3. Enter an **App integration name** like Octopus Deploy and for the **Sign-in redirect URIs** enter `https://octopus.example.com/api/users/authenticatedToken/Okta` replacing `https://octopus.example.com` with the public URL of your Octopus Server, remove any default **Sign-out redirect URIs** and click the **Save** button.
 
    ![The app integration name and sign-in redirect URI](/docs/img/security/authentication/okta/okta-create-openid-integration.png)
 

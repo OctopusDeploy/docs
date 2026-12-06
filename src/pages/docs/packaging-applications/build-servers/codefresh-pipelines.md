@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2024-09-19
 modDate: 2024-10-31
 title: Codefresh Pipelines
-description: Codefresh pipelines can leverage the Octopus CLI to build, push, and create releases for Octopus.
+description: Codefresh pipelines can leverage the Octopus CLI to build, push, and create releases for Octopus Deploy.
 navOrder: 50
 ---
 
@@ -13,9 +13,9 @@ Codefresh is a docker-native CI/CD platform
 
 ## Integrating with Codefresh Pipelines
 
-Codefresh pipelines allow you to customize steps to create, deploy and promote releases to your Octopus [environments](/docs/infrastructure/environments/). The steps do this by running the [Octopus CLI](/docs/cli/octopus-cli) inside a Docker container.
+Codefresh pipelines allow you to customize steps to create, deploy and promote releases to your Octopus Deploy [environments](/docs/infrastructure/environments/). The steps do this by running the [Octopus CLI](/docs/cli/octopus-cli) inside a Docker container.
 
-Octopus has several custom pipeline steps available:
+Octopus Deploy has several custom pipeline steps available:
 
 - [Log into Octopus](https://codefresh.io/steps/step/octopusdeploy-login)
 - [Create a package](https://codefresh.io/steps/step/octopusdeploy-create-package)
@@ -35,9 +35,9 @@ The details of an Octopus instance are required to run all Octopus Codefresh ste
 | Variable name          | Description                                                                                                         |
 |------------------------|---------------------------------------------------------------------------------------------------------------------|
 | `OCTOPUS_URL`          | The Octopus Server URL you wish to run your steps on                                                                |
-| `OCTOPUS_API_KEY`      | The Octopus API Key required for authentication                                                                     |
+| `OCTOPUS_API_KEY`      | The Octopus Deploy API Key required for authentication                                                              |
 | `OCTOPUS_ACCESS_TOKEN` | This value is set by the **octopusdeploy-login** step, and should be passed as an argument to all following steps   |
-| `AUDIENCE`             | The Octopus audience or service account ID required for authentication                                              |
+| `AUDIENCE`             | The Octopus Deploy audience or service account ID required for authentication                                       |
 | `OCTOPUS_SPACE`        | The Space to run steps on                                                                                           |
 
 #### Authentication to Octopus server
@@ -72,7 +72,7 @@ For more details on Codefresh pipeline variables, see the Codefresh documentatio
 
 ### Codefresh encrypted variables
 
-To store sensitive information such as Octopus API keys, you can use Codefresh's encrypted variables in your workflow. To encrypt the variable, click on the lock next to the variable value.
+To store sensitive information such as Octopus Deploy API keys, you can use Codefresh's encrypted variables in your workflow. To encrypt the variable, click on the lock next to the variable value.
 
 :::figure
 ![Encrypt variables in your Codefresh workflow](/docs/img/packaging-applications/build-servers/codefresh-pipelines/codefresh-variables-encrypt.png)
@@ -134,7 +134,7 @@ To build and deploy this application, you'll need the following steps:
 - Obtain OIDC token (available from the [Codefresh Marketplace](https://codefresh.io/steps/))
 - Login
 - Create a package
-- Push package to Octopus instance
+- Push package to Octopus Deploy instance
 - Create a release for an existing project (get started with the basics of [setting up a project](/docs/projects/setting-up-projects))
 - Deploy
 
@@ -236,7 +236,7 @@ To build and deploy this application, you'll need the following steps:
 
 - Clone the source code
 - Create a package
-- Push package to Octopus instance
+- Push package to Octopus Deploy instance
 - Create a release for an existing project (get started with the basics of [setting up a project](/docs/projects/setting-up-projects))
 - Deploy
 
@@ -316,9 +316,9 @@ steps:
 
 </details>
 
-## Octopus steps
+## Octopus Deploy steps
 
-Octopus steps and examples are available from the [Codefresh Marketplace](https://codefresh.io/steps/).
+Octopus Deploy steps and examples are available from the [Codefresh Marketplace](https://codefresh.io/steps/).
 
 Each step includes one or two examples to help with setting up a workflow. Basic examples include only required arguments, and complex examples include both required and optional arguments.
 
