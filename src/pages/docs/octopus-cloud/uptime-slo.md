@@ -8,7 +8,7 @@ navOrder: 70
 description: Information about Octopus Cloud's uptime SLO, including the last 12 month's historical uptime data
 ---
 
-Each Octopus Cloud customer has their own Octopus Server delivered as a highly available, scalable, secure SaaS application hosted for you. Octopus Deploy manages maintenance and resource provisioning for these hosted servers, letting our customers focus on happy deployments.  
+Each Octopus Cloud customer has their own Octopus Server delivered as a highly available, scalable, secure SaaS application hosted for you. Octopus manages maintenance and resource provisioning for these hosted servers, letting our customers focus on happy deployments.  
 
 Octopus Cloud's monthly uptime SLO is 99.99%.  
 
@@ -47,7 +47,7 @@ We exclude downtime that arises from planned or customer-requested maintenance f
 
 Some Octopus Cloud customers use [dynamic workers](/docs/infrastructure/workers/dynamic-worker-pools). As the name implies, these workers are dynamically assigned to a cloud instance and are spun up and down as required by the Deployment or Runbook executed. We exclude Dynamic Workers from our calculation of uptime.
 
-**“Downtime”** means a period where the customer instance is unavailable, according to Octopus Deploy's internal and external monitoring systems.
+**“Downtime”** means a period where the customer instance is unavailable, according to Octopus's internal and external monitoring systems.
 
 **"Weekly unplanned downtime"** is shown as seconds per week. We use the month's total unplanned downtime duration measured at the 95th percentile of all paid subscriptions to calculate a weekly average duration. It excludes planned and customer-requested maintenance.
 

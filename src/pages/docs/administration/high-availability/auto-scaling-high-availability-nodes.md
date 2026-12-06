@@ -31,7 +31,7 @@ All nodes in the Octopus High Availability cluster must be running the same vers
 Unlike most API calls, the `/api` endpoint does not require an API key.  
 :::
 
-Once you have the version, you can then download that from the Octopus Deploy website (or use [Chocolatey](https://chocolatey.org)).  The URL to use is `https://download.octopusdeploy.com/octopus/Octopus.[Version]-x64.msi`, for example: `https://download.octopusdeploy.com/octopus/Octopus.2021.2.7650-x64.msi`.  
+Once you have the version, you can then download that from the Octopus website (or use [Chocolatey](https://chocolatey.org)).  The URL to use is `https://download.octopusdeploy.com/octopus/Octopus.[Version]-x64.msi`, for example: `https://download.octopusdeploy.com/octopus/Octopus.2021.2.7650-x64.msi`.  
 
 Below is a sample script to download and install Octopus Deploy.
 

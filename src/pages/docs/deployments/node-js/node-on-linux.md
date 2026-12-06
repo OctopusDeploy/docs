@@ -79,7 +79,7 @@ The sample project for this guide is a Node.js app that hosts the [expressjs](ht
 - [@octopusdeploy/gulp-octo](https://github.com/OctopusDeploy/gulp-octo): A gulp wrapper for octojs to integrate into Gulp based tasks.
 - [@octopusdeploy/grunt-octo](https://github.com/OctopusDeploy/grunt-octo): A grunt wrapper for octojs to integrate into Grunt based tasks.
 
-To avoid confusion with the other *octo* themed npm packages and to provide guidance on those supported directly by Octopus Deploy, we've published these packages as [scoped packages](https://docs.npmjs.com/misc/scope).
+To avoid confusion with the other *octo* themed npm packages and to provide guidance on those supported directly by Octopus, we've published these packages as [scoped packages](https://docs.npmjs.com/misc/scope).
 
 Scoped packages require npm version 2.7.0 or greater. The npm [getting started guide](https://docs.npmjs.com/getting-started/scoped-packages) provides further information.
 

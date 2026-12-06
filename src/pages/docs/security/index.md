@@ -15,7 +15,7 @@ This section provides information about the responsibility we take to provide a 
 
 ## Our Certifications
 
-Octopus Deploy is compliant with cybersecurity standards such as ISO27001 & SOC II. Every year Octopus undergoes a security review conducted by a third-party company. We also run several public bug bounty programs to encourage the security community to help us keep our customers safer. We are an active member of MITRE through its CVE program as a CNA, meaning that we're responsible for disclosing any vulnerabilities in our product to allow customers security teams to make informed decisions.
+Octopus is compliant with cybersecurity standards such as ISO27001 & SOC II. Every year Octopus undergoes a security review conducted by a third-party company. We also run several public bug bounty programs to encourage the security community to help us keep our customers safer. We are an active member of MITRE through its CVE program as a CNA, meaning that we're responsible for disclosing any vulnerabilities in our product to allow customers security teams to make informed decisions.
 
 A comprehensive overview of our security controls is available in our [Trust Centre](https://trust.octopus.com) where it is possible to request access to our certifications and penetration test reports, as well as other supporting documents and policies.
 
@@ -23,7 +23,7 @@ We often hear from customers who want to know more about our security posture. W
 
 ## Responsibility
 
-Octopus Deploy has the responsibility of providing a secure and stable platform for managing your deployments.
+Octopus has the responsibility of providing a secure and stable platform for managing your deployments.
 
 You have the responsibility for how that platform is implemented and exposed to your infrastructure and users.
 
