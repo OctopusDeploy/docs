@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-06-10
+modDate: 2026-12-03
 title: Install Octopus Server
 subtitle: How to install Octopus Server
 icon: fa-solid fa-server
@@ -22,7 +22,7 @@ import OctopusServerInContainer from 'src/shared-content/installation/octopus-se
 There are three components to an Octopus Deploy instance:
 
 - **Octopus Server Service** This service serves user traffic and orchestrates deployments.  Octopus Deploy supports running the service on Windows Server or as a Linux Container.
-- **SQL Server Database** Most data used by the Octopus Server nodes is stored in this database.  SQL Server 2016+ or Azure SQL is required.
+- **SQL Server Database** Most data used by the Octopus Server nodes is stored in this database.  SQL Server 2017+ or Azure SQL is required.
 - **Files or BLOB Storage** Some larger files - like [packages](/docs/packaging-applications/package-repositories), artifacts, and deployment task logs - aren't suitable to be stored in the database and are stored on the file system instead.  This can be a local folder, a network file share, or a cloud provider's storage.  
 
 Relevant ports include:
