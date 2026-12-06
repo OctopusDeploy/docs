@@ -11,7 +11,7 @@ title: Machine Policies
 
 Also reachable at `/api/machinepolicies`, `/api/spaces/{spaceIdentifier}/machinepolicies`.
 
-Get a paginated list of the Machine Policies in the supplied Octopus Space. The results will be sorted alphabetically by name.
+Get a paginated list of the Machine Policies in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -31,7 +31,7 @@ Get a paginated list of the Machine Policies in the supplied Octopus Space. The 
 
 **Response**
 
-`200` — A paginated list of the Machine Policies in the supplied Octopus Space (sorted alphabetically by name).
+`200` — A paginated list of the Machine Policies in the supplied Octopus Deploy Space (sorted alphabetically by name).
 
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
@@ -407,7 +407,7 @@ Also reachable at `/api/machinepolicies/all`, `/api/spaces/{spaceIdentifier}/mac
 
 **Response**
 
-`200` — All the Machine Policies in the supplied Octopus Space.
+`200` — All the Machine Policies in the supplied Octopus Deploy Space.
 
 - **`ConnectionConnectTimeout`** :span[string]{.type-label}  
   Format `date-span`.

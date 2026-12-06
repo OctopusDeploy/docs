@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Azure
-description: Octopus can help you automate the provisioning of infrastructure in Azure using runbooks.
+description: Octopus Deploy can help you automate the provisioning of infrastructure in Azure using runbooks.
 navOrder: 50
 hideInThisSectionHeader: true
 ---

@@ -3,11 +3,11 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-11-27
 title: Authentication
-description: Authentication options for Octopus including our internal provider, Active Directory, Microsoft Entra ID, Okta, and Google Workspace.
+description: Authentication options for Octopus Deploy including our internal provider, Active Directory, Microsoft Entra ID, Okta, and Google Workspace.
 navOrder: 50
 ---
 
-Octopus supports a a range of Identity Providers (IdPs) and common authentication mechanisms out-of-the-box.
+Octopus Deploy supports a a range of Identity Providers (IdPs) and common authentication mechanisms out-of-the-box.
 
 ## Your octopus.com account (Octopus ID)
 

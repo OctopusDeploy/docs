@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-06-10
 title: Hardening Octopus
-description: If you are hosting Octopus yourself, this guide will help you harden your network, host operating system, and Octopus Server itself. This includes things such as configuring malware protection (antivirus), and using allow lists.
+description: If you are hosting Octopus Deploy yourself, this guide will help you harden your network, host operating system, and Octopus Server itself. This includes things such as configuring malware protection (antivirus), and using allow lists.
 navOrder: 10
 ---
 import SecurityDisclaimer from 'src/shared-content/security-disclaimer.include.md';
 
-We pride ourselves on making Octopus a secure product. If you are hosting the Octopus Server yourself, you are responsible for the security and integrity of your Octopus installation. This guide will help you harden your network, host operating system, and the Octopus Server itself.
+We pride ourselves on making Octopus Deploy a secure product. If you are hosting the Octopus Server yourself, you are responsible for the security and integrity of your Octopus installation. This guide will help you harden your network, host operating system, and the Octopus Server itself.
 
 :::div{.hint}
 Have you heard about [Octopus Cloud](https://octopus.com/cloud)? We take care of hosting your Octopus Server for you so you can get on with the job of deploying and managing your applications.
@@ -16,9 +16,9 @@ Have you heard about [Octopus Cloud](https://octopus.com/cloud)? We take care of
 
 ## Before you begin
 
-Octopus is a complex system with many security features baked in and tuned by default. Take some time to understand what we've built in to the product, and what you are ultimately taking responsibility for when self-hosting Octopus.
+Octopus Deploy is a complex system with many security features baked in and tuned by default. Take some time to understand what we've built in to the product, and what you are ultimately taking responsibility for when self-hosting Octopus Deploy.
 
-Learn about [security in Octopus](/docs/security).
+Learn about [security in Octopus Deploy](/docs/security).
 
 Reading this guide carefully before you begin will help you prepare all the secure networking and server infrastructure you need for your Octopus installation. If you need any help along the way, don't hesitate to [get in touch](https://octopus.com/support)!
 
@@ -28,7 +28,7 @@ Depending on your scenario you may want to relax or ignore these recommendations
 
 If you consider networking, the host operating system, Microsoft SQL Server, and Octopus Server: it is very likely Octopus Server is the new kid on the block. You should consider downloading a free trial of Octopus Server and setting it up on your local machine so you are familiar with how it works. This will eliminate some potential surprises as you progress through the security hardening.
 
-Learn about [getting started with Octopus](/docs/getting-started).
+Learn about [getting started with Octopus Deploy](/docs/getting-started).
 
 ### Choose your order for hardening
 
@@ -74,7 +74,7 @@ Octopus Server always uses a secure and tamper-proof communications transport fo
 The decisions you need to make are:
 
 1. Which kind of deployment targets do you want to allow? Listening Tentacles? Polling Tentacles? SSH? This will have an impact on how you configure your network. See [harden your network](#harden-your-network).
-1. Do you want to use a proxy server? Learn about [proxy support in Octopus](/docs/infrastructure/deployment-targets/proxy-support).
+1. Do you want to use a proxy server? Learn about [proxy support in Octopus Deploy](/docs/infrastructure/deployment-targets/proxy-support).
 
 ## Harden your host operating system
 
@@ -341,7 +341,7 @@ The TCP ports listed below are defaults, and can be changed if required - refer 
 
 ## Harden your containers
 
-If you run an [Octopus container](/docs/installation/octopus-server-linux-container), in addition to your usual security measure for running apps out of containers, take the following steps to secure it:
+If you run an [Octopus Deploy container](/docs/installation/octopus-server-linux-container), in addition to your usual security measure for running apps out of containers, take the following steps to secure it:
 
 - Move your Docker data directory (the default location is `/var/lib/docker`) so that your containers are stored on a separate partition.
 - Assign resources carefully:
@@ -357,4 +357,4 @@ We have an [Octopus Admin](https://oc.to/OctopusAdminSamplesSpace) Space on our 
 
 ## Getting help
 
-We are more than happy to help if you are having trouble with self-hosting Octopus, or are concerned about the security or integrity of your Octopus installation. Don't hesitate to [get in touch](https://octopus.com/support)!
+We are more than happy to help if you are having trouble with self-hosting Octopus Deploy, or are concerned about the security or integrity of your Octopus installation. Don't hesitate to [get in touch](https://octopus.com/support)!

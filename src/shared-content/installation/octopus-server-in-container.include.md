@@ -6,6 +6,6 @@ We recommend the use of the Octopus Server Linux Container if you are okay with 
 
 - You are familiar with Docker concepts, specifically around debugging containers, volume mounting, and networking.
 - You are comfortable with one of the underlying hosting technologies for Docker containers; Kubernetes, ACS, ECS, AKS, EKS, or Docker itself.
-- You understand Octopus is a stateful, not a stateless application, requiring additional monitoring.
+- You understand Octopus Deploy is a stateful, not a stateless application, requiring additional monitoring.
 
 We publish `linux/amd64` Docker images for each Octopus Server release and they are available on [DockerHub](https://hub.docker.com/r/octopusdeploy/).

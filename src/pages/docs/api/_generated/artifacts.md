@@ -11,7 +11,7 @@ title: Artifacts
 
 Also reachable at `/api/artifacts`, `/api/spaces/{spaceIdentifier}/artifacts`.
 
-Lists all of the artifacts in the supplied Octopus Space, from all releases. The results will be sorted by date from most recently to least recently created.
+Lists all of the artifacts in the supplied Octopus Deploy Space, from all releases. The results will be sorted by date from most recently to least recently created.
 
 **Path Parameters**
 

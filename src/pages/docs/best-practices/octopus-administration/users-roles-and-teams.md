@@ -3,27 +3,27 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-08-17
 title: Users, Roles, and Teams
-description: Guidelines and recommendations for managing RBAC in Octopus.
+description: Guidelines and recommendations for managing RBAC in Octopus Deploy.
 navOrder: 80
 hideInThisSection: true
 ---
 
-A [user](/docs/security/users-and-teams/) is an entity that performs an action in Octopus.  [User roles](/docs/security/users-and-teams/user-roles) control what actions a user can perform.  Users and roles are assigned to [teams](/docs/security/users-and-teams/#create-teams).  Teams are the core piece of the RBAC configuration in Octopus.  You control what specific users have permissions to perform specific actions on specific projects in specific environments by role assignment and scoping.
+A [user](/docs/security/users-and-teams/) is an entity that performs an action in Octopus Deploy.  [User roles](/docs/security/users-and-teams/user-roles) control what actions a user can perform.  Users and roles are assigned to [teams](/docs/security/users-and-teams/#create-teams).  Teams are the core piece of the RBAC configuration in Octopus Deploy.  You control what specific users have permissions to perform specific actions on specific projects in specific environments by role assignment and scoping.
 
-A user can be directly or indirectly associated with a team.  You can explicitly assign a user to a team.  Or you can assign teams from [external auth providers](/docs/security/authentication) to Octopus teams.
+A user can be directly or indirectly associated with a team.  You can explicitly assign a user to a team.  Or you can assign teams from [external auth providers](/docs/security/authentication) to Octopus Deploy teams.
 
-There are two kinds of users in Octopus:
+There are two kinds of users in Octopus Deploy:
 
 - User Account: allowed to log in to both the Octopus Web Portal and Octopus API.  Can be authenticated with external auth providers, username and password, or an Octopus API Key.
-- [Service Accounts](/docs/security/users-and-teams/service-accounts) are API-only accounts used for automated services that integrate with Octopus.  It can only be authenticated with an Octopus API Key.
+- [Service Accounts](/docs/security/users-and-teams/service-accounts) are API-only accounts used for automated services that integrate with Octopus Deploy.  It can only be authenticated with an Octopus API Key.
 
 ## User accounts
 
-Our recommendation is each user has their own account in Octopus.  Every action a person performs is audited.  When sharing accounts, the audit log is unusable as it is impossible to know what action each person performed.
+Our recommendation is each user has their own account in Octopus Deploy.  Every action a person performs is audited.  When sharing accounts, the audit log is unusable as it is impossible to know what action each person performed.
 
 ## Service accounts
 
-Our recommendation is only to use service accounts when external tools, such as build servers, JIRA, ServiceNow, etc., need to communicate with Octopus.  This is preferred over user accounts for a few reasons:
+Our recommendation is only to use service accounts when external tools, such as build servers, JIRA, ServiceNow, etc., need to communicate with Octopus Deploy.  This is preferred over user accounts for a few reasons:
 
 - If the person leaves and the account is deleted in Octopus, then all that integration fails.
 - That person will show up in the audit log as the one who created the release, uploaded the package, or did the deployment.  This is very confusing and hard to trace as it was the build server or other integration that did the work.
@@ -32,9 +32,9 @@ We also recommend creating a unique service account per integration.  For exampl
 
 ## API keys
 
-[API Keys](/docs/api/authentication/create-an-api-key/) allow you, or the service account, to access the [Octopus REST API](/docs/octopus-rest-api).  API keys for users should be kept to a minimum, if a key was ever shared, then anyone can impersonate that user.  Only use API keys for service accounts for any external integrations.  
+[API Keys](/docs/api/authentication/create-an-api-key/) allow you, or the service account, to access the [Octopus Deploy REST API](/docs/octopus-rest-api).  API keys for users should be kept to a minimum, if a key was ever shared, then anyone can impersonate that user.  Only use API keys for service accounts for any external integrations.  
 
-**Octopus 2020.6** introduced the concept of expiring API keys.  Our recommendation is to set up a periodic rotation of API keys following your companies policy on key expiration.  
+**Octopus Deploy 2020.6** introduced the concept of expiring API keys.  Our recommendation is to set up a periodic rotation of API keys following your companies policy on key expiration.  
 
 If your company doesn't already have a policy, then our recommendation is:
 
@@ -43,7 +43,7 @@ If your company doesn't already have a policy, then our recommendation is:
 
 ## User Roles
 
-Octopus includes several built-in roles:
+Octopus Deploy includes several built-in roles:
 
 | User role | Description |
 | --- | --- |
@@ -70,7 +70,7 @@ We recommend using the built-in roles as much as possible.  When we write migrat
 
 ## Teams
 
-Octopus includes four built-in teams:
+Octopus Deploy includes four built-in teams:
 
 - Everyone
 - Octopus Administrators

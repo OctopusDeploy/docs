@@ -2,7 +2,7 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-10-31
 modDate: 2023-11-13
-title: Reference architectures for Octopus
+title: Reference architectures for Octopus Deploy
 description: Populate an Octopus space with example projects showing reference architectures for common deployment patterns. Get a working setup running in minutes.
 navOrder: 55
 ---

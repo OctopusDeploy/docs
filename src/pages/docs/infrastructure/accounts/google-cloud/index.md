@@ -83,7 +83,7 @@ See the [Google cloud documentation](https://cloud.google.com/iam/docs/creating-
 1. Click the **SAVE AND TEST** to save the account and verify the credentials are valid.
 
 :::div{.hint}
-Google Cloud steps can also defer to the service account assigned to the instance/virtual machine that hosts the Octopus Tentacles for authentication. In this scenario there is no need to create a Google Cloud account in Octopus.
+Google Cloud steps can also defer to the service account assigned to the instance/virtual machine that hosts the Octopus Tentacles for authentication. In this scenario there is no need to create a Google Cloud account in Octopus Deploy.
 :::
 
 ## Google cloud account variables

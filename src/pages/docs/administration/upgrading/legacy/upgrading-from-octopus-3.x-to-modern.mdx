@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
 title: Upgrading from Octopus 3.x to the latest version
-description: Information on how to upgrade from Octopus 3.x to the latest version
+description: Information on how to upgrade from Octopus Deploy 3.x to the latest version
 navOrder: 4
 navSearch: false
 ---
@@ -25,7 +25,7 @@ import UpgradeMainInstanceAfterTestInstance from 'src/shared-content/upgrade/upg
 import UpgradeInstallTestVersion from 'src/shared-content/upgrade/upgrade-install-test-version.include.md';
 import UpgradeExportImportTestProjects from 'src/shared-content/upgrade/upgrade-export-import-test-projects.include.md';
 
-You should be safe doing an in-place upgrade of 3.x to the latest version of Octopus.  With that said, the last version of 3.x, 3.17.14, was released on November 12th, 2017.  Fundamentally, Octopus is almost an entirely different product.  We did our best to maintain backward compatibility, but there is a risk a hyper-specific scenario was missed or a breaking change was introduced.  Here is an example of changes made to Octopus since 3.17.14 was released.
+You should be safe doing an in-place upgrade of 3.x to the latest version of Octopus Deploy.  With that said, the last version of 3.x, 3.17.14, was released on November 12th, 2017.  Fundamentally, Octopus is almost an entirely different product.  We did our best to maintain backward compatibility, but there is a risk a hyper-specific scenario was missed or a breaking change was introduced.  Here is an example of changes made to Octopus Deploy since 3.17.14 was released.
 
 - The majority of endpoints in the API can accept a `Space-Id`, for example `/api/Spaces-1/projects?skip=0&take=100` whereas before it was `/api/projects?skip=0&take=100`.  If a `Space-Id` isn't supplied, the default space is used.
 - Teams can be assigned to multiple roles and spaces.  Before, a team could be assigned to only one role.
@@ -60,7 +60,7 @@ While an in-place upgrade will work, it involves risk as you are upgrading from 
 
 The steps for this are:
 
-1. Download the latest version of Octopus.
+1. Download the latest version of Octopus Deploy.
 1. Enable maintenance mode.
 1. Backup the database.
 1. Do an in-place upgrade.
@@ -89,7 +89,7 @@ Creating a clone of an existing instance involves:
 1. Backup the database of the main instance.
 1. Disable maintenance mode on the main instance.
 1. Restore the backup of the main instance's database as a new database on the desired SQL Server.  
-1. Download the same version of Octopus as your main instance.
+1. Download the same version of Octopus Deploy as your main instance.
 1. Installing that version on a new server and configure it to point to the **cloned/restored** database.
 1. Copying all the files from the backed up folders from the source instance.
 1. Optional: Disable all deployment targets.
@@ -109,7 +109,7 @@ Creating a clone of an existing instance involves:
 
 ### Disabling All Targets/Workers/Triggers/Subscriptions - Optional
 
-Cloning an instance includes cloning all certificates.  Assuming you are not using polling Tentacles, all the deployments will "just work."  That is by design if the VM hosting Octopus is lost and you have to restore Octopus from a backup.  
+Cloning an instance includes cloning all certificates.  Assuming you are not using polling Tentacles, all the deployments will "just work."  That is by design if the VM hosting Octopus Deploy is lost and you have to restore Octopus Deploy from a backup.  
 
 Just working does have a downside, as you might have triggers and other items configured.  These items could potentially perform deployments.  You can run this SQL Script on your cloned instance to disable everything.
 
@@ -148,13 +148,13 @@ Creating and migrating to a cloned instance can be quite a bit of work.  You hav
 
 The steps for this are:
 
-1. Download the same version of Octopus as your main instance.
-1. Install Octopus on a new VM.
+1. Download the same version of Octopus Deploy as your main instance.
+1. Install Octopus Deploy on a new VM.
 1. Export a subset of projects from the main instance.
 1. Import that subset of projects to the test instance.
-1. Download the latest version of Octopus.
+1. Download the latest version of Octopus Deploy.
 1. Backup the test instance database.
-1. Upgrade that test instance to the latest version of Octopus.
+1. Upgrade that test instance to the latest version of Octopus Deploy.
 1. Test and verify the test instance.  
 1. Enable maintenance mode on the main instance.
 1. Backup the database on the main instance.
@@ -191,7 +191,7 @@ While unlikely, an upgrade may fail.  It could fail on a database upgrade script
 
 1. Restore the database backup.
 1. Restore the folders.
-1. Download and install the previously installed version of Octopus.
+1. Download and install the previously installed version of Octopus Deploy.
 1. Do some sanity checks.
 1. If maintenance mode is enabled, disable it.
 
@@ -203,7 +203,7 @@ While unlikely, an upgrade may fail.  It could fail on a database upgrade script
 
 ## Additional items to note
 
-Earlier versions of 3.x, including 3.1, 3.4, and 3.5, also carry some additional caveats to make a note of.  Before upgrading to a modern version of Octopus, please keep these in mind.
+Earlier versions of 3.x, including 3.1, 3.4, and 3.5, also carry some additional caveats to make a note of.  Before upgrading to a modern version of Octopus Deploy, please keep these in mind.
 
 ### Upgrading to Octopus 3.1 or greater
 

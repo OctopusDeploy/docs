@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-10-13
 title: Step Templates and Script Modules
-description: Guidelines and recommendations for creating re-usable components in Octopus.
+description: Guidelines and recommendations for creating re-usable components in Octopus Deploy.
 navOrder: 70
 hideInThisSection: true
 ---
 
-[Step Templates](/docs/projects/custom-step-templates/) and [Script Modules](/docs/deployments/custom-scripts/script-modules) allow you to extend the functionality of Octopus.  While they appear similar, they are designed to meet different goals.
+[Step Templates](/docs/projects/custom-step-templates/) and [Script Modules](/docs/deployments/custom-scripts/script-modules) allow you to extend the functionality of Octopus Deploy.  While they appear similar, they are designed to meet different goals.
 
 - Step Templates are re-usable steps you can inject into your deployment or runbook process to perform a specific task.  Examples include stopping IIS, deploying database migration scripts using a third-party tool such as Flyway, notifying VictorOps of a completed deployment, and more.
 - Script Modules are re-usable functions you can inject into scripts run by your deployment or runbook process.  Examples include a function to call the Octopus API, functions to write output to a centralized log, or a function to find an item in a list by name.
@@ -33,7 +33,7 @@ If you are writing custom scripts, passing in parameters will allow you to copy 
 
 Our recommendation is you can never have enough logging.  Logging informs your users of the location of the script module or step template they are.  It also helps debug if something isn't working as it should.  
 
-[Octopus](/docs/deployments/custom-scripts/logging-messages-in-scripts) supplies built-in logging utilities you can leverage in your scripts.  Using the built-in logging utilities is one of the few areas where it is okay to directly reference these functions instead of passing them in as parameters.
+[Octopus Deploy](/docs/deployments/custom-scripts/logging-messages-in-scripts) supplies built-in logging utilities you can leverage in your scripts.  Using the built-in logging utilities is one of the few areas where it is okay to directly reference these functions instead of passing them in as parameters.
 
 We also recommend leveraging the different logging levels as Octopus treats each one differently.
 
@@ -47,7 +47,7 @@ Octopus provides [manual interventions](/docs/projects/built-in-step-templates/m
 
 ## Further reading
 
-For further reading on step templates and script modules in Octopus please see:
+For further reading on step templates and script modules in Octopus Deploy please see:
 
 - [Step Templates](/docs/projects/custom-step-templates)
 - [Built-in Step Templates](/docs/projects/built-in-step-templates)

@@ -10,7 +10,7 @@ hideInThisSection: true
 
 [Lifecycles](/docs/releases/lifecycles/) control the order of release promotion through different stages or environments in your pipeline.  You can configure a lifecycle to require deployments to **development**, **test**, and **staging** prior to deployments to **production**.  They are also used to set [retention policies](/docs/administration/retention-policies) (how long releases are saved) at a per-environment level.
 
-Octopus shares Lifecycles across an entire space.  A project references lifecycles via [channels](/docs/releases/channels) and can reference 1 to N lifecycles.
+Octopus Deploy shares Lifecycles across an entire space.  A project references lifecycles via [channels](/docs/releases/channels) and can reference 1 to N lifecycles.
 
 Lifecycles contain 1 to N phases, representing a stage in your deployment lifecycle.  A phase can have 0 to N environments; for example, you could have a test phase that contains both **development** and **test** environments.  Or, you could have a development phase for your **development** environment and a test phase for your **test** environment.  
 
@@ -88,7 +88,7 @@ While possible to configure, you cannot have an optional phase with automatic de
 
 ## Further reading
 
-For further reading on lifecycles and environments in Octopus, please see:
+For further reading on lifecycles and environments in Octopus Deploy, please see:
 
 - [Lifecycles](/docs/releases/lifecycles)
 - [Environments](/docs/infrastructure/environments)

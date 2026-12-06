@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-03-05
 title: Active Directory authentication
-description: Octopus can use Windows credentials to identify users.
+description: Octopus Deploy can use Windows credentials to identify users.
 navOrder: 5
 hideInThisSectionHeader: true
 ---
@@ -12,7 +12,7 @@ hideInThisSectionHeader: true
 Active Directory authentication can only be configured for Octopus Server and not for [Octopus Cloud](/docs/octopus-cloud/). See our [authentication provider compatibility](/docs/security/authentication/auth-provider-compatibility) section for further information.
 :::
 
-Octopus can authenticate users using Windows credentials. Windows AD authentication can be chosen during installation of the Octopus Server, or later through the configuration.
+Octopus Deploy can authenticate users using Windows credentials. Windows AD authentication can be chosen during installation of the Octopus Server, or later through the configuration.
 
 ## Domain user required during setup
 
@@ -29,7 +29,7 @@ If you are using Active Directory Authentication with Octopus, there are two way
 
 By default, Active Directory Authentication will use NTLM as the Authentication Scheme. In many circumstances, you can also configure Octopus to use Kerberos for authentication.
 
-If you would like to use Kerberos for authentication, you will need to use User Mode authentication (Kestrel). By default, Active Directory authentication for Octopus runs in Kernel Mode via HTTP.sys. The mode is dictated by the web server running Octopus, which can be configured using the `configure` command. Select HTTP.sys for Kernel Mode, or Kestrel for User Mode:
+If you would like to use Kerberos for authentication, you will need to use User Mode authentication (Kestrel). By default, Active Directory authentication for Octopus Deploy runs in Kernel Mode via HTTP.sys. The mode is dictated by the web server running Octopus Deploy, which can be configured using the `configure` command. Select HTTP.sys for Kernel Mode, or Kestrel for User Mode:
 
 ### Kernel Mode authentication via HTTP.sys (default) - Command Line
 
@@ -90,7 +90,7 @@ Without some additional configuration, AD authentication, whether forms-based or
 
 ### Supported setups for Active Directory authentication {#supported-active-directory-setups}
 
-Octopus supports various options for Active Directory authentication. Both HTTP.sys and Kestrel web server modes are compatible with High Availability configurations. The choice of web server determines which authentication protocols are available.
+Octopus Deploy supports various options for Active Directory authentication. Both HTTP.sys and Kestrel web server modes are compatible with High Availability configurations. The choice of web server determines which authentication protocols are available.
 
 |     Octopus Option              | HTTP.sys (Kernel Mode) | Kestrel (User Mode)  |
 |---------------------------------|------------------------|----------------------|
@@ -101,7 +101,7 @@ Octopus supports various options for Active Directory authentication. Both HTTP.
 :::div{.hint}
 **Service Accounts and Kerberos**
 
-From Octopus version 2020.1.0 and above, an upgrade to .Net Core 3.1 and usage of the HTTP.sys library, the Octopus Service running with Domain Service Account credentials, does not have the ability to read the HttpContext.User.Identity.Name property which is used for Kerberos authentication. There is a requirement to run the Octopus Service as Local System in order to allow for Kerberos to successfully Authenticate. You can read more about this in [GitHub issue #6602](https://github.com/OctopusDeploy/Issues/issues/6602).
+From Octopus version 2020.1.0 and above, an upgrade to .Net Core 3.1 and usage of the HTTP.sys library, the Octopus Deploy Service running with Domain Service Account credentials, does not have the ability to read the HttpContext.User.Identity.Name property which is used for Kerberos authentication. There is a requirement to run the Octopus Deploy Service as Local System in order to allow for Kerberos to successfully Authenticate. You can read more about this in [GitHub issue #6602](https://github.com/OctopusDeploy/Issues/issues/6602).
 :::
 
 ### Configuring Kerberos authentication for Active Directory {#configuring-kerberos}
@@ -109,14 +109,14 @@ From Octopus version 2020.1.0 and above, an upgrade to .Net Core 3.1 and usage o
 Here's a simple checklist to help you on your way to allowing Kerberos Authentication.
 
 1. Change the Authentication Scheme.
-2. Set the Octopus HTTP/S Bindings to use a Fully Qualified Domain Name (FQDN) or NETBIOS name as per your usage.
-3. Add the Octopus URL to the [list of Trusted Sites](/docs/security/authentication/active-directory/#group-policy-trusted-sites).
+2. Set the Octopus Deploy HTTP/S Bindings to use a Fully Qualified Domain Name (FQDN) or NETBIOS name as per your usage.
+3. Add the Octopus Deploy URL to the [list of Trusted Sites](/docs/security/authentication/active-directory/#group-policy-trusted-sites).
 4. Allow Automatic logon via a browser.
 5. Set the appropriate SPNs.
 6. Enable AES256 encryption for Kerberos tickets.
 
 - A valid Service Principal Name (SPN) for the `HTTP` service class for each Octopus host NETBIOS name. If you are accessing your Host via its FQDN then you will need to also add an FQDN also for the `HTTP` service class. (Please Note: Whether you've configured your Octopus host to use `HTTP` or `HTTPS`, you will only need to set an `HTTP` SPN.)
-- Included FQDNs of all Octopus Hosts and Octopus clusters within your trusted sites or Intranet zones.
+- Included FQDNs of all Octopus Deploy Hosts and Octopus clusters within your trusted sites or Intranet zones.
 - Client Machines configured to allow auto logon with current username and password.
 
 #### SPN Configuration
@@ -284,7 +284,7 @@ Where `"CN=Users,DC=GPN,DC=COM"` should be replaced with your Container.
 
 ### Trusted domains
 
-Using Trusted Domains is supported by Octopus.  Users from the domain the Octopus Server is a member of will always be allowed to log in.  Users from domains that the Octopus Server's domain trusts will also be able to log in.
+Using Trusted Domains is supported by Octopus Deploy.  Users from the domain the Octopus Server is a member of will always be allowed to log in.  Users from domains that the Octopus Server's domain trusts will also be able to log in.
 
 The following diagram illustrates a typical configuration when there is a two-way trust between the domains.
 

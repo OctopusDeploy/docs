@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-07-30
 title: Define a runbook process for Workers
-description: Define the steps in your Octopus runbook to run on Workers. Add a script step, select a Worker pool, and save the runbook process to run on demand.
+description: Define the steps in your Octopus Deploy runbook to run on Workers. Add a script step, select a Worker pool, and save the runbook process to run on demand.
 navOrder: 40
 hideInThisSection: true
 ---

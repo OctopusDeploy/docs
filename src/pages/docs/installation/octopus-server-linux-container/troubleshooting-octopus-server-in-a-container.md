@@ -13,7 +13,7 @@ The Octopus Server Windows container is deprecated, and no longer maintained. We
 
 ## Ensure you've accepted the EULA
 
-When you create an Octopus Server container, you must agree with the [Octopus EULA](https://octopus.com/company/trust).
+When you create an Octopus Server container, you must agree with the [Octopus Deploy EULA](https://octopus.com/company/trust).
 
 If you get an error similar to:
 
@@ -21,7 +21,7 @@ If you get an error similar to:
 ERROR: You must accept the EULA
 ```
 
-You must pass `--env "ACCEPT_EULA=Y"` when using `docker run` with an Octopus Server image to accept the Octopus EULA.
+You must pass `--env "ACCEPT_EULA=Y"` when using `docker run` with an Octopus Server image to accept the Octopus Deploy EULA.
 
 ## Use the correct Docker engine
 

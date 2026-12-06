@@ -8,7 +8,7 @@ navOrder: 80
 description: Octopus Cloud maintenance windows explained
 ---
 
-Octopus Cloud provides all the power of Octopus Server, but as a highly available, scalable, secure SaaS application maintained for you by the hosting experts at Octopus.
+Octopus Cloud provides all the power of Octopus Server, but as a highly available, scalable, secure SaaS application maintained for you by the hosting experts at Octopus Deploy.
 
 We need to perform occasional maintenance to keep Octopus Cloud optimized, on the latest version of Octopus Server, and appropriately resourced for your workloads.
 

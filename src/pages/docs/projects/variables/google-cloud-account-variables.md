@@ -59,7 +59,7 @@ For instructions to set up a Google Cloud account in Octopus, see [Google Cloud 
 
 ## Older versions
 
-- Google Cloud accounts are available from Octopus **2021.3** onwards.
+- Google Cloud accounts are available from Octopus Deploy **2021.3** onwards.
 
 ## Learn more
 

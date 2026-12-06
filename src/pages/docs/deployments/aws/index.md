@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: AWS
-description: Octopus provides built-in support for deploying to Amazon Web Services (AWS).
+description: Octopus Deploy provides built-in support for deploying to Amazon Web Services (AWS).
 navOrder: 20
 hideInThisSectionHeader: true
 ---
 
-Octopus includes dedicated integration with Amazon Web Services (AWS) to help you achieve repeatable, recoverable, secure, and auditable deployments:
+Octopus Deploy includes dedicated integration with Amazon Web Services (AWS) to help you achieve repeatable, recoverable, secure, and auditable deployments:
 
 - [Deploy Amazon ECS Service](/docs/deployments/aws/ecs) is a UI-driven step with an opinionated deployment workflow that builds the CloudFormation template for you.
 - [Deploy an AWS CloudFormation Template](/docs/deployments/aws/cloudformation) allows you to create or update a CloudFormation stack. It offers more flexibility than the UI step.

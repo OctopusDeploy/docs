@@ -8,7 +8,7 @@ navOrder: 100
 hideInThisSectionHeader: true
 ---
 
-Octopus provides first-class support for deploying Terraform templates.
+Octopus Deploy provides first-class support for deploying Terraform templates.
 
 :::figure
 ![Octopus Terraform step badges](/docs/img/deployments/terraform/images/terraform-step-badges.png)
@@ -48,7 +48,7 @@ The Terraform steps have some unique messages that may be displayed in the outpu
 
 ### Terraform-Configuration-UntestedTerraformCLIVersion
 
-The Terraform steps in Octopus are tested against a range of versions of the Terraform CLI. If the Terraform CLI version used in a step is outside the tested range, a message will be displayed in the output indicating this. The Terraform step will likely continue to run successfully even if the CLI version being used has not been tested in Octopus. If the step succeeds, then the message will be informational only, and there is no action that needs to be taken. If the step resulted in an error, then the message will be a warning; however, the error may not be related to the version of Terraform being used.
+The Terraform steps in Octopus Deploy are tested against a range of versions of the Terraform CLI. If the Terraform CLI version used in a step is outside the tested range, a message will be displayed in the output indicating this. The Terraform step will likely continue to run successfully even if the CLI version being used has not been tested in Octopus. If the step succeeds, then the message will be informational only, and there is no action that needs to be taken. If the step resulted in an error, then the message will be a warning; however, the error may not be related to the version of Terraform being used.
 
 ## Learn more
 

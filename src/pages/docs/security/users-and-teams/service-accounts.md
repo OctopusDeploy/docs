@@ -7,7 +7,7 @@ description: Creating Service Accounts to provide individual services with the l
 navOrder: 2
 ---
 
-When using Octopus it is common to have other automated services control certain aspects of your deployments. Some examples:
+When using Octopus Deploy it is common to have other automated services control certain aspects of your deployments. Some examples:
 
 - You might configure your [build server](/docs/octopus-rest-api) to push deployment packages to the built-in package feed, create releases, and deploy them to your test environment after each successful build.
 - You might be deploying to an [elastic environment](https://octopus.com/blog/rfc-cloud-and-infrastructure-automation-support) and want to add/remove deployment targets dynamically via the [Octopus API](/docs/octopus-rest-api).

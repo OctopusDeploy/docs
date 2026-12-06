@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: TeamCity
-description: Octopus and TeamCity can work together to make automated, continuous delivery easy.
+description: Octopus Deploy and TeamCity can work together to make automated, continuous delivery easy.
 navOrder: 70
 ---
 import TeamCityIntro from 'src/shared-content/teamcity/teamcity-intro.include.md';
@@ -18,10 +18,10 @@ import BuildInformationInReleaseNotesWithArc from 'src/shared-content/build-info
 The Octopus TeamCity plugin comes with these custom build runners:
 
 1. **Octopus Deploy: Pack** Create a NuGet or Zip formatted package.
-2. **Octopus Deploy: Build Information** add information about the build, including work items and commit messages, that is then stored in Octopus.
-3. **Octopus Deploy: Push Packages** Push packages to the Octopus [built-in repository](/docs/packaging-applications/package-repositories/built-in-repository/#pushing-packages-to-the-built-in-repository), optionally using the TeamCity zip feature to create packages on-the-fly.
+2. **Octopus Deploy: Build Information** add information about the build, including work items and commit messages, that is then stored in Octopus Deploy.
+3. **Octopus Deploy: Push Packages** Push packages to the Octopus Deploy [built-in repository](/docs/packaging-applications/package-repositories/built-in-repository/#pushing-packages-to-the-built-in-repository), optionally using the TeamCity zip feature to create packages on-the-fly.
 4. **Octopus Deploy: Create Release**
-    Creates a new release in Octopus, and optionally deploys it to an environment.
+    Creates a new release in Octopus Deploy, and optionally deploys it to an environment.
 5. **Octopus Deploy: Deploy Release**
     Deploys an *existing* release to a new environment.
 6. **Octopus Deploy: Promote Release**
@@ -75,10 +75,10 @@ Support for pushing information (metadata) to Octopus about the build has been a
 :::
 
 :::div{.hint}
-A **Branch specification** is required on the TeamCity VCS configuration to populate the `Branch` field for Build Information in Octopus.  For example, `+:*`
+A **Branch specification** is required on the TeamCity VCS configuration to populate the `Branch` field for Build Information in Octopus Deploy.  For example, `+:*`
 ![A branch specification on the TeamCity VCS configuration](/docs/img/packaging-applications/build-servers/images/teamcity-branch-specification.png)
 
-The part of the branch name matched by the asterisk (`*`) wildcard becomes the short branch name to be displayed in the TeamCity user-level interface. This is also known as the **logical branch name** and it's this value that is passed to Octopus by the TeamCity Plugin.
+The part of the branch name matched by the asterisk (`*`) wildcard becomes the short branch name to be displayed in the TeamCity user-level interface. This is also known as the **logical branch name** and it's this value that is passed to Octopus Deploy by the TeamCity Plugin.
 
 For more information about configuring a branch specification, see the [TeamCity - working with feature branches](https://www.jetbrains.com/help/teamcity/working-with-feature-branches.html#Configuring+branches) documentation.
 :::

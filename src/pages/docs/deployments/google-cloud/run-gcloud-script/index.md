@@ -8,7 +8,7 @@ navOrder: 10
 hideInThisSectionHeader: true
 ---
 
-Octopus can help you run scripts on targets within Google Cloud Platform.
+Octopus Deploy can help you run scripts on targets within Google Cloud Platform.
 
 These scripts typically rely on tools being available when they execute.
 
@@ -18,7 +18,7 @@ The easiest way to achieve this is to use an [execution container](/docs/project
 
 If this is not an option in your scenario, we recommend that you provision your own tools on your worker.
 
-When executing a script against GCP, Octopus will automatically use your provided Google cloud account details to authenticate you to the target instance, or you can choose to use the service account associated with the target instance.
+When executing a script against GCP, Octopus Deploy will automatically use your provided Google cloud account details to authenticate you to the target instance, or you can choose to use the service account associated with the target instance.
 
 This functionality requires the Google cloud (gcloud) CLI to be installed on the worker.
 
@@ -28,7 +28,7 @@ This functionality requires the Google cloud (gcloud) CLI to be installed on the
 The **Run gcloud in a Script** step was added in Octopus **2021.2**.
 :::
 
-Octopus provides a `Run gcloud in a Script` step type, for executing script in the context of a Google Cloud Platform instance. For information about adding a step to the deployment process, see the [add step](/docs/projects/steps) section.
+Octopus Deploy provides a `Run gcloud in a Script` step type, for executing script in the context of a Google Cloud Platform instance. For information about adding a step to the deployment process, see the [add step](/docs/projects/steps) section.
 
 ![The body of a Run gcloud in a Script step](/docs/img/deployments/google-cloud/run-gcloud-script/google-cloud-script-step-body.png)
 

@@ -4,7 +4,7 @@ pubDate: 2023-01-01
 modDate: 2024-08-09
 title: Archive and delete certificates
 icon: fa-solid fa-lock
-description: Archiving and Deleting certificates managed by Octopus
+description: Archiving and Deleting certificates managed by Octopus Deploy
 navOrder: 100
 ---
 

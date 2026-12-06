@@ -7,7 +7,7 @@ subtitle: How to package your applications for deployment with Octopus
 icon: fa-solid fa-cubes
 navTitle: Overview
 navSection: Packaging applications
-description: Packaging applications for deployment with Octopus.
+description: Packaging applications for deployment with Octopus Deploy.
 navOrder: 40
 hideInThisSection: true
 ---
@@ -25,7 +25,7 @@ Before you can deploy a package you need to:
 
 Package IDs must conform to the following specifications:
 
-- Package IDs must be unique within your Octopus instance.
+- Package IDs must be unique within your Octopus Deploy instance.
 - Package IDs consist of one or more segments separated by one of the following separator characters: `-` `.` `_`.
 - Segments contain only alphanumeric characters.
 

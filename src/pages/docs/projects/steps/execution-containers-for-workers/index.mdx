@@ -28,7 +28,7 @@ You need Docker installed and running on the [worker](/docs/infrastructure/worke
 
 ## How to use execution containers for workers
 
-- Configure a [feed](/docs/packaging-applications/package-repositories/docker-registries) in Octopus for a Docker registry.
+- Configure a [feed](/docs/packaging-applications/package-repositories/docker-registries) in Octopus Deploy for a Docker registry.
   - [Add Docker Hub as an external feed](https://octopus.com/blog/build-a-real-world-docker-cicd-pipeline#add-docker-hub-as-an-external-feed).
 - Add a project and define a deployment process (or add a [runbook](/docs/runbooks)).
 - Set the **Execution Location** for your step to **Run on a worker**.
@@ -55,12 +55,12 @@ For your first deployment this may take a while since your Docker image won't be
 ## Which Docker images can I use? \{#which-image}
 
 :::div{.hint}
-The easiest way to get started is to use the [worker-tools](#worker-tools-images) images built by Octopus.
+The easiest way to get started is to use the [worker-tools](#worker-tools-images) images built by Octopus Deploy.
 :::
 
 When a step is configured to use an execution container, you can choose from:
 
-- One of the [worker-tools](#worker-tools-images) images built by Octopus.
+- One of the [worker-tools](#worker-tools-images) images built by Octopus Deploy.
 - A [custom Docker image](#custom-docker-images) you build.
 
 If you run into issues with the provided [worker-tools](#worker-tools-images) images or they don't meet your needs, you will have to create a custom image. Take a look at the [custom Docker image](#custom-docker-images) section or the [blog post on extending execution containers](https://octopus.com/blog/extending-octopus-execution-container) to learn how to create a custom image.
@@ -80,7 +80,7 @@ The canonical source for what is contained in the `octopusdeploy/worker-tools` i
 
 Some of the tools included are:
 
-- Octopus CLI and .NET client library
+- Octopus Deploy CLI and .NET client library
 - .NET Core
 - Java (JDK)  
 - NodeJS

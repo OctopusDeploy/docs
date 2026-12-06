@@ -32,8 +32,8 @@ This page covers connecting an AI assistant with an API key. To sign in with you
 
 ### Requirements
 
-- An Octopus instance reachable over HTTPS
-- An Octopus API key, unless you [connect with OAuth](/docs/octopus-ai/mcp/remote/oauth)
+- An Octopus Deploy instance reachable over HTTPS
+- An Octopus Deploy API key, unless you [connect with OAuth](/docs/octopus-ai/mcp/remote/oauth)
 - An AI assistant that supports remote MCP servers over HTTP with a custom request header, or with OAuth
 - Remote MCP enabled in **Configuration > Settings > MCP Controls**
 

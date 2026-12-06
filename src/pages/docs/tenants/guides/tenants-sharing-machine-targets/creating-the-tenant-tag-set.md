@@ -4,7 +4,7 @@ pubDate: 2023-08-21
 modDate: 2024-08-29
 title: Creating the tenant tag set
 icon: fa-solid fa-users-rectangle
-description: Create tenant tags as part of a shared machine target setup in Octopus.
+description: Create tenant tags as part of a shared machine target setup in Octopus Deploy.
 navOrder: 20
 hideInThisSectionHeader: true
 ---

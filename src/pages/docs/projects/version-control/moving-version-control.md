@@ -38,7 +38,7 @@ Create the new folder under the `.octopus` directory and copy the `*.ocl` files 
 
 You can then update the version control settings by following the steps below:
 
-- Open the project in Octopus
+- Open the project in Octopus Deploy
 - Open **Settings ➜ Version Control**
 - Expand the **Git File Storage Directory** setting and update the folder name
 - Click **SAVE** to store the changes
@@ -58,7 +58,7 @@ Create an `.octopus` folder in the root of your repository if it doesn't already
 
 Copy the latest version of the `*.ocl` files into the new location. Then commit and push your changes.
 
-- Open the project in Octopus
+- Open the project in Octopus Deploy
 - Open **Settings ➜ Version Control**
 - Expand **Git Repository** and enter the new **URL**
 - Adjust the **Default Branch Name** if the new repository has a different main branch

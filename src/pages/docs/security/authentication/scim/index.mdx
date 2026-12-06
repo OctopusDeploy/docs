@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2025-12-02
 modDate: 2026-07-02
 title: System for Cross-domain Identity Management (SCIM)
-description: Octopus supports SCIM for user and group provisioning
+description: Octopus Deploy supports SCIM for user and group provisioning
 navTitle: General
 navSection: SCIM
 navOrder: 34
@@ -11,13 +11,13 @@ navOrder: 34
 
 [System for Cross-domain Identity Management](https://scim.cloud) is a standards-based approach used to allow identity providers to create, update and delete users and groups in other applications via an API. This makes it easier to provision and revoke user access to applications directly from the identity provider, as well as reduce the work involved in updating user details shared across systems, like names and email addresses.
 
-Octopus currently supports SCIM 2 as a feature of the Entra ID authentication provider.
+Octopus Deploy currently supports SCIM 2 as a feature of the Entra ID authentication provider.
 
 ## Benefits of SCIM
 
-- **Automated provisioning**: Users and groups are automatically created in Octopus when they're added to your identity provider.
-- **Automated deprovisioning**: Users are automatically deactivated in Octopus when they're removed from your identity provider.
-- **Synchronized updates**: User details like names and email addresses are automatically updated in Octopus when changed in your identity provider.
+- **Automated provisioning**: Users and groups are automatically created in Octopus Deploy when they're added to your identity provider.
+- **Automated deprovisioning**: Users are automatically deactivated in Octopus Deploy when they're removed from your identity provider.
+- **Synchronized updates**: User details like names and email addresses are automatically updated in Octopus Deploy when changed in your identity provider.
 - **Single source of truth**: Your identity provider becomes the authoritative source for user and group management.
 
 ## Supported identity providers
@@ -26,6 +26,6 @@ Octopus currently supports SCIM 2 as a feature of the Entra ID authentication pr
 
 ## Requirements
 
-- An Octopus license that includes the SCIM feature, such as an Enterprise license.
+- An Octopus Deploy license that includes the SCIM feature, such as an Enterprise license.
 - A configured authentication provider that supports SCIM.
-- Network access to allow inbound HTTPS API requests from your identity provider to Octopus.
+- Network access to allow inbound HTTPS API requests from your identity provider to Octopus Deploy.

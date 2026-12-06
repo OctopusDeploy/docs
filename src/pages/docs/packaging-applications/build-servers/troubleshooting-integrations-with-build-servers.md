@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Troubleshooting build server integrations
-description: General guide to troubleshoot integrations between build servers such as TeamCity or Azure DevOps with Octopus
+description: General guide to troubleshoot integrations between build servers such as TeamCity or Azure DevOps with Octopus Deploy
 navOrder: 80
 ---
 
@@ -13,16 +13,16 @@ A key player in this story is our command line tool [Octopus CLI](/docs/cli/octo
 
 If you are reading this doc, odds are you already tried to run an Octopus-related step in your build process and something didn't work the way you expected it. The goal of this document is to explain how all our integration steps work on the background so anyone can troubleshoot them on their own.
 
-## Troubleshooting build steps created by the Octopus team {#Octopus-Steps}
+## Troubleshooting build steps created by the Octopus Deploy team {#Octopus-Steps}
 
 ### What happens when an Octopus Step is executed during the build process {#Octopus-Steps-What-happens-behind}
 
-The Octopus team supports many of the most popular integration plugins/extensions our there, like the ones for [Azure DevOps/TFS](/docs/packaging-applications/build-servers/tfs-azure-devops/), [TeamCity](/docs/packaging-applications/build-servers/teamcity/) and [Bamboo](/docs/packaging-applications/build-servers/bamboo). All the steps provided by these extensions/plugins are nothing but wrappers of the Octopus CLI that provide a UI with fields whose values will be passed to this command line tool during the build.
+The Octopus Deploy team supports many of the most popular integration plugins/extensions our there, like the ones for [Azure DevOps/TFS](/docs/packaging-applications/build-servers/tfs-azure-devops/), [TeamCity](/docs/packaging-applications/build-servers/teamcity/) and [Bamboo](/docs/packaging-applications/build-servers/bamboo). All the steps provided by these extensions/plugins are nothing but wrappers of the Octopus CLI that provide a UI with fields whose values will be passed to this command line tool during the build.
 
 Let's take for example this TeamCity **Octopus Deploy: Create Release** step:
 
 :::figure
-![A TeamCity Octopus: Create Release step with its fields marked](/docs/img/packaging-applications/build-servers/images/5672462.png)
+![A TeamCity Octopus Deploy: Create Release step with its fields marked](/docs/img/packaging-applications/build-servers/images/5672462.png)
 :::
 
 Each of the values marked on the fields above can be seen in the `octo` call made by the build server later on:

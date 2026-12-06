@@ -9,13 +9,13 @@ description: Security considerations for Octopus Administrators.
 navOrder: 150
 ---
 
-We pride ourselves on making Octopus a secure product. The security and integrity of your Octopus installation is the result of a partnership between us as the software vendor, and you as the host and administrators of your installation.
+We pride ourselves on making Octopus Deploy a secure product. The security and integrity of your Octopus Deploy installation is the result of a partnership between us as the software vendor, and you as the host and administrators of your installation.
 
-This section provides information about the responsibility we take to provide a secure software product, and considerations for you as the host and administrator of your Octopus installation.
+This section provides information about the responsibility we take to provide a secure software product, and considerations for you as the host and administrator of your Octopus Deploy installation.
 
 ## Our Certifications
 
-Octopus is compliant with cybersecurity standards such as ISO27001 & SOC II. Every year Octopus undergoes a security review conducted by a third-party company. We also run several public bug bounty programs to encourage the security community to help us keep our customers safer. We are an active member of MITRE through its CVE program as a CNA, meaning that we're responsible for disclosing any vulnerabilities in our product to allow customers security teams to make informed decisions.
+Octopus Deploy is compliant with cybersecurity standards such as ISO27001 & SOC II. Every year Octopus undergoes a security review conducted by a third-party company. We also run several public bug bounty programs to encourage the security community to help us keep our customers safer. We are an active member of MITRE through its CVE program as a CNA, meaning that we're responsible for disclosing any vulnerabilities in our product to allow customers security teams to make informed decisions.
 
 A comprehensive overview of our security controls is available in our [Trust Centre](https://trust.octopus.com) where it is possible to request access to our certifications and penetration test reports, as well as other supporting documents and policies.
 
@@ -23,12 +23,12 @@ We often hear from customers who want to know more about our security posture. W
 
 ## Responsibility
 
-Octopus has the responsibility of providing a secure and stable platform for managing your deployments.
+Octopus Deploy has the responsibility of providing a secure and stable platform for managing your deployments.
 
 You have the responsibility for how that platform is implemented and exposed to your infrastructure and users.
 
 :::figure
-![A diagram depicting the shared responsibility model for Octopus](/docs/img/security/shared-responsibility.png)
+![A diagram depicting the shared responsibility model for Octopus Deploy](/docs/img/security/shared-responsibility.png)
 :::
 
 ### Octopus Cloud
@@ -51,11 +51,11 @@ If you are hosting the Octopus Server yourself, you take responsibility for the 
 - How you identify your users and control their activities within Octopus.
 - How you handle sensitive information within Octopus.
 
-## Built in to Octopus
+## Built in to Octopus Deploy
 
 ### Data encryption
 
-Octopus encrypts any data which we deem to be sensitive. You can also instruct Octopus to encrypt sensitive variables which can be used as part of your deployments.
+Octopus Deploy encrypts any data which we deem to be sensitive. You can also instruct Octopus Deploy to encrypt sensitive variables which can be used as part of your deployments.
 
 Learn about [data encryption](/docs/security/data-encryption/) and [sensitive variables](/docs/projects/variables/sensitive-variables).
 
@@ -67,29 +67,29 @@ Learn about [secure communication](/docs/security/octopus-tentacle-communication
 
 ### Auditing
 
-Arguably one of the most appreciated features in Octopus is our support for detailed auditing of important activity.
+Arguably one of the most appreciated features in Octopus Deploy is our support for detailed auditing of important activity.
 
 Learn about [auditing](/docs/security/users-and-teams/auditing).
 
 ### Prevention of common vulnerabilities and exploits
 
-To make Octopus useful to your organization it needs a high level of access to your servers and infrastructure. We take great care to understand common vulnerabilities and exploits which could affect your Octopus installation, and ensure our software prevents anyone from leveraging these.
+To make Octopus Deploy useful to your organization it needs a high level of access to your servers and infrastructure. We take great care to understand common vulnerabilities and exploits which could affect your Octopus Deploy installation, and ensure our software prevents anyone from leveraging these.
 
 ### FIPS compliance
 
 We take every reasonable effort to make Octopus Server, Tentacle, Calamari, and any other tools we provide FIPS 140 compliant. If something is not FIPS 140 compliant we will take every reasonable effort to fix the problem, or otherwise degrade the feature gracefully.
 
-Learn about [FIPS and Octopus](/docs/security/fips-and-octopus-deploy).
+Learn about [FIPS and Octopus Deploy](/docs/security/fips-and-octopus-deploy).
 
 ## Provided by the host
 
 The following sections describe the responsibilities taken by whomever is hosting your Octopus Server. If you are using Octopus Cloud, that's us. If you are self-hosting, this is you.
 
-### Safely exposing your Octopus installation
+### Safely exposing your Octopus Deploy installation
 
-In many scenarios you will want to expose parts of your Octopus installation to external networks. You should take care to understand the security implications of exposing your Octopus installation, and how to configure it correctly to prevent unwanted guests from accessing or interfering in your deployments.
+In many scenarios you will want to expose parts of your Octopus Deploy installation to external networks. You should take care to understand the security implications of exposing your Octopus Deploy installation, and how to configure it correctly to prevent unwanted guests from accessing or interfering in your deployments.
 
-Learn about [safely exposing Octopus](/docs/security/exposing-octopus).
+Learn about [safely exposing Octopus Deploy](/docs/security/exposing-octopus).
 
 ### Safely executing scripts on the Octopus Server
 
@@ -103,7 +103,7 @@ The following sections describe the security controls you can put in place when 
 
 ### Identity and access control
 
-Before a person can access your Octopus installation, they must validate their identity. We provide built-in support for the most commonly used authentication providers including Active Directory (NTLM and Kerberos), Google Apps, and Microsoft Azure Active Directory. Octopus works natively with Open ID Connect (OIDC) so you can connect to other identity providers. If you don't want to use an external identity provider, you can let Octopus securely manage your usernames and passwords for you.
+Before a person can access your Octopus Deploy installation, they must validate their identity. We provide built-in support for the most commonly used authentication providers including Active Directory (NTLM and Kerberos), Google Apps, and Microsoft Azure Active Directory. Octopus Deploy works natively with Open ID Connect (OIDC) so you can connect to other identity providers. If you don't want to use an external identity provider, you can let Octopus Deploy securely manage your usernames and passwords for you.
 
 Learn about [authentication providers](/docs/security/authentication).
 
@@ -119,15 +119,15 @@ Learn about [HTTP security headers](/docs/security/http-security-headers).
 
 ## PCI/DSS compliance
 
-We have a lot of customers running Octopus in their PCI-compliant environments. We don't claim to be experts in PCI compliance, especially since every situation is slightly different. What we can do is offer some recommendations primarily focused on your use of Octopus and different models you can achieve with it.
+We have a lot of customers running Octopus Deploy in their PCI-compliant environments. We don't claim to be experts in PCI compliance, especially since every situation is slightly different. What we can do is offer some recommendations primarily focused on your use of Octopus Deploy and different models you can achieve with it.
 
-Learn about [PCI/DSS compliance and Octopus](/docs/security/pci-compliance-and-octopus-deploy).
+Learn about [PCI/DSS compliance and Octopus Deploy](/docs/security/pci-compliance-and-octopus-deploy).
 
 ## Outbound requests
 
-Some components in Octopus will make outbound requests from time to time. Generally these requests are required to perform your deployments, some of them are for things like certificate revocation checks, and some are designed to help us build a better product for you.
+Some components in Octopus Deploy will make outbound requests from time to time. Generally these requests are required to perform your deployments, some of them are for things like certificate revocation checks, and some are designed to help us build a better product for you.
 
-Learn about the [outbound requests](/docs/security/outbound-requests) made by Octopus.
+Learn about the [outbound requests](/docs/security/outbound-requests) made by Octopus Deploy.
 
 ## Privacy
 
@@ -141,7 +141,7 @@ Learn about our [security disclosure policy](https://octopus.com/security/disclo
 
 ## Contact us
 
-If you have a concern regarding security with Octopus, or would like to report a security vulnerability, please send an email to [security@octopus.com](mailto:security@octopus.com).
+If you have a concern regarding security with Octopus Deploy, or would like to report a security vulnerability, please send an email to [security@octopus.com](mailto:security@octopus.com).
 
 For security vulnerabilities, please include as much information as possible, with full details about how to reproduce and validate the vulnerability, preferably with a proof of concept. If you wish to encrypt your report, please use our [PGP key](https://octopus.com/pgp-key.pub). Please give us a reasonable amount of time to correct the issue, before making it public.
 

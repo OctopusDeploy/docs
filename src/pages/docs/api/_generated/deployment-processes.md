@@ -11,7 +11,7 @@ title: Deployment Processes
 
 Also reachable at `/api/deploymentprocesses`, `/api/spaces/{spaceIdentifier}/deploymentprocesses`.
 
-Lists all the deployment processes in the supplied Octopus Space, sorted by Id.
+Lists all the deployment processes in the supplied Octopus Deploy Space, sorted by Id.
 
 **Path Parameters**
 

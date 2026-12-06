@@ -4,7 +4,7 @@ pubDate: 2023-01-01
 modDate: 2023-12-07
 title: Tenant types
 icon: fa-solid fa-boxes-stacked
-description: There are several different types of tenants that can be supported with Octopus.
+description: There are several different types of tenants that can be supported with Octopus Deploy.
 navOrder: 10
 ---
 
@@ -19,7 +19,7 @@ This section covers some of the common tenancy types you can model with Octopus.
 
 ## Software as a Service (SaaS) {#saas}
 
-Software as a Service (SaaS) is perhaps the most common implementation of multi-tenancy with Octopus. The SaaS model is where the same software is deployed to multiple customers (tenants). The deployment process can include items such as custom branding per tenant or scoping specific steps to tenant tags so that modules can be deployed to tenants that have purchased them.
+Software as a Service (SaaS) is perhaps the most common implementation of multi-tenancy with Octopus Deploy. The SaaS model is where the same software is deployed to multiple customers (tenants). The deployment process can include items such as custom branding per tenant or scoping specific steps to tenant tags so that modules can be deployed to tenants that have purchased them.
 
 :::figure
 ![The SaaS model, with the same software deployed to multiple customers](/docs/img/tenants/images/saas-tenants.png)

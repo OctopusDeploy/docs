@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2026-07-03
 modDate: 2026-09-29
 title: Slack integration
-description: Connect a Slack workspace to Octopus to send subscription notifications and deployment messages to Slack channels, and to unfurl Octopus release URLs into deployment status cards.
+description: Connect a Slack workspace to Octopus Deploy to send subscription notifications and deployment messages to Slack channels, and to unfurl Octopus release URLs into deployment status cards.
 navOrder: 1700
 ---
 

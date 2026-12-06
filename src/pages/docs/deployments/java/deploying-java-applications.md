@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Deploying a sample Java application
-description: This guide provides a simple example of deploying a Java application with Octopus.
+description: This guide provides a simple example of deploying a Java application with Octopus Deploy.
 navOrder: 2
 ---
 
@@ -11,11 +11,11 @@ navOrder: 2
 See [Java Applications](/docs/deployments/java) for details on deploying Java application servers.
 :::
 
-This guide provides a simple example of deploying a Java application using Octopus.
+This guide provides a simple example of deploying a Java application using Octopus Deploy.
 
 ## Prerequisites
 
-This guide assumes some familiarity with Octopus.  You should be able to configure [projects](/docs/projects/) and have a [Tentacle or SSH deployment target](/docs/infrastructure) already configured.
+This guide assumes some familiarity with Octopus Deploy.  You should be able to configure [projects](/docs/projects/) and have a [Tentacle or SSH deployment target](/docs/infrastructure) already configured.
 
 :::div{.hint}
 Naked scripting allows you to transfer and extract your package on remote targets without the need for Calamari or mono. [Read the short guide here](/docs/deployments/custom-scripts) for more details.
@@ -40,7 +40,7 @@ public class PressAnyKey {
 
 ### Step 1: Upload the application to the built-in repository
 
-In order to deploy the application with Octopus it must be compiled and packaged. This would usually be done by your build server but for the sake of this demonstration let's do it manually.
+In order to deploy the application with Octopus Deploy it must be compiled and packaged. This would usually be done by your build server but for the sake of this demonstration let's do it manually.
 
 1. Compile the application:
 
@@ -49,7 +49,7 @@ In order to deploy the application with Octopus it must be compiled and packaged
     ```
 
 2. Zip PressAnyKey.class into the archive `PressAnyKey.1.0.0.zip` (you can download a sample: [PressAnyKey.1.0.0.zip](https://download.octopusdeploy.com/demo/PressAnyKey.1.0.0.zip))
-3. Upload `PressAnyKey.1.0.0.zip` to the Octopus built-in feed (**Deploy ➜ Manage ➜ Packages** or [follow the instructions here](/docs/packaging-applications/package-repositories/built-in-repository/#pushing-packages-to-the-built-in-repository)).
+3. Upload `PressAnyKey.1.0.0.zip` to the Octopus Deploy built-in feed (**Deploy ➜ Manage ➜ Packages** or [follow the instructions here](/docs/packaging-applications/package-repositories/built-in-repository/#pushing-packages-to-the-built-in-repository)).
 
 ### Step 2: Create the project and deployment process
 

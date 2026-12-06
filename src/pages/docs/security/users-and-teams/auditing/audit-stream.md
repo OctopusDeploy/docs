@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Audit Stream
-description: Octopus can stream audit logs to your chosen SIEM solution
+description: Octopus Deploy can stream audit logs to your chosen SIEM solution
 ---
 
 Audit streaming provides [enterprise-tier](https://octopus.com/pricing) customers with the ability to stream their audit events to their chosen security information and event management (SIEM) solution.

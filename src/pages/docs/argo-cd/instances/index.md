@@ -14,7 +14,7 @@ An Argo CD instance is represented in Octopus as a separate Infrastructure compo
 
 Each Argo CD instance in Octopus represents a connection to a running Argo CD instance and is used as the anchor in which Argo CD applications are retrieved.
 
-To connect Octopus to an Argo CD instance, a network gateway must first be installed in your Kubernetes cluster, the Octopus Argo CD Gateway.
+To connect Octopus Deploy to an Argo CD instance, a network gateway must first be installed in your Kubernetes cluster, the Octopus Argo CD Gateway.
 
 The gateway creates a TLS-encrypted, outgoing gRPC connection from the host Kubernetes cluster to Octopus Server, and routes data from Argo CD to your Octopus
 Server instance. This gateway means that no publicly accessible HTTP/gRPC URL is required for communication, providing added security.

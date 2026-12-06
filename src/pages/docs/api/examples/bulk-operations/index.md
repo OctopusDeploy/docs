@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Bulk Operations
-description: This section includes examples of how to use the REST API to perform a variety of bulk operations using the Octopus API.
+description: This section includes examples of how to use the REST API to perform a variety of bulk operations using the Octopus Deploy API.
 navOrder: 400
 hideInThisSectionHeader: true
 ---
 
-You can use the Octopus REST API to perform a number of bulk operations.  
+You can use the Octopus Deploy REST API to perform a number of bulk operations.  
 
 All the scripts in this section will include:
 

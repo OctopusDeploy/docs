@@ -19,9 +19,9 @@ A scale-out event is when auto-scaling technology decides it is time to create a
 
 The sections below will walk you through *how* to automate adding new nodes via a script.
 
-### Downloading Octopus
+### Downloading Octopus Deploy
 
-All nodes in the Octopus High Availability cluster must be running the same version of Octopus. The server version is returned from the API by going to `[ServerURL]/api`, for example, `https://samples.octopus.app/api`.  
+All nodes in the Octopus High Availability cluster must be running the same version of Octopus Deploy. The server version is returned from the API by going to `[ServerURL]/api`, for example, `https://samples.octopus.app/api`.  
 
 :::figure
 ![the version number from the api](/docs/img/administration/high-availability/configure/images/retrieve-version-from-api.png)
@@ -31,9 +31,9 @@ All nodes in the Octopus High Availability cluster must be running the same vers
 Unlike most API calls, the `/api` endpoint does not require an API key.  
 :::
 
-Once you have the version, you can then download that from the Octopus website (or use [Chocolatey](https://chocolatey.org)).  The URL to use is `https://download.octopusdeploy.com/octopus/Octopus.[Version]-x64.msi`, for example: `https://download.octopusdeploy.com/octopus/Octopus.2021.2.7650-x64.msi`.  
+Once you have the version, you can then download that from the Octopus Deploy website (or use [Chocolatey](https://chocolatey.org)).  The URL to use is `https://download.octopusdeploy.com/octopus/Octopus.[Version]-x64.msi`, for example: `https://download.octopusdeploy.com/octopus/Octopus.2021.2.7650-x64.msi`.  
 
-Below is a sample script to download and install Octopus.
+Below is a sample script to download and install Octopus Deploy.
 
 <details data-group="auto-scaling-high-availability-nodes">
 <summary>PowerShell (MSI)</summary>
@@ -74,7 +74,7 @@ choco install octopusdeploy --version=$versionToDownload -y
 
 ### Configuring the new node
 
-After Octopus is installed, you'll need to configure it to point to your high availability cluster.  To configure the node you'll need:
+After Octopus Deploy is installed, you'll need to configure it to point to your high availability cluster.  To configure the node you'll need:
 
 - Octopus Master Key
 - Database Server Name
@@ -83,7 +83,7 @@ After Octopus is installed, you'll need to configure it to point to your high av
 The shared folder settings for BLOB storage are stored in the database.
 
 :::div{.hint}
-If you are using a mapped network drive, you'll need to configure that prior to configuring Octopus.
+If you are using a mapped network drive, you'll need to configure that prior to configuring Octopus Deploy.
 :::
 
 <details data-group="auto-scaling-high-availability-nodes-new-node">
@@ -214,7 +214,7 @@ A task node is a node where the task cap is greater than 0.  By default, all nod
 
 While High Availability was designed to add nodes quickly, it was not designed to delete nodes quickly.  The assumption was made when a node went offline; it was for a server restart.  It was not designed to handle scale-in events from an auto-scaling technology automatically.
 
-Auto-scaling technologies don't let you run scripts directly on virtual machines as they are being deleted.  They will typically publish a message you can process.  Because of that, you'll need to leverage the [Octopus REST API](/docs/api) to do the following:
+Auto-scaling technologies don't let you run scripts directly on virtual machines as they are being deleted.  They will typically publish a message you can process.  Because of that, you'll need to leverage the [Octopus Deploy REST API](/docs/api) to do the following:
 
 - Enable drain mode on the node.  While that is enabled, it will prevent the node from picking up new tasks and will attempt to finish in-process tasks.
 - Wait until either the node is marked offline or all tasks have finished processing.
@@ -431,7 +431,7 @@ Invoke-OctopusApi -endPoint "octopusservernodes/$($nodeInformation.Id)" -method 
 
 ### Removing a UI-only node
 
-Removing a UI-only node is no different than removing a web server from a web farm.  The Octopus UI is stateless; your steps to remove a UI-only node are:
+Removing a UI-only node is no different than removing a web server from a web farm.  The Octopus Deploy UI is stateless; your steps to remove a UI-only node are:
 
 - Remove the VM from the load balancer.
 - Delete the VM.

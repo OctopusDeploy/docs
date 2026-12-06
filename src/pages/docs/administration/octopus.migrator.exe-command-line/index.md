@@ -3,11 +3,11 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Octopus.Migrator.exe command line
-description: Octopus.Migrator.exe is an Octopus command line tool that provides the ability to back-up and restore parts of an Octopus instance as well as migrate data from 2.6 builds.
+description: Octopus.Migrator.exe is an Octopus command line tool that provides the ability to back-up and restore parts of an Octopus Deploy instance as well as migrate data from 2.6 builds.
 navOrder: 125
 ---
 
-**Octopus.Migrator.exe** is a command line tool that provides the ability to back-up and restore parts of an Octopus instance as well as migrate data from **Octopus 2.6** builds.
+**Octopus.Migrator.exe** is a command line tool that provides the ability to back-up and restore parts of an Octopus Deploy instance as well as migrate data from **Octopus 2.6** builds.
 
 :::div{.warning}
 Octopus.Migrator.exe is not designed to support migrating projects between spaces. Issues and unintended results may occur when attempting to use the tool in this manner. If you wish to migrate projects between spaces or from an on-premises installation to a cloud instance, please see our [Exporting and Importing Projects](/docs/projects/export-import) documentation.
@@ -15,7 +15,7 @@ Octopus.Migrator.exe is not designed to support migrating projects between space
 
 For more in depth information about applicable data migration scenarios and tips, please reference the [data migration documentation](/docs/administration/data/data-migration).
 
-The latest version of **Octopus.Migrator.exe** is available in the Octopus installation directory and is usually located in:
+The latest version of **Octopus.Migrator.exe** is available in the Octopus Deploy installation directory and is usually located in:
 
 ```powershell
 C:\Program Files\Octopus Deploy\Octopus

@@ -15,7 +15,7 @@ If you want to authenticate a [Git credential](/docs/infrastructure/git-credenti
 Octopus pre-seeds the list of known hosts with those of common cloud providers and will keep this list up to date via Octopus version updates.
 
 :::figure
-![The SSH known hosts settings page in Octopus, showing a list of trusted SSH hosts](/docs/img/infrastructure/git-credentials/ssh-known-hosts/images/ssh-known-hosts.png)
+![The SSH known hosts settings page in Octopus Deploy, showing a list of trusted SSH hosts](/docs/img/infrastructure/git-credentials/ssh-known-hosts/images/ssh-known-hosts.png)
 :::
 
 ## Known hosts are system-wide

@@ -8,7 +8,7 @@ navOrder: 1801
 version: 4.0
 ---
 
-Octopus is made up of a number of different configuration sets and managing them can be performed through a few different channels.
+Octopus Deploy is made up of a number of different configuration sets and managing them can be performed through a few different channels.
 
 ## Octopus Web Portal
 
@@ -20,7 +20,7 @@ In the Octopus Web Portal, you can access configuration by navigating to **Confi
 
 ## Octopus.Client
 
-Using [Octopus.Client](/docs/api/octopus.client), each of the configuration types can be managed programmatically, reading from and writing back to the Octopus database.
+Using [Octopus.Client](/docs/api/octopus.client), each of the configuration types can be managed programmatically, reading from and writing back to the Octopus Deploy database.
 
 :::div{.hint}
 This requires version 15.2.0 or later of the client library.

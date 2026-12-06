@@ -24,7 +24,7 @@ Additional information on troubleshooting upgrades is below.
 To upgrade the Octopus Server, you will need to follow these steps:
 
 1. Ensure you have a recent [database backup](/docs/administration/data/backup-and-restore) that you can restore in case anything goes wrong.
-2. Download the [Octopus 2.6.5 Installer](https://octopus.com/downloads/2.6.5).
+2. Download the [Octopus Deploy 2.6.5 Installer](https://octopus.com/downloads/2.6.5).
 3. Run the installer and follow the prompts.
 
 :::div{.problem}
@@ -72,10 +72,10 @@ Uninstalling the old Octopus MSI only removes the program files from disk and st
 When upgrading from one version of Octopus to another we actually perform an uninstall of the old version and then install the new version; the only difference in this case is that due to limitations in Windows Installer/WiX, we can't easily locate the per-user installation.
 :::
 
-You can uninstall the old version of the Octopus MSI installer and install the new version by locating the entry in **Programs and Features** in the Windows Control Panel:
+You can uninstall the old version of the Octopus Deploy MSI installer and install the new version by locating the entry in **Programs and Features** in the Windows Control Panel:
 
 :::figure
-![The Octopus entry in Programs and Features](/docs/img/administration/upgrading/legacy/images/3278003.png)
+![The Octopus Deploy entry in Programs and Features](/docs/img/administration/upgrading/legacy/images/3278003.png)
 :::
 
 After you have uninstalled the old version of Octopus, you can install the new version.

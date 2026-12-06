@@ -3,11 +3,11 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-11-27
 title: Troubleshooting authentication problems
-description: A guide for troubleshooting authentication problems in Octopus.
+description: A guide for troubleshooting authentication problems in Octopus Deploy.
 navOrder: 50
 ---
 
-We take every reasonable effort to make Octopus secure by enabling you to use the best [authentication provider](/docs/security/authentication) for your organization. This guide will help you troubleshoot any problems you may encounter when signing in to the Octopus portal.
+We take every reasonable effort to make Octopus Deploy secure by enabling you to use the best [authentication provider](/docs/security/authentication) for your organization. This guide will help you troubleshoot any problems you may encounter when signing in to the Octopus Deploy portal.
 
 ## No authentication providers enabled
 
@@ -65,12 +65,12 @@ If you are still unable to troubleshoot the issue, please get in contact with ou
   a. Which browser and version are you using? (Help > About in your browser is the best place to get this information)
   b. Does the same thing happen with other browsers, like Internet Explorer, Google Chrome, Firefox?
   c. Does the same thing happen for other people/users?
-  d. Does the same thing happen when you access Octopus over another network, like from home or over your cellular network?
+  d. Does the same thing happen when you access Octopus Deploy over another network, like from home or over your cellular network?
   e. Does the same thing happen if you use InPrivate/Incognito mode in your browser?
   f. Does the same thing happen after clearing all browser data for the Octopus Server (including cookies, history, local data, stored credentials)?
-  g. Have you used any other versions of Octopus in this browser before?
+  g. Have you used any other versions of Octopus Deploy in this browser before?
   h. Do you have other web applications hosted on the same server?
   i. Do you have other web applications hosted on the same domain? (for example: `octopus.mycompany.com` and `myapp.mycompany.com`?)
   j. Do you have any intermediary network devices (like proxies or web application firewalls) which may be stripping custom HTTP headers or cookies from your requests?
-  k. Do you have Octopus running inside a Virtual Machine?
-  l. Please [record the problem occurring in your web browser](/docs/support/record-a-problem-with-your-browser) and send the recording to us for analysis. Please record the following steps: Sign out of Octopus, sign back in again, and then try to do the action that fails.
+  k. Do you have Octopus Deploy running inside a Virtual Machine?
+  l. Please [record the problem occurring in your web browser](/docs/support/record-a-problem-with-your-browser) and send the recording to us for analysis. Please record the following steps: Sign out of Octopus Deploy, sign back in again, and then try to do the action that fails.

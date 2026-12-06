@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Updating Linux
-description: With Octopus you can update and patch Linux machines with a runbook as part of a routine operations task.
+description: With Octopus Deploy you can update and patch Linux machines with a runbook as part of a routine operations task.
 navOrder: 50
 ---
 Like all other operating systems, Linux needs updates and patches to keep it up-to-date and secure.  With Runbooks, you could automate the process of performing routine maintenance such as installing updates.  Going one step further, you could also schedule this activity using a [scheduled runbook trigger](/docs/runbooks/scheduled-runbook-trigger).

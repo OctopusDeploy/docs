@@ -11,7 +11,7 @@ title: Lifecycles
 
 Also reachable at `/api/lifecycles`, `/api/spaces/{spaceIdentifier}/lifecycles`.
 
-List the Lifecycles in the supplied Octopus Space in pages. The results will be sorted alphabetically by name.
+List the Lifecycles in the supplied Octopus Deploy Space in pages. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -304,7 +304,7 @@ Also reachable at `/api/lifecycles`, `/api/spaces/{spaceIdentifier}/lifecycles`.
 ```
 :::
 
-## List all the lifecycles in the supplied Octopus Space
+## List all the lifecycles in the supplied Octopus Deploy Space
 
 :endpoint{method="GET" path="/api/\{spaceId\}/lifecycles/all"}
 
@@ -316,7 +316,7 @@ Also reachable at `/api/lifecycles/all`, `/api/spaces/{spaceIdentifier}/lifecycl
 
 **Response**
 
-`200` — All of the lifecycles in the supplied Octopus Space.
+`200` — All of the lifecycles in the supplied Octopus Deploy Space.
 
 - **`Description`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  

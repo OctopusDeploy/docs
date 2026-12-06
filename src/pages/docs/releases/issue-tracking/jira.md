@@ -19,7 +19,7 @@ Octopus integrates with Jira issues. The integration includes the ability to:
 :::
 
 1. When you commit code, add a commit message containing one or more [Jira issue references](https://confluence.atlassian.com/adminjiracloud/integrating-with-development-tools-776636216.html).
-2. The Octopus [plugin](/docs/packaging-applications/build-servers) for your build server [pushes the commits to Octopus](/docs/packaging-applications/build-servers/build-information/#passing-build-information-to-octopus).  These are associated with a package ID and version (The package can be in the built-in Octopus repository or an external repository).
+2. The Octopus Deploy [plugin](/docs/packaging-applications/build-servers) for your build server [pushes the commits to Octopus](/docs/packaging-applications/build-servers/build-information/#passing-build-information-to-octopus).  These are associated with a package ID and version (The package can be in the built-in Octopus repository or an external repository).
 3. The Jira issue-tracker extension in Octopus parses the commit messages and recognizes the issue references.
 4. When creating the release which contains the package version, the issues are associated with the release.  These are available for use in [release notes](/docs/packaging-applications/build-servers/build-information/#build-info-in-release-notes), and will be visible on [deployments](/docs/releases/deployment-changes).
 5. As the release is deployed to each environment, Octopus notifies Jira to update the issue.
@@ -41,7 +41,7 @@ The ability to push the build information to Octopus, which is required for Jira
 - [JetBrains TeamCity](https://plugins.jetbrains.com/plugin/9038-octopus-deploy-integration)
 - [Atlassian Bamboo](https://marketplace.atlassian.com/apps/1217235/octopus-deploy-bamboo-add-on?hosting=server&tab=overview)
 - [Azure DevOps](https://marketplace.visualstudio.com/items?itemName=octopusdeploy.octopus-deploy-build-release-tasks)
-- [Jenkins Octopus Plugin](https://plugins.jenkins.io/octopusdeploy/)
+- [Jenkins Octopus Deploy Plugin](https://plugins.jenkins.io/octopusdeploy/)
 - [GitHub Actions](https://github.com/marketplace/actions/push-build-information-to-octopus-deploy)
 
 ### Jira Cloud only
@@ -54,7 +54,7 @@ This is a Jira limitation; the [deployment module](https://developer.atlassian.c
 The following steps explain how to integrate Octopus with Jira.
 
 1. [Configure your build server to push build information to Octopus.](#configure-your-build-server) This is required to allow Octopus to know which issues are associated with a release.
-2. [Configure the Jira connection in Octopus.](#connect-octopus-to-jira)
+2. [Configure the Jira connection in Octopus Deploy.](#connect-octopus-to-jira)
 
 ## Configure your build server to push build information to Octopus {#configure-your-build-server}
 
@@ -68,33 +68,33 @@ To supply the commit messages:
 
 ## Connect Octopus to Jira {#connect-octopus-to-jira}
 
-This section describes how to configure Octopus to connect to Jira.
+This section describes how to configure Octopus Deploy to connect to Jira.
 
 Any Octopus instance, self-hosted or cloud-hosted, can be configured to use the Jira integration. The only network connectivity requirements are that your Octopus Server and your browser can connect to the Jira instance.  Jira will never actively attempt to connect to Octopus.
 
 The process is slightly different depending on whether you are connecting to [Jira Cloud](#connecting-jira-cloud-and-octopus) or [Jira Server](#connecting-jira-server-and-octopus).
 
-### Connecting Jira Cloud and Octopus {#connecting-jira-cloud-and-octopus}
+### Connecting Jira Cloud and Octopus Deploy {#connecting-jira-cloud-and-octopus}
 
-If you are using Jira Cloud, you can use the Octopus for Jira app, available from the [Atlassian Marketplace](https://marketplace.atlassian.com/apps/1220376/octopus-deploy-for-jira), to enable teams to view release and deployment details from Octopus directly in Jira issues. This section and the following steps describe how to configure the app.
+If you are using Jira Cloud, you can use the Octopus Deploy for Jira app, available from the [Atlassian Marketplace](https://marketplace.atlassian.com/apps/1220376/octopus-deploy-for-jira), to enable teams to view release and deployment details from Octopus directly in Jira issues. This section and the following steps describe how to configure the app.
 
-This process is for Jira Cloud, if you are using Jira Server, see [Connecting Jira Server and Octopus](#connecting-jira-server-and-octopus).
+This process is for Jira Cloud, if you are using Jira Server, see [Connecting Jira Server and Octopus Deploy](#connecting-jira-server-and-octopus).
 
 :::figure
 ![Jira Issue with deployments](/docs/img/releases/issue-tracking/images/jira-issue-with-deployments.png)
 :::
 
-1. Install the Octopus for Jira app in your Jira Cloud instance.
+1. Install the Octopus Deploy for Jira app in your Jira Cloud instance.
 
-    From the Atlassian Marketplace, add the [Octopus for Jira](https://marketplace.atlassian.com/apps/1220376/octopus-deploy-for-jira). Alternately, the app is also available in Jira by navigating to **Apps ➜ Explore more apps**.
+    From the Atlassian Marketplace, add the [Octopus Deploy for Jira](https://marketplace.atlassian.com/apps/1220376/octopus-deploy-for-jira). Alternately, the app is also available in Jira by navigating to **Apps ➜ Explore more apps**.
 
-2. Configure the Octopus for Jira app
+2. Configure the Octopus Deploy for Jira app
 
-    The app can be configured from the [Atlassian Administration](https://admin.atlassian.com) portal by navigating to **Apps ➜ Sites ➜ [your site] ➜ Connected apps**. This page will list all apps connected to your site. From here, find the Octopus for Jira app, and click the overflow menu (`...`), then **Configure**.
+    The app can be configured from the [Atlassian Administration](https://admin.atlassian.com) portal by navigating to **Apps ➜ Sites ➜ [your site] ➜ Connected apps**. This page will list all apps connected to your site. From here, find the Octopus Deploy for Jira app, and click the overflow menu (`...`), then **Configure**.
 
     Note: Keep this configuration page open while you complete the next steps as you need to copy values between Octopus and Jira.
 
-3. Configure the Jira extension in Octopus.
+3. Configure the Jira extension in Octopus Deploy.
 
     In the Octopus Web Portal, navigate to **Configuration ➜ Settings ➜ Jira Integration** and copy the following values from the Jira App configuration page:
 
@@ -103,7 +103,7 @@ This process is for Jira Cloud, if you are using Jira Server, see [Connecting Ji
 
     Ensure the **Is Enabled** property is set.
 
-4. In Octopus Configure the Release Note Options.
+4. In Octopus Deploy Configure the Release Note Options.
 
     - **Jira email and API token**: Set these values to allow Octopus to connect to Jira and retrieve the Jira issue (work item) title when viewing packages or creating releases. If these are not provided, work items will not be displayed when viewing packages or creating releases.
 
@@ -121,11 +121,11 @@ This process is for Jira Cloud, if you are using Jira Server, see [Connecting Ji
     If you are using Octopus Cloud, this value is automatically set for you. If you are not using Octopus Cloud, navigate to the **Configuration ➜ Nodes** page and ensure you have set the Server URI field to your Octopus Server's base URL. i.e., `https://my-company.octopus.app` or `https://my-company-internal-name`
     Note: Octopus passes this value to Jira so it can build hyperlinks back to the deployments from the Jira UI. It never actually tries to connect to this URL itself.
 
-6. Configure the Octopus for Jira app.
+6. Configure the Octopus Deploy for Jira app.
 
     Navigate to the **Configuration ➜ Settings ➜ Jira Integration** page in Octopus, copy the **Octopus Installation Id**, and add it to Jira App configuration.
 
-7. In Octopus update your environment settings.
+7. In Octopus Deploy update your environment settings.
 
     Navigate to **Infrastructure ➜ Environments** to map your Octopus environments to Jira environment types. This is required so Jira can understand Octopus environments and track issue progress.
 
@@ -133,11 +133,11 @@ This process is for Jira Cloud, if you are using Jira Server, see [Connecting Ji
 
 When configured, this integration will provide Jira with updates about the progress of Jira issues (work items) through the pipeline.
 
-### Connecting Jira Server and Octopus {#connecting-jira-server-and-octopus}
+### Connecting Jira Server and Octopus Deploy {#connecting-jira-server-and-octopus}
 
-This process is for Jira Server, if you are using Jira Cloud, see [Connecting Jira Cloud and Octopus](#connecting-jira-cloud-and-octopus).
+This process is for Jira Server, if you are using Jira Cloud, see [Connecting Jira Cloud and Octopus Deploy](#connecting-jira-cloud-and-octopus).
 
-1. Configure the Jira extension in Octopus.
+1. Configure the Jira extension in Octopus Deploy.
 
     In the Octopus Web Portal, navigate to **Configuration ➜ Settings ➜ Jira Integration** and enter the following values for your Jira instance:
 
@@ -145,7 +145,7 @@ This process is for Jira Server, if you are using Jira Cloud, see [Connecting Ji
 
     Ensure the **Is Enabled** property is set.
 
-2. In Octopus Configure the Release Note Options.
+2. In Octopus Deploy Configure the Release Note Options.
 
     - **Jira username/password**: Set these values to allow Octopus to connect to Jira and retrieve the Jira issue (work item) title when viewing packages or creating releases. Note that if these credentials are not provided, work items will not be displayed when viewing packages or creating releases.
 
@@ -168,7 +168,7 @@ The **Jira App** `Test` button (found under `Jira App Password`) checks the conn
 ![Jira App Test button](/docs/img/releases/issue-tracking/images/jira-app-test-button.png)
 
 :::div{.hint}
-For this connectivity test to succeed the Octopus Server must be able to connect to both your Jira Cloud instance's URL, and to `https://jiraconnectapp.octopus.com`, which hosts the Octopus for Jira app services.
+For this connectivity test to succeed the Octopus Server must be able to connect to both your Jira Cloud instance's URL, and to `https://jiraconnectapp.octopus.com`, which hosts the Octopus Deploy for Jira app services.
 :::
 
 The **Release Notes** `Test` button (found under `Jira Password`) checks the connectivity to your Jira Cloud/Server instance for retrieving work item information.
@@ -201,14 +201,14 @@ The following illustrates Octopus attempting to send an *in_progress*, and then 
 
 If you're running into issues with the Jira Integration, it's possible it could be one of the common problems we get asked about here. If it's still not working quite right, [we are here to help!](https://octopus.com/support)
 
-### Issues after upgrading the Octopus for Jira app {#troubleshooting-jira-plugin-upgrades}
+### Issues after upgrading the Octopus Deploy for Jira app {#troubleshooting-jira-plugin-upgrades}
 
 :::div{.warning}
 **Change of functionality resulting in Data Loss**
 Please note: The reinstallation of the app has worked in the past to restore functionality of the integration. From April 2022 performing the below step will remove all Historical Deployment Information from Jira Cloud. We are waiting on information from Atlassian to confirm if this is a permanent or temporary feature. Please contact <support@octopus.com> for the latest information regarding this issue.
 :::
 
-If you find a previously working Jira integration has stopped working after upgrading the Octopus for Jira app, then you may need to uninstall and reinstall the app from the Atlassian Marketplace. During configuration of the reinstalled app, you will be provided with a new Jira App Password which will need to be entered into the Jira Settings page on your Octopus Server.
+If you find a previously working Jira integration has stopped working after upgrading the Octopus Deploy for Jira app, then you may need to uninstall and reinstall the app from the Atlassian Marketplace. During configuration of the reinstalled app, you will be provided with a new Jira App Password which will need to be entered into the Jira Settings page on your Octopus Server.
 
 ### Map Jira environments to Octopus environments {#troubleshooting-map-your-environments}
 

@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-11-09
 title: Releases and Deployments
-description: Guidelines and recommendations for creating releases and deploying them in Octopus.
+description: Guidelines and recommendations for creating releases and deploying them in Octopus Deploy.
 navOrder: 95
 hideInThisSection: true
 ---
@@ -28,12 +28,12 @@ When you create a release, you must enter or choose the following items:
 Let the CI, or Build Server, create the release after uploading the package you wish to deploy. The build server knows when it has finished uploading the package, along with other important information, such as the current branch, was the build triggered by a pull request, and more.
 
 :::div{.hint}
-Octopus provides [built-in package repository](/docs/projects/project-triggers/built-in-package-repository-triggers) and [external feed](/docs/projects/project-triggers/external-feed-triggers) triggers. These triggers will automatically create a release when a new package version is pushed.
+Octopus Deploy provides [built-in package repository](/docs/projects/project-triggers/built-in-package-repository-triggers) and [external feed](/docs/projects/project-triggers/external-feed-triggers) triggers. These triggers will automatically create a release when a new package version is pushed.
 
 Release creation triggers have the following limitations:
 
 - The built-in package repository and all external feed types except Maven are supported.
-- The order the build server pushes the packages can be very important when there are multiple involved, as you'll have to configure the trigger to monitor the last package pushed by the build server. That makes the build server and Octopus more tightly coupled.
+- The order the build server pushes the packages can be very important when there are multiple involved, as you'll have to configure the trigger to monitor the last package pushed by the build server. That makes the build server and Octopus Deploy more tightly coupled.
 - Built-in package repository triggers have a limit of one per project.
 
 :::
@@ -98,7 +98,7 @@ As you deploy more frequently, the available disk space on your deployment targe
 - How long should we keep releases? That means how long the release is retained on the Octopus Server.
 - How long should we keep extracted packages and files on disk on Tentacles? That means how long the release is retained on your deployment targets.
 
-Unless you are using a [custom install directory](/docs/projects/steps/configuration-features/custom-installation-directory), Octopus will create a unique folder on your deployment targets to extract packages to. The unique folder is generated *per deployment*. If the same release is deployed five times, expect to see five unique folders.
+Unless you are using a [custom install directory](/docs/projects/steps/configuration-features/custom-installation-directory), Octopus Deploy will create a unique folder on your deployment targets to extract packages to. The unique folder is generated *per deployment*. If the same release is deployed five times, expect to see five unique folders.
 
 Our recommendation is to configure your deployment target retention policies to match your release retention policies. Unless, of course, you are limited by disk space. If that happens, then set your deployment target retention policy to something smaller than the release retention policy.
 
@@ -110,7 +110,7 @@ Retention policies are not applied to any package with a custom install director
 
 ## Further reading
 
-For further reading on releases and deployments in Octopus please see:
+For further reading on releases and deployments in Octopus Deploy please see:
 
 - [Releases](/docs/releases)
 - [Deployments](/docs/deployments)
