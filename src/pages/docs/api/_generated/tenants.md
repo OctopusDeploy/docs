@@ -11,7 +11,7 @@ title: Tenants
 
 Also reachable at `/api/spaces/{spaceIdentifier}/tenants`, `/api/tenants`.
 
-Lists all of the tenants in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name, and returned 30 at a time.
+Lists all of the tenants in the supplied Octopus Space. The results will be sorted alphabetically by name, and returned 30 at a time.
 
 **Path Parameters**
 
@@ -262,7 +262,7 @@ Creates a new Tenant, optionally cloning an existing tenant if the clone query s
 
 Also reachable at `/api/spaces/{spaceIdentifier}/tenants/all`, `/api/tenants/all`.
 
-Lists all of the tenants in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
+Lists all of the tenants in the supplied Octopus Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -2653,7 +2653,7 @@ Also reachable at `/api/tenants/{tenantId}/projectvariables`.
 ```
 :::
 
-## List all of the tenant variables in the supplied Octopus Deploy Space. The results will be sorted alphabetically by id
+## List all of the tenant variables in the supplied Octopus Space. The results will be sorted alphabetically by id
 
 :endpoint{method="GET" path="/api/\{spaceId\}/tenantvariables/all"}
 
@@ -2671,7 +2671,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/tenantvariables/all`, `/api/ten
 
 **Response**
 
-`200` — All of the tenant variables in the supplied Octopus Deploy Space (sorted alphabetically by id).
+`200` — All of the tenant variables in the supplied Octopus Space (sorted alphabetically by id).
 
 - **`ConcurrencyToken`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  

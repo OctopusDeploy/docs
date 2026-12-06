@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Docker Hub
-description: How to add Docker Hub as an Octopus Deploy feed for use in Docker steps.
+description: How to add Docker Hub as an Octopus feed for use in Docker steps.
 navOrder: 50
 ---
 
@@ -29,7 +29,7 @@ We suggest using alternative registry when trying to manage your own private ima
 
 ## Adding Docker Hub as an Octopus External Feed
 
-To use the Docker Hub registry in Octopus Deploy, create an external feed with the following settings:
+To use the Docker Hub registry in Octopus, create an external feed with the following settings:
 
 - **Feed Type:** Docker Container Registry
 - **Name:** DockerHub (or anything else that makes sense to you)

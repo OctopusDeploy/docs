@@ -3,14 +3,14 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: OCL Syntax for Config as Code
-description: A description of Octopus Deploy's OCL file format.
+description: A description of Octopus's OCL file format.
 icon: fa-solid fa-code
 navOrder: 70
 ---
 
 ## About OCL
 
-Octopus Configuration Language (OCL) is based on a subset of Hashicorp Configuration Language (HCL). OCL files use the `.ocl` file extension, and are located in the base path defined in the projects version control settings.
+Octopus Configuration Language (OCL) is based on a subset of Hashicorp Configuration Language (HCL). OCL files use the `.ocl` file extension, and are located in the base path defined in the project's version control settings.
 
 General information about the OCL format is available in the [OCL repository](https://github.com/OctopusDeploy/Ocl), including the [EBNF notation](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form).
 
@@ -30,7 +30,7 @@ step "<step-slug>" {
 
 ### `step.name`
 
-The name of the step. If omitted, the name will default to the slug.
+The name of the step. This is required.
 
 ### `step.condition`
 
@@ -62,14 +62,30 @@ Default: `StartAfterPrevious`
 
 ### `step.action` block
 
-Steps generally contain a single action. However, there are some cases where they can contain multiple steps.
-Actions are also defined as OCL blocks.
+Steps generally contain a single action. However, there are some cases where they can contain multiple actions.
+Actions are also defined as OCL blocks. The action's label is its slug.
 
 ```ocl
 action "<action-slug>" {
     ...
 }
 ```
+
+When a step has a single action with the same slug as the step, the label is omitted:
+
+```ocl
+step "<step-slug>" {
+    name = "<step-name>"
+
+    action {
+        ...
+    }
+}
+```
+
+### `step.action.name`
+
+The name of the action. This is required when the step has more than one action. If the step has a single action and this is omitted, the name defaults to the step's name.
 
 ### `step.action.action_type`
 
@@ -106,13 +122,13 @@ excluded_environments = ["production", "staging"]
 
 ### `step.action.is_disabled`
 
-Valid values: `True`, `False`
-Default: `False`
+Valid values: `true`, `false`
+Default: `false`
 
 ### `step.action.is_required`
 
-Valid values: `True`, `False`
-Default: `False`
+Valid values: `true`, `false`
+Default: `false`
 
 ### `step.action.notes`
 
@@ -121,10 +137,6 @@ This field allows for any custom notes.
 ### `step.action.properties`
 
 Same as the Step `properties`.
-
-### `step.action.step_package_version`
-
-<!-- Todo -->
 
 ### `step.action.tenant_tags`
 
@@ -155,17 +167,19 @@ worker_pool_variable = "WorkerPoolVariable"
 If the action should be executed in a container, the `container` block can be used to specify the container.
 
 ```ocl
-container "<IMAGE_NAME>" {
+container {
     feed = "<CONTAINER_FEED_SLUG>"
+    image = "<IMAGE_NAME>"
 }
 ```
 
-### `step.action.package` block
+### `step.action.packages` block
 
-Actions can reference packages using one or more `package` blocks.
+Actions can reference packages using one or more `packages` blocks. The primary package has no label. Any additional packages are labeled with the package reference name.
 
 ```ocl
-packages "<PACKAGE_NAME>" {
+# Omit the label for the primary package
+packages "<PACKAGE_REFERENCE_NAME>" {
     acquisition_location = "Server|ExecutionTarget|NotAcquired"
     feed = "<FEED_SLUG>"
     package_id = "<PACKAGE_ID>"
@@ -174,16 +188,14 @@ packages "<PACKAGE_NAME>" {
     properties = {
         <PROPERTY NAME> = "<VALUE>"
     }
-
-    # Optional: Todo
-    step_package_inputs_reference_id = "<VALUE>"
 }
 ```
 
 #### Example: deployment process steps
 
 ```ocl
-step "Hello world (using PowerShell)" {
+step "hello-world-using-powershell" {
+    name = "Hello world (using PowerShell)"
 
     action {
         action_type = "Octopus.Script"
@@ -198,7 +210,8 @@ step "Hello world (using PowerShell)" {
     }
 }
 
-step "Hello world (using Bash)" {
+step "hello-world-using-bash" {
+    name = "Hello world (using Bash)"
     start_trigger = "StartWithPrevious"
 
     action {
@@ -230,7 +243,7 @@ variable "<LABEL>" {
 }
 ```
 
-Each variable block has a label, which is the name of the variable. Although not recommended, there can be multiple variable blocks with the same label value. They will be treated a single variable and the contents of each block will be merged.
+Each variable block has a label, which is the name of the variable. Although not recommended, there can be multiple variable blocks with the same label value. They will be treated as a single variable and the contents of each block will be merged.
 
 The variable block contains one or more value blocks.
 
@@ -244,7 +257,7 @@ value "<VARIABLE_VALUE>" {
 
 ### `variable.value.type`
 
-Defines the variable type. If omitted, the type is `String` (text). Valid values are `AzureAccount`, `GoogleCloudAccount`, `AmazonWebServicesAccount`, `Certificate`, `WorkerPool`, `Sensitive`, and `String`. Sensitive values should not be stored in the `variables.ocl` file - they should be stored in the database by using the Octopus Deploy UI instead.
+Defines the variable type. If omitted, the type is `String` (text). Valid values are `AzureAccount`, `GoogleCloudAccount`, `AmazonWebServicesAccount`, `Certificate`, `WorkerPool`, `Sensitive`, and `String`. Sensitive values should not be stored in the `variables.ocl` file - they should be stored in the database by using the Octopus UI instead.
 
 #### Example: value type
 
@@ -274,7 +287,7 @@ variable "Logging.Level" {
 
 ### `variable.value.prompt` block
 
-The `value` block can optional contain a `prompt` block. This allows for values to be set manually during deployment.
+The `value` block can optionally contain a `prompt` block. This allows for values to be set manually during deployment.
 
 #### Example: prompted value
 
@@ -342,7 +355,7 @@ Defines one or more environments that the value will apply to.
 variable "API.Key" {
 
     value "20f5cb22-a4f1-493f-a327-a2206f39edd0" {
-        channel = ["production"]
+        environment = ["production"]
     }
 }
 ```

@@ -67,7 +67,7 @@ For variable type, select **Sensitive**.
 ### How Octopus handles your sensitive variables {#how-octopus-handles-sensitive-variables}
 
 :::div{.hint}
-Learn more about [security and encryption](/docs/security/data-encryption) in Octopus Deploy.
+Learn more about [security and encryption](/docs/security/data-encryption) in Octopus.
 :::
 
 When dealing with sensitive variables, Octopus encrypts these values using:

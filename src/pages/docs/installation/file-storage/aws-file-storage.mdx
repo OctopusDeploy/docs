@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-05-22
-title: AWS file storage for Octopus Deploy
-description: Store Octopus Deploy files on AWS using EFS or S3. Compare storage options and follow the configuration steps to mount and connect your chosen AWS service.
+title: AWS file storage for Octopus
+description: Store Octopus files on AWS using EFS or S3. Compare storage options and follow the configuration steps to mount and connect your chosen AWS service.
 navOrder: 20
 hideInThisSection: true
 ---
@@ -21,13 +21,13 @@ AWS EBS is limited in that it can be attached to only one EC2 or container insta
 
 ## Elastic File System (EFS)
 
-EFS is perhaps the most versatile storage options that AWS offers.  EFS works with EC2 instances, ECS services, and EKS clusters.  If you intend on running [Octopus Deploy Server as a Linux Container](https://octopus.com/docs/installation/octopus-server-linux-container), EFS is likely going to be your only option.
+EFS is perhaps the most versatile storage options that AWS offers.  EFS works with EC2 instances, ECS services, and EKS clusters.  If you intend on running [Octopus Server as a Linux Container](https://octopus.com/docs/installation/octopus-server-linux-container), EFS is likely going to be your only option.
 
 ### EC2
 
 Amazon provides an [easy way](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEFS.html) to connect Linux based EC2 instances to EFS.  As noted on `https://docs.aws.amazon.com/efs/latest/ug/mounting-fs.html`, Amazon does not support mounting EFS to EC2 instances running Windows.  Windows, however, has an NFS client that can be installed to configure and access NFS shares.
 
-See more information about [Windows NFS and Octopus Deploy](/docs/installation/file-storage/windows-nfs).
+See more information about [Windows NFS and Octopus](/docs/installation/file-storage/windows-nfs).
 
 ## FSx
 

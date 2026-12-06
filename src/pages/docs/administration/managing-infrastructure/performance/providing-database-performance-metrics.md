@@ -7,9 +7,9 @@ description: How to provide database performance metrics to help the Octopus tea
 navOrder: 26
 ---
 
-## Out of the box database performance in Octopus Deploy
+## Out of the box database performance in Octopus
 
-Every user has different usage patterns of Octopus Deploy with different numbers of projects, targets, releases and packages. As a result no one database indexing strategy will provide a best fit for all installations. Users who are deploying to thousands of targets for a single project each day, will have different database performance metrics to those who have just a few Tentacles, but hundreds of projects which constantly need dashboard updates. For this reason we have been restrained in the use of indexes to a base schema and only added those that look like they will provide benefit *on average* to most users. It is entirely likely that the database usage that is seen by us during development and testing is not necessarily going to be exactly the same that you experience with your installation and for that reason you may notice a less than optimal performance profile.
+Every user has different usage patterns of Octopus with different numbers of projects, targets, releases and packages. As a result no one database indexing strategy will provide a best fit for all installations. Users who are deploying to thousands of targets for a single project each day, will have different database performance metrics to those who have just a few Tentacles, but hundreds of projects which constantly need dashboard updates. For this reason we have been restrained in the use of indexes to a base schema and only added those that look like they will provide benefit *on average* to most users. It is entirely likely that the database usage that is seen by us during development and testing is not necessarily going to be exactly the same that you experience with your installation and for that reason you may notice a less than optimal performance profile.
 
 In much the same way that we love to get our users involved with the feature planning process, our aim with performance is to work with users to learn how the database is used in the various real-world configurations, and where appropriate integrate that knowledge into future updates with schema and code changes to ensure that everyone reaps the rewards of a faster and more efficient installation.
 
@@ -52,7 +52,7 @@ ORDER BY index_advantage DESC;
 [SQL Server Profiler](https://msdn.microsoft.com/en-us/library/ms181091) is a tool that allows you to watch and record the requests that are being sent to your database, along with metrics on what it took to run that query. By reviewing all the requests being sent to the server over a given period of time, it is easier to determine if the database is acting slow, or if the Octopus Server is issuing too many, sub-optimal requests (or both!). The following steps outline one way of recording the relevant information, however there are various resources all over the web that will provide [deeper tutorials](https://www.simple-talk.com/sql/performance/how-to-identify-slow-running-queries-with-sql-profiler/) about SQL Server Profiler.
 
 1. Launch SQL Server Profiler and create a new trace. (**File ➜ New Trace**).
-2. Select the database that your Octopus Deploy database instance is located and provide login credentials. (See [SQL Server Profiler permissions](https://msdn.microsoft.com/en-us/library/ms187611.aspx) for details about the minimum required credentials).
+2. Select the database that your Octopus database instance is located and provide login credentials. (See [SQL Server Profiler permissions](https://msdn.microsoft.com/en-us/library/ms187611.aspx) for details about the minimum required credentials).
 3. Give the trace an appropriate name like `Octopus Deploy - Loading Project 2016-11-12`.
 4. Click the `Events Selection` tab to provide filters that will be applied to the stream of data.
 5. Disable `Audit Login` and `Audit Logout`.
@@ -61,7 +61,7 @@ ORDER BY index_advantage DESC;
    ![The ApplicationName column filter set to match Octopus requests](/docs/img/administration/managing-infrastructure/performance/images/5865852.png)
 
 7. Click Run. You will then probably see lots of entries starting to show up. This is because the server is always busy making calls to the database, checking if any new tasks needs to be run or updating the status of existing machines and tasks. Ideally we want this trace to cover just the queries that were invoked while the you perform the operation that appears to cause the server to slow down. Click the `Clear Trace Window` icon to remove the existing entries.![The Clear Trace Window icon in SQL Server Profiler](/docs/img/administration/managing-infrastructure/performance/images/5865853.png).
-8. Go back to the Octopus Deploy portal and perform the task that resulted in slow performance.
+8. Go back to the Octopus portal and perform the task that resulted in slow performance.
 9. Back in SQL Server Profiler, click the red `Stop` button to prevent any more logs from being added. We want this snapshot to represent as close as possible the operations that were being performed at that point in time.
 10. Save the results into a *.trc* trace file and send through with your ticket detailing what steps you ran in the portal.
 

@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
 title: Offload Work to Workers
-description: Guidelines and recommendations for configuring workers in Octopus Deploy.
+description: Guidelines and recommendations for configuring workers in Octopus.
 navOrder: 40
 hideInThisSection: true
 ---
@@ -39,7 +39,7 @@ Octopus Cloud is running the Octopus Linux container.  To ensure maximum cross-c
 
 The built-in worker and [dynamic workers](/docs/infrastructure/workers/dynamic-worker-pools) were created to help get you started.  Using them at scale will quickly expose their flaws.
 
-- The built-in worker will run under the same account as the Octopus Deploy service.  By default, that is `Local System`.  You can change it to run under a different account, but it can only run under one account.  You cannot change that account during a deployment or runbook run.
+- The built-in worker will run under the same account as the Octopus service.  By default, that is `Local System`.  You can change it to run under a different account, but it can only run under one account.  You cannot change that account during a deployment or runbook run.
 - The built-in worker may or may not be in the same data center as your deployment targets.  You could experience some significant latency.
 - Dynamic workers and built-in workers are limited to the software installed on the host servers.  This includes specific software.  Upgrading to a newer version results in a "big bang" change in your CI/CD pipeline which increases risk.
 - The IP address assigned to dynamic workers will change at most once an hour and at least once every 72 hours.
@@ -48,10 +48,10 @@ The built-in worker and [dynamic workers](/docs/infrastructure/workers/dynamic-w
 
 ## Workers for Octopus at scale
 
-If you plan on using Octopus Deploy at scale, [disable the built-in worker](/docs/infrastructure/workers/built-in-worker/#switching-off-the-built-in-worker) for self-hosted or stop using the dynamic workers and host your own workers and worker pools.
+If you plan on using Octopus at scale, [disable the built-in worker](/docs/infrastructure/workers/built-in-worker/#switching-off-the-built-in-worker) for self-hosted or stop using the dynamic workers and host your own workers and worker pools.
 
 - Establish an easy-to-understand naming convention for workers.  For example, `p-db-omaha-worker-01` for a worker located in Omaha to do database deployments on Production.  
-- Configure workers to run in the same data centers as your deployment targets.  For example, if you are hosting Octopus Deploy in an on-premises data center, but you are deploying to the US-central region in Azure, then create workers to run in that region in Azure.  
+- Configure workers to run in the same data centers as your deployment targets.  For example, if you are hosting Octopus in an on-premises data center, but you are deploying to the US-central region in Azure, then create workers to run in that region in Azure.  
 - Name the worker pool to match the purpose, location, and environment.  For example, `Azure Central US Production Worker Pool`.
 - When possible, configure the underlying Tentacle Windows service as a specific Active Directory account to better control the permissions.  Consider not only what it should have access to (this worker can run SQL Scripts on a Dev SQL Server) and what it shouldn't have access to (this worker cannot run SQL Scripts on any Test or Production SQL Server).
 - For redundancy, have at least two workers per pool.
@@ -71,7 +71,7 @@ Naturally, the more compute resources you add, the faster the worker will run.  
 With workers' introduction, there was some confusion as to the difference between a worker and a [high availability node](/docs/administration/high-availability).  They are not the same thing.  Here are the key differences.
 
 - A high availability node runs the Octopus Server service while a worker is running the Octopus Tentacle service.
-- A high availability node is responsible for hosting the Octopus Deploy UI while a worker does no such thing.
+- A high availability node is responsible for hosting the Octopus UI while a worker does no such thing.
 - A high availability node orchestrates and coordinates deployments and runbook runs, while a worker may be used to run 1 to N steps in a deployment or runbook run.
 
 Think of the high availability node as the manager and the worker as the worker doing the work.
@@ -88,7 +88,7 @@ All Octopus Cloud and self-hosted Server, Data Center, and Standard licenses off
 
 ## Further reading
 
-For further reading on workers in Octopus Deploy please see:
+For further reading on workers in Octopus please see:
 
 - [Workers](/docs/infrastructure/workers)
 - [Built-in Worker](/docs/infrastructure/workers/built-in-worker)

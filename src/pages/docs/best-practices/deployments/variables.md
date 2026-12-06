@@ -3,14 +3,14 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-11-18
 title: Variable Recommendations
-description: Guidelines and recommendations for configuring variables in Octopus Deploy.
+description: Guidelines and recommendations for configuring variables in Octopus.
 navOrder: 60
 hideInThisSection: true
 ---
 
 [Variables](/docs/projects/variables) allow you to parameterize your deployment and runbook process.  That allows your processes to work across your infrastructure without having to hard-code or manually update configuration settings that differ across environments, deployment targets, channels, or tenants.
 
-There are multiple levels of variables in Octopus Deploy:
+There are multiple levels of variables in Octopus:
 
 1. Project
 2. Tenant
@@ -18,7 +18,7 @@ There are multiple levels of variables in Octopus Deploy:
 4. Variable Set
 5. System Variables
 
-Project, Tenant, and Step Template variables are associated with their specific item and cannot be shared.  Variable Sets can be shared between 1 to N Projects and Tenants.  System variables are variables provided by Octopus Deploy you can use during deployments.
+Project, Tenant, and Step Template variables are associated with their specific item and cannot be shared.  Variable Sets can be shared between 1 to N Projects and Tenants.  System variables are variables provided by Octopus you can use during deployments.
 
 During a deployment, Octopus will gather all the variables for the project, Tenant (when applicable), step template, associated variable sets, and system variables and create a "variable manifest" for each step to use.
 
@@ -26,7 +26,7 @@ During a deployment, Octopus will gather all the variables for the project, Tena
 Multi-tenancy is an advanced topic with its own set of recommendations.  Tenants were mentioned here so you could see the bigger picture of variables.
 :::
 
-Octopus Deploy provides the ability to replace values in your configuration files using the [structured configuration variables](/docs/projects/steps/configuration-features/structured-configuration-variables-feature/) or the [.NET XML configuration variables feature](/docs/projects/steps/configuration-features/xml-configuration-variables-feature/).  In addition, Octopus Deploy supports the ability to perform [.NET Configuration transforms](/docs/projects/steps/configuration-features/configuration-transforms) during deployment time.
+Octopus provides the ability to replace values in your configuration files using the [structured configuration variables](/docs/projects/steps/configuration-features/structured-configuration-variables-feature/) or the [.NET XML configuration variables feature](/docs/projects/steps/configuration-features/xml-configuration-variables-feature/).  In addition, Octopus supports the ability to perform [.NET Configuration transforms](/docs/projects/steps/configuration-features/configuration-transforms) during deployment time.
 
 In addition to having the above levels of variables, there are also two categories of variables.
 
@@ -35,7 +35,7 @@ In addition to having the above levels of variables, there are also two categori
 
 ## Variable naming
 
-Without established naming conventions, variable name collisions are possible.  A common example is when a project and a variable set have the same variable name scoped to the same environment.  When a name collision occurs, Octopus Deploy will do its best to pick the ["right one" using an algorithm](/docs/projects/variables/getting-started/#scope-specificity).  But sometimes, the variables are scoped equally.  If this occurs, Octopus will choose project-defined variables ahead of library-defined ones.
+Without established naming conventions, variable name collisions are possible.  A common example is when a project and a variable set have the same variable name scoped to the same environment.  When a name collision occurs, Octopus will do its best to pick the ["right one" using an algorithm](/docs/projects/variables/getting-started/#scope-specificity).  But sometimes, the variables are scoped equally.  If this occurs, Octopus will choose project-defined variables ahead of library-defined ones.
 
 The recommendation is to avoid name collisions in the first place by following these naming standards.
 
@@ -48,12 +48,12 @@ These naming conventions only apply to variables used for a deployment or runboo
 
 ## Configuration file replacement variables
 
-One of Octopus Deploy's most used features is environmental variable scoping.  And with good reason, having the same process, only needing a specific value such as a connection string or domain name changed, ensures consistency during deployment.
+One of Octopus's most used features is environmental variable scoping.  And with good reason, having the same process, only needing a specific value such as a connection string or domain name changed, ensures consistency during deployment.
 
-However, that has led some customers to attempt to make Octopus Deploy something other than what it is.  Octopus Deploy is not a configuration management tool, secret store, or feature flag provider.  Store the variables required for Octopus Deploy to successfully deploy your application, along with a minimum amount of configuration variables.
+However, that has led some customers to attempt to make Octopus something other than what it is.  Octopus is not a configuration management tool, secret store, or feature flag provider.  Store the variables required for Octopus to successfully deploy your application, along with a minimum amount of configuration variables.
 
 :::div{.hint}
-Changing a feature flag or secret stored in Octopus Deploy requires you to deploy or run a runbook to update the file manually.  Leverage best-in-breed tools for storing secrets or feature flags that were designed with that use case in mind.  Octopus Deploy should store the necessary connection information to those platforms as sensitive variables.  It should update the appropriate configuration file entries or set environmental variables to connect successfully to those tools.
+Changing a feature flag or secret stored in Octopus requires you to deploy or run a runbook to update the file manually.  Leverage best-in-breed tools for storing secrets or feature flags that were designed with that use case in mind.  Octopus should store the necessary connection information to those platforms as sensitive variables.  It should update the appropriate configuration file entries or set environmental variables to connect successfully to those tools.
 :::
 
 Some examples of configuration variables include:
@@ -64,15 +64,15 @@ Some examples of configuration variables include:
 - Server ports
 - Service URLs
 
-There are also variables only Octopus Deploy knows about.  These include the release version number, environment name, and deployment date.
+There are also variables only Octopus knows about.  These include the release version number, environment name, and deployment date.
 
-For configurations that differ per environment, our recommendation is to use a combination of Octopus Deploy and configuration files stored in source control.  You'd have three levels of configuration files:
+For configurations that differ per environment, our recommendation is to use a combination of Octopus and configuration files stored in source control.  You'd have three levels of configuration files:
 
 - Main configuration file (appSettings.json)
 - Environment-specific configuration file (appSettings.Development.json)
 - Tenant-specific configuration file (appSettings.MyTenantName.json)
 
-Octopus Deploy can set an environment variable or configuration value during deployment to indicate which environment-specific configuration file to use.  Or, if you are using .NET Framework, you can leverage [configuration file transforms](/docs/projects/steps/configuration-features/configuration-transforms).
+Octopus can set an environment variable or configuration value during deployment to indicate which environment-specific configuration file to use.  Or, if you are using .NET Framework, you can leverage [configuration file transforms](/docs/projects/steps/configuration-features/configuration-transforms).
 
 ## Variable Sets
 
@@ -89,7 +89,7 @@ A common scenario we've talked to customers about is restricting variable edit a
 Our recommendations for variable edit permissions are:
 
 - Variable edit permissions should be all or nothing, either a person can edit variables, or they cannot.  Don't scope permissions to environments.  Anyone responsible for the application should have permission to update variables (developers, lead developers, DB developers, etc.) along with operations (DBAs, web admins, sysadmins) who can create and update service accounts and passwords.
-- Variable Sets can be shared across multiple projects.  Limit who can edit variable set variables to more experienced Octopus Deploy users, or people who understand "with great power comes great responsibility."  Typically, we see senior or lead developers along with operations people who have these permissions.  If you want to isolate an application, consider using [spaces](/docs/administration/spaces).
+- Variable Sets can be shared across multiple projects.  Limit who can edit variable set variables to more experienced Octopus users, or people who understand "with great power comes great responsibility."  Typically, we see senior or lead developers along with operations people who have these permissions.  If you want to isolate an application, consider using [spaces](/docs/administration/spaces).
 - Leverage [sensitive variables](/docs/projects/variables/sensitive-variables) to encrypt and hide sensitive values such as usernames and passwords.  Sensitive variables are write-only in the Octopus UI and Octopus API.
 - Use [composite variables](/docs/projects/variables/variable-substitutions/#composite-variables) to combine sensitive and non-sensitive values.  A typical use case is database connection strings.  Each language has a specific syntax.  In the screenshot below `Project.Database.ConnectionString` is the composite variable, with the username and password referenced by the composite variable, but they are separate sensitive variables.
 
@@ -99,7 +99,7 @@ Our recommendations for variable edit permissions are:
 
 ## Further reading
 
-For further reading on variables in Octopus Deploy please see:
+For further reading on variables in Octopus please see:
 
 - [Variables](/docs/projects/variables)
 - [Scoping Variables](/docs/projects/variables/#scoping-variables)

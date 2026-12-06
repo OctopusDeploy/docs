@@ -11,7 +11,7 @@ title: Insights
 
 Also reachable at `/api/spaces/{spaceIdentifier}/insights/reports`.
 
-Returns a paginated list of the Insights Reports in the supplied Octopus Deploy Space.
+Returns a paginated list of the Insights Reports in the supplied Octopus Space.
 
 **Path Parameters**
 

@@ -285,7 +285,7 @@ You can control which releases will be deployed to certain tenants using channel
 
 ## Creating releases
 
-Every release in Octopus Deploy must be placed into a channel. Wherever possible Octopus will choose the best possible channel for your release, or you can manually select a channel for your release.
+Every release in Octopus must be placed into a channel. Wherever possible Octopus will choose the best possible channel for your release, or you can manually select a channel for your release.
 
 ### Manually creating releases {#manually-create-release}
 

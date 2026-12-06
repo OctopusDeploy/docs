@@ -2,15 +2,15 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-01-15
-title: Load balancers for Octopus Deploy
+title: Load balancers for Octopus
 navTitle: Overview
 navSection: Load Balancers
 navOrder: 4
-description: Run Octopus Deploy behind a load balancer for high availability. Choose from NGINX, IIS, AWS, Azure, GCP, or Netscaler, and follow the configuration guide.
+description: Run Octopus behind a load balancer for high availability. Choose from NGINX, IIS, AWS, Azure, GCP, or Netscaler, and follow the configuration guide.
 hideInThisSection: true
 ---
 
-Octopus Deploy can work with any http/https load balancer technology.  There are plenty of options when it comes to choosing a load balancer to direct user traffic between each of the Octopus Server nodes.
+Octopus can work with any http/https load balancer technology.  There are plenty of options when it comes to choosing a load balancer to direct user traffic between each of the Octopus Server nodes.
 
 ## Load Balancer Basics
 
@@ -39,12 +39,12 @@ All package uploads are sent as a POST to the REST API endpoint `/api/[SPACE-ID]
 
 ## Polling Tentacles
 
-Polling tentacles deserve special attention due to how they work with Octopus Deploy.  Each node that processes tasks must be registered with every polling tentacle.
+Polling tentacles deserve special attention due to how they work with Octopus.  Each node that processes tasks must be registered with every polling tentacle.
 
 We recommend having a dedicated URL for each node in the primary region and routing all traffic through a load balancer or a traffic manager.  When you have to fail over to the secondary region, update the dedicated URLs to point to a corresponding node in the secondary region.
 
 :::div{.warning}
-Important! You must configure the traffic to be "pass through" with no SSL off-loading.  The tentacles and Octopus Deploy establish a two-way trust via certificates.  If a third unknown certificate is introduced, the tentacle and Octopus deploy will reject the connection.
+Important! You must configure the traffic to be "pass through" with no SSL off-loading.  The tentacles and Octopus establish a two-way trust via certificates.  If a third unknown certificate is introduced, the tentacle and Octopus deploy will reject the connection.
 :::
 
 ## gRPC Services

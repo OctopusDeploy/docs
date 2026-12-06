@@ -11,7 +11,7 @@ title: Workers
 
 Also reachable at `/api/spaces/{spaceIdentifier}/workers`, `/api/workers`.
 
-List all of the registered worker machines in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
+List all of the registered worker machines in the supplied Octopus Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -569,7 +569,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workers/operatingsystem/shells/
 
 Also reachable at `/api/spaces/{spaceIdentifier}/workers/v2`, `/api/workers/v2`.
 
-List all of the registered worker machines in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
+List all of the registered worker machines in the supplied Octopus Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 

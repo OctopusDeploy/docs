@@ -7,7 +7,7 @@ description: An explanation of the two levels that permissions can apply at, the
 version: 2019.1
 ---
 
-Octopus Deploy **2019.1** and above, supports partitioning your server up into [Spaces](/docs/administration/spaces) which enables teams to stay focused on only the projects and content that matter to those teams. As a result, permission scoping needs to respect boundaries that support both the administration of the whole server, as well as support the administration of an individual space.
+Octopus **2019.1** and above, supports partitioning your server up into [Spaces](/docs/administration/spaces) which enables teams to stay focused on only the projects and content that matter to those teams. As a result, permission scoping needs to respect boundaries that support both the administration of the whole server, as well as support the administration of an individual space.
 
 This introduces some complexity that can be useful to understand when things don't work quite the way you expect. Reading this page should give you a general understanding of how permissions work in these two contexts.
 
@@ -15,7 +15,7 @@ This introduces some complexity that can be useful to understand when things don
 
 While designing this feature, we needed to reason about which API resources needed to be configured *outside* of a space and which resources should *only* be configured *within* a space.
 
-That means that when considering permissions, we need to think in terms of the two administrative use cases of an Octopus Deploy instance - administering the system itself, and administering a space. Since these are very different things, permissions need to be considered as applying at these two 'levels': the **System** and **Space** levels.  
+That means that when considering permissions, we need to think in terms of the two administrative use cases of an Octopus instance - administering the system itself, and administering a space. Since these are very different things, permissions need to be considered as applying at these two 'levels': the **System** and **Space** levels.  
 
 These levels are in fact attached to the nature of the API resources themselves, if a resource is considered *space only* then permissions required to access that resource are considered to be space level permissions.
 

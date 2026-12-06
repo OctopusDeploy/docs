@@ -45,4 +45,4 @@ You can connect each tenant to any number of projects and, for each project, any
 
 ## Older versions
 
-The project connection feature was updated to allow bulk selection in Octopus Deploy **2023.4**. If you are running an older version of Octopus the dialog will only allow selecting a single project at a time.
+The project connection feature was updated to allow bulk selection in Octopus **2023.4**. If you are running an older version of Octopus the dialog will only allow selecting a single project at a time.

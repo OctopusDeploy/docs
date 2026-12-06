@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2025-09-04
 title: Azure Container Registry
-description: How to add an Azure Container Registry as an Octopus Deploy feed
+description: How to add an Azure Container Registry as an Octopus feed
 navOrder: 40
 ---
 
@@ -25,7 +25,7 @@ Azure Container Registries can be configured as an external feed in Octopus by n
 
 Once the service has been provisioned, go to the Container Registry details and load the **Access Key** blade. The login server indicates the HTTPS url that needs to be supplied into the Octopus Registry feed. In the case above this will be `https:\\myoctoregistry-on.azurecr.io`.
 
-With the Admin user toggle enabled, you will be provided with username and password credentials, these will needed these when you create the Octopus Deploy feed. The password can be regenerated at any time so long as you keep your Octopus instance updated with the new credentials.
+With the Admin user toggle enabled, you will be provided with username and password credentials, these will needed these when you create the Octopus feed. The password can be regenerated at any time so long as you keep your Octopus instance updated with the new credentials.
 
 ## Adding an Azure Container Registry as an Octopus External Feed
 

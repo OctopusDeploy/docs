@@ -7,7 +7,7 @@ description: Configuring the Octopus Tentacle in an active/passive cluster.
 navOrder: 55
 ---
 
-You can configure a pair of Octopus Tentacles in an active/passive failover cluster on shared storage with the **Failover Cluster Manager**. You may need to do this if you're running an application in a failover cluster and would like to use Octopus Deploy to deploy your application to it irrespective of the fail-over state. In this scenario your Octopus Server will always be communicating with the Octopus Tentacle that is installed on the active node within the failover cluster. This approach has been tested on Windows Server 2016.
+You can configure a pair of Octopus Tentacles in an active/passive failover cluster on shared storage with the **Failover Cluster Manager**. You may need to do this if you're running an application in a failover cluster and would like to use Octopus to deploy your application to it irrespective of the fail-over state. In this scenario your Octopus Server will always be communicating with the Octopus Tentacle that is installed on the active node within the failover cluster. This approach has been tested on Windows Server 2016.
 
 :::div{.warning}
 **Shared storage Considerations**
@@ -61,7 +61,7 @@ Now go to the second Tentacle server in the active/passive cluster and bring the
 
 ## Generate an Octopus Tentacle PFX file
 
-Open `cmd` as Administrator again and run these commands to generate a new Private Key from an Octopus Deploy Tentacle (replacing relevant values as appropriate).
+Open `cmd` as Administrator again and run these commands to generate a new Private Key from an Octopus Tentacle (replacing relevant values as appropriate).
 
 ```batch
 cd "C:\Program Files\Octopus Deploy\Tentacle\"
@@ -156,7 +156,7 @@ For the hostname, enter the IP or DNS hostname you noted down earlier, then clic
 ![Discovering the Tentacle cluster by hostname in Octopus](/docs/img/infrastructure/deployment-targets/tentacle/windows/clustered-listening-tentacles/images/server-discovertentacle.jpg)
 :::
 
-Type the display name in Octopus Deploy and give your new target a role.
+Type the display name in Octopus and give your new target a role.
 
 :::figure
 ![Naming the new target and assigning it a role](/docs/img/infrastructure/deployment-targets/tentacle/windows/clustered-listening-tentacles/images/server-identifytarget.jpg)

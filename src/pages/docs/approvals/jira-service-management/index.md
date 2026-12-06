@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-10-13
 title: Jira Service Management Integration
-description: Octopus Deploy can integrate with your Jira Service Management instance for deployment control using Change Requests/Issues
+description: Octopus can integrate with your Jira Service Management instance for deployment control using Change Requests/Issues
 navOrder: 10
 ---
 
@@ -13,7 +13,7 @@ The Jira Service Management (JSM) Integration is available from Octopus **2022.3
 
 ## Overview
 
-The Octopus Deploy/JSM integration allows users to block the execution of
+The Octopus/JSM integration allows users to block the execution of
 specifically configured deployments unless they have a corresponding approved JSM **Change
 Request** (aka issue).
 
@@ -42,7 +42,7 @@ configured and the JSM configuration is set up before deployments can be managed
 The JSM integration requires Octopus **2022.3.12101** or later and an Octopus license with the
 JSM Integration feature enabled.
 
-Before you can use the Octopus Deploy/JSM integration, you'll need to:
+Before you can use the Octopus/JSM integration, you'll need to:
 
 1. Create a service account in JSM for use by Octopus
 1. In Jira, create or use an existing project of the *IT service management* type.
@@ -56,7 +56,7 @@ Before you can use the Octopus Deploy/JSM integration, you'll need to:
 The instructions in this section will require a JSM Administrator.
 :::
 
-The Octopus Deploy/JSM integration requires security configuration in your target JSM instance.
+The Octopus/JSM integration requires security configuration in your target JSM instance.
 
 The integration will require a user account in JSM. The recommendation is to create a
 service account specifically for Octopus.
@@ -85,10 +85,10 @@ An enabled license will include a block similar to below:
 ### Configuring JSM connections
 
 :::div{.hint}
-The instructions in this section will require an Octopus Deploy Manager or Administrator
+The instructions in this section will require an Octopus Manager or Administrator
 :::
 
-To connect your Octopus Deploy instance to JSM, navigate to **Configuration ➜ Settings ➜
+To connect your Octopus instance to JSM, navigate to **Configuration ➜ Settings ➜
 Jira Service Management Integration**.
 
 Check the **Enabled** option
@@ -109,7 +109,7 @@ connection.
 ### Configuring Issue Comments
 
 :::div{.hint}
-The instructions in this section will require an Octopus Deploy Manager or Administrator
+The instructions in this section will require an Octopus Manager or Administrator
 :::
 
 If enabled, this feature will result in a linked change request having one or more Comments added

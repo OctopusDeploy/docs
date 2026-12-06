@@ -3,14 +3,14 @@ layout: src/layouts/Default.astro
 pubDate: 2025-11-05
 modDate: 2026-11-27
 title: OpenID Connect authentication
-description: Octopus Deploy can use OpenID Connect authentication to identify users.
+description: Octopus can use OpenID Connect authentication to identify users.
 navTitle: General
 navSection: OpenID Connect
 navOrder: 1
 ---
 import AdminUser from 'src/shared-content/installation/admin-user.include.md';
 
-Octopus Deploy supports authentication using OpenID Connect (OIDC) from a third-party identity provider, such as:
+Octopus supports authentication using OpenID Connect (OIDC) from a third-party identity provider, such as:
 
 - [Microsoft Entra ID](/docs/security/authentication/oidc-authentication/configuring-microsoft-entra)
 - [Google Workspaces](/docs/security/authentication/oidc-authentication/configuring-google-apps)
@@ -23,8 +23,8 @@ Octopus Deploy supports authentication using OpenID Connect (OIDC) from a third-
 
 To use OIDC authentication with Octopus you will need to:
 
-1. Configure your Identity Provider (IdP) to trust your Octopus Deploy instance, by setting up a client ID & secret.
-2. Configure your Octopus Deploy instance to trust and use OIDC as an authentication provider.
+1. Configure your Identity Provider (IdP) to trust your Octopus instance, by setting up a client ID & secret.
+2. Configure your Octopus instance to trust and use OIDC as an authentication provider.
 3. Optionally assign users to **Teams** based on the role information provided by your identity provider.
 
 ## Configure your identity provider
@@ -42,28 +42,28 @@ To use OIDC authentication with Octopus you will need to:
 
 1. If you want Octopus users to be automatically assigned to teams, configure your IdP to send a list of roles or groups in a custom claim. The default role claim is `groups`, but you can configure this if required.
 
-## Configure OIDC in Octopus Deploy
+## Configure OIDC in Octopus
 
 1. Navigate to **Configuration ➜ Settings ➜ OpenID Connect** and populate the following fields:
      - **Enabled** should be set to `Yes`.
      - **Role Claim Type** is optional, but should specify the claim that your identity provider returns containing role or group assignment information.
      - **Username Claim Type** should be set to the claim that your identity provider uses as a username.
      - **Resource** is optional, but allows you to specify a resource identifier for the identity provider. For example, AD FS requires a resource identifier to map custom claims.
-     - **Scopes** has a default value, but can be configured if your identity provider requires a custom scope. The scope of `groups` is optional and can be omitted but the scopes of `openid profile email` are required for Octopus Deploy to retrieve user information from your identity provider.
-     - **Display Name** can be used to customize the appearance of the button on the Octopus Deploy login screen. Use a name that your users will recognize for this identity provider.
+     - **Scopes** has a default value, but can be configured if your identity provider requires a custom scope. The scope of `groups` is optional and can be omitted but the scopes of `openid profile email` are required for Octopus to retrieve user information from your identity provider.
+     - **Display Name** can be used to customize the appearance of the button on the Octopus login screen. Use a name that your users will recognize for this identity provider.
      - **Issuer** should be set to the URL of your identity provider.
      - **Client ID** and **Client Secret** should be set based on the newly created client application in your identity provider.
          :::div{.hint}
          Note that the value of **Client Secret** cannot be retrieved once set - it can only be changed or deleted
          :::
-     - **Allow Auto User Creation** determines if Octopus Deploy should automatically create user accounts, or only allow authentication for users that already exist in Octopus Deploy.
+     - **Allow Auto User Creation** determines if Octopus should automatically create user accounts, or only allow authentication for users that already exist in Octopus.
      - **Require Email Verified Claim** rejects a sign-in unless the security token has an email address and an `email_verified` claim. It's on by default. Only turn it off if your identity provider doesn't send both.
      - **Require Email Domain Verified Claim** rejects a sign-in unless the security token has an email address and an `xms_edov` claim. It's off by default. Turn it on for [Microsoft Entra ID](/docs/security/authentication/oidc-authentication/configuring-microsoft-entra), and turn off **Require Email Verified Claim**, which Entra ID doesn't send.
          :::div{.info}
          **Require Email Verified Claim** and **Require Email Domain Verified Claim** are available from Octopus **2027.0.13526**. See [Verified email claims](#verified-email-claims) for details, including what happens when you upgrade.
          :::
 2. Click **Save** to apply the changes.
-3. If you sign out of Octopus Deploy, you should now see a new button on the login screen to authenticate with the OIDC provider.
+3. If you sign out of Octopus, you should now see a new button on the login screen to authenticate with the OIDC provider.
 
 ## Verified email claims
 
@@ -139,7 +139,7 @@ If you followed the optional steps to include role information as a claim, you c
 
    [Can't see the "Add External Group/Role" button?](#add-external-grouprole-button-is-missing)
 
-1. Create a mapping from the groups or roles in your identity provider to a team in Octopus Deploy. In this example, we need to supply `octopusTesters` as the **Group/Role ID** and `OctopusTesters` as the **Display Name**.
+1. Create a mapping from the groups or roles in your identity provider to a team in Octopus. In this example, we need to supply `octopusTesters` as the **Group/Role ID** and `OctopusTesters` as the **Display Name**.
 
    ![Add Octopus Teams Dialog](/docs/img/security/authentication/images/add-octopus-teams-external-dialog.png)
 

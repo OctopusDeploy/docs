@@ -6,7 +6,7 @@ title: GitLab Maven repository
 description: Configuring a GitLab Maven repository as an Octopus feed.
 navOrder: 20
 ---
-GitLab creates a Maven Registry for each Project or Group.  To add the Maven Registry to Octopus Deploy as an external feed, you will first need to get the Project or Group Id
+GitLab creates a Maven Registry for each Project or Group.  To add the Maven Registry to Octopus as an external feed, you will first need to get the Project or Group Id
 
 Project Id
 

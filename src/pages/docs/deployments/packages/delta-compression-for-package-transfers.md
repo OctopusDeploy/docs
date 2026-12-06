@@ -16,9 +16,9 @@ Delta compression is used by default when a package is uploaded from the Built-i
 Delta compression is used by default when a package is downloaded from an external feed to the Octopus Server's package cache and then uploaded to the remote machine(s).
 :::
 
-A typical scenario in Octopus Deploy is frequent deployments of small changes to packages. For example, you might push some code updates but all of your libraries are unchanged. In the past Octopus Deploy would upload the entire package to each machine, regardless of how little had changed. With the introduction of delta compression, only the changes to your package will be uploaded to each machine.
+A typical scenario in Octopus is frequent deployments of small changes to packages. For example, you might push some code updates but all of your libraries are unchanged. In the past Octopus would upload the entire package to each machine, regardless of how little had changed. With the introduction of delta compression, only the changes to your package will be uploaded to each machine.
 
-## A package deployment in Octopus Deploy now looks something like this
+## A package deployment in Octopus now looks something like this
 
 1. Identify all versions of the package available on the target machine by calling [Calamari](https://octopus.com/blog/calamari).
 2. Calamari then attempts to match these packages with packages available on the Octopus Server. If the PackageId, Version and file hash are identical then create a signature file for the package.
@@ -56,12 +56,12 @@ As can be seen in the screenshot above, the logging of the progress of applying 
 
 ## Optimizing delta compression
 
-The best way to guarantee the best size reduction is to use the tools provided by Octopus Deploy when creating your packages. All of our packaging tools are automatically tested to ensure the package contents are bundled in a delta-compression-friendly format.
+The best way to guarantee the best size reduction is to use the tools provided by Octopus when creating your packages. All of our packaging tools are automatically tested to ensure the package contents are bundled in a delta-compression-friendly format.
 
 If you want to use your own tools, that is fine! Just be sure to test the performance of delta compression to make sure you have configured everything correctly.
 
 :::div{.hint}
-The most common mistake causing delta compression to yield minimal size reduction is when artificial differences are injected into the package file. One example is when timestamps are changed each time the package is built. The tools provided by Octopus Deploy are designed to yield high size reductions based on the actual content of your packaged files.
+The most common mistake causing delta compression to yield minimal size reduction is when artificial differences are injected into the package file. One example is when timestamps are changed each time the package is built. The tools provided by Octopus are designed to yield high size reductions based on the actual content of your packaged files.
 :::
 
 ## Turning delta compression off

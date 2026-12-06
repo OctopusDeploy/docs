@@ -3079,7 +3079,7 @@ Also reachable at `/api/projects/{projectId}/{gitref}/runbooks/{runbookId}/runbo
 
 Also reachable at `/api/runbooks`, `/api/spaces/{spaceIdentifier}/runbooks`.
 
-Gets a paginated list of the Runbooks in the supplied Octopus Deploy Space (sorted by name).
+Gets a paginated list of the Runbooks in the supplied Octopus Space (sorted by name).
 
 **Path Parameters**
 
@@ -3099,7 +3099,7 @@ Gets a paginated list of the Runbooks in the supplied Octopus Deploy Space (sort
 
 **Response**
 
-`200` — A paginated list of the Runbooks in the supplied Octopus Deploy Space (sorted by name).
+`200` — A paginated list of the Runbooks in the supplied Octopus Space (sorted by name).
 
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.

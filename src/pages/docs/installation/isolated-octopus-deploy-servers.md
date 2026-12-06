@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
-title: Isolated Octopus Deploy servers
-description: Run Octopus Deploy in an isolated network without internet access. Learn how to manage packages, upgrades, and Tentacle comms in air-gapped environments.
+title: Isolated Octopus servers
+description: Run Octopus in an isolated network without internet access. Learn how to manage packages, upgrades, and Tentacle comms in air-gapped environments.
 navOrder: 11
 ---
 
@@ -12,7 +12,7 @@ Octopus was designed to be a single, central point of truth for application depl
 Of course, the real world and the ideal world don't always overlap, and you might need to have separate Octopus Servers. Common examples are:
 
 - Solution providers with an internal Octopus Server for pre-production deployments while developing a solution, and then Octopus Servers managed by the client for production deployments, on different networks
-- When company policies require production and pre-production environments to be on completely isolated networks, like PCI-compliant environments. Learn about [PCI Compliance and Octopus Deploy](/docs/security/pci-compliance-and-octopus-deploy).
+- When company policies require production and pre-production environments to be on completely isolated networks, like PCI-compliant environments. Learn about [PCI Compliance and Octopus](/docs/security/pci-compliance-and-octopus-deploy).
 
 On this page, we discuss two different scenarios, and the features and options that exist for dealing with them.
 
@@ -30,11 +30,11 @@ In this scenario, the customer would install different instances of Octopus in b
 
 :::div{.success}
 **Friendly multi-instance licensing model**
-Your Octopus Deploy license includes the ability to install and configure up to three (3) separate instances of Octopus Server to support scenarios like this one.
+Your Octopus license includes the ability to install and configure up to three (3) separate instances of Octopus Server to support scenarios like this one.
 :::
 
 ## Tentacle can be installed but communication must go via a proxy {#IsolatedOctopusDeployservers-Tentaclecanbeinstalledbutcommunicationmustgoviaaproxy}
 
 > An agency manages lots of small applications on behalf of their customers, and wants to use Octopus to manage deployments. Quite often the production environment is managed by the customer and even after being convinced to allow the Tentacle agent to be installed on their servers, they want communication to be controlled by a proxy server.
 
-In this scenario you would install Tentacle onto the customer's servers, but configure all communication to go via the customer's proxy server. Learn about [proxy support](/docs/infrastructure/deployment-targets/proxy-support) in Octopus Deploy.
+In this scenario you would install Tentacle onto the customer's servers, but configure all communication to go via the customer's proxy server. Learn about [proxy support](/docs/infrastructure/deployment-targets/proxy-support) in Octopus.

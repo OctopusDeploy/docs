@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-06-27
 title: Environments, Deployment Targets, and Target Tags
-description: Guidelines and recommendations for configuring environments, deployment targets, and lifecycles in Octopus Deploy.
+description: Guidelines and recommendations for configuring environments, deployment targets, and lifecycles in Octopus.
 navOrder: 30
 hideInThisSection: true
 ---
 
-[Deployment targets](/docs/infrastructure/deployment-targets/) are what Octopus Deploy deploys to. They can be Kubernetes (K8s) clusters, Windows servers, Linux servers, Azure Web Apps, and more. Please refer to [Deployment targets](/docs/infrastructure/deployment-targets/) for an up to date list on deployment targets. [Environments](/docs/infrastructure/environments) are how you organize your deployment targets into groups that represent different stages of your deployment pipeline. These stages are typically given names such as **development**, **test**, and **production**. [Target tags](/docs/infrastructure/deployment-targets/target-tags) (formerly target roles) are a filter to select specific deployment targets in an environment.
+[Deployment targets](/docs/infrastructure/deployment-targets/) are what Octopus deploys to. They can be Kubernetes (K8s) clusters, Windows servers, Linux servers, Azure Web Apps, and more. Please refer to [Deployment targets](/docs/infrastructure/deployment-targets/) for an up to date list on deployment targets. [Environments](/docs/infrastructure/environments) are how you organize your deployment targets into groups that represent different stages of your deployment pipeline. These stages are typically given names such as **development**, **test**, and **production**. [Target tags](/docs/infrastructure/deployment-targets/target-tags) (formerly target roles) are a filter to select specific deployment targets in an environment.
 
 ## Deployment Target, Environment, and Target Tag relationship \{#deployment-target-environment-and-role-relationship}
 
@@ -112,7 +112,7 @@ Add a new target tag to group servers and filter servers within each environment
 
 ## Further reading
 
-For further reading on environments, deployment targets, and target tags in Octopus Deploy please see:
+For further reading on environments, deployment targets, and target tags in Octopus please see:
 
 - [Deployment Targets](/docs/infrastructure/deployment-targets)
 - [Environments](/docs/infrastructure/environments)

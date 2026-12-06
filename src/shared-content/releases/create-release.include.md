@@ -1,4 +1,4 @@
-## How to create a release in Octopus Deploy
+## How to create a release in Octopus
 
 1. With your deployment process defined, you can create a release on the project's Overview page, by clicking **CREATE RELEASE**.
 

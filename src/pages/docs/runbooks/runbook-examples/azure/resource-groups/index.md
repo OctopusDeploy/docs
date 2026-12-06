@@ -11,7 +11,7 @@ From [Authoring Azure Resource Manager Templates](https://learn.microsoft.com/en
 
 > Azure applications typically require a combination of resources (such as a database server, database, or website) to meet the desired goals. Rather than deploying and managing each resource separately, you can create an Azure Resource Manager template that deploys and provisions all resources for your application in a single, coordinated operation.
 
-Octopus Deploy supports deploying Azure Resource Manager (ARM) templates via the *Deploy an Azure Resource Manager template* step type. For information about adding a step to the deployment process, see the [add step](/docs/projects/steps) section. The instructions there apply equally to a runbook process too.
+Octopus supports deploying Azure Resource Manager (ARM) templates via the *Deploy an Azure Resource Manager template* step type. For information about adding a step to the deployment process, see the [add step](/docs/projects/steps) section. The instructions there apply equally to a runbook process too.
 
 ## Create Azure resources runbook
 
@@ -64,7 +64,7 @@ The parameter fields will show text boxes or select-lists as appropriate.  You c
 :::div{.success}
 Octopus will perform [variable-substitution](/docs/projects/variables/variable-substitutions) on the JSON template.
 
-Although you can use variables directly in the template, it is more idiomatic to use parameters, and plug the variables into those (as seen above). This will allow you to use or test your template outside of Octopus Deploy.
+Although you can use variables directly in the template, it is more idiomatic to use parameters, and plug the variables into those (as seen above). This will allow you to use or test your template outside of Octopus.
 :::
 
 :::figure

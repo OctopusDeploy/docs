@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Artifactory container registry
-description: How to add Artifactory as an Octopus Deploy feed for use in Docker steps.
+description: How to add Artifactory as an Octopus feed for use in Docker steps.
 navOrder: 20
 ---
 
@@ -11,7 +11,7 @@ Artifactory offers both self-hosted and cloud instances, both of which are capab
 
 ## Adding Artifactory as an Octopus External Feed
 
-To use an Artifactory Docker registry in Octopus Deploy, create an external feed with the following settings:
+To use an Artifactory Docker registry in Octopus, create an external feed with the following settings:
 
 - **Feed Type:** Docker Container Registry
 - **Name:** Artifactory-Docker (or anything else that makes sense to you)

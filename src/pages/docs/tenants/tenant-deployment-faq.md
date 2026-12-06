@@ -8,7 +8,7 @@ description: Questions we are often asked relating to multi-tenant deployments.
 navOrder: 90
 ---
 
-This page contains some of the questions we are often asked relating to multi-tenant deployments in Octopus Deploy.
+This page contains some of the questions we are often asked relating to multi-tenant deployments in Octopus.
 
 ## Is there anything special about multi-tenant projects or environments?
 

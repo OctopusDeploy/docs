@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Jenkins
-description: Jenkins can work together with Octopus Deploy to create releases, push packages, push build information, and execute deployments.
+description: Jenkins can work together with Octopus to create releases, push packages, push build information, and execute deployments.
 navOrder: 60
 ---
 
@@ -11,15 +11,15 @@ import BuildInformationInReleaseNotesWithArc from 'src/shared-content/build-info
 
 [Jenkins](https://www.jenkins.io/) is an extendable, open-source continuous integration server that makes build automation easy.
 
-Using Jenkins and Octopus Deploy together, you can:
+Using Jenkins and Octopus together, you can:
 
 - Use Jenkins to compile, test, and package your applications.
 - Automatically trigger deployments in Octopus from Jenkins whenever a build completes.
 - Automatically fail a build in Jenkins if the deployment in Octopus fails.
-- Securely deploy your applications with Octopus Deploy across your infrastructure.
+- Securely deploy your applications with Octopus across your infrastructure.
 - Fully automate your continuous integration and continuous deployment processes.
 
-Octopus Deploy will take those packages and push them to development, test, and production environments.
+Octopus will take those packages and push them to development, test, and production environments.
 
 ## Jenkins installation
 
@@ -37,11 +37,11 @@ If you're building a Java project:
 
 - [Maven Plugin](https://plugins.jenkins.io/maven-plugin/): to compile your Java project.
 
-Once any of the above plugins are installed, you can then search and install the [Octopus Deploy Plugin](https://plugins.jenkins.io/octopusdeploy/).
+Once any of the above plugins are installed, you can then search and install the [Octopus Plugin](https://plugins.jenkins.io/octopusdeploy/).
 
-## Configure the Octopus Deploy plugin
+## Configure the Octopus plugin
 
-After you have installed the Octopus Deploy plugin. First navigate to **Manage Jenkins ➜ Global Tool Configuration** to supply the details for the Octopus CLI.
+After you have installed the Octopus plugin. First navigate to **Manage Jenkins ➜ Global Tool Configuration** to supply the details for the Octopus CLI.
 
 :::div{.success}
 **Creating API keys**
@@ -74,10 +74,10 @@ Next, navigate to **Manage Jenkins ➜ Configure System**.
 Here you can create the link to your Octopus Server. You can add more than one if your organization uses multiple servers. This is where you supply an API Key, select a Service Account with suitable permission and see [how to create an API key](/docs/api/authentication/create-an-api-key) for it.
 
 :::figure
-![The Octopus Deploy servers section of the Jenkins configuration](/docs/img/packaging-applications/build-servers/jenkins/images/octopusdeploy-servers.png)
+![The Octopus servers section of the Jenkins configuration](/docs/img/packaging-applications/build-servers/jenkins/images/octopusdeploy-servers.png)
 :::
 
-After the [Octopus Deploy Plugin](https://plugins.jenkins.io/octopusdeploy/) is configured, you can configure a Jenkins *Freestyle* or *Pipeline* Project.
+After the [Octopus Plugin](https://plugins.jenkins.io/octopusdeploy/) is configured, you can configure a Jenkins *Freestyle* or *Pipeline* Project.
 
 ## Build job
 
@@ -95,14 +95,14 @@ Jenkins uses the MSBuild plugin to compile .NET solutions, the Maven Plugin for 
 The Octopus Jenkins plugin comes with these Octopus Build Steps:
 
   1. **Octopus Deploy: Package Application** Create a NuGet or Zip formatted package.
-  1. **Octopus Deploy: Push Build Information** Add information about the build, including work items and commit messages, that is then stored in Octopus Deploy.
-  1. **Octopus Deploy: Push Packages** Push packages to the Octopus Deploy built-in repository.
-  1. **Octopus Deploy: Create Release** Create a new release in Octopus Deploy, and optionally deploys it to an environment.
+  1. **Octopus Deploy: Push Build Information** Add information about the build, including work items and commit messages, that is then stored in Octopus.
+  1. **Octopus Deploy: Push Packages** Push packages to the Octopus built-in repository.
+  1. **Octopus Deploy: Create Release** Create a new release in Octopus, and optionally deploys it to an environment.
   1. **Octopus Deploy: Deploy Release** Deploy an existing release to a new environment.
 
   You can make use of any combination of these to achieve your deployment objective. They are Build Steps so you can have multiple instances of any of the types, it is a Jenkins limitation to have that with post-build actions.
 
- ![The Octopus Deploy actions available in Jenkins](/docs/img/packaging-applications/build-servers/jenkins/images/menu-options.png)
+ ![The Octopus actions available in Jenkins](/docs/img/packaging-applications/build-servers/jenkins/images/menu-options.png)
 
 ## Package application \{#package-application}
 
@@ -166,14 +166,14 @@ As an example here is what build information looks like when attached to a relea
 
 ## Creating a release \{#create-release}
 
-Jenkins is compiling our code and publishing packages to Octopus Deploy. If we wish, we can also have Jenkins automatically create (and optionally, deploy) a release in Octopus along with other supporting actions.
+Jenkins is compiling our code and publishing packages to Octopus. If we wish, we can also have Jenkins automatically create (and optionally, deploy) a release in Octopus along with other supporting actions.
 
 :::div{.success}
 **Octopus CLI more information**
 Learn more about the [Octopus CLI](/docs/cli/octopus-cli) and the arguments it accepts.
 :::
 
-When this job runs, Jenkins will now not only build and publish packages, it will also create a release in Octopus Deploy.
+When this job runs, Jenkins will now not only build and publish packages, it will also create a release in Octopus.
 
 As an example here, we're relying on the `${BUILD_NUMBER}` value generated by Jenkins to use in the Release Version: `1.1.${BUILD_NUMBER}`.
 

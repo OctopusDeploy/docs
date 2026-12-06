@@ -1705,7 +1705,7 @@ Also deletes all of the Runbook Runs, Tasks and other associated resources belon
 
 Also reachable at `/api/runbookSnapshots`, `/api/spaces/{spaceIdentifier}/runbookSnapshots`.
 
-Gets a paginated list of the runbook snapshots in the supplied Octopus Deploy Space, from all projects. The results will be sorted from most recent to least recent snapshot.
+Gets a paginated list of the runbook snapshots in the supplied Octopus Space, from all projects. The results will be sorted from most recent to least recent snapshot.
 
 **Path Parameters**
 
@@ -1720,7 +1720,7 @@ Gets a paginated list of the runbook snapshots in the supplied Octopus Deploy Sp
 
 **Response**
 
-`200` — A paginated list of the runbook snapshots in the supplied Octopus Deploy Space, from all projects. The results will be sorted from most recent to least recent snapshot.
+`200` — A paginated list of the runbook snapshots in the supplied Octopus Space, from all projects. The results will be sorted from most recent to least recent snapshot.
 
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.

@@ -22,7 +22,7 @@ Deprecations are subject to change in detail or time frame.
 
 While Octopus strives to follow the deprecation lifecycle, there are cases where we must act more quickly.
 
-Security fixes or changes to services and dependencies used by Octopus Server, but not managed by Octopus Deploy, may need accelerated timeframes outside of our control. In these cases, we will provide as much notice and mitigation as we can. However, the timelines for change may be earlier than our target of a year's notice.
+Security fixes or changes to services and dependencies used by Octopus Server, but not managed by Octopus, may need accelerated timeframes outside of our control. In these cases, we will provide as much notice and mitigation as we can. However, the timelines for change may be earlier than our target of a year's notice.
 
 If you have questions or need help assessing the impact of a deprecation on your Octopus instance, please contact our [support team](https://octopus.com/support).
 :::
@@ -33,11 +33,11 @@ If you have questions or need help assessing the impact of a deprecation on your
 
 The AI Assistant Chrome Extension has been deprecated. Refer to the [blog post](https://octopus.com/blog/ai-assistant-deprecated) for more information and the recommended migration path.
 
-## Octopus Deploy for Jira on Atlassian Connect EOL - January 2027
+## Octopus for Jira on Atlassian Connect EOL - January 2027
 
 As of January 2027, Atlassian will no longer support the legacy Connect framework.
-In response to this, we have updated the [Octopus Deploy for Jira](https://marketplace.atlassian.com/apps/1220376/octopus-deploy-for-jira) application to support the new Atlassian Forge framework.
-Customers must ensure their Octopus Deploy for Jira installations are up to date in order for the application to continue functioning after January 31 2027.
+In response to this, we have updated the [Octopus for Jira](https://marketplace.atlassian.com/apps/1220376/octopus-deploy-for-jira) application to support the new Atlassian Forge framework.
+Customers must ensure their Octopus for Jira installations are up to date in order for the application to continue functioning after January 31 2027.
 Admin approval will be required in order to update the installation.
 
 ## Windows Tentacle Docker container {#windows-tentacle-docker-deprecation}
@@ -90,7 +90,7 @@ We expect minimal impact from this change due to the stability and long lifespan
 
 ### Dropping capability for Windows Server 2008 Workers and Targets in 2026.1
 
-Microsoft [dropped extended support](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2008) for the Windows Server 2008 family in January 2020. This operating system is also the last Windows OS that does not support .NET Core, one of the languages used to build Octopus Deploy. The complexity required to support this legacy platform outweighs the value to our customers.
+Microsoft [dropped extended support](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2008) for the Windows Server 2008 family in January 2020. This operating system is also the last Windows OS that does not support .NET Core, one of the languages used to build Octopus. The complexity required to support this legacy platform outweighs the value to our customers.
 
 It has been [noted for several years](https://octopus.com/docs/infrastructure/deployment-targets/tentacle/windows/requirements) that Octopus no longer actively tests against or supports Windows Server 2008. The planned change in `2026.1` will make this operating system requirement more definitive by introducing changes that may prevent standard deployment and runbook tasks from executing on this operating system.
 
@@ -102,7 +102,7 @@ Further notes about this pending change can be found in the [2024.1 deprecation 
 
 ## Atlassian Bamboo EOL - December 2025
 
-As of December 2025 the Octopus Deploy add-on for Bamboo has been removed from the Atlassian marketplace. If you are using the add-on in your Atlassian Data Center it will continue to work, the removal prevents new installations of the add-on. This is in response to Atlassian's end of life decision on Bamboo and Data Center.
+As of December 2025 the Octopus add-on for Bamboo has been removed from the Atlassian marketplace. If you are using the add-on in your Atlassian Data Center it will continue to work, the removal prevents new installations of the add-on. This is in response to Atlassian's end of life decision on Bamboo and Data Center.
 
 ## Deprecations for 2025.3
 
@@ -144,9 +144,9 @@ AzureRm will remain available until July 2024 (with an in-app warning). After th
 
 ### Bundled Tools
 
-For some time, command line tools for AWS, Azure, and Terraform have been included with Octopus Deploy as a convenience mechanism. The provided versions of these tools are out of date and won't be updated.
+For some time, command line tools for AWS, Azure, and Terraform have been included with Octopus as a convenience mechanism. The provided versions of these tools are out of date and won't be updated.
 
-As of `2024.2`, you won't be able to configure deployment steps to use the bundled tools, but existing steps will continue to function. The bundled tools will be removed from Octopus Deploy in `2025.1`.
+As of `2024.2`, you won't be able to configure deployment steps to use the bundled tools, but existing steps will continue to function. The bundled tools will be removed from Octopus in `2025.1`.
 
 If you're currently using these bundled tools, you'll need to either manually install the required versions on your workers or modify your deployment processes to make use of [execution containers](/docs/projects/steps/execution-containers-for-workers).
 
@@ -162,9 +162,9 @@ An official [Helm V2 to V3 migration guide](https://helm.sh/docs/topics/v2_v3_mi
 
 ### Azure Cloud Services (Classic)
 
-Azure has announced the sunsetting of the original **Cloud Services** resource, renamed **Cloud Services (Classic)**, with the [final retirement date set as August 31, 2024](https://learn.microsoft.com/en-us/lifecycle/products/azure-cloud-services-classic). In a little over 6 months, teams still relying on this cloud service will be unable to deploy to them, with Octopus Deploy or otherwise.
+Azure has announced the sunsetting of the original **Cloud Services** resource, renamed **Cloud Services (Classic)**, with the [final retirement date set as August 31, 2024](https://learn.microsoft.com/en-us/lifecycle/products/azure-cloud-services-classic). In a little over 6 months, teams still relying on this cloud service will be unable to deploy to them, with Octopus or otherwise.
 
-In the lead-up, Octopus workloads using Azure Cloud Service Targets, Azure Cloud Service Steps, or Management Certificates in Octopus Deploy will start to see in-app and in-task warnings appear in Octopus Server `2024.1`.
+In the lead-up, Octopus workloads using Azure Cloud Service Targets, Azure Cloud Service Steps, or Management Certificates in Octopus will start to see in-app and in-task warnings appear in Octopus Server `2024.1`.
 
 When Azure removes support for these resources, these warnings will become errors. We will then remove these resources from Octopus.
 

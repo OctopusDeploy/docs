@@ -176,7 +176,7 @@ The application YAML required to install the helm chart is as follows (replacing
    kubectl create secret generic argocd-auth-token -n octopus-argo-gateway-your-namespace --from-literal=ARGOCD_AUTH_TOKEN=<token>
    ```
 
-3. Generate Octopus Deploy Api-Key
+3. Generate Octopus Api-Key
    3.1. Follow the instructions on the [How to Create an API Key](/docs/api/authentication/create-an-api-key) guide
    3.2. Save the token in a secret
 

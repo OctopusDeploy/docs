@@ -3,10 +3,10 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-10-29
 title: Auditing
-description: Octopus Deploy captures audit information whenever significant events happen in the system.
+description: Octopus captures audit information whenever significant events happen in the system.
 ---
 
-For team members to collaborate in the deployment of software, there needs to be trust and accountability. Octopus Deploy captures audit information whenever significant events happen in the system.
+For team members to collaborate in the deployment of software, there needs to be trust and accountability. Octopus captures audit information whenever significant events happen in the system.
 
 ## What does Octopus capture?
 
