@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-09-30
+modDate: 2026-12-07
 title: Deprecations
 description: Upcoming and past deprecations by version for Octopus Server
 navOrder: 300
@@ -44,6 +44,8 @@ Admin approval will be required in order to update the installation.
 
 Support for the Windows Tentacle Docker container is discontinued. The last version to support it is `12.1.4445`. A Linux Tentacle Docker container remains available.
 
+## Deprecations for 2027.1
+
 ## VHD Deployments {#vhd-deprecation}
 
 The Deploy a VHD step allows for deployment of VHD/VHDX files to Hyper-V. This step has extremely low usage and will be disabled by default in `2026.4` and removed in `2027.1`.
@@ -56,9 +58,7 @@ These changes should have no visible impact to any users who did not create and 
 
 ## Kubernetes Agent bundled NFS storage deprecation
 
-As of Kubernetes Agent v3, the bundled NFS server is no longer the default storage option. It is still available and usable, but no longer the default. In a *future major release*, timed to occur with Octopus Server 2026.4, we will remove the NFS storage as a bundle storage solution.
-
-Closer to the release date, we will have guidance for existing customers who are using the NFS server.
+As of Kubernetes Agent v3, the bundled NFS server is no longer the default storage option. It is still available and usable, but no longer the default. In v4 of the Kubernetes Agent, timed to occur with Octopus Server **2027.1**, we will remove the NFS storage as a bundle storage solution.
 
 You can read more about this in the pinned [issue in the GitHub repository](https://github.com/OctopusDeploy/helm-charts/issues/554)
 
