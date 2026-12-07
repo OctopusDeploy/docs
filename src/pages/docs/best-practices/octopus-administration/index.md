@@ -6,11 +6,11 @@ title: Octopus Administration
 navTitle: Overview
 navSection: Octopus Administration
 navOrder: 20
-description: Best practices for Octopus administrators responsible and accountable for the Octopus instance you can adopt to set yourself up for success in using Octopus. 
+description: Best practices for Octopus administrators responsible and accountable for the Octopus Deploy instance you can adopt to set yourself up for success in using Octopus Deploy. 
 hideInThisSection: true
 ---
 
-This section covers our recommendations and implementation guides for anyone responsible and accountable for administrating Octopus for their organization.  This section is applicable for Octopus Cloud and self-hosted Octopus (Octopus Server).
+This section covers our recommendations and implementation guides for anyone responsible and accountable for administrating Octopus Deploy for their organization.  This section is applicable for Octopus Cloud and self-hosted Octopus Deploy (Octopus Server).
 
 The topics covered are:
 

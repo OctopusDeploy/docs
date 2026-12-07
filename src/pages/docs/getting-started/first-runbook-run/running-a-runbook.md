@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-10-13
-title: Run a runbook in Octopus
-description: Trigger a runbook run in Octopus. Select the runbook, choose an environment, review the task log, and verify the run completed successfully.
+title: Run a runbook in Octopus Deploy
+description: Trigger a runbook run in Octopus Deploy. Select the runbook, choose an environment, review the task log, and verify the run completed successfully.
 navOrder: 50
 hideInThisSection: true
 ---
@@ -25,7 +25,7 @@ This screen provides the details of the Runbook you are about to run.
 ![run runbook results](/docs/img/getting-started/first-runbook-run/images/run-hello-runbook-results.png)
 :::
 
-Because we didn't define any deployment targets for the target environment, Octopus ran the script directly on the Octopus Server.  If you are on Octopus Cloud, Octopus leased a [dynamic worker](/docs/infrastructure/workers/dynamic-worker-pools/#on-demand) (a machine that executes tasks on behalf of the Octopus Server) that was then used to execute the hello world script.
+Because we didn't define any deployment targets for the target environment, Octopus ran the script directly on the Octopus Server.  If you are on Octopus Cloud, Octopus Deploy leased a [dynamic worker](/docs/infrastructure/workers/dynamic-worker-pools/#on-demand) (a machine that executes tasks on behalf of the Octopus Server) that was then used to execute the hello world script.
 
 The next step will cover [how to configure and use variables in runbooks](/docs/getting-started/first-runbook-run/runbook-specific-variables).
 

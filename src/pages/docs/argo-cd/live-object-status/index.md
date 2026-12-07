@@ -11,7 +11,7 @@ hideInThisSectionHeader: true
 ---
 Argo Live Object Status shows the live status of the Kubernetes resources deployed by the Argo CD Applications mapped
 to the project.
-This lets you monitor and safely troubleshoot Argo CD controlled deployments from within Octopus
+This lets you monitor and safely troubleshoot Argo CD controlled deployments from within Octopus Deploy
 
 :::div{.info}
 Outwardly this is an identical capability to that available for [Kubernetes based projects](/docs/kubernetes/live-object-status).
@@ -22,9 +22,9 @@ However when used with Argo CD, neither the [Kubernetes agent](/docs/kubernetes/
 
 Using Argo CD Live Object Status requires the following:
 
-- Octopus 2025.4+ (Sync Status requires 2026.1+)
+- Octopus Deploy 2025.4+ (Sync Status requires 2026.1+)
 - A registered [Argo CD Instance](/docs/argo-cd/instances/)
-- [Annotations](/docs/argo-cd/annotations) on your Argo CD Applications, mapping them onto Octopus projects
+- [Annotations](/docs/argo-cd/annotations) on your Argo CD Applications, mapping them onto Octopus Deploy projects
 - A deployment process containing an Argo CD step (either [Update Argo CD Image Tags](/docs/argo-cd/steps/update-application-image-tags) or [Update Argo CD Application Manifests](/docs/argo-cd/steps/update-application-manifests))
 
 ## How to use Live Status

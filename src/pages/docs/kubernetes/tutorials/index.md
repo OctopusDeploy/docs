@@ -9,7 +9,7 @@ navOrder: 40
 hideInThisSectionHeader: true
 ---
 
-👋 Welcome to Octopus!
+👋 Welcome to Octopus Deploy!
 
 This tutorial will walk you through sourcing YAML files from a Git repository, and deploying them to a Kubernetes cluster.
 
@@ -82,7 +82,7 @@ Environments are how you organize your infrastructure into groups representing t
 
 ## Connect Octopus to your Kubernetes cluster
 
-With Octopus, you can deploy software to:
+With Octopus Deploy, you can deploy software to:
 
 - Kubernetes clusters
 - Microsoft Azure
@@ -308,7 +308,7 @@ You successfully completed your first deployment to Kubernetes! 🎉
 ![A screenshot of the Space dashboard showing live status](/docs/img/kubernetes/live-object-status/live-status-page.png)
 :::
 
-As you continue to explore Octopus, consider diving deeper into powerful features like [variables](https://octopus.com/docs/projects/variables), joining our [Slack community](http://octopususergroup.slack.com), or checking out our other tutorials to expand your knowledge.
+As you continue to explore Octopus Deploy, consider diving deeper into powerful features like [variables](https://octopus.com/docs/projects/variables), joining our [Slack community](http://octopususergroup.slack.com), or checking out our other tutorials to expand your knowledge.
 
 ## Additional Kubernetes resources
 

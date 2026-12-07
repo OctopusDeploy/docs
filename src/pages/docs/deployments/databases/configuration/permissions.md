@@ -23,7 +23,7 @@ The level of elevated permissions is up to you.   More restrictions placed on th
 
 ## Recommendations
 
-Following DevOps principles, everything that can be automated should be automated. That includes creating databases, user management, schema changes, and data changes. Octopus plus the third-party tool of your choice can handle that.  
+Following DevOps principles, everything that can be automated should be automated. That includes creating databases, user management, schema changes, and data changes. Octopus Deploy plus the third-party tool of your choice can handle that.  
 
 The deployment service account being used for database deployments should have ownership of the database.  Not ownership of the server, just the database.  
 

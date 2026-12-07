@@ -3,16 +3,16 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-11-27
 title: Microsoft Entra ID authentication
-description: Octopus can use Microsoft Entra ID authentication to identify users.
+description: Octopus Deploy can use Microsoft Entra ID authentication to identify users.
 navOrder: 10
 ---
 import AdminUser from 'src/shared-content/installation/admin-user.include.md';
 
 You can use Microsoft Entra ID, formerly known as Azure Active Directory (AAD), to authenticate when logging in to the Octopus Server. To use Microsoft Entra ID authentication with Octopus, you will need to do the following:
 
-1. Configure Microsoft Entra ID to trust your Octopus instance by setting it up as an App in your Microsoft Azure Portal.
+1. Configure Microsoft Entra ID to trust your Octopus Deploy instance by setting it up as an App in your Microsoft Azure Portal.
 2. Optionally, map Entra ID Users into Roles so that users can be automatically connected to Octopus Teams.
-3. Configure your Octopus instance to trust and use Microsoft Entra ID as an Identity Provider.
+3. Configure your Octopus Deploy instance to trust and use Microsoft Entra ID as an Identity Provider.
 
 :::div{.hint}
 If your Octopus database is running in Azure SQL, it's also possible to configure a Microsoft Entra ID Managed identity for use with your SQL database. See our [Using Microsoft Entra ID in Azure SQL](/docs/installation/sql-server-database/#using-aad-in-azure-sql) section for further information.
@@ -20,13 +20,13 @@ If your Octopus database is running in Azure SQL, it's also possible to configur
 
 ## Configure Microsoft Entra ID
 
-First, you need to configure your Microsoft Entra ID to trust your instance of Octopus by configuring an App in your Microsoft Azure Portal.
+First, you need to configure your Microsoft Entra ID to trust your instance of Octopus Deploy by configuring an App in your Microsoft Azure Portal.
 
-### Configure Octopus as an App in your Azure Portal
+### Configure Octopus Deploy as an App in your Azure Portal
 
 :::div{.success}
 **Get the right permissions for your Microsoft Entra ID tenant before starting**
-To configure your instance of Octopus as an App, you need administrator permissions for the desired Microsoft Entra ID tenant in your subscription.
+To configure your instance of Octopus Deploy as an App, you need administrator permissions for the desired Microsoft Entra ID tenant in your subscription.
 :::
 
 1. Log in to the [Azure Portal](https://portal.azure.com), click on your account positioned at the top-right of the screen, then select your desired directory:
@@ -47,7 +47,7 @@ To configure your instance of Octopus as an App, you need administrator permissi
 ![New App registration](/docs/img/security/authentication/images/aad-new-app-registration.png)
 :::
 
-4. Choose a **Name** such as *Octopus*, select the correct **Supported account type** for Single or Multi-Tenant, choose **Web** from the drop down and enter a value for **Redirect URI** like `https://octopus.example.com/api/users/authenticatedToken/AzureAD`. Then click **Register**.
+4. Choose a **Name** such as *Octopus Deploy*, select the correct **Supported account type** for Single or Multi-Tenant, choose **Web** from the drop down and enter a value for **Redirect URI** like `https://octopus.example.com/api/users/authenticatedToken/AzureAD`. Then click **Register**.
 
  - The URL must use HTTPS.
  - When users input their credentials, the value you specify for **Name** will appear at the top of the Azure authentication page.
@@ -55,7 +55,7 @@ To configure your instance of Octopus as an App, you need administrator permissi
  - Include `/api/users/authenticatedToken/AzureAD` at the end of your Octopus URL.
 
 :::div{.hint}
-Take care when you add this URL. They are **case-sensitive** and can be sensitive to trailing **slash** characters. You cannot use `HTTP` here and need to use `https`. You will need to use an SSL certificate from a Certificate Authority, such as [LetsEncrypt](https://letsencrypt.org/). You can do this by using Octopus [Let's Encrypt Integration](/docs/security/exposing-octopus/lets-encrypt-integration) or one from Active Directory Certificate Services.
+Take care when you add this URL. They are **case-sensitive** and can be sensitive to trailing **slash** characters. You cannot use `HTTP` here and need to use `https`. You will need to use an SSL certificate from a Certificate Authority, such as [LetsEncrypt](https://letsencrypt.org/). You can do this by using Octopus Deploy [Let's Encrypt Integration](/docs/security/exposing-octopus/lets-encrypt-integration) or one from Active Directory Certificate Services.
 :::
 
 :::figure
@@ -106,7 +106,7 @@ If you want to manage user/team membership via Microsoft Entra ID, you must conf
    ![Apply App Role value and name](/docs/img/security/authentication/images/aad-new-app-role-create-apply.png)
 
    :::div{.hint}
-   The **Value** property is the most important field. This value becomes the external Role ID you use later on when [adding this Role to a Team](/docs/security/users-and-teams/external-groups-and-roles/#ExternalGroupsandRoles-AddExternalRole) in Octopus.
+   The **Value** property is the most important field. This value becomes the external Role ID you use later on when [adding this Role to a Team](/docs/security/users-and-teams/external-groups-and-roles/#ExternalGroupsandRoles-AddExternalRole) in Octopus Deploy.
    :::
 
 ##### Edit Microsoft Entra ID App Manifest
@@ -154,7 +154,7 @@ After you have completed editing the manifest, select the **Save** option.
 :::
 
 :::div{.hint}
-The **value** property is the most important one. This value becomes the external Role ID you use later on when [adding this Role to a Team](/docs/security/users-and-teams) in Octopus.
+The **value** property is the most important one. This value becomes the external Role ID you use later on when [adding this Role to a Team](/docs/security/users-and-teams) in Octopus Deploy.
 :::
 
 :::div{.success}
@@ -206,7 +206,7 @@ In the Azure portal, navigate to the **Certificates & secrets** page and click *
 ![Generating a client secret](/docs/img/security/authentication/images/aad-client-secret.png)
 :::
 
-### Setting the Client ID, Client secret and Issuer in Octopus
+### Setting the Client ID, Client secret and Issuer in Octopus Deploy
 
 :::div{.hint}
 Support for OAuth code flow with PKCE was introduced in **Octopus 2022.2.4498**. If you are using a version older than this, the **Client secret** setting is not required.
@@ -332,7 +332,7 @@ This will maximize the chance for your existing users to sign in using Microsoft
 
 ## Next steps
 
-Now that you're using an external identity provider, it is easy to increase your security. You could consider configuring [Multi-Factor Authentication](https://docs.microsoft.com/en-us/azure/multi-factor-authentication/multi-factor-authentication), after all, Octopus has access to your production environments!
+Now that you're using an external identity provider, it is easy to increase your security. You could consider configuring [Multi-Factor Authentication](https://docs.microsoft.com/en-us/azure/multi-factor-authentication/multi-factor-authentication), after all, Octopus Deploy has access to your production environments!
 
 You should also consider disabling any authentication providers you aren't using, like username and password authentication.
 

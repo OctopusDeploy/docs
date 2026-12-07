@@ -7,7 +7,7 @@ description: How to add an Oracle Cloud Infrastructure (OCI) Container Registry 
 navOrder: 90
 ---
 
-Oracle Cloud Infrastructure (OCI) provides a container registry that can be used as an external feed for Octopus.
+Oracle Cloud Infrastructure (OCI) provides a container registry that can be used as an external feed for Octopus Deploy.
 
 ## Create an OCI container registry
 

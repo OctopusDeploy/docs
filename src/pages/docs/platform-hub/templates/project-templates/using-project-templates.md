@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-16
-modDate: 2026-12-01
+modDate: 2026-12-04
 title: Templated projects
 subtitle: How to create and manage projects from a project template
 icon: fa-solid fa-layer-group
@@ -11,7 +11,7 @@ description: How to create and manage projects from a project template
 navOrder: 171
 ---
 
-A **templated project** is a project created from a project template. It inherits the template's deployment process, channels, and variables, which you can't modify. You customize the project by supplying values for the parameters defined in the template, and by adding your own steps to any [slots](#slots) the template provides.
+A **templated project** is a project created from a project template. It inherits the template's deployment process and variables, which you can't modify. If the template manages channels and lifecycles, the project also inherits its channels and lifecycles each channel uses. You customize the project by supplying values for the parameters defined in the template, and by adding your own steps to any [slots](#slots) the template provides.
 
 ## Create a project from a template
 
@@ -82,7 +82,11 @@ For how to add and manage steps in slots, see [Using slots in project templates]
 
 ## Channels
 
-A templated project inherits its [channels](/docs/releases/channels) from the project template, along with the [lifecycles](/docs/releases/lifecycles) each channel uses. You can view the channels like you would in any other project, but you can't modify them.
+A project template either manages the [channels](/docs/releases/channels) and [lifecycles](/docs/releases/lifecycles) its projects use, or leaves each project to manage its own. For how template owners choose, see [Who manages channels and lifecycles](/docs/platform-hub/templates/project-templates#who-manages-channels-and-lifecycles).
+
+### Channels managed by the template
+
+The templated project inherits its channels from the project template, along with the lifecycles each channel uses. You can view the channels like you would in any other project, but you can't create, modify, or delete them. The project doesn't have a lifecycle of its own.
 
 The environments a channel can deploy to depend on the environment parameter values you set in your templated project. You can view the lifecycle configuration used by a channel after you've set all required environment parameter values.
 
@@ -90,11 +94,23 @@ The environments a channel can deploy to depend on the environment parameter val
 ![Channels in a templated project](/docs/img/platform-hub/project-templates/templated-project-channel.png)
 :::
 
+### Channels managed by each project
+
+The templated project manages its own channels and lifecycle, like a regular project. You can create, modify, and delete channels, and choose the project's lifecycle in its settings.
+
+Package version rules on your channels can reference the template's steps as well as steps you've added to slots.
+
+If the template has a Channels parameter, set it on the **Template Values** page to choose which of your channels the template's steps run for.
+
 ## Retention policies
 
-A templated project uses the retention policies set on its template's lifecycles. Octopus uses the environment parameter values you set in the project to determine which environments belong to each lifecycle phase.
+How retention works depends on who manages the project's channels and lifecycles.
 
-On Octopus Cloud if the template's policies exceed your license's retention limits, Octopus limits them to match your license and shows a message on the **Channels** page.
+When the template manages them, the project uses the retention policies set on the template's lifecycles. Octopus uses the environment parameter values you set in the project to determine which environments belong to each lifecycle phase. On Octopus Cloud if the template's policies exceed your license's retention limits, Octopus limits them to match your license and shows a message on the **Channels** page.
+
+When each project manages them, retention works the same way as in a regular project. Each channel uses its own lifecycle's policies, or the project's lifecycle if the channel doesn't have one.
+
+If the template changes who manages channels and lifecycles, releases created before the update are handled differently. See [Retention after the update](#retention-after-the-update).
 
 :::div{.hint}
 For Config as Code projects, Octopus reads environment parameter values from the project's default branch for every release, including releases created from other branches.
@@ -147,6 +163,51 @@ The dashboard shows a confirmation that the project has been updated to the new 
 If you can't create a release after the update, see [Troubleshooting](/docs/platform-hub/templates/project-templates/troubleshooting#cant-create-a-release-after-a-template-update).
 
 If the new version adds parameters, select **Review template values** on the confirmation and set any values they need.
+
+## Updates that change who manages channels and lifecycles
+
+A template owner can change whether the template manages channels and lifecycles. They can only publish this as a major version, so Octopus never applies it automatically.
+
+The **Review template update** drawer doesn't show this change. Check the release notes, or ask the template owner.
+
+### Before you update
+
+Delete any triggers that use the kind of channel the update removes:
+
+- If the template starts managing channels and lifecycles, delete triggers that use the project's own channels.
+- If the template stops managing channels and lifecycles, delete triggers that use the template's channels.
+
+This includes release creation triggers, scheduled deployment triggers, and the built-in feed trigger. If any remain, the update fails and lists the triggers to delete. After the update, recreate the triggers using the new channels.
+
+### When the template starts managing channels and lifecycles
+
+After the update:
+
+- The project uses the template's channels and lifecycles. You can't create, modify, or delete channels.
+- Octopus removes the project's lifecycle and hides the **Lifecycle** setting.
+- Octopus keeps the project's own channels, but hides them. You can't delete them.
+- Releases on the project's own channels still show on the dashboard, but Octopus doesn't suggest the next deployment or promotion for them.
+
+Set values for the template's environment parameters so its lifecycles can resolve to environments in your space.
+
+### When the template stops managing channels and lifecycles
+
+After the update:
+
+- Octopus assigns the space's **Default Lifecycle** to the project. If there isn't one, it assigns the first lifecycle by name. If the space has no lifecycles, the update fails. Change the project's lifecycle in its settings if you need to.
+- If the project has channels left over from before the template managed them, Octopus reuses them unchanged. Otherwise, it creates a default channel named **Default** that uses the project's lifecycle.
+- You can now create, modify, and delete channels like in a regular project.
+
+### Retention after the update
+
+When the template starts managing channels and lifecycles, Octopus still applies retention to releases on the project's own channels:
+
+- Channels without a lifecycle of their own, like **Default**, use the template's default lifecycle.
+- Channels with their own lifecycle keep using that lifecycle's policies.
+
+If the template's default lifecycle can't be resolved, for example because an environment parameter isn't set, Octopus keeps those releases and logs a warning.
+
+When the template stops managing channels and lifecycles, Octopus doesn't apply retention to releases created on the template's channels. Those releases are kept until you delete them.
 
 ## Review template update drawer
 

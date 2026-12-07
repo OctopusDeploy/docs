@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-10-01
 title: .NET deployments
-description: Octopus can help you perform repeatable, reliable deployments of your .NET applications.
+description: Octopus Deploy can help you perform repeatable, reliable deployments of your .NET applications.
 navOrder: 50
 hideInThisSectionHeader: true
 ---
@@ -13,7 +13,7 @@ hideInThisSectionHeader: true
 - [.NET](https://dotnet.microsoft.com/learn/dotnet/what-is-dotnet) (also known as .NET Core) for when you want your applications to be cross-platform. Suitable for websites, servers and command-line applications to run on Linux, Windows and macOS.
 - [.NET Framework](https://dotnet.microsoft.com/learn/dotnet/what-is-dotnet-framework) for websites, services, desktop applications targeting the Windows OS.
 
-Octopus can help you perform repeatable, reliable deployments of your .NET applications, whichever implementation you use.
+Octopus Deploy can help you perform repeatable, reliable deployments of your .NET applications, whichever implementation you use.
 
 ## Learn more
 

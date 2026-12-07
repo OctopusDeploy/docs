@@ -11,7 +11,7 @@ title: Projects
 
 Also reachable at `/api/projects`, `/api/spaces/{spaceIdentifier}/projects`.
 
-List all the projects in the supplied Octopus Space, from all project groups. The results will be sorted alphabetically by name.
+List all the projects in the supplied Octopus Deploy Space, from all project groups. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -32,7 +32,7 @@ List all the projects in the supplied Octopus Space, from all project groups. Th
 
 **Response**
 
-`200` — List all of the projects in the supplied Octopus Space, from all project groups. The results will be sorted alphabetically by name.
+`200` — List all of the projects in the supplied Octopus Deploy Space, from all project groups. The results will be sorted alphabetically by name.
 
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
@@ -566,7 +566,7 @@ Also reachable at `/api/projects`, `/api/spaces/{spaceIdentifier}/projects`.
 
 Also reachable at `/api/projects/all`, `/api/spaces/{spaceIdentifier}/projects/all`.
 
-List all of the projects in the supplied Octopus Space.
+List all of the projects in the supplied Octopus Deploy Space.
 
 **Path Parameters**
 
@@ -580,7 +580,7 @@ List all of the projects in the supplied Octopus Space.
 
 **Response**
 
-`200` — All of the project resources in the supplied Octopus Space.
+`200` — All of the project resources in the supplied Octopus Deploy Space.
 
 - **`AllowIgnoreChannelRules`** :span[boolean]{.type-label}
 - **`AutoCreateRelease`** :span[boolean]{.type-label}

@@ -15,7 +15,7 @@ If you have an unanswered question, please use the "Send Feedback" button at the
 
 ### What is Octopus Cloud?
 
-Octopus Cloud is the easiest way to start with Octopus; we take care of everything for you. Octopus Cloud has the same functionality as Octopus Server, delivered as a highly available, scalable, secure SaaS application hosted for you.
+Octopus Cloud is the easiest way to start with Octopus Deploy; we take care of everything for you. Octopus Cloud has the same functionality as Octopus Server, delivered as a highly available, scalable, secure SaaS application hosted for you.
 
 ### Where do I begin?
 
@@ -97,7 +97,7 @@ Yes. [Contact Support](https://octopus.com/company/contact) to arrange the reloc
 
 ### How does Octopus Cloud approach security?
 
-We pride ourselves on making Octopus a [secure product](/docs/security#octopus-cloud). In addition, Octopus Cloud instances are [secure and compliant](/docs/octopus-cloud#secure-and-compliant-out-of-the-box) out-of-the-box.
+We pride ourselves on making Octopus Deploy a [secure product](/docs/security#octopus-cloud). In addition, Octopus Cloud instances are [secure and compliant](/docs/octopus-cloud#secure-and-compliant-out-of-the-box) out-of-the-box.
 
 ### Is Octopus Cloud compliant with GDPR?
 
@@ -141,7 +141,7 @@ We make a list of all [our security advisories](https://advisories.octopus.com/)
 
 ### Has Octopus Cloud had any vulnerabilities in the past?
 
-Yes. We pride ourselves on making Octopus a secure product, but no software is ever bug-free, and occasionally, there have been security issues. We've published [all of our historical advisories](https://advisories.octopus.com/) since 2021.
+Yes. We pride ourselves on making Octopus Deploy a secure product, but no software is ever bug-free, and occasionally, there have been security issues. We've published [all of our historical advisories](https://advisories.octopus.com/) since 2021.
 
 ## Migration
 

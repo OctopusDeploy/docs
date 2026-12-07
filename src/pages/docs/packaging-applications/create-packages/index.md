@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Create packages
-description: Create packages for deployment with Octopus.
+description: Create packages for deployment with Octopus Deploy.
 navOrder: 10
 hideInThisSection: true
 ---
 
-There are a variety of tools you can use to package your applications, and as long as you can create [supported packages](/docs/packaging-applications/#supported-formats) you can deploy your applications with Octopus.
+There are a variety of tools you can use to package your applications, and as long as you can create [supported packages](/docs/packaging-applications/#supported-formats) you can deploy your applications with Octopus Deploy.
 
 We've created the following tools to help you package your applications:
 

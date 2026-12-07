@@ -7,13 +7,13 @@ description: Recommendations and techniques for configuring manual approvals in 
 navOrder: 10
 ---
 
-Building trust is critical when automating database deployments.  You are working on a process that changes your database, and unlike code, you cannot merely destroy and recreate a database.  Most database tooling Octopus integrates with provides the ability to generate a *what-if* report that is used for approvals.  It should show the SQL statements the tool is about to run as seeing the actual SQL statements contributes to that building of trust.  Additional information, such as release notes, also helps build trust.  This section walks through the various features as well as the deployment process.
+Building trust is critical when automating database deployments.  You are working on a process that changes your database, and unlike code, you cannot merely destroy and recreate a database.  Most database tooling Octopus Deploy integrates with provides the ability to generate a *what-if* report that is used for approvals.  It should show the SQL statements the tool is about to run as seeing the actual SQL statements contributes to that building of trust.  Additional information, such as release notes, also helps build trust.  This section walks through the various features as well as the deployment process.
 
 The high-level overview of the process is:
 
 1. Use database deployment tooling to generate the *what-if* report and create an [artifact](/docs/projects/deployment-process/artifacts).
 2. Send notifications to approvers.
-3. Pause the deployment using a [manual intervention](/docs/projects/built-in-step-templates/manual-intervention-and-approvals).  Approvers sign-in to Octopus, download the *what-if* report, review it, and give their approval.
+3. Pause the deployment using a [manual intervention](/docs/projects/built-in-step-templates/manual-intervention-and-approvals).  Approvers sign-in to Octopus Deploy, download the *what-if* report, review it, and give their approval.
 4. Use database deployment tooling to deploy the database changes.
 5. Once the deployment is complete, a notification of the deployment status is sent to the team.
 6. In production, failures are sent to the DBAs.
@@ -38,7 +38,7 @@ How the report is generated depends on the database tooling you chose.  Below ar
 The goal is to create a single file that can be uploaded as an [artifact](/docs/projects/deployment-process/artifacts) for the approvers to review.  
 
 :::figure
-![An artifact in Octopus](/docs/img/deployments/databases/common-patterns/images/manual_approval_artifacts.png)
+![An artifact in Octopus Deploy](/docs/img/deployments/databases/common-patterns/images/manual_approval_artifacts.png)
 :::
 
 ## Manual Interventions
@@ -85,7 +85,7 @@ You might have only `Test` and `Production`.  In that case, you could add an `Ap
 
 ## Notifications
 
-Notifications come in many forms.  With Octopus you have many options:
+Notifications come in many forms.  With Octopus Deploy you have many options:
 
 - [Slack](https://library.octopus.com/step-templates/99e6f203-3061-4018-9e34-4a3a9c3c3179/actiontemplate-slack-send-simple-notification)
 - [Microsoft Teams](https://library.octopus.com/step-templates/110a8b1e-4da4-498a-9209-ef8929c31168/actiontemplate-microsoft-teams-post-a-message)

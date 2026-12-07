@@ -23,7 +23,7 @@ Ubuntu 22.04 is approaching the end of its standard support, so we're upgrading 
 
 Users of Octopus Cloud using Ubuntu Dynamic Workers and running custom scripts or community steps may be impacted, as there are breaking changes between Ubuntu 22.04 and Ubuntu 24.04.
 
-If you only use built-in Octopus steps, you don't need to do anything. All built-in steps work on Ubuntu 24.04. Some community steps and custom scripts may be affected.
+If you only use built-in Octopus Deploy steps, you don't need to do anything. All built-in steps work on Ubuntu 24.04. Some community steps and custom scripts may be affected.
 
 ## What do I need to do?
 

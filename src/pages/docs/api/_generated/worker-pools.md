@@ -11,7 +11,7 @@ title: Worker Pools
 
 Also reachable at `/api/spaces/{spaceIdentifier}/workerpools`, `/api/workerpools`.
 
-Lists the name and ID of of the Worker Pools in the supplied Octopus Space. The results will be sorted by the `SortOrder` field on each Worker Pool.
+Lists the name and ID of of the Worker Pools in the supplied Octopus Deploy Space. The results will be sorted by the `SortOrder` field on each Worker Pool.
 
 **Path Parameters**
 
@@ -202,7 +202,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/workerpools`, `/api/workerpools
 
 Also reachable at `/api/spaces/{spaceIdentifier}/workerpools/all`, `/api/workerpools/all`.
 
-Lists the name and ID of of the Worker Pools in the supplied Octopus Space. The results will be sorted by the `SortOrder` field on each Worker Pool.
+Lists the name and ID of of the Worker Pools in the supplied Octopus Deploy Space. The results will be sorted by the `SortOrder` field on each Worker Pool.
 
 **Path Parameters**
 

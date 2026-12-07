@@ -121,10 +121,10 @@ The hardened image supports the same core [environment variables](/docs/installa
 
 | Name | Description |
 | --- | --- |
-| **ACCEPT_EULA** | Must be set to `Y` to accept the [Octopus EULA](https://octopus.com/company/legal). The container won't start without it. |
+| **ACCEPT_EULA** | Must be set to `Y` to accept the [Octopus Deploy EULA](https://octopus.com/company/legal). The container won't start without it. |
 | **DB_CONNECTION_STRING** | Connection string to the SQL Server database. Required. |
 | **MASTER_KEY** | The master key for an existing database. If not supplied and the database doesn't exist, Octopus generates a new one. Required if the database already exists. |
-| **OCTOPUS_SERVER_BASE64_LICENSE** | Your Octopus license key, base64 encoded. |
+| **OCTOPUS_SERVER_BASE64_LICENSE** | Your Octopus Deploy license key, base64 encoded. |
 | **ADMIN_USERNAME** | The admin user to create. Defaults to `admin`. |
 | **ADMIN_PASSWORD** | The password for the admin user. If not supplied, a default password is used. |
 | **ADMIN_EMAIL** | The email address for the admin user. |

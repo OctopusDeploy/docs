@@ -6,7 +6,7 @@ title: Deployments
 navTitle: Overview
 navSection: Deployments
 navOrder: 10
-description: Best practices for deployments (and runbooks) you can adopt to set yourself up for success in using Octopus. 
+description: Best practices for deployments (and runbooks) you can adopt to set yourself up for success in using Octopus Deploy. 
 hideInThisSection: true
 ---
 

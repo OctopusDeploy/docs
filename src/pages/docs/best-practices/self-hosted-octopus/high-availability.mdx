@@ -27,10 +27,10 @@ One of the benefits of High Availability is the database and file storage is run
 :::
 
 :::figure
-![Octopus Self-Hosted Reference Diagram](/docs/img/installation/octopus-install-diagram.png)
+![Octopus Deploy Self-Hosted Reference Diagram](/docs/img/installation/octopus-install-diagram.png)
 :::
 
-This implementation guide will help configure High Availability. If you are looking for an in-depth set of recommendations, please refer to our white paper on [Best Practices for Self-Hosted Octopus HA/DR](https://octopus.com/whitepapers/best-practice-for-self-hosted-octopus-deploy-ha-dr).
+This implementation guide will help configure High Availability. If you are looking for an in-depth set of recommendations, please refer to our white paper on [Best Practices for Self-Hosted Octopus Deploy HA/DR](https://octopus.com/whitepapers/best-practice-for-self-hosted-octopus-deploy-ha-dr).
 
 ## How High Availability Works
 
@@ -39,7 +39,7 @@ High Availability (HA) distributes load between multiple nodes. There are two ki
 1. Tasks (Deployments, runbook runs, health checks, package re-indexing, system integrity checks, etc.)
 2. User Interface via the Web UI and REST API (Users, build server integrations, deployment target registrations, etc.)
 
-Tasks are placed onto a first-in-first-out (FIFO) queue. By default, each Octopus node is configured to process five (5) tasks concurrently, which [can be updated in the UI](/docs/support/increase-the-octopus-server-task-cap). That is known as the task cap. Once the task cap is reached, the remaining tasks in the queue will wait until one of the other tasks is finished.
+Tasks are placed onto a first-in-first-out (FIFO) queue. By default, each Octopus Deploy node is configured to process five (5) tasks concurrently, which [can be updated in the UI](/docs/support/increase-the-octopus-server-task-cap). That is known as the task cap. Once the task cap is reached, the remaining tasks in the queue will wait until one of the other tasks is finished.
 
 Each Octopus Server node has a separate task cap. High Availability allows you to scale the task cap horizontally. If you have two (2) Octopus Server nodes each with a task cap of 10, you can process 20 concurrent tasks. Each node will pull items from the task queue and process them.
 
@@ -47,16 +47,16 @@ Learn more about [how High Availability processes tasks in the queue](/docs/admi
 
 ## High Availability Limits
 
-Octopus's High Availability functionality provides many benefits, but it has limits.
+Octopus Deploy's High Availability functionality provides many benefits, but it has limits.
 
-1. All Octopus Server nodes must run the same version of Octopus. Upgrading to a newer version of Octopus will require an outage as you upgrade all nodes.
-1. You cannot specify the node a deployment or runbook run to execute on. Octopus uses a FIFO queue, nodes will pick up any pending tasks.
-1. If a deployment or runbook run fails, it fails. Octopus will not automatically attempt to re-run that failed deployment or runbook run on a different node. In our experience, changing nodes rarely has been the solution to a failed deployment or runbook run.
+1. All Octopus Server nodes must run the same version of Octopus Deploy. Upgrading to a newer version of Octopus Deploy will require an outage as you upgrade all nodes.
+1. You cannot specify the node a deployment or runbook run to execute on. Octopus Deploy uses a FIFO queue, nodes will pick up any pending tasks.
+1. If a deployment or runbook run fails, it fails. Octopus Deploy will not automatically attempt to re-run that failed deployment or runbook run on a different node. In our experience, changing nodes rarely has been the solution to a failed deployment or runbook run.
 1. All the Octopus Server nodes must connect to the same database.
 1. Octopus Server nodes have no concept of a "read-only" connection to a database. All online nodes perform write operations to the database. Even if it is not processing tasks.
 1. Octopus Server nodes are sensitive to latency to SQL Server and the file storage. The Octopus Server nodes, SQL Server, and file storage should all be located in the same data center or cloud region. The latency between availability zones within the same cloud region is acceptable. While the latency between cloud regions or data centers is not.
 
-Generally, these limits are encountered when our users attempt to use Octopus's High Availability functionality for disaster recovery in a hot/hot configuration. A hot/hot configuration between two or more data centers or cloud regions is not supported or recommended. Please see our white paper on recommendations for [high availability and disaster recovery](https://octopus.com/whitepapers/best-practice-for-self-hosted-octopus-deploy-ha-dr).
+Generally, these limits are encountered when our users attempt to use Octopus Deploy's High Availability functionality for disaster recovery in a hot/hot configuration. A hot/hot configuration between two or more data centers or cloud regions is not supported or recommended. Please see our white paper on recommendations for [high availability and disaster recovery](https://octopus.com/whitepapers/best-practice-for-self-hosted-octopus-deploy-ha-dr).
 
 ## Calculating Task Cap
 
@@ -85,7 +85,7 @@ We've created a series of lookup tables where you can see the number of deployme
 
 ## Licensing
 
-Each Octopus SQL Server database is a unique **Instance**. Nodes are the Octopus Server service that connects to the database. High Availability occurs when two or more nodes connect to the same Octopus database. An HA Cluster refers to all components, the load balancer, nodes, database, and shared storage.
+Each Octopus Deploy SQL Server database is a unique **Instance**. Nodes are the Octopus Server service that connects to the database. High Availability occurs when two or more nodes connect to the same Octopus Deploy database. An HA Cluster refers to all components, the load balancer, nodes, database, and shared storage.
 
 For self-hosted customers, High Availability is available for the following license types:
 
@@ -102,19 +102,19 @@ If you do not have that node in your license key then you are limited to a singl
 
 ## Infrastructure
 
-Octopus's High Availability functionality requires you to create and configure infrastructure for Octopus Server nodes, a database, shared storage, and a load balancer. This section will provide the necessary details required for each of those components.
+Octopus Deploy's High Availability functionality requires you to create and configure infrastructure for Octopus Server nodes, a database, shared storage, and a load balancer. This section will provide the necessary details required for each of those components.
 
 ### Octopus Server nodes
 
-The Octopus Server nodes host and run the Octopus Server service. We support running Octopus on Windows Server 2016 or greater as well as running Octopus in a container.
+The Octopus Server nodes host and run the Octopus Server service. We support running Octopus Deploy on Windows Server 2016 or greater as well as running Octopus Deploy in a container.
 
-- [Octopus MSI](https://octopus.com/downloads)
-- [Octopus Container](https://hub.docker.com/r/octopusdeploy/octopusdeploy)
-- [Octopus Helm Chart](https://github.com/OctopusDeploy/helm-charts/tree/main/charts/octopus-deploy#usage)
+- [Octopus Deploy MSI](https://octopus.com/downloads)
+- [Octopus Deploy Container](https://hub.docker.com/r/octopusdeploy/octopusdeploy)
+- [Octopus Deploy Helm Chart](https://github.com/OctopusDeploy/helm-charts/tree/main/charts/octopus-deploy#usage)
 
 <OctopusInstanceMixedOSWarning />
 
-How to install and configure Octopus on these nodes is outside the scope of this implementation guide. You can find detailed instructions in the links below.
+How to install and configure Octopus Deploy on these nodes is outside the scope of this implementation guide. You can find detailed instructions in the links below.
 
 - [Installing Octopus on Windows](/docs/installation#install-octopus)
 - [Running Octopus on Kubernetes](/docs/installation/octopus-server-linux-container/octopus-in-kubernetes)
@@ -146,11 +146,11 @@ In our research the biggest limiting factor in processing concurrent tasks is th
 
 ### Database
 
-Octopus stores project, environment, and deployment-related data in a shared Microsoft SQL Server Database. You can host that SQL Database on a self-managed SQL server, or use one of the many popular cloud providers. We recommend picking the option based on where you plan on hosting Octopus.
+Octopus Deploy stores project, environment, and deployment-related data in a shared Microsoft SQL Server Database. You can host that SQL Database on a self-managed SQL server, or use one of the many popular cloud providers. We recommend picking the option based on where you plan on hosting Octopus Deploy.
 
 #### Database Compute Resources
 
-The amount of compute resources to assign the databases is based on the total amount of concurrent tasks you wish to process. Below is a baseline of resources. You are responsible for monitoring the compute resource utilization of your database to ensure you aren't over or under-provisioning. We have some customers in Octopus Cloud who require 3200 DTUs due to their Octopus usage.
+The amount of compute resources to assign the databases is based on the total amount of concurrent tasks you wish to process. Below is a baseline of resources. You are responsible for monitoring the compute resource utilization of your database to ensure you aren't over or under-provisioning. We have some customers in Octopus Cloud who require 3200 DTUs due to their Octopus Deploy usage.
 
 | Total Task Cap | Virtual Machine Host      | Azure DTUs   |
 | -------------- | ------------------------- | ------------ |
@@ -162,7 +162,7 @@ The amount of compute resources to assign the databases is based on the total am
 
 #### Database High Availability
 
-Since the database is shared, the database server must be also highly available. Octopus supports a variety of SQL Server editions, from SQL Server Express up to Enterprise as well as managed SQL Server. How the database is made highly available is really up to you; to Octopus, it's just a connection string. We are not experts on SQL Server high availability, so if you have an on-site DBA team, we recommend using them.
+Since the database is shared, the database server must be also highly available. Octopus Deploy supports a variety of SQL Server editions, from SQL Server Express up to Enterprise as well as managed SQL Server. How the database is made highly available is really up to you; to Octopus, it's just a connection string. We are not experts on SQL Server high availability, so if you have an on-site DBA team, we recommend using them.
 
 Octopus High Availability works with:
 
@@ -177,7 +177,7 @@ Octopus High Availability has not been tested with Log Shipping or Database Mirr
 
 #### Database Implementation Guides
 
-If you wish to learn more about how to configure Octopus with a specific hosting option, please refer to our installation guides.
+If you wish to learn more about how to configure Octopus Deploy with a specific hosting option, please refer to our installation guides.
 
 - [Self-Managed SQL Server](/docs/installation/sql-database/self-managed-sql-server)
 - [AWS RDS](/docs/installation/sql-database/aws-rds)
@@ -214,7 +214,7 @@ Your file storage should be hosted in the same data center or cloud region as th
 
 ### Load Balancer
 
-Octopus only has two possible inbound connections.
+Octopus Deploy only has two possible inbound connections.
 
 1. Web UI / Web API over http/https (ports 80/443)
 2. Polling Tentacles over TCP (port 10943)
@@ -225,7 +225,7 @@ For the Web UI and API traffic you can leverage SSL offloading. For Polling Tent
 
 #### Health Checks
 
-Octopus provides an endpoint you can use for health checks for your load balancer to ping: `/api/octopusservernodes/ping`.
+Octopus Deploy provides an endpoint you can use for health checks for your load balancer to ping: `/api/octopusservernodes/ping`.
 
 Making a standard `HTTP GET` request to this URL on your Octopus Server nodes will return:
 
@@ -268,7 +268,7 @@ You have two options:
    3. Node3 would be: octopus.domain.com:10945
 
 :::div{.hint}
-For Polling Tentacles, SSL offloading is not supported. Octopus and the Tentacle establishes a two-way trust using the certificates created by Octopus and the Tentacle. If either of them doesn't match, the connection is closed and all commands are rejected.
+For Polling Tentacles, SSL offloading is not supported. Octopus Deploy and the Tentacle establishes a two-way trust using the certificates created by Octopus Deploy and the Tentacle. If either of them doesn't match, the connection is closed and all commands are rejected.
 :::
 
 #### Additional Load Balancer Resources
@@ -283,17 +283,17 @@ We've created guides for configuring many popular load balancers.
 - [Azure Load Balancers](/docs/installation/load-balancers/azure-load-balancers)
 - [GCP Load Balancers](/docs/installation/load-balancers/gcp-load-balancers)
 
-## Octopus Configuration
+## Octopus Deploy Configuration
 
-Once the infrastructure is in place to support high availability, you can then start configuring Octopus to leverage it. The good news is if you have an existing instance in place you can update the configuration without having to rebuild everything.
+Once the infrastructure is in place to support high availability, you can then start configuring Octopus Deploy to leverage it. The good news is if you have an existing instance in place you can update the configuration without having to rebuild everything.
 
 ### Creating a new instance
 
-When creating a new instance, you must start with a single node. Once that is up and running, you can add additional nodes. When you create a new Octopus instance, it will run a series of SQL Scripts to populate the Octopus database with the appropriate tables, views, and stored procedures.
+When creating a new instance, you must start with a single node. Once that is up and running, you can add additional nodes. When you create a new Octopus Deploy instance, it will run a series of SQL Scripts to populate the Octopus Deploy database with the appropriate tables, views, and stored procedures.
 
 #### Windows Host
 
-Follow these steps if you elect to host Octopus on Windows Servers.
+Follow these steps if you elect to host Octopus Deploy on Windows Servers.
 
 1. Download the latest MSI from [Octopus Downloads](https://octopus.com/downloads)
 1. Install the MSI on the Windows Server. Once complete, it will start the Octopus Setup Wizard.
@@ -305,11 +305,11 @@ Follow these steps if you elect to host Octopus on Windows Servers.
 Octopus.Server.exe path --clusterShared \\OctoShared\OctopusData
 ```
 
-Learn more at [Installing Octopus Overview](/docs/installation#install-octopus)
+Learn more at [Installing Octopus Deploy Overview](/docs/installation#install-octopus)
 
 #### Container Host
 
-Follow these steps if you elect to host Octopus on a container host like Kubernetes.
+Follow these steps if you elect to host Octopus Deploy on a container host like Kubernetes.
 
 1. Generate a Master Key using `openssl rand 32 | base64`.
 1. Send that master key, along with the database connection string and volume mounts to the container or helm chart.
@@ -326,27 +326,27 @@ Migrating an existing instance is possible, and for most configurations can be c
 
 #### Backup the Master Key
 
-Before getting started, it is important to ensure you have a backup of the master key. The master key is used by Octopus to encrypt and decrypt data within the Octopus database. If this master key is lost, you will have to reset all the encrypted items in your database.
+Before getting started, it is important to ensure you have a backup of the master key. The master key is used by Octopus Deploy to encrypt and decrypt data within the Octopus Deploy database. If this master key is lost, you will have to reset all the encrypted items in your database.
 
 Learn more about [retrieving the master key](/docs/security/data-encryption#your-master-key).
 
 #### Migrating Database
 
-In our experience, it is uncommon to have the Octopus service and database running on the same server for a production instance. You can skip this step if your database is already running on a SQL Server cluster, on a managed server like AWS RDS or Azure SQL, or leveraging always-on High Availability.
+In our experience, it is uncommon to have the Octopus Deploy service and database running on the same server for a production instance. You can skip this step if your database is already running on a SQL Server cluster, on a managed server like AWS RDS or Azure SQL, or leveraging always-on High Availability.
 
 If you need to move the database the process is:
 
-1. Turn off the Octopus service.
+1. Turn off the Octopus Deploy service.
 1. Perform a full backup of the existing database.
 1. Restore the database to the desired SQL Server location.
 1. Update the connection string for the existing service.
-1. Turn back on the Octopus service.
+1. Turn back on the Octopus Deploy service.
 
 Learn more about [moving the Octopus Server Database](/docs/administration/managing-infrastructure/moving-your-octopus/move-the-database).
 
 #### Migrating File Storage
 
-Typically, the file storage takes the most time of the high availability migration. The good news is you can do most of the work prior to the cutover. The file storage stores items like deployment logs and runbook run logs. Once a deployment or runbook run is complete, Octopus will leave those files until they are deleted by the retention policies.
+Typically, the file storage takes the most time of the high availability migration. The good news is you can do most of the work prior to the cutover. The file storage stores items like deployment logs and runbook run logs. Once a deployment or runbook run is complete, Octopus Deploy will leave those files until they are deleted by the retention policies.
 
 The following work can be completed without turning off any Octopus Server nodes. Your Octopus instance might have years worth of data. It can take hours or days to finish copying all the files over.
 
@@ -359,9 +359,9 @@ The following work can be completed without turning off any Octopus Server nodes
    6. Telemetry
 2. Using tools such as `robocopy` or `rsync` copy the files and subdirectories to the corresponding folder. Leverage the mirror functionality to ensure your file share folder structure matches the original.
 
-Once the files are copied over, you can update your Octopus instance to point to the file share.
+Once the files are copied over, you can update your Octopus Deploy instance to point to the file share.
 
-- Turn off the Octopus service.
+- Turn off the Octopus Deploy service.
 - Run `robocopy` or `rsync` one final time to pick up any new files since the last sync.
 - Run the following PowerShell script to update Octopus to point to the new directory.
 
@@ -372,7 +372,7 @@ $filePath = "YOUR ROOT DIRECTORY"
 & .\Octopus.Server.exe path --clusterShared "$filePath"
 ```
 
-- Turn back on your Octopus service.
+- Turn back on your Octopus Deploy service.
 
 Learn more about [moving the Octopus Server folders](/docs/administration/managing-infrastructure/moving-your-octopus/move-the-home-directory#move-other-folders).
 
@@ -384,7 +384,7 @@ For Web UI and API traffic, migrating to a load balancer should be seamless. Use
 
 Generally, the same process is followed when adding new nodes to an existing High Availability cluster.
 
-1. Ensure the new host, be it Windows or Containers, can connect to the Octopus database and file storage.
+1. Ensure the new host, be it Windows or Containers, can connect to the Octopus Deploy database and file storage.
 1. Run a script to configure the Octopus Server node instance on a Windows machine or to start up a new container. You'll need to provide the master key and database connection information. For containers, you'll also need to provide the volume mounts.
 1. Add that new node to the load balancers.
 1. Update all the polling tentacles to connect to that new node.
@@ -412,17 +412,17 @@ More details at [Polling Tentacles with Octopus High Availability](/docs/adminis
 
 ## Maintenance
 
-Most of the maintenance concerns for an Octopus High Available cluster are related to:
+Most of the maintenance concerns for an Octopus Deploy High Available cluster are related to:
 
 - The availability of each node.
 - The work each node is performing.
 - Each node's connectivity to the database and file storage.
 - Each node's connectivity to all the deployment targets.
-- Ensuring all the nodes are running the same version of Octopus.
+- Ensuring all the nodes are running the same version of Octopus Deploy.
 
 ### Node configuration page
 
-A dedicated page to High Availability within the Octopus user interface can be accessed via **Configuration -> Nodes.**  
+A dedicated page to High Availability within the Octopus Deploy user interface can be accessed via **Configuration -> Nodes.**  
 
 That page provides the following functionality:
 
@@ -485,7 +485,7 @@ If an Octopus Server node cannot connect to the database it will start then imme
 
 ### Connectivity issues with the file storage
 
-Octopus is generally more forgiving if it cannot access the files. There are scenarios in which the Octopus service will not start, typically on permissions denied or the path cannot be found. However, if the paths exist, but they don't have data, then Octopus will continue to run.
+Octopus Deploy is generally more forgiving if it cannot access the files. There are scenarios in which the Octopus Deploy service will not start, typically on permissions denied or the path cannot be found. However, if the paths exist, but they don't have data, then Octopus will continue to run.
 
 The telltale signs are:
 
@@ -498,12 +498,12 @@ The telltale signs are:
 The paths to the file storage are stored within the database. That means all nodes will use the same path.
 
 - Ensure the file storage paths point to a file share. The file storage must be on a file share accessible by all nodes. It cannot be a local drive.
-- When running Octopus on Windows ensure the account the Octopus Windows Service is running as can access those file shares.
-- When running Octopus on a container ensure the volumes are all mounted properly.
+- When running Octopus Deploy on Windows ensure the account the Octopus Deploy Windows Service is running as can access those file shares.
+- When running Octopus Deploy on a container ensure the volumes are all mounted properly.
 
-### Upgrading the Octopus version
+### Upgrading the Octopus Deploy version
 
-Upgrading an HA cluster to the latest Octopus version will require an outage window as all nodes must be upgraded at the same time. Octopus provides the capability to upgrade from almost any modern version. For example, upgrading from 2022.2 to 2024.2. Because of that, database changes are not backward compatible.
+Upgrading an HA cluster to the latest Octopus Deploy version will require an outage window as all nodes must be upgraded at the same time. Octopus Deploy provides the capability to upgrade from almost any modern version. For example, upgrading from 2022.2 to 2024.2. Because of that, database changes are not backward compatible.
 
 The upgrade process will be:
 

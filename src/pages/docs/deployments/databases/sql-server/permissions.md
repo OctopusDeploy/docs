@@ -37,7 +37,7 @@ With those two charts in mind, below are some recommended permissions sets.
 
 ## Fully automated database deployments permission recommendation
 
-Following DevOps principles, everything that can be automated should be automated.  This includes creating databases, user management, schema changes, and data changes.  Octopus plus the third-party tool of your choice can handle that. The deployment account should have these roles assigned:
+Following DevOps principles, everything that can be automated should be automated.  This includes creating databases, user management, schema changes, and data changes.  Octopus Deploy plus the third-party tool of your choice can handle that. The deployment account should have these roles assigned:
 
 - Server permissions:
     - `dbcreator`: Permission to create new databases.

@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: LDAP Authentication
-description: Octopus can use LDAP authentication to identify users.
+description: Octopus Deploy can use LDAP authentication to identify users.
 navOrder: 20
 ---
 import AdminUser from 'src/shared-content/installation/admin-user.include.md';
@@ -14,9 +14,9 @@ LDAP authentication can only be configured for Octopus Server, the Octopus Linux
 
 Octopus provides an LDAP authentication provider allowing you to use an existing LDAP Server to authenticate with Octopus.  
 
-From **Octopus 2021.2**, the LDAP Authentication provider is available out-of-the-box as one of [a number of custom Server extensions](/docs/administration/server-extensibility/customizing-an-octopus-deploy-server-extension) provided as part of the Octopus installation. It is an open-source project, and the source code is available on [GitHub](https://github.com/OctopusDeploy/LdapAuthenticationProvider).
+From **Octopus 2021.2**, the LDAP Authentication provider is available out-of-the-box as one of [a number of custom Server extensions](/docs/administration/server-extensibility/customizing-an-octopus-deploy-server-extension) provided as part of the Octopus Deploy installation. It is an open-source project, and the source code is available on [GitHub](https://github.com/OctopusDeploy/LdapAuthenticationProvider).
 
-This guide will walk you through how to configure the LDAP authentication provider in Octopus.  This example will enable Octopus to authenticate to the domain `devopswalker.local`.  
+This guide will walk you through how to configure the LDAP authentication provider in Octopus Deploy.  This example will enable Octopus Deploy to authenticate to the domain `devopswalker.local`.  
 
 ## LDAP background
 
@@ -30,7 +30,7 @@ As LDAP is a protocol, not a directory server, it has these advantages:
 
 ## Secure your LDAP server
 
-By default, LDAP traffic is not encrypted.  By monitoring network traffic, an eavesdropper could learn your LDAP password.  Before configuring the LDAP provider in Octopus, please consult the vendor documentation for your directory server for communicating over SSL or TLS.  Securing an LDAP server is outside the scope of this guide.  The rest of this guide assumes you have worked with your system administrators on securing your LDAP server.
+By default, LDAP traffic is not encrypted.  By monitoring network traffic, an eavesdropper could learn your LDAP password.  Before configuring the LDAP provider in Octopus Deploy, please consult the vendor documentation for your directory server for communicating over SSL or TLS.  Securing an LDAP server is outside the scope of this guide.  The rest of this guide assumes you have worked with your system administrators on securing your LDAP server.
 
 ## Understanding DNs
 
@@ -156,7 +156,7 @@ If you encounter errors configuring the LDAP authentication provider, you can do
 
 ### Take Octopus out of the equation
 
-The first recommendation is to use an LDAP lookup tool, such as [ldp.exe](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771022(v=ws.11)) for Windows (or [ldapsearch](https://wiki.debian.org/LDAP/LDAPUtils) for Linux), to connect to your directory server over LDAP.  Run that tool from the same server hosting Octopus.  If that tool cannot connect, then chances are there is a firewall or some other configuration issue you'll need to fix.
+The first recommendation is to use an LDAP lookup tool, such as [ldp.exe](https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771022(v=ws.11)) for Windows (or [ldapsearch](https://wiki.debian.org/LDAP/LDAPUtils) for Linux), to connect to your directory server over LDAP.  Run that tool from the same server hosting Octopus Deploy.  If that tool cannot connect, then chances are there is a firewall or some other configuration issue you'll need to fix.
 
 ### Review the logs
 

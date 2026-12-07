@@ -30,7 +30,7 @@ You can prepare for that by doing the following:
 - Provision the SQL Server Instance (if it doesn't already exist).
 - Create the SQL Server user Octopus will use to log into SQL Server (if it doesn't already exist).
 
-After the SQL Server has been provisioned and the user has been created, you'll want to ensure Octopus can connect to the SQL Server.  It is important to do this on the server hosting Octopus with the same user the Octopus Windows Service is running as.  If the Octopus Windows Service is running as a `Local System` any administrator account should work for this test.
+After the SQL Server has been provisioned and the user has been created, you'll want to ensure Octopus Deploy can connect to the SQL Server.  It is important to do this on the server hosting Octopus Deploy with the same user the Octopus Deploy Windows Service is running as.  If the Octopus Deploy Windows Service is running as a `Local System` any administrator account should work for this test.
 
 ```powershell
 $userName = ""
@@ -57,12 +57,12 @@ $sqlConnection.Close()
 ```
 
 :::div{.hint}
-You can run that script using the Octopus [script console](/docs/administration/managing-infrastructure/script-console).  If you are using a SQL Login, you'll want to change the user's password after your run your tests as that password will appear in the task log.
+You can run that script using the Octopus Deploy [script console](/docs/administration/managing-infrastructure/script-console).  If you are using a SQL Login, you'll want to change the user's password after your run your tests as that password will appear in the task log.
 :::
 
 ### Moving BLOB data
 
-Most of the BLOB data (task logs, artifacts, packages, imports, event exports etc) stored on the file system can be copied to the new location prior to the outage window.  Doing so will reduce the amount of copying you have to do during the outage windows.  In addition, you can make sure your Octopus instance can use that shared location by running a test script to create and delete a file.  
+Most of the BLOB data (task logs, artifacts, packages, imports, event exports etc) stored on the file system can be copied to the new location prior to the outage window.  Doing so will reduce the amount of copying you have to do during the outage windows.  In addition, you can make sure your Octopus Deploy instance can use that shared location by running a test script to create and delete a file.  
 
 - Provision the shared storage folder.
 - Use the [script console](/docs/administration/managing-infrastructure/script-console) to ensure Octopus can connect to the shared folder and create files.
@@ -87,7 +87,7 @@ robocopy C:\Octopus\EventExports \\your-file-share\OctopusHA\EventExports /mir /
 
 ### Configure load balancer
 
-Octopus must sit behind a load balancer when configured in HA mode.  We recommend creating a new URL for your Octopus HA cluster.  For example, if the current URL for your Octopus Instance is `octopus.your-domain.local`, the load-balanced URL could be `octopus-ha.your-domain.local`.  
+Octopus Deploy must sit behind a load balancer when configured in HA mode.  We recommend creating a new URL for your Octopus HA cluster.  For example, if the current URL for your Octopus Instance is `octopus.your-domain.local`, the load-balanced URL could be `octopus-ha.your-domain.local`.  
 
 The advantage of a new URL is:
 
@@ -97,13 +97,13 @@ The advantage of a new URL is:
 
 ## Outage windows
 
-The below steps will cause an outage in Octopus.  With all the prep work, the outage window should be small.  If possible, we recommend making these change off-hours.  In addition, you don't have to do them all in one outage window.  You can move the database in one outage window, and the file system in the other outage window.  
+The below steps will cause an outage in Octopus Deploy.  With all the prep work, the outage window should be small.  If possible, we recommend making these change off-hours.  In addition, you don't have to do them all in one outage window.  You can move the database in one outage window, and the file system in the other outage window.  
 
 During your outage window, perform the following steps (skip the sections that don't apply).
 
 1. Ensure you have a backup of your master key.
 1. Enable [Maintenance Mode](/docs/administration/managing-infrastructure/maintenance-mode) to prevent anyone from deploying or making changes during the upgrade.
-1. Stop the Octopus Windows service.
+1. Stop the Octopus Deploy Windows service.
 
 ### Move the database
 
@@ -146,9 +146,9 @@ Your version might not have all the above paths.  Remove them from the script if
 
 ### After moving database and file storage
 
-After you finish moving the database and file storage, it is time to turn back on your Octopus instance.
+After you finish moving the database and file storage, it is time to turn back on your Octopus Deploy instance.
 
-1. Turn back on the Octopus instance.  If the instance fails to start, that indicates a database connection issue.
+1. Turn back on the Octopus Deploy instance.  If the instance fails to start, that indicates a database connection issue.
 1. Log in to your instance.
 1. Navigate to previous deployments.  If you cannot see the task logs, that indicates a file storage issue.
 1. Perform a couple of test deployments.
@@ -159,7 +159,7 @@ After you finish moving the database and file storage, it is time to turn back o
 
 After configuring a load balancer and moving the database and files, adding a new node is trivial.  
 
-1. Create a new server to host Octopus.
+1. Create a new server to host Octopus Deploy.
 1. Install the same version by downloading it from our [download archive](https://octopus.com/downloads/previous).
 1. When the Octopus Manager loads, click the `Add this instance to a High Availability cluster` and follow the wizard.
 1. Add that server to your load balancer.

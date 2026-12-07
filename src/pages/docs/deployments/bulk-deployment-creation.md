@@ -4,7 +4,7 @@ pubDate: 2023-09-13
 modDate: 2026-10-13
 title: Bulk deployment creation
 icon: fa-solid fa-cubes-stacked
-description: Octopus can use bulk deployment creation when deploying to multiple environments or tenants
+description: Octopus Deploy can use bulk deployment creation when deploying to multiple environments or tenants
 navOrder: 170
 ---
 

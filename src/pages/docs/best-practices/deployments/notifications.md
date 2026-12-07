@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2026-07-06
 title: Notifications
-description: Guidelines and recommendations for notifications in Octopus.
+description: Guidelines and recommendations for notifications in Octopus Deploy.
 navOrder: 100
 hideInThisSection: true
 ---
 
-Octopus provides multiple mechanisms for notifying you and your users of specific actions within Octopus.  These include:
+Octopus Deploy provides multiple mechanisms for notifying you and your users of specific actions within Octopus Deploy.  These include:
 
 - [Subscriptions](/docs/administration/managing-infrastructure/subscriptions) to send out notifications when specific events occur within Octopus.  Email, webhook, and Slack subscriptions are supported.
 - [Email notification step](/docs/projects/built-in-step-templates/email-notifications) to send out an email during a deployment or runbook run.
@@ -18,7 +18,7 @@ Octopus provides multiple mechanisms for notifying you and your users of specifi
 
 ## Subscriptions
 
-Subscriptions allow you to receive an email or send a message to a webhook for specific events in Octopus.  Every action in Octopus is added to the audit log.  When an entry is added to the audit log, it is assigned a category and a document type.  
+Subscriptions allow you to receive an email or send a message to a webhook for specific events in Octopus Deploy.  Every action in Octopus Deploy is added to the audit log.  When an entry is added to the audit log, it is assigned a category and a document type.  
 
 - Document types are the "what was changed."  For example, accounts, deployments, projects, releases, and so on.
 - Categories are what caused it to change.  For example, deployment started, deployment failed, API key expired, and so on.
@@ -42,7 +42,7 @@ When creating subscriptions, these are our recommendations:
 - If you want to create a filter to monitor for changes to the runbook process, deployment process, variables, or variable sets, the event category will be `Document Modified.`
 - Don't mix and match disparate event categories.  For example, don't have a subscription, look for `API Key Expired` and `Build Information Created` events.  That is very hard to maintain and is confusing.
 - The majority of events don't include information about projects or environments.  Combining project or environment filters to event categories such as `Login Banned` will result in the subscription not firing.
-- Octopus sends a specific [JSON payload](/docs/administration/managing-infrastructure/subscriptions/#Subscriptions-WebhookNotifications) via webhook to your service.  Generally, this won't be enough information; you will need to use the payload sent to make API calls to gather more details.
+- Octopus Deploy sends a specific [JSON payload](/docs/administration/managing-infrastructure/subscriptions/#Subscriptions-WebhookNotifications) via webhook to your service.  Generally, this won't be enough information; you will need to use the payload sent to make API calls to gather more details.
 - You cannot customize the email messages sent out.  If you are looking for a custom email message sent during a deployment or runbook run, we recommend using the email notification step.
 
 ## Notifications during runbook runs or deployments
@@ -53,12 +53,12 @@ Regardless of the notification technology (email, Slack, MS Teams, etc.), the re
 
 - Create a variable set called "Notifications" to house common variables used in those notifications.  Some variables can include pending notification message, email subject, and deployment or runbook run result message.
 - Send notifications when pausing for approval or manual intervention to let the approver know a deployment is waiting for them.  Example variable value: `#{Octopus.Project.Name} #{Octopus.Release.Number} to #{Octopus.Environment.Name} is awaiting approval.`
-- Always send notifications at the end of each deployment informing interested parties of the deployment status.  Use Octopus's built-in [conditional variable syntax](/docs/projects/variables/variable-substitutions/#conditionals) to differentiate between successful and failed deployments. Example variable value: `#{Octopus.Project.Name} #{Octopus.Release.Number} to #{Octopus.Environment.Name} has #{if Octopus.Deployment.Error}failed#{else}completed successfully#{/if}`
+- Always send notifications at the end of each deployment informing interested parties of the deployment status.  Use Octopus Deploy's built-in [conditional variable syntax](/docs/projects/variables/variable-substitutions/#conditionals) to differentiate between successful and failed deployments. Example variable value: `#{Octopus.Project.Name} #{Octopus.Release.Number} to #{Octopus.Environment.Name} has #{if Octopus.Deployment.Error}failed#{else}completed successfully#{/if}`
 - Include a deep link in your message back to the deployment or runbook run. Example variable value `https://samples.octopus.app/app#/#{Octopus.Space.Id}/tasks/#{Octopus.Task.Id}`
 
 ## Further reading
 
-For further reading on subscriptions and other notifications in Octopus please see:
+For further reading on subscriptions and other notifications in Octopus Deploy please see:
 
 - [Subscriptions](/docs/administration/managing-infrastructure/subscriptions)
 - [Email Notifications](/docs/projects/built-in-step-templates/email-notifications)

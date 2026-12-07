@@ -8,11 +8,11 @@ description: Octopus uses a Microsoft SQL Server Database to store environments,
 navOrder: 20
 ---
 
-Octopus uses a Microsoft SQL Server database to store environments, projects, variables, releases, and deployment history. Some data is also [stored on the file system](/docs/administration/managing-infrastructure/server-configuration-and-file-storage).
+Octopus Deploy uses a Microsoft SQL Server database to store environments, projects, variables, releases, and deployment history. Some data is also [stored on the file system](/docs/administration/managing-infrastructure/server-configuration-and-file-storage).
 
 ## Install Octopus Server {#installing}
 
-Octopus Server requires access to a SQL Server to store relational data. You can create the database ahead of time or let the installer create it for you. Refer to [SQL Server Database requirements](/docs/installation/sql-server-database) for more information on the SQL Server editions supported by Octopus and installation instructions.
+Octopus Server requires access to a SQL Server to store relational data. You can create the database ahead of time or let the installer create it for you. Refer to [SQL Server Database requirements](/docs/installation/sql-server-database) for more information on the SQL Server editions supported by Octopus Deploy and installation instructions.
 
 ## Routine maintenance {#maintenance}
 
@@ -20,7 +20,7 @@ You are responsible for the routine maintenance of your Octopus database. Perfor
 
 ### Database backups {#backups}
 
-You are responsible for taking database backups and testing your disaster recovery plans. Refer to [Backup and restore](/docs/administration/data/backup-and-restore) for more information about backing up Octopus and recovering from failure.
+You are responsible for taking database backups and testing your disaster recovery plans. Refer to [Backup and restore](/docs/administration/data/backup-and-restore) for more information about backing up Octopus Deploy and recovering from failure.
 
 ### High availability databases {#high-availability}
 
@@ -44,7 +44,7 @@ Customizing the Octopus database may cause problems when upgrading Octopus Serve
 
 ### Index recommendations
 
-Each installation of Octopus will have different data and usage patterns. Some of our customers have huge environments and a few projects, others have many projects deploying to small environments. Some customers may create hundreds of releases each day, while others deploy releases every few days. As a result, the Database Engine Tuning Advisor, or hosted offerings like Azure SQL Database, may suggest performance optimizations like creating additional indexes.
+Each installation of Octopus Deploy will have different data and usage patterns. Some of our customers have huge environments and a few projects, others have many projects deploying to small environments. Some customers may create hundreds of releases each day, while others deploy releases every few days. As a result, the Database Engine Tuning Advisor, or hosted offerings like Azure SQL Database, may suggest performance optimizations like creating additional indexes.
 
 **Feel free to create database indexes that suit your scenario, but please understand the impact of modifying the schema.**
 

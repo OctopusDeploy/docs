@@ -7,7 +7,7 @@ description: How to create an API key to interact with Octopus without the need 
 navOrder: 10
 ---
 
-API keys let you access the Octopus [REST API](/docs/octopus-rest-api) and perform tasks such as creating and deploying releases. You can save API keys in scripts or external tools, without having to use your username and password. Each user and service account can have multiple API keys.
+API keys let you access the Octopus Deploy [REST API](/docs/octopus-rest-api) and perform tasks such as creating and deploying releases. You can save API keys in scripts or external tools, without having to use your username and password. Each user and service account can have multiple API keys.
 
 See the [Service Accounts docs](/docs/security/users-and-teams/service-accounts) for information about creating service accounts.
 
@@ -75,7 +75,7 @@ You can't change an API key after you create it. To change the permissions later
 :::
 
 :::div{.hint}
-The ability to set an expiry date on new API keys was added in Octopus **2020.6**.
+The ability to set an expiry date on new API keys was added in Octopus Deploy **2020.6**.
 :::
 By default, new API keys are valid for 180 days from the point they are created.
 
@@ -85,7 +85,7 @@ There are three restrictions on the expiry date:
 
 - It cannot be in the past.
 - It cannot be after the expiry date of the key being used to create it (when using the REST API).
-- **Octopus 2025.4 and newer:** It cannot exceed the server's configured maximum expiry period (defaults to 366 days, configurable)
+- **Octopus Deploy 2025.4 and newer:** It cannot exceed the server's configured maximum expiry period (defaults to 366 days, configurable)
 
 ## Configure API keys for expiry notifications
 
@@ -109,7 +109,7 @@ The background task which raises the api-key-expiry events runs:
 ## Configuring API Key default and maximum expiry durations
 
 :::div{.hint}
-The ability to control the default and maximum API key expiry was added in Octopus **2025.4**. The ability to create keys that never expire was removed in this version.
+The ability to control the default and maximum API key expiry was added in Octopus Deploy **2025.4**. The ability to create keys that never expire was removed in this version.
 
 Versions 2025.3 and below will use a default expiry of 180 days and have no maximum.
 :::
@@ -147,7 +147,7 @@ Each row has an overflow menu. Select **View permissions** to open the Test Perm
 ## Disabling API key creation for user accounts
 
 :::div{.hint}
-The ability to disable API key creation for user accounts was added in Octopus **2023.2**.
+The ability to disable API key creation for user accounts was added in Octopus Deploy **2023.2**.
 :::
 
 Octopus administrators can disable the creation of API keys for regular user accounts. Existing API keys will continue to function, and new API keys can still be created for [Service Accounts](/docs/security/users-and-teams/service-accounts).

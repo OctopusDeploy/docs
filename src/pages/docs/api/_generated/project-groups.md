@@ -11,7 +11,7 @@ title: Project Groups
 
 Also reachable at `/api/projectgroups`, `/api/spaces/{spaceIdentifier}/projectgroups`.
 
-Get a paginated list of the Project Groups in the supplied Octopus Space. The results will be sorted alphabetically by name.
+Get a paginated list of the Project Groups in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -33,7 +33,7 @@ Get a paginated list of the Project Groups in the supplied Octopus Space. The re
 
 **Response**
 
-`200` — A paginated list of the Project Groups in the supplied Octopus Space. The results will be sorted alphabetically by name.
+`200` — A paginated list of the Project Groups in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
@@ -185,7 +185,7 @@ Also reachable at `/api/projectgroups`, `/api/spaces/{spaceIdentifier}/projectgr
 
 Also reachable at `/api/projectgroups/all`, `/api/spaces/{spaceIdentifier}/projectgroups/all`.
 
-List the name and ID of all of the Project Groups in the supplied Octopus Space. The results will be sorted alphabetically by name.
+List the name and ID of all of the Project Groups in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -193,7 +193,7 @@ List the name and ID of all of the Project Groups in the supplied Octopus Space.
 
 **Response**
 
-`200` — The name and ID of all of the Project Groups in the supplied Octopus Space. The results are sorted alphabetically by name."
+`200` — The name and ID of all of the Project Groups in the supplied Octopus Deploy Space. The results are sorted alphabetically by name."
 
 - **`Description`** :span[string]{.type-label}
 - **`EnvironmentIds`** :span[array of string]{.type-label}  

@@ -11,7 +11,7 @@ The Kubernetes monitor is a component that runs alongside Tentacle in the cluste
 
 ## How it works
 
-The Kubernetes monitor communicates with Octopus Server over gRPC on a new port (8443) to send back object information to Octopus. Communications are initiated by the Kubernetes monitor, so no endpoints on the Kubernetes cluster need to be exposed.
+The Kubernetes monitor communicates with Octopus Server over gRPC on a new port (8443) to send back object information to Octopus Deploy. Communications are initiated by the Kubernetes monitor, so no endpoints on the Kubernetes cluster need to be exposed.
 
 The monitor process uses the [Argo project gitops engine project](https://github.com/argoproj/gitops-engine) to internally keep track of the resources running on your cluster and react to changes as they occur.
 

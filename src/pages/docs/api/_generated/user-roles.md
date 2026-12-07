@@ -9,7 +9,7 @@ title: User Roles
 
 :endpoint{method="GET" path="/api/userroles"}
 
-Lists all of the User Roles in the current Octopus instance. The results will be sorted alphabetically by name.
+Lists all of the User Roles in the current Octopus Deploy instance. The results will be sorted alphabetically by name.
 
 **Query Parameters**
 
@@ -193,7 +193,7 @@ Lists all of the User Roles in the current Octopus instance. The results will be
 
 :endpoint{method="GET" path="/api/userroles/all"}
 
-Lists all of the User Roles in the current Octopus instance. The results will be sorted alphabetically by name.
+Lists all of the User Roles in the current Octopus Deploy instance. The results will be sorted alphabetically by name.
 
 **Response**
 

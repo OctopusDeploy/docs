@@ -3,12 +3,12 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-10-04
 title: Partition Octopus with Spaces
-description: Guidelines and recommendations for configuring spaces in Octopus.
+description: Guidelines and recommendations for configuring spaces in Octopus Deploy.
 navOrder: 20
 hideInThisSection: true
 ---
 
-**Octopus 2019.1** introduced [Spaces](/docs/administration/spaces) as a way to isolate team/divisions/projects from one another.  Before configuring spaces, there are a few important items to note.
+**Octopus Deploy 2019.1** introduced [Spaces](/docs/administration/spaces) as a way to isolate team/divisions/projects from one another.  Before configuring spaces, there are a few important items to note.
 
 - Spaces are "hard walls," each space has its environments, lifecycles, projects, packages, step templates, and targets.
 - At the time of this writing, the only thing shared between spaces is users and teams.
@@ -16,7 +16,7 @@ hideInThisSection: true
 - Listening Tentacles can be registered to multiple spaces and only count against your license once.
 
 :::div{.hint}
-Think of an Octopus instance as an apartment building.  Each space is an apartment in that building, with their own kitchen, living room, and bedrooms.  There is some shared infrastructure between apartments, such as the building itself, along with other necessities such as plumbing and electricity.
+Think of an Octopus Deploy instance as an apartment building.  Each space is an apartment in that building, with their own kitchen, living room, and bedrooms.  There is some shared infrastructure between apartments, such as the building itself, along with other necessities such as plumbing and electricity.
 :::
 
 ## Configuring Spaces
@@ -68,7 +68,7 @@ Starting with **Octopus Server 2021.1** we offer the ability to [export and impo
 
 ## Further reading
 
-For further reading on spaces in Octopus please see:
+For further reading on spaces in Octopus Deploy please see:
 
 - [Spaces](/docs/administration/spaces)
 - [Exporting and Importing Projects](/docs/projects/export-import)

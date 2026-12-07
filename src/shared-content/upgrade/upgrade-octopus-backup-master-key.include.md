@@ -1,8 +1,8 @@
 ### Backup the Octopus Master Key
 
-Octopus uses the Master Key to encrypt and decrypt sensitive values in the Octopus database.  The Master Key is securely stored on the server, not in the database.  If the VM hosting Octopus is somehow destroyed or deleted, the Master Key goes with it.  
+Octopus Deploy uses the Master Key to encrypt and decrypt sensitive values in the Octopus Deploy database.  The Master Key is securely stored on the server, not in the database.  If the VM hosting Octopus Deploy is somehow destroyed or deleted, the Master Key goes with it.  
 
-To view the Master Key, you will need login permissions on the server hosting Octopus.  Once logged in, open up the Octopus Manager and click the view master key button on the left menu.
+To view the Master Key, you will need login permissions on the server hosting Octopus Deploy.  Once logged in, open up the Octopus Manager and click the view master key button on the left menu.
 
 :::figure
 ![The view master key button in the Octopus Manager](/docs/img/shared-content/upgrade/images/view-master-key.png)
@@ -18,4 +18,4 @@ An alternative means of accessing the Master Key is to run the `Octopus.Server.e
 
 ### Backup the License Key
 
-Like the Master Key, the License Key is necessary to restore an existing Octopus instance.  You can access the License Key by going to **Configuration ➜ License**.  If you cannot access your License Key, please contact our [support team](https://octopus.com/support) and they can help you recover it.
+Like the Master Key, the License Key is necessary to restore an existing Octopus Deploy instance.  You can access the License Key by going to **Configuration ➜ License**.  If you cannot access your License Key, please contact our [support team](https://octopus.com/support) and they can help you recover it.

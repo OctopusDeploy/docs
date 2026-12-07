@@ -99,7 +99,7 @@ Note, this example uses the classic editor without YAML.
 6. Click on the **+**, select **Package**, and select **Package Application for Octopus**.
 
     :::div{.hint}
-    The Octopus extension is available in the Marketplace, install the extension if you haven't already done so.
+    The Octopus Deploy extension is available in the Marketplace, install the extension if you haven't already done so.
     :::
 
 7. Add the properties for the task:
@@ -115,7 +115,7 @@ For Azure DevOps, the build number can be formatted on the Options tab under Bui
 
 8. Expand the Advanced Options section and add:
     - **Include**: The only file we need for deployment is the .dacpac itself.  Add the filename here, this example uses `OctoFXDemo.dacpac`.
-9. The final step in the definition pushes the package to a repository.  This guide uses Octopus's built-in package repository. Click on the **+**, select **Package**, and select **Push Package(s) to Octopus**.
+9. The final step in the definition pushes the package to a repository.  This guide uses Octopus Deploy's built-in package repository. Click on the **+**, select **Package**, and select **Push Package(s) to Octopus**.
 10. Next, create a connection to the Octopus Server, by clicking **+ New** and add the connection details, then click **OK**.
 11. Select the space in your Octopus instance to push to from the drop-down menu.
 12. Enter the package(s) that you would like pushed to the Octopus repository and the individual packages or use wildcard syntax:
@@ -128,9 +128,9 @@ Queue the build to push the artifact to the Octopus Server:
 ![A successful Azure DevOps build pushing the artifact to Octopus](/docs/img/deployments/databases/sql-server/images/azure-devops-build-successful.png)
 :::
 
-## Create the Octopus project
+## Create the Octopus Deploy project
 
-Now that the build server has been configured to push the artifact to the Octopus Server, we need to create a project in Octopus to deploy the package.
+Now that the build server has been configured to push the artifact to the Octopus Server, we need to create a project in Octopus deploy to deploy the package.
 
 1. From the Octopus Web Portal, click the **Projects** tab.
 2. Select the Project Group and click the **ADD PROJECT**.

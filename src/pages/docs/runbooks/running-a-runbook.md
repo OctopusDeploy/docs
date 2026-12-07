@@ -3,11 +3,11 @@ layout: src/layouts/Default.astro
 pubDate: 2026-04-16
 modDate: 2026-04-16
 title: Running a runbook
-description: Learn how to run a runbook in Octopus
+description: Learn how to run a runbook in Octopus Deploy
 navOrder: 15
 ---
 
-## How to run a runbook in Octopus
+## How to run a runbook in Octopus Deploy
 
 1. Navigate to your project and select **Runbooks**.
 1. Select the runbook you want to run.

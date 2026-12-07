@@ -111,7 +111,7 @@ Failed to deploy the package to the WildFly/EAP domain
 
 ## WILDFLY-DEPLOY-ERROR-0017
 
-There was a mismatch between the server type defined in the Octopus step and the server that was being deployed to. For example, the Octopus step defined the server as `Standalone` in the `Standalone or Domain Server` field, but the server was actually a domain controller. This error won't stop the deployment, but possibly means that the Octopus Step has not configured the correct fields.
+There was a mismatch between the server type defined in the Octopus Deploy step and the server that was being deployed to. For example, the Octopus Deploy step defined the server as `Standalone` in the `Standalone or Domain Server` field, but the server was actually a domain controller. This error won't stop the deployment, but possibly means that the Octopus Step has not configured the correct fields.
 
 ## TOMCAT-DEPLOY-ERROR-0001
 

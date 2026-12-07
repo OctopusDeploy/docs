@@ -107,7 +107,7 @@ You can disable the timeout entirely by unchecking the **Step timeout** option, 
 When the step executes during a deployment, Octopus:
 
 1. Creates an interruption point that pauses step execution.
-2. Polls the Octopus database for the current state of the applications that are scoped to the in-progress deployment.
+2. Polls the Octopus Deploy database for the current state of the applications that are scoped to the in-progress deployment.
 3. Applies the label filter (if configured) to narrow the discovered applications.
 4. Validates that the discovered application sources target revisions can reach the specified commit hashes(if configured).
 5. Depending on the **Step Verification** option:

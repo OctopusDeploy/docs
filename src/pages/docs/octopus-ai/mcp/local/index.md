@@ -5,11 +5,11 @@ modDate: 2026-11-09
 title: Local Octopus MCP server
 navTitle: Overview
 navSection: Local MCP
-description: Install and run the local Octopus MCP server to connect AI clients to Octopus.
+description: Install and run the local Octopus MCP server to connect AI clients to Octopus Deploy.
 navOrder: 2
 ---
 
-The local Octopus MCP server connects AI assistants to your Octopus infrastructure. It uses [Model Context Protocol](https://modelcontextprotocol.io/introduction), an open standard for connecting AI assistants to external data sources and tools.
+The local Octopus MCP server connects AI assistants to your Octopus Deploy infrastructure. It uses [Model Context Protocol](https://modelcontextprotocol.io/introduction), an open standard for connecting AI assistants to external data sources and tools.
 
 The local MCP server provides similar capabilities to the Octopus AI Assistant, with some additional benefits:
 
@@ -37,8 +37,8 @@ Use dedicated [Agent API keys](/docs/api/authentication/create-an-api-key#creati
 ### Requirements
 
 - Node.js 20 or later
-- An Octopus instance that the MCP server can access over HTTPS
-- An Octopus API key. We recommend creating a dedicated [Agent Service Account](/docs/security/users-and-teams/service-accounts#agent-service-accounts) and generating an [Agent API key](/docs/api/authentication/create-an-api-key#creating-an-agent-api-key) for it. This gives the MCP server its own identity, limits its permissions, and identifies its activity in the audit log and on the API Keys page.
+- An Octopus Deploy instance that the MCP server can access over HTTPS
+- An Octopus Deploy API key. We recommend creating a dedicated [Agent Service Account](/docs/security/users-and-teams/service-accounts#agent-service-accounts) and generating an [Agent API key](/docs/api/authentication/create-an-api-key#creating-an-agent-api-key) for it. This gives the MCP server its own identity, limits its permissions, and identifies its activity in the audit log and on the API Keys page.
 
 ### Configuration
 

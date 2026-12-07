@@ -237,7 +237,7 @@ Also reachable at `/api/channels`, `/api/spaces/{spaceIdentifier}/channels`.
 
 Also reachable at `/api/channels/all`, `/api/spaces/{spaceIdentifier}/channels/all`.
 
-Lists all of the channels in the supplied Octopus Space. The results will be sorted alphabetically by name.
+Lists all of the channels in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 **Path Parameters**
 
@@ -250,7 +250,7 @@ Lists all of the channels in the supplied Octopus Space. The results will be sor
 
 **Response**
 
-`200` — List of all of the channels in the supplied Octopus Space. The results will be sorted alphabetically by name.
+`200` — List of all of the channels in the supplied Octopus Deploy Space. The results will be sorted alphabetically by name.
 
 - **`AutomaticEphemeralEnvironmentDeployments`** :span[boolean]{.type-label}
 - **`CustomFieldDefinitions`** :span[array of object]{.type-label}
@@ -1722,7 +1722,7 @@ Also reachable at `/api/channels`, `/api/spaces/{spaceIdentifier}/channels`.
 **Deprecated.** This endpoint may be removed in a future release.
 :::
 
-Lists all of the Channels in the supplied Octopus Space, from all projects, sorted by name.
+Lists all of the Channels in the supplied Octopus Deploy Space, from all projects, sorted by name.
 
 **Path Parameters**
 
@@ -1741,7 +1741,7 @@ Lists all of the Channels in the supplied Octopus Space, from all projects, sort
 
 **Response**
 
-`200` — List of all the Channels in the supplied Octopus Space, from all projects, sorted by name.
+`200` — List of all the Channels in the supplied Octopus Deploy Space, from all projects, sorted by name.
 
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.

@@ -3,11 +3,11 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-06-27
 title: Deploying a package to an Azure Service Fabric cluster
-description: Octopus can help you perform repeatable and controlled deployments to Service Fabric clusters.
+description: Octopus Deploy can help you perform repeatable and controlled deployments to Service Fabric clusters.
 navOrder: 20
 ---
 
-Octopus supports deployment of [Azure Service Fabric applications](https://azure.microsoft.com/en-au/services/service-fabric/).
+Octopus Deploy supports deployment of [Azure Service Fabric applications](https://azure.microsoft.com/en-au/services/service-fabric/).
 
 :::div{.hint}
 The [Service Fabric SDK](https://oc.to/ServiceFabricSdkDownload) must be installed on the Octopus Server. If this SDK is missing, the step will fail with an error: *"Could not find the Azure Service Fabric SDK on this server."*

@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2024-06-06
 title: Creating a test instance
-description: A guide on how to create a test instance with Octopus
+description: A guide on how to create a test instance with Octopus Deploy
 navOrder: 8
 ---
 import UpgradeFindAndBackupMasterKey from 'src/shared-content/upgrade/upgrade-find-and-backup-master-key.md';
@@ -42,12 +42,12 @@ The disadvantage of a subset of projects over a full clone is that there could b
 
 The process to create an instance with a subset of projects is:
 
-1. Download the same version of Octopus as your main instance.
-1. Install Octopus on a new VM.
+1. Download the same version of Octopus Deploy as your main instance.
+1. Install Octopus Deploy on a new VM.
 1. Export a subset of projects from the main instance.
 1. Import that subset of projects to the test instance.
-1. Download the latest version of Octopus.
-1. Upgrade the test instance to the latest version of Octopus.
+1. Download the latest version of Octopus Deploy.
+1. Upgrade the test instance to the latest version of Octopus Deploy.
 1. Test and verify the test instance.
 
 <UpgradeDownloadSameVersion />
@@ -67,7 +67,7 @@ The process to create an instance with a subset of projects is:
 Setting up a test instance as a clone of the main instance has a few advantages over a subset of projects.
 
 - Upgrades are much closer to a one to one comparison.
-- You can do a full test of all integrations with Octopus.
+- You can do a full test of all integrations with Octopus Deploy.
 
 Configuring a clone typically takes much more time and compute resources.  There are backup locations to consider, targets to disable, and more.  
 
@@ -78,13 +78,13 @@ Creating a clone of an existing instance involves:
 1. Backing up the database of the main instance.
 1. Disabling maintenance mode on the main instance.
 1. Restoring the backup of the main instance's database as a new database on the desired SQL Server.  
-1. Downloading the same version of Octopus as your main instance.
+1. Downloading the same version of Octopus Deploy as your main instance.
 1. Installing that version on a new server and configuring it to point to the cloned database.
 1. Copying all the files from the backed up folders from the source instance.
 1. [**Updating the Installation ID**](/docs/administration/upgrading/guide/creating-test-instance#update-the-instance-id) on the cloned instance (required).
 1. *Optionally*, disabling targets on the cloned instance.
-1. Download the latest version of Octopus.
-1. Upgrade the test instance to the latest version of Octopus.
+1. Download the latest version of Octopus Deploy.
+1. Upgrade the test instance to the latest version of Octopus Deploy.
 1. Test and verify the test instance.
 
 <UpgradeFindAndBackupMasterKey />

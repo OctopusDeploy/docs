@@ -9,7 +9,7 @@ description: Gain confidence in your changes with Ephemeral environments in Octo
 navOrder: 41
 ---
 
-Ephemeral environments in Octopus allow you to automatically create test environments on-demand to gain confidence in your changes while helping to keep your infrastructure costs down.
+Ephemeral environments in Octopus Deploy allow you to automatically create test environments on-demand to gain confidence in your changes while helping to keep your infrastructure costs down.
 
 Ephemeral environments are designed to be created and removed as part of testing changes within the development lifecycle.
 

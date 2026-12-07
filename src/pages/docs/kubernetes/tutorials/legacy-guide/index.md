@@ -3,15 +3,15 @@ layout: src/layouts/Default.astro
 pubDate: 2024-07-31
 modDate: 2024-08-29
 title: First Kubernetes deployment (2024.2 and below)
-description: This guide will walk you through how to configure your first deployment to Kubernetes in Octopus.
+description: This guide will walk you through how to configure your first deployment to Kubernetes in Octopus Deploy.
 navMenu: false
 navOrder: 10
 hideInThisSectionHeader: true
 ---
 
-👋 Welcome to Octopus!
+👋 Welcome to Octopus Deploy!
 
-This tutorial will help you complete your first deployment to Kubernetes with Octopus. We’ll walk you through the steps to deploy YAML files to your Kubernetes cluster.
+This tutorial will help you complete your first deployment to Kubernetes with Octopus Deploy. We’ll walk you through the steps to deploy YAML files to your Kubernetes cluster.
 
 :::div{.hint}
 If you’re using **Octopus 2024.3** or newer, please refer to the updated [Kubernetes First deployment](https://octopus.com/docs/kubernetes/tutorials) guide.
@@ -59,7 +59,7 @@ Projects let you manage software applications and services, each with its deploy
 2. Give your project a descriptive name and click **SAVE**.
 
 :::figure
-![Octopus 'Add New Project' form with fields for project details.](/docs/img/getting-started/first-kubernetes-deployment/legacy-guide/images/new-project.png)
+![Octopus Deploy 'Add New Project' form with fields for project details.](/docs/img/getting-started/first-kubernetes-deployment/legacy-guide/images/new-project.png)
 :::
 
 ## Add environments
@@ -81,7 +81,7 @@ You have the option to fill out a short survey. This helps our team learn about 
 4. Click **SUBMIT**, and you'll be taken to your project.
 
 :::figure
-![Octopus interface displaying a questionnaire](/docs/img/getting-started/first-kubernetes-deployment/legacy-guide/images/survey.png)
+![Octopus Deploy interface displaying a questionnaire](/docs/img/getting-started/first-kubernetes-deployment/legacy-guide/images/survey.png)
 :::
 
 ## Create deployment process
@@ -99,7 +99,7 @@ The next step is creating your deployment process. This is where you define the 
 2. Select the **Kubernetes** filter and then add the **Deploy Kubernetes YAML** step.
 
 :::figure
-![Kubernetes steps in the Octopus process editor.](/docs/img/getting-started/first-kubernetes-deployment/legacy-guide/images/kubernetes-step.png)
+![Kubernetes steps in the Octopus Deploy process editor.](/docs/img/getting-started/first-kubernetes-deployment/legacy-guide/images/kubernetes-step.png)
 :::
 
 #### Step name
@@ -300,7 +300,7 @@ You can skip all the fields under this section for your first deployment.
 
 ## Add a deployment target
 
-With Octopus, you can deploy software to:
+With Octopus Deploy, you can deploy software to:
 
 - Kubernetes clusters
 - Microsoft Azure
@@ -364,7 +364,7 @@ Here are brief instructions on how to configure your cluster authentication in O
 2. Add a new account with the authentication details needed to access your cluster (more detailed instructions are linked in the table above).
 
     :::figure
-    ![Create Account page with form in Octopus.](/docs/img/getting-started/first-kubernetes-deployment/legacy-guide/images/create-account.png)
+    ![Create Account page with form in Octopus Deploy.](/docs/img/getting-started/first-kubernetes-deployment/legacy-guide/images/create-account.png)
     :::
 
 3. Complete the target authentication configuration fields like cluster name, resource group, etc.
@@ -451,7 +451,7 @@ Your first deployment may take slightly longer because your Docker image won’t
 
 You’ve successfully completed your first deployment to Kubernetes! 🎉
 
-As you continue to explore Octopus, consider diving deeper into powerful features like [variables](https://octopus.com/docs/projects/variables), joining our [Slack community](http://octopususergroup.slack.com), or checking out our other tutorials to expand your knowledge.
+As you continue to explore Octopus Deploy, consider diving deeper into powerful features like [variables](https://octopus.com/docs/projects/variables), joining our [Slack community](http://octopususergroup.slack.com), or checking out our other tutorials to expand your knowledge.
 
 ## More Kubernetes resources
 

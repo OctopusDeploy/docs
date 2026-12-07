@@ -40,7 +40,7 @@ GO
 
 3. Disable deployment targets, project triggers, workers, and more.
 
-Run the following T-SQL script to disable as much as possible on that database.  In the next step, you'll create an Octopus instance.  This script will prevent anything from running in the background that could potentially deploy or change anything in production.
+Run the following T-SQL script to disable as much as possible on that database.  In the next step, you'll create an Octopus Deploy instance.  This script will prevent anything from running in the background that could potentially deploy or change anything in production.
 
 ```sql
 Use [OctopusDeploy_Sanitized]
@@ -56,9 +56,9 @@ IF EXISTS (SELECT null FROM sys.tables WHERE name = 'Worker')
 DELETE FROM ExtensionConfiguration WHERE Id in ('authentication-octopusid', 'jira-integration')
 ```
 
-4. On a new server, install Octopus.
+4. On a new server, install Octopus Deploy.
 
-    The installed version of Octopus should be the same version of Octopus you are running in production.  After installing Octopus, the Octopus Manager will appear.  You can close that and instead run these scripts to create the Octopus instance.
+    The installed version of Octopus Deploy should be the same version of Octopus Deploy you are running in production.  After installing Octopus Deploy, the Octopus Manager will appear.  You can close that and instead run these scripts to create the Octopus Deploy instance.
 
     :::div{.hint}
     Remember to run these scripts as **Administrator**.

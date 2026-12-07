@@ -3,7 +3,7 @@ layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
 title: Troubleshooting build server integrations
-description: General guide to troubleshoot integrations between build servers such as TeamCity or Azure DevOps with Octopus
+description: General guide to troubleshoot integrations between build servers such as TeamCity or Azure DevOps with Octopus Deploy
 navOrder: 80
 ---
 
@@ -22,7 +22,7 @@ The Octopus team supports many of the most popular integration plugins/extension
 Let's take for example this TeamCity **Octopus Deploy: Create Release** step:
 
 :::figure
-![A TeamCity Octopus: Create Release step with its fields marked](/docs/img/packaging-applications/build-servers/images/5672462.png)
+![A TeamCity Octopus Deploy: Create Release step with its fields marked](/docs/img/packaging-applications/build-servers/images/5672462.png)
 :::
 
 Each of the values marked on the fields above can be seen in the `octo` call made by the build server later on:

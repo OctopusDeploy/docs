@@ -2,8 +2,8 @@
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
 modDate: 2023-01-01
-title: Upgrading minor and patch releases of Octopus
-description: Information on how to upgrade major releases of Octopus.
+title: Upgrading minor and patch releases of Octopus Deploy
+description: Information on how to upgrade major releases of Octopus Deploy.
 navOrder: 2
 ---
 import OctopusBackupMasterKey from 'src/shared-content/upgrade/upgrade-octopus-backup-master-key.include.md';
@@ -15,7 +15,7 @@ import UpgradeHighAvailability from 'src/shared-content/upgrade/upgrade-high-ava
 import UpgradeRestoreBackup from 'src/shared-content/upgrade/upgrade-restore-backup.include.md';
 import UpgradeFindPreviousVersion from 'src/shared-content/upgrade/upgrade-find-previous-version.include.md';
 
-A minor release of Octopus is when the second number in the version is incremented.  For example, 2025.1.x to 2025.2.x.  A patch release is when the third number is incremented, from 2025.2.1 to 2025.2.2.
+A minor release of Octopus Deploy is when the second number in the version is incremented.  For example, 2025.1.x to 2025.2.x.  A patch release is when the third number is incremented, from 2025.2.1 to 2025.2.2.
 
 ## System Integrity Check
 
@@ -38,7 +38,7 @@ The standard upgrade process is an in-place upgrade.  In-place upgrades update t
 
 The steps for this are:
 
-1. Download the latest version of Octopus.
+1. Download the latest version of Octopus Deploy.
 1. Enable maintenance mode.
 1. Backup the database.
 1. Do an in-place upgrade.
@@ -60,7 +60,7 @@ The steps for this are:
 While unlikely, an upgrade may fail.  It could fail on a database upgrade script, SQL Server version is no longer supported, license check validation, or plain old bad luck.  When that happens, it is time to rollback to a previous version.  Minor and patch releases are generally the easiest of the scenarios to rollback.  The process will be:
 
 1. Restore the database backup.
-1. Download and install the previously installed version of Octopus.
+1. Download and install the previously installed version of Octopus Deploy.
 1. Do some sanity checks.
 1. If maintenance mode is enabled, disable it.
 
@@ -70,6 +70,6 @@ While unlikely, an upgrade may fail.  It could fail on a database upgrade script
 
 ## Recommendation - creating a test instance
 
-The chance of an in-place upgrade failing is low.  However, there is still that chance.  There might be a new feature or a breaking change introduced.  We recommend creating a sandbox or test instance to test out new versions of Octopus.
+The chance of an in-place upgrade failing is low.  However, there is still that chance.  There might be a new feature or a breaking change introduced.  We recommend creating a sandbox or test instance to test out new versions of Octopus Deploy.
 
 Learn more about [creating a test instance](/docs/administration/upgrading/guide/creating-test-instance).

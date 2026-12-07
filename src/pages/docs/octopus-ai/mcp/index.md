@@ -5,15 +5,15 @@ modDate: 2026-08-17
 title: Octopus MCP
 navTitle: Overview
 navSection: Octopus MCP
-description: Connect AI assistants to Octopus with the remote or local Octopus MCP server.
+description: Connect AI assistants to Octopus Deploy with the remote or local Octopus MCP server.
 navOrder: 2
 ---
 
-The Octopus Model Context Protocol (MCP) server connects AI assistants to your Octopus instance. It gives assistants tools to inspect and query your Octopus resources, diagnose problems, and perform supported tasks.
+The Octopus Model Context Protocol (MCP) server connects AI assistants to your Octopus Deploy instance. It gives assistants tools to inspect and query your Octopus resources, diagnose problems, and perform supported tasks.
 
 ## Octopus Remote MCP
 
-[Octopus Remote MCP](/docs/octopus-ai/mcp/remote) is hosted by your Octopus instance. It removes the need to install and manage the Octopus MCP server on your own machine and receives the latest MCP tools and features.
+[Octopus Remote MCP](/docs/octopus-ai/mcp/remote) is hosted by your Octopus Deploy instance. It removes the need to install and manage the Octopus MCP server on your own machine and receives the latest MCP tools and features.
 
 ## Local MCP
 

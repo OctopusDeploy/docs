@@ -31,9 +31,9 @@ While you might have a team that you would think maps to a Distribution Group, t
 
 ## How Active Directory authentication works
 
-Before troubleshooting Active Directory within Octopus, it is critical to understand how that integration works.
+Before troubleshooting Active Directory within Octopus Deploy, it is critical to understand how that integration works.
 
-Octopus uses .dlls provided by Microsoft to interact with Active Directory.  Specifically:
+Octopus Deploy uses .dlls provided by Microsoft to interact with Active Directory.  Specifically:
 
 - System.DirectoryServices.AccountManagement
 - System.DirectoryServices
@@ -41,12 +41,12 @@ Octopus uses .dlls provided by Microsoft to interact with Active Directory.  Spe
 
 The code will use the method `LoginUser()` to authenticate the user's credentials.
 
-Assuming the login is successful, Octopus will create  [System.DirectoryServices.AccountManagement.UserPrincipal](https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.accountmanagement.userprincipal) object to query group membership.  Group membership query in this order of operations:
+Assuming the login is successful, Octopus Deploy will create  [System.DirectoryServices.AccountManagement.UserPrincipal](https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.accountmanagement.userprincipal) object to query group membership.  Group membership query in this order of operations:
 
 1. First call [GetAuthorizationGroups](https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.accountmanagement.userprincipal.getauthorizationgroups) as that does a recursive search and returns security groups only.
-2. If `GetAuthorizationGroups()` fails (for a variety of reasons), then run [GetGroups](https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.accountmanagement.principal.getgroups).  The downside of `GetGroups()` is it only returns groups a user is a direct member of and includes distribution groups.  Octopus ignores distribution groups.
+2. If `GetAuthorizationGroups()` fails (for a variety of reasons), then run [GetGroups](https://docs.microsoft.com/en-us/dotnet/api/system.directoryservices.accountmanagement.principal.getgroups).  The downside of `GetGroups()` is it only returns groups a user is a direct member of and includes distribution groups.  Octopus Deploy ignores distribution groups.
 
-When a cross-domain trust is configured, both `GetAuthorizationGroups()` and `GetGroups()` methods will include groups in the trusted domains of the user.  Octopus relies on what those methods return to determine group membership.  We've found the vast majority of the time; Active Directory issues are a misconfiguration within Active Directory itself.  We've provided scripts below where you can take Octopus out of the equation and test your configuration directly.
+When a cross-domain trust is configured, both `GetAuthorizationGroups()` and `GetGroups()` methods will include groups in the trusted domains of the user.  Octopus Deploy relies on what those methods return to determine group membership.  We've found the vast majority of the time; Active Directory issues are a misconfiguration within Active Directory itself.  We've provided scripts below where you can take Octopus Deploy out of the equation and test your configuration directly.
 
 ## Configuring Active Directory users
 
@@ -71,10 +71,10 @@ Most errors we've seen are due to a lack of permissions or various active direct
 - `System.Runtime.InteropServices.COMException (0x8007054B): The specified domain either does not exist or could not be contacted.`
 - `System.DirectoryServices.ActiveDirectory.ActiveDirectoryServerDownException: The server is not operational.`
 
-The best way we've found to troubleshoot Active Directory issues is by taking Octopus out of the equation and running the PowerShell script below.  This script duplicates the exact logic we use to retrieve a user's groups from Active Directory.  The benefit of this script is that you can try different settings and get immediate feedback, whereas it's much slower and disruptive to do the same with the Octopus Server service.
+The best way we've found to troubleshoot Active Directory issues is by taking Octopus Deploy out of the equation and running the PowerShell script below.  This script duplicates the exact logic we use to retrieve a user's groups from Active Directory.  The benefit of this script is that you can try different settings and get immediate feedback, whereas it's much slower and disruptive to do the same with the Octopus Server service.
 
 :::div{.hint}
-Run the scripts on the same VM hosting Octopus.  If you are running the Octopus Windows Service as a specific Active Directory account, then run those scripts as that account.  Running the script on your work computer under your account can result in inaccurate results.
+Run the scripts on the same VM hosting Octopus Deploy.  If you are running the Octopus Deploy Windows Service as a specific Active Directory account, then run those scripts as that account.  Running the script on your work computer under your account can result in inaccurate results.
 :::
 
 ```powershell

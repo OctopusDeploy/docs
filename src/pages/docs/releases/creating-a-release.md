@@ -3,11 +3,11 @@ layout: src/layouts/Default.astro
 pubDate: 2024-04-29
 modDate: 2026-08-21
 title: Creating a release
-description: Learn how to create a release in Octopus  
+description: Learn how to create a release in Octopus Deploy  
 navOrder: 2
 ---
 
-## How to create a release in Octopus
+## How to create a release in Octopus Deploy
 
 1. With your deployment process defined, you can create a release on the project's Overview page, by clicking **CREATE RELEASE**.
 

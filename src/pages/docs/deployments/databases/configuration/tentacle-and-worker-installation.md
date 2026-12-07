@@ -9,13 +9,13 @@ navOrder: 10
 
 Do not install Tentacles directly on your database servers, instead, use [Workers](/docs/infrastructure/workers) or install Tentacles on jump boxes for database deployments.
 
-High-availability groups or clusters have 1 to N nodes, and the nodes are kept in sync by replication.  You only need to deploy to the primary node, and replication will apply the changes to all the nodes.  Installing a Tentacle on each node will not work as Octopus will see multiple Tentacles and attempt to deploy to multiple nodes.
+High-availability groups or clusters have 1 to N nodes, and the nodes are kept in sync by replication.  You only need to deploy to the primary node, and replication will apply the changes to all the nodes.  Installing a Tentacle on each node will not work as Octopus Deploy will see multiple Tentacles and attempt to deploy to multiple nodes.
 
 SQL PaaS, such as [AWS RDS](https://aws.amazon.com/rds/) and [Azure's SQL](https://azure.microsoft.com/en-us/services/sql-database/), are hosted database servers that don't allow anything to be installed on them.
 
 Don't use the Tentacles on your web or application servers.  A recommended security practice is the principle of least privilege. The account used by the website to connect to the database server should have restricted permissions. For example, the website uses stored procedures; the account would only have permissions to execute those stored procedures. Whereas, the account used for deployments needs elevated permissions because that account needs to make schema changes.
 
-**Please note:** This document only covers the infrastructure side of database deployments.  You still need to configure a [project](/docs/projects) in Octopus to handle the actual deployments.  
+**Please note:** This document only covers the infrastructure side of database deployments.  You still need to configure a [project](/docs/projects) in Octopus Deploy to handle the actual deployments.  
 
 ## Workers
 
@@ -38,8 +38,8 @@ We recommend having separate Worker pools per deployment type.
 
 Out of the box, the Worker in the default Worker pool is your Octopus Server, and we don't recommend running database deployments from your Octopus Server directly for the following reasons:
 
-1. You often need to install additional tooling or SDKs unrelated to Octopus.
-2. The database deployment tools might need to run on Linux while Octopus is running on Windows.
+1. You often need to install additional tooling or SDKs unrelated to Octopus Deploy.
+2. The database deployment tools might need to run on Linux while Octopus Deploy is running on Windows.
 3. It can slow down other deployments because the Octopus Server will allocate resources for database deployments in addition to everything else.
 
 :::div{.hint}
@@ -90,7 +90,7 @@ After you've added a Worker pool, a new option will appear in the deployment pro
 Certain steps do not let you to pick a Worker pool.  That list includes **Deploy to IIS**, **Deploy a Windows Service**, and **Deploy a Package**.  If you are using a step template that relies on that functionality, you need to use [jump boxes](#tentacles-on-a-jump-box).
 :::
 
-### Worker pool per environment after Octopus 2020.1
+### Worker pool per environment after Octopus Deploy 2020.1
 
 A common security practice is to leverage Active Directory service accounts.  But each environment has its own service account.  The account that deploys to **Development** is prevented from deploying to **Test**.  The account that deploys to **Production** is prevented from deploying to **Development**.  This is accomplished with integrated security and running the Octopus Tentacle [as a specific user account](/docs/infrastructure/deployment-targets/tentacle/windows/running-tentacle-under-a-specific-user-account).  This approach needs a Worker pool per environment:
 
@@ -128,9 +128,9 @@ In the deployment process, a new option has appeared under Worker pool **Runs on
 ![A step set to run on a worker from a pool selected via a variable](/docs/img/deployments/databases/configuration/images/use-worker-pool-variable.png)
 :::
 
-### Worker pool per environment before Octopus 2020.1
+### Worker pool per environment before Octopus Deploy 2020.1
 
-If you are using a version of Octopus prior to 2020.1, the process is slightly different. To start, create a dedicated Worker pool for each environment:
+If you are using a version of Octopus Deploy prior to 2020.1, the process is slightly different. To start, create a dedicated Worker pool for each environment:
 
 :::figure
 ![A dedicated worker pool for each environment](/docs/img/deployments/databases/configuration/images/environment-specific-worker-pools.png)
@@ -174,10 +174,10 @@ When a release is performed, it will use the environment-specific Worker pool.  
 
 ### Database deployments with Tentacles on a jump box {#tentacles-on-a-jump-box}
 
-If you are using an older version of Octopus, or your license limits you to one worker, then you need to install Tentacles on a jump box.  The jump box sits between Octopus and the Database Server VIP.  The Tentacle is running as a [service account](/docs/infrastructure/deployment-targets/tentacle/windows/running-tentacle-under-a-specific-user-account) with the necessary permissions to make schema changes.  The tooling you chose for database deployments is installed on the jump box:
+If you are using an older version of Octopus Deploy, or your license limits you to one worker, then you need to install Tentacles on a jump box.  The jump box sits between Octopus Deploy and the Database Server VIP.  The Tentacle is running as a [service account](/docs/infrastructure/deployment-targets/tentacle/windows/running-tentacle-under-a-specific-user-account) with the necessary permissions to make schema changes.  The tooling you chose for database deployments is installed on the jump box:
 
 :::figure
-![A jump box between Octopus and the database server virtual IP](/docs/img/deployments/databases/configuration/images/database-with-jump-box.png)
+![A jump box between Octopus Deploy and the database server virtual IP](/docs/img/deployments/databases/configuration/images/database-with-jump-box.png)
 :::
 
 In the event of multiple domains, a jump box is needed per domain.  This might be seen where there is a domain in local infrastructure and another domain in a cloud provider such as Azure. As long as port 10933 is open (for a listening Tentacle) or port 443 (for a polling Tentacle) Octopus will be able to communicate to the jump box.
