@@ -34,7 +34,7 @@ Select the tenant and click **Apply**
 This configures the team with `Release Creator` and `Project Deployer` permissions to any project with the Tenant `OctoPetShop-Team-Avengers`.
 
 :::div{.hint}
-The team's access follows the tenant's project connections. If you later connect `OctoPetShop-Team-Avengers` to another project, the team can view and edit that project and create releases in it straight away. Deployments stay limited to the `OctoPetShop-Team-Avengers` tenant. For details, see [Project, project group, and tenant scopes](/docs/security/users-and-teams/#restricting-project-and-project-group-access).
+The team's access follows the tenant's project connections. If you later connect `OctoPetShop-Team-Avengers` to another project, the team can view and edit that project and create releases in it straight away. Deployments stay limited to the `OctoPetShop-Team-Avengers` tenant. For details, see [Tenant scopes and project access](/docs/security/users-and-teams/#tenant-scopes).
 :::
 
 :::figure

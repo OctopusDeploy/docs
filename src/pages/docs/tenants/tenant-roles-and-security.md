@@ -15,7 +15,7 @@ To get the most out of this guide you will need to understand how to [manage use
 :::
 
 :::div{.warning}
-**Scoping a role to a tenant also gives it access to the tenant's projects.** A role scoped to a tenant can view and edit every project that tenant is connected to, and create releases in them, even if the role is also scoped to specific projects. Deploying and running runbooks stay limited to the scoped tenant and projects. To learn how these scopes combine, see [Project, project group, and tenant scopes](/docs/security/users-and-teams/#restricting-project-and-project-group-access).
+**Scoping a role to a tenant also gives it access to the tenant's projects.** A role scoped to a tenant can view and edit every project that tenant is connected to, and create releases in them, even if the role is also scoped to specific projects. Deploying and running runbooks stay limited to the scoped tenant and projects. To learn how these scopes combine, see [Tenant scopes and project access](/docs/security/users-and-teams/#tenant-scopes).
 :::
 
 ## Account manager {#account-manager}

@@ -72,45 +72,44 @@ We limit which projects and environments these permissions apply to by adding sp
 ![A team scoped to specific projects and environments](/docs/img/security/users-and-teams/images/devdeployerteam.png)
 :::
 
-### Project, project group, and tenant scopes {#restricting-project-and-project-group-access}
+### Restricting project and project group access
 
-The projects a scoped role reaches come from three scopes: **Projects**, **Project Groups**, and **Tenants**. Understanding how they combine lets you predict exactly which projects a team can see and change, so a role doesn't reach more projects than you intended.
-
-Within a single scoped role, the **Projects** and **Project Groups** scopes add together. The role applies to every project in the **Projects** scope, plus every project in each group in the **Project Groups** scope.
-
-How the **Tenants** scope combines with them depends on the permission:
-
-- **Project-level permissions** gain access through the tenant. For these permissions, the role also applies to every project that each tenant in the **Tenants** scope is connected to. These are `ProjectView`, `ProjectEdit`, `ProjectDelete`, `ProcessView`, `ProcessEdit`, `ReleaseView`, `ReleaseCreate`, `ReleaseEdit`, `ReleaseDelete`, `RunbookView`, `RunbookEdit`, `RunbookSnapshotCreate`, `FeatureToggleEdit`, and `DeployedResourceAdminister`.
-- **Tenant-specific permissions** must match both scopes. For these permissions, the tenant scope narrows the project scope rather than adding to it. A role scoped to Project1 and Tenant1 can only deploy Project1 to Tenant1. This covers permissions such as `DeploymentCreate`, `RunbookRunCreate`, `TenantView`, `TenantEdit`, and the variable permissions.
-
-So a tenant scope isn't a filter on the projects you've selected. Adding a tenant to a role that's already scoped to one project lets that role view and edit every other project the tenant is connected to, and create releases in them, even though it can't deploy those projects.
-
-The **Environments** scope narrows the role independently: a role scoped to Production can only deploy to Production, whichever projects it reaches.
-
-Projects reached through a tenant are worked out from the tenant's current connections each time permissions are checked. Connecting a scoped tenant to another project immediately gives the role access to that project too. Each role on a team is evaluated separately, so the scopes of one role never widen or narrow another.
-
-Consider the following project structure, where Tenant1 is connected to Project2 and Project4:
+When specifying both `Project Groups` and `Projects`  filters please be aware that both these filters complement each other. To better illustrate these filters in action let's consider the following project structure:
 
 | Project Groups | Projects                     |
 | -------------- | ---------------------------- |
 | GroupA         | Project1, Project2, Project3 |
 | GroupB         | Project4, Project5           |
 
-The following table shows which projects a role reaches with project-level permissions, such as `ProjectView` and `ReleaseCreate`, for different combinations of scopes:
+The following table illustrates the combination of possible permissions when specifying both `Project Groups` and `Projects` filters:
 
-| `Project Groups` | `Projects` | `Tenants` | Result                                              |
-| ---------------- | ---------- | --------- | --------------------------------------------------- |
-| `Empty`          | `Empty`    | `Empty`   | Project1, Project2, Project3, Project4 and Project5 |
-| `Empty`          | Project1   | `Empty`   | Project1                                            |
-| GroupB           | `Empty`    | `Empty`   | Project4 and Project5                               |
-| GroupA           | Project5   | `Empty`   | Project1, Project2, Project3 and Project5           |
-| GroupB           | Project4   | `Empty`   | Project4 and Project5                               |
-| `Empty`          | `Empty`    | Tenant1   | Project2 and Project4                               |
-| `Empty`          | Project1   | Tenant1   | Project1, Project2 and Project4                     |
+| `Project Groups` | `Projects` | Result                                              |
+| ---------------- | ---------- | --------------------------------------------------- |
+| `Empty`          | `Empty`    | Project1, Project2, Project3, Project4 and Project5 |
+| `Empty`          | Project1   | Project1                                            |
+| GroupB           | `Empty`    | Project4 and Project5                               |
+| GroupA           | Project5   | Project1, Project2, Project3 and Project5           |
+| GroupB           | Project4   | Project4 and Project5                               |
 
-With the same scopes, tenant-specific permissions such as `DeploymentCreate` reach far less. Scoped to Project1 and Tenant1, the role can't deploy anything, because Tenant1 isn't connected to Project1.
+### Tenant scopes and project access {#tenant-scopes}
 
-When a team should edit one project and deploy it to one tenant, scope the editing role, such as **Project Lead**, by project only, and scope the deploying role, such as **Deployment Creator**, by project and tenant. The team can then edit and create releases only in that project. Deployment Creator includes view permissions such as `ProjectView`, so the team can still view the other projects the tenant is connected to. To stop that, connect the tenant only to the projects the team should see.
+Scoping a role to tenants limits which tenants the team can deploy to. It can also give the role access to more projects than its `Projects` and `Project Groups` filters list. Knowing how the two kinds of scope combine helps you give a team exactly the access you intend.
+
+What a tenant scope does depends on the permission:
+
+| Permission type | Effect of the tenant scope | Permissions |
+| --- | --- | --- |
+| Project-level | Adds every project the scoped tenants are connected to | `ProjectView`, `ProjectEdit`, `ProjectDelete`, `ProcessView`, `ProcessEdit`, `ReleaseView`, `ReleaseCreate`, `ReleaseEdit`, `ReleaseDelete`, `RunbookView`, `RunbookEdit`, `RunbookSnapshotCreate`, `FeatureToggleEdit`, and `DeployedResourceAdminister` |
+| Tenant-level | Limits the permission to the scoped tenants, in the projects the role is scoped to | `DeploymentCreate`, `RunbookRunCreate`, and the variable permissions, among others |
+
+For example, using the project structure above, Tenant1 is connected to Project2 and Project4. A role is scoped to Project2 and Tenant1:
+
+- Project-level permissions apply to Project2 and Project4. If the role is **Project Lead**, team members can edit both projects and create releases in them.
+- Tenant-level permissions apply to Project2 for Tenant1 only. If the role is **Deployment Creator**, team members can deploy Project2 to Tenant1, but they can't deploy Project4.
+
+The projects a role reaches through a tenant follow the tenant's connections. If you connect Tenant1 to Project5 later, the role gets project-level access to Project5 straight away.
+
+To keep a team to specific projects, connect the scoped tenants only to those projects. If a tenant must stay connected to other projects, scope roles with project-level permissions, such as **Project Lead**, by project only. A tenant-scoped role still lets the team view the tenant's other projects if the role includes view permissions. For example, **Deployment Creator** includes `ProjectView`.
 
 ## Roles
 
@@ -131,7 +130,7 @@ Team members can be assigned the following roles:
 
 Note that project leads can create releases but not deploy them, while project deployers can deploy releases but not create them - this allows you assign these permissions independently. If you need members to be able to both create and deploy releases, you can add both roles.
 
-The roles assigned by a team can be scoped by project, project group, environment, or tenant. To learn how these scopes combine, see [Project, project group, and tenant scopes](#restricting-project-and-project-group-access).
+The roles assigned by a team can be scoped by project, project group, environment, or tenant. To learn how these scopes combine, see [Restricting project and project group access](#restricting-project-and-project-group-access) and [Tenant scopes and project access](#tenant-scopes).
 
 :::div{.hint}
 You can learn more about User Roles in our [documentation](/docs/security/users-and-teams/user-roles).
