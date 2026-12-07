@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2024-08-21
+modDate: 2026-12-03
 title: Compatibility
 description: Backward compatibility between Octopus Server and related components
 navOrder: 190
@@ -55,7 +55,8 @@ The table below outlines the minimum SQL Server version required by older Octopu
 
 | Octopus Server    | Minimum SQL Server version          | Azure SQL   |
 | --------------    | ----------------------------------- |----------   |
-| 2020.2.x          | SQL Server 2016+                    | Supported   |
+| 2027.0 ➜ latest   | SQL Server 2017+                    | Supported   |
+| 2020.2 ➜ 2026.x   | SQL Server 2016+                    | Supported   |
 | 3.0 ➜ 2019.13     | SQL Server 2008+                    | Supported   |
 
 :::div{.hint}

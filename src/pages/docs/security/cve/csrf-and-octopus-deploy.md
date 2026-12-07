@@ -31,7 +31,7 @@ After authenticating, your HTTP request should contain these headers to prove th
 - Cookies header containing the ​`OctopusIdentificationToken`
 - `X-Octopus-Csrf-Token header` - this header contains the encrypted synchronizer token which proves the request is legitimate
 
-If you are using any tools provided by Octopus Deploy, including the Web Portal, and Client SDK, this is all done for you automatically and transparently.
+If you are using any tools provided by Octopus, including the Web Portal, and Client SDK, this is all done for you automatically and transparently.
 
 ## Troubleshooting
 

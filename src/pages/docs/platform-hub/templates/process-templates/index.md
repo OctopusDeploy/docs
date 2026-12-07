@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2025-09-23
-modDate: 2026-11-04
+modDate: 2026-12-02
 title: Process Templates
 subtitle: An overview of Process Templates
 icon: fa-solid fa-layer-group
@@ -123,6 +123,27 @@ When a process template is used inside a project, the project supplied values wi
 
 Once you've configured your process template, see [Publishing and sharing templates](/docs/platform-hub/templates/publishing-and-sharing) for how to commit, publish, and share it.
 
+## See where a process template is used
+
+The **Sharing** column in the **Process Templates** list shows whether a process template is shared with all spaces, with specific spaces, or not shared. Select it to see where the process template is used.
+
+The dialog lists:
+
+- **Projects**: Each project that uses the process template, with its space, whether it's used in the deployment process or a runbook, and the version range the project accepts.
+- **Project templates**: Each project template version that uses the process template, and the templated projects on that version or able to update to it.
+
+The list covers projects stored in Octopus, their runbooks, templated projects, and the latest project template versions. It doesn't include version-controlled projects, or project template changes that haven't been published.
+
+:::div{.hint}
+Anyone with the **PlatformHubView** permission sees every project that uses the process template, including projects in spaces they can't access.
+:::
+
+After you upgrade Octopus Server, Octopus checks the deployment processes and runbooks saved before the upgrade. Until it finishes, the dialog tells you that some projects might not be listed yet. This can take a while on large instances.
+
+## Deleting a process template
+
+When you no longer need a process template, you can delete it along with its published versions. See [Deleting templates](/docs/platform-hub/templates/deleting-templates).
+
 ## A Hello world deployment process in a process template
 
 To define a simple deployment process in Octopus that executes a hello world script on the Octopus Server, complete the following steps:
@@ -155,3 +176,4 @@ You can now deploy this process to say "Hello, World!".
 ## Version notes
 
 - Creating a parameter from a step in the process editor is available in Octopus Deploy versions `>= 2026.4.11453`.
+- Seeing where a process template is used, and [deleting a process template](/docs/platform-hub/templates/deleting-templates) with its published versions, are available from Octopus Server 2027.1.1326.

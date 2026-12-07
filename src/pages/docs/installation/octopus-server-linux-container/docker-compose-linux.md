@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-01-01
+modDate: 2026-12-02
 title: Octopus Server with Docker Compose on Linux
 description: Run Octopus Server and SQL Server as Linux containers using Docker Compose. Follow the step-by-step setup to create a self-contained local deployment.
 navOrder: 10
@@ -22,7 +22,8 @@ services:
     ports:
       - 1401:1433
     healthcheck:
-      test: [ "CMD", "/opt/mssql-tools/bin/sqlcmd", "-U", "sa", "-P", "${SA_PASSWORD}", "-Q", "select 1"]
+      # mssql-tools18 encrypts by default; -C trusts SQL Server's self-signed certificate
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-C", "-U", "sa", "-P", "$SA_PASSWORD", "-Q", "SELECT 1"]
       interval: 10s
       retries: 10
     volumes:
@@ -69,6 +70,9 @@ volumes:
 We will provide some of the environment variables to run this container with an additional `.env` file:
 
 ```ini
+# Passwords must be 8+ characters with at least three of: uppercase, lowercase, digits, symbols.
+# Avoid ; $ and # in passwords (they break the connection string, Compose interpolation, or .env parsing).
+
 # Define the password for the SQL database. This also must be set in the DB_CONNECTION_STRING value.
 SA_PASSWORD=
 
@@ -96,16 +100,18 @@ ACCEPT_OCTOPUS_EULA=Y
 # Unique Server Node Name - If left empty will default to the machine Name
 OCTOPUS_SERVER_NODE_NAME=
 
-# Database Connection String. If using database in sql server container, it is highly recommended to change the password.
+# Database Connection String. If using database in sql server container, use the same password as SA_PASSWORD.
 DB_CONNECTION_STRING=Server=db,1433;Database=OctopusDeploy;User=sa;Password=THE_SA_PASSWORD_DEFINED_ABOVE
 
-# Your License key for Octopus Deploy. If left empty, it will try and create a free license key for you
+# Optional: if left empty, Octopus starts unlicensed and you can add a license later
+# under Configuration > License. Get a license at https://octopus.com/free-signup
 OCTOPUS_SERVER_BASE64_LICENSE=
 
-# Octopus Deploy uses a master key for encryption of your database. If you're using an external database that's already been setup for Octopus Deploy, 
-# you can supply the master key to use it. 
-# If left blank, a new master key will be generated with the database creation.
-# Create a new master key with the command: openssl rand 16 | base64
+# Master key used to encrypt sensitive data in the Octopus database.
+# Generate one before first start and keep it safe - it's required every time Octopus starts against this database.
+#   Linux/macOS:  openssl rand 32 | base64
+#   PowerShell:   $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)
+# If you're using an existing Octopus database, supply the master key it was created with.
 MASTER_KEY=
 
 # The API Key to set for the administrator. If this is set and no password is provided then a service account user will be created. 
@@ -125,9 +131,9 @@ CONTAINER_USER=octopus
 TASK_CAP=20
 ```
 
-You will have to supply your own values for `SA_PASSWORD`, `ADMIN_USERNAME`, and `ADMIN_PASSWORD`.
+You will have to supply your own values for `SA_PASSWORD`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `MASTER_KEY`.
 
-It is also highly recommended that you create a new master key with the command `openssl rand 16 | base64` and supply it through the `MASTER_KEY` property before you boot Octopus for the first time. If a master key is not supplied, Octopus will generate one, and the generated value must be saved in the `MASTER_KEY` property when the Octopus container is restarted.
+Generate the master key before you boot Octopus for the first time, and keep it safe. If you leave `MASTER_KEY` empty, Octopus generates one, and you must save it in `MASTER_KEY` before the container is recreated, or Octopus can't decrypt its data.
 
 Start both containers by running:
 

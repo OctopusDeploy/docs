@@ -1,5 +1,5 @@
 ---
-import Logo from '../assets/octopus-logo-v2.svg';
+import Logo from '../assets/octopus-logo-v3.svg';
 import Button from './Button.astro';
 import Menu, { type MenuItem } from './Menu.astro';
 import ProfileMenu from './ProfileMenu.astro';
@@ -206,7 +206,8 @@ const sectionItems: MenuItem[] = links.map(({ label, href }) => ({
 
   .top-nav__logo-mark {
     display: block;
-    height: 2rem;
+    /* The logo's native size (130x30), matching octopus.com */
+    height: 1.875rem;
     width: auto;
     color: var(--colorTextPrimary);
     transition: color var(--theme-transition-duration) ease-in-out;

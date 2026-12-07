@@ -56,7 +56,7 @@ As can be seen in the screenshot above, the logging of the progress of applying 
 
 ## Optimizing delta compression
 
-The best way to guarantee the best size reduction is to use the tools provided by Octopus Deploy when creating your packages. All of our packaging tools are automatically tested to ensure the package contents are bundled in a delta-compression-friendly format.
+The best way to guarantee the best size reduction is to use the tools provided by Octopus when creating your packages. All of our packaging tools are automatically tested to ensure the package contents are bundled in a delta-compression-friendly format.
 
 If you want to use your own tools, that is fine! Just be sure to test the performance of delta compression to make sure you have configured everything correctly.
 

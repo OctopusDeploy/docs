@@ -113,9 +113,9 @@ Our information security management system has been assessed and found to confor
 
 ### Is Octopus Cloud compliant with HIPAA?
 
-Octopus Deploy is not a covered entity under HIPAA. We don't process personally identifiable health data directly or on behalf of our customers. Octopus Cloud has global healthcare industry customers operating on our platform.
+Octopus is not a covered entity under HIPAA. We don't process personally identifiable health data directly or on behalf of our customers. Octopus Cloud has global healthcare industry customers operating on our platform.
 
-### Where can I learn more about Octopus Deploy compliance?
+### Where can I learn more about Octopus compliance?
 
 The security and privacy of our customers' personal, company, and intellectual property data are top priorities at Octopus. We're dedicated to maintaining and continuously improving our security and compliance programs, which we publish on our [Trust Center](https://octopus.com/company/trust).
 
@@ -229,7 +229,7 @@ We log all access to Octopus Cloud instance databases and file storage.
 
 Our SecOps team has monitoring and alerting in place based on patterns of suspicious activity. Monitoring focuses on Support Users being granted temporary access to a Cloud instance and queries being run by our staff against Cloud instance databases. Both of these activities are tightly controlled and logged, and access mechanisms are automatically revoked.
 
-Only authorized, skilled, and trained engineers employed by Octopus Deploy may be granted temporary access.
+Only authorized, skilled, and trained engineers employed by Octopus may be granted temporary access.
 
 Microsoft Azure may have infrastructure access and, as such, would also have access, as controlled by our service agreements with them.
 
