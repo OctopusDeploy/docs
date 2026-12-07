@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2024-08-29
+modDate: 2026-12-07
 title: Assigning a team to a tenant
 icon: fa-solid fa-arrow-pointer
 description: This part of the guide demonstrates scoping an Octopus Team to a Tenant
@@ -31,7 +31,11 @@ Select the tenant and click **Apply**
 ![Scoping a user role to the OctoPetShop-Team-Avengers tenant](/docs/img/tenants/guides/multi-tenant-teams/images/octopus-teams-role-tenant.png)
 :::
 
-This configures the team with `Release Creator` and `Project Deployer` permissions to any project with the Tenant `OctoPetShop-Team-Avengers`
+This configures the team with `Release Creator` and `Project Deployer` permissions to any project with the Tenant `OctoPetShop-Team-Avengers`.
+
+:::div{.hint}
+The team's access follows the tenant's project connections. If you later connect `OctoPetShop-Team-Avengers` to another project, the team can view and edit that project and create releases in it straight away. Deployments stay limited to the `OctoPetShop-Team-Avengers` tenant. For details, see [Project, project group, and tenant scopes](/docs/security/users-and-teams/#restricting-project-and-project-group-access).
+:::
 
 :::figure
 ![The team's user roles scoped to the OctoPetShop-Team-Avengers tenant](/docs/img/tenants/guides/multi-tenant-teams/images/octopus-teams-userroles.png)
