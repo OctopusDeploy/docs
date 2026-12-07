@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-03-05
-modDate: 2026-11-04
+modDate: 2026-12-04
 title: Template parameters
 subtitle: A reference for parameters in Platform Hub templates
 icon: fa-solid fa-layer-group
@@ -22,7 +22,7 @@ Templates can manage the following as parameters:
 - AWS Account
 - Azure Account
 - Certificate
-- Channels (process templates only)
+- Channels (process templates, and project templates that don't manage channels and lifecycles)
 - Checkbox
 - Container Feed
 - Dropdown
@@ -79,3 +79,5 @@ Some parameter behavior differs between template types.
 **Process templates** support sensitive parameter defaults and account parameter scoping. For more information, see [Process template parameters](/docs/platform-hub/templates/process-templates#parameters).
 
 **Project templates** don't yet support parameter scoping or sensitive parameter defaults. For more information, see [Project template parameters](/docs/platform-hub/templates/project-templates#parameters).
+
+**Channels parameters** are only available in project templates where each project manages its channels and lifecycles. Use them in step run conditions to let each project choose which of its channels a step runs for. You can't use them to scope variables. Templates that manage their channels and lifecycles reference their own channels directly instead. See [Who manages channels and lifecycles](/docs/platform-hub/templates/project-templates#who-manages-channels-and-lifecycles).
