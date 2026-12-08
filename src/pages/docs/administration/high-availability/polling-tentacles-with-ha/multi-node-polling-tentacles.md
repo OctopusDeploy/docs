@@ -52,7 +52,9 @@ If you use a managed Redis service, choose a tier or configuration without persi
 
 ### Cluster shared directory requirement \{#cluster-shared-storage}
 
-Octopus shares larger files between nodes by writing them to the `DataStreams` folder in the [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory), so every node needs one. You can also set an [executions cluster shared directory](/docs/installation/file-storage/cluster-shared-directory#executions-cluster-shared-directory) to keep this transient data on separate storage.
+Octopus needs a way of sharing larger files between nodes. It writes them to the `DataStreams` folder in the [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory), which you need to configure on each node in the cluster.
+
+You can also set an [executions cluster shared directory](/docs/installation/file-storage/cluster-shared-directory#executions-cluster-shared-directory) to keep this transient data on separate storage.
 
 ### Load balancer \{#load-balancer}
 
