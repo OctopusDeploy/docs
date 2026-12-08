@@ -91,7 +91,7 @@ If your Redis requires TLS, add `ssl=true`.
     Octopus.Server.exe path --instance="OctopusServer" --executionsClusterShared \\OctoShared\OctopusTransientData
     ```
 
-    For storage requirements and caveats, see [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory).
+    To learn what the directory stores and which storage to use, see [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory).
 
 1. On each node, configure the Redis connection string.
 

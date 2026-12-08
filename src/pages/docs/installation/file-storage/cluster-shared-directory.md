@@ -8,26 +8,22 @@ navOrder: 90
 hideInThisSection: true
 ---
 
-This page explains the cluster shared directory in Octopus Server, which features need it, and how to set it up for each installation type. It also covers the executions cluster shared directory, which keeps transient execution data on separate storage.
+The cluster shared directory is where Octopus Server nodes keep the files they share. This page covers which features need it, how to set it up for each installation type, and the executions cluster shared directory, which keeps transient execution data on separate storage.
 
 ## Cluster shared directory
 
-The cluster shared directory is the root path for files that every Octopus Server node in a cluster shares. It must be on a shared volume that every node can read and write.
+The cluster shared directory is the root path for files that every Octopus Server node in a cluster shares. It must be on a shared volume that every node can read and write. For guidance on what storage to use, see [file storage](/docs/best-practices/self-hosted-octopus/high-availability#file-storage) in our high availability best practices.
 
 Octopus stores two kinds of data there:
 
-- **Long-lived files.** Paths for task logs, artifacts, packages for the built-in repository, and event exports that are set as relative paths resolve under the cluster shared directory. If you clear the cluster shared directory, relative paths resolve under the Home directory again.
-- **Transient execution data.** Data generated during tasks such as deployments and runbooks, stored in the `DataStreams`, `DataBus`, and [VERIFY: `SharedPackageCache` or `PackageCache` — needs: engineering to confirm the folder name; the path command help says `PackageCache`, the container docs say `SharedPackageCache`] folders. This data is not long-lived.
+- **Long-lived files.** If you set the task log, artifact, built-in repository, or event export path as a relative path, Octopus resolves it under the cluster shared directory. If you clear the cluster shared directory, relative paths resolve under the Home directory again.
+- **Transient execution data.** Data generated during tasks such as deployments and runbooks, stored in the `DataStreams`, `DataBus`, and `SharedPackageCache` folders. This data is not long-lived.
 
 [Multi-node support for Polling Tentacles](/docs/administration/high-availability/polling-tentacles-with-ha/multi-node-polling-tentacles) needs a cluster shared directory. Octopus shares larger files between nodes by writing them to the `DataStreams` folder. If the feature is on and no cluster shared directory is configured, Octopus Server fails to start with this error:
 
 ```text
 Multi-node support for polling tentacles is enabled, but no cluster shared directory has been configured.
 ```
-
-## Storage requirements
-
-For guidance on what storage to use, see [file storage](/docs/best-practices/self-hosted-octopus/high-availability#file-storage) in our high availability best practices.
 
 ## Set the cluster shared directory
 
@@ -70,9 +66,7 @@ If you are upgrading an existing installation that does not already have `octopu
 
 ## Executions cluster shared directory \{#executions-cluster-shared-directory}
 
-By default, Octopus stores transient execution data in the cluster shared directory, or in the Home directory if no cluster shared directory is set. Setting an executions cluster shared directory moves the `DataStreams`, `DataBus`, and package cache folders to a separate location, such as faster storage that does not need to be backed up. Like the cluster shared directory, it must be on a shared volume every node can access.
-
-You don't usually need to set it.
+By default, Octopus stores transient execution data in the cluster shared directory, or in the Home directory if no cluster shared directory is set. Setting an executions cluster shared directory moves the `DataStreams`, `DataBus`, and package cache folders to a separate location, such as faster storage that does not need to be backed up. Like the cluster shared directory, it must be on a shared volume every node can access. Most installations don't need one.
 
 :::div{.warning}
 Before you change the executions cluster shared directory, make sure no tasks are running on any Octopus Server node. Octopus does not clean up the `DataBus`, `DataStreams`, and package cache folders it used previously. You can delete them manually.
@@ -94,7 +88,7 @@ Octopus.Server.exe path --instance="OctopusServer" --executionsClusterShared=
 
 ### Octopus Server Linux container
 
-Set the `USE_EXECUTIONS_CLUSTER_SHARED` environment variable to `True` and mount `/executionsClusterShared` on storage every node can read and write. This is only valid when `CLUSTER_SHARED_MODE` is `CLUSTER_SHARED` or `SEPARATE_VOLUMES_WITH_CLUSTER_SHARED`.
+Set the `USE_EXECUTIONS_CLUSTER_SHARED` environment variable to `True` and mount `/executionsClusterShared` on storage every node can read and write. Use this only when `CLUSTER_SHARED_MODE` is `CLUSTER_SHARED` or `SEPARATE_VOLUMES_WITH_CLUSTER_SHARED`. Otherwise, the container stops with an error.
 
 ## Learn more
 

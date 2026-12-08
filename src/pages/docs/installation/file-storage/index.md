@@ -32,4 +32,5 @@ This section provides configuration walkthroughs for the popular storage options
 - [Azure File Storage](/docs/installation/file-storage/azure-file-storage)
 - [GCP File Storage](/docs/installation/file-storage/gcp-file-storage)
 - [NFS File Storage](/docs/installation/file-storage/windows-nfs)
-- [Cluster shared directory](/docs/installation/file-storage/cluster-shared-directory)
+
+To learn how Octopus Server nodes in a cluster share files, see [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory).
