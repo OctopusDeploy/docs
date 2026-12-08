@@ -100,6 +100,9 @@ Further notes about this pending change can be found in the [2024.1 deprecation 
 
 **Note that this change was originally planned to take place in 2025.1 however this was instead pushed back until this later major release.**
 
+### Dropping capability for RHEL 7 Targets
+Due to the same changes introduced that resulted in dropped support for Windows Server 2008, RHEL 7 will also be no longer a supported platform from the `2026.1` release. RHEL 7 was itself reached the End of Maintenance Support in June 30, 2024 and the recommended solution is to upgrade to a more recent supported version of RHEL.
+
 ## Atlassian Bamboo EOL - December 2025
 
 As of December 2025 the Octopus Deploy add-on for Bamboo has been removed from the Atlassian marketplace. If you are using the add-on in your Atlassian Data Center it will continue to work, the removal prevents new installations of the add-on. This is in response to Atlassian's end of life decision on Bamboo and Data Center.
