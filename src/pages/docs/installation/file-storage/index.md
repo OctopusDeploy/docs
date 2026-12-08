@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2024-05-22
+modDate: 2026-12-08
 title: File storage for Octopus Deploy
 navTitle: Overview
 navSection: File Storage
@@ -32,3 +32,4 @@ This section provides configuration walkthroughs for the popular storage options
 - [Azure File Storage](/docs/installation/file-storage/azure-file-storage)
 - [GCP File Storage](/docs/installation/file-storage/gcp-file-storage)
 - [NFS File Storage](/docs/installation/file-storage/windows-nfs)
+- [Cluster shared directory](/docs/installation/file-storage/cluster-shared-directory)

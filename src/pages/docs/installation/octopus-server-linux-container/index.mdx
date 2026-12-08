@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-12-02
+modDate: 2026-12-08
 title: Octopus Server Linux Container
 description: Run Octopus Deploy in the official Docker Linux container. Pull the image, configure environment variables, connect a SQL Server database, and get started.
 navOrder: 8
@@ -130,7 +130,7 @@ Read the Docker [docs](https://docs.docker.com/engine/reference/commandline/run/
 
 ### Cluster shared configuration \{#cluster-shared-configuration}
 
-The `CLUSTER_SHARED_MODE` environment variable sets which volumes Octopus uses for the files that every node needs to share. When it is set, the container applies it each time it starts, not only on first start, so you can change it on an existing installation.
+The `CLUSTER_SHARED_MODE` environment variable sets which volumes Octopus uses for the files that every node needs to share, including the [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory). When it is set, the container applies it each time it starts, not only on first start, so you can change it on an existing installation.
 
 The values are not case-sensitive.
 
