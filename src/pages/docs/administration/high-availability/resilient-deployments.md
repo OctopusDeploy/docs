@@ -67,7 +67,7 @@ Deployments, runbook runs and space deletion survive a node stopping. Every othe
 These tasks behave the same way they do without resilient deployments.
 
 | Server task |
-|---|
+| --- |
 | Health check |
 | Tentacle upgrade |
 | Update calamari |
@@ -99,7 +99,6 @@ These tasks behave the same way they do without resilient deployments.
 | Let's encrypt. If it had already started, it starts again after the node restarts, but only on the same node. |
 
 ## Known limitations
-
 
 ### Scripts on SSH targets and SSH workers
 
