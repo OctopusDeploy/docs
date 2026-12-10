@@ -64,7 +64,7 @@ If you are upgrading an existing installation that does not already have `octopu
 
 ## Set an executions cluster shared directory \{#executions-cluster-shared-directory}
 
-Transient data can be stored in the executions cluster shared directory, instead of under the cluster shared or Home directory. This lets you store transient data such as `DataStreams`, `DataBus`, and `SharedPackageCache` on different storage, such as faster storage or storage you don't back up. Like the cluster shared directory, it must be on a shared volume every node can access. Most installations don't need one.
+Transient data can be stored in the executions cluster shared directory, instead of under the cluster shared or Home directory. This lets you store transient data such as `DataStreams`, `DataBus`, and `SharedPackageCache` on different storage, for example faster storage or storage you don't back up. Like the cluster shared directory, it must be on a shared volume every node can access. Most installations don't need one.
 
 :::div{.warning}
 Before you change the executions cluster shared directory, make sure no tasks are running on any Octopus Server node. Octopus does not clean up the `DataBus`, `DataStreams`, and package cache folders it used previously. You can delete them manually.
