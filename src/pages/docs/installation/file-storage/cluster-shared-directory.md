@@ -23,7 +23,7 @@ Octopus stores two kinds of data there:
 
 How you set the cluster shared directory depends on your installation type.
 
-### Windows and Linux servers
+### Windows Server
 
 Run the [path command](/docs/administration/octopus.server.exe-command-line/path) with `--clusterShared`:
 
@@ -31,7 +31,7 @@ Run the [path command](/docs/administration/octopus.server.exe-command-line/path
 Octopus.Server.exe path --instance="OctopusServer" --clusterShared \\OctoShared\OctopusData
 ```
 
-By default, Octopus stores the long-lived folders under the cluster shared directory. If you use the path command to override a folder with an absolute path, such as `--taskLogs D:\TaskLogs`, Octopus uses that path instead. A relative override still resolves under the cluster shared directory. If you remove the cluster shared directory setting, these folders go back under the Home directory.
+By default, Octopus stores the long-lived folders (`TaskLogs`, `Artifacts`, `Packages`, `EventExports`, `Imports`, and `Telemetry`) under the cluster shared directory. If you use the path command to override a folder with an absolute path, such as `--taskLogs D:\TaskLogs`, Octopus uses that path instead. A relative override still resolves under the cluster shared directory. If you remove the cluster shared directory setting, these folders go back under the Home directory.
 
 ### Octopus Server Linux container
 
@@ -64,7 +64,7 @@ By default, Octopus stores transient execution data in the cluster shared direct
 Before you change the executions cluster shared directory, make sure no tasks are running on any Octopus Server node. Octopus does not clean up the `DataBus`, `DataStreams`, and package cache folders it used previously. You can delete them manually.
 :::
 
-### Windows and Linux servers
+### Windows Server
 
 Run the path command with `--executionsClusterShared`:
 
