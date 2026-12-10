@@ -35,16 +35,16 @@ By default, Octopus stores the long-lived folders under the cluster shared direc
 
 ### Octopus Server Linux container
 
+The `CLUSTER_SHARED_MODE` environment variable tells the container which volumes to use for the files every node shares. For what each value does, see [cluster shared configuration](/docs/installation/octopus-server-linux-container#cluster-shared-configuration).
+
 1. Set the `CLUSTER_SHARED_MODE` environment variable on every Octopus Server container:
     - **New installation:** `CLUSTER_SHARED`
     - **Existing installation:** `SEPARATE_VOLUMES_WITH_CLUSTER_SHARED`, which keeps your existing volumes.
 1. Mount `/clusterShared` on storage that every node can read and write.
 
-For what each value does, see [cluster shared configuration](/docs/installation/octopus-server-linux-container#cluster-shared-configuration).
-
 ### Helm chart
 
-Set `octopus.clusterShared.mode` in your values file:
+The `octopus.clusterShared.mode` value takes the same values as the container's `CLUSTER_SHARED_MODE` environment variable. Set it in your values file:
 
 ```yaml
 octopus:
@@ -72,7 +72,7 @@ Run the path command with `--executionsClusterShared`:
 Octopus.Server.exe path --instance="OctopusServer" --executionsClusterShared \\OctoFastShared\OctopusExecutions
 ```
 
-To clear it, so transient execution data is stored in the cluster shared directory again, or the Home directory if no cluster shared directory is set, run:
+To stop using the executions cluster shared directory, so transient execution data is stored in the cluster shared directory again, or the Home directory if no cluster shared directory is set, run:
 
 ```powershell
 Octopus.Server.exe path --instance="OctopusServer" --executionsClusterShared=
@@ -81,6 +81,10 @@ Octopus.Server.exe path --instance="OctopusServer" --executionsClusterShared=
 ### Octopus Server Linux container
 
 Set the `USE_EXECUTIONS_CLUSTER_SHARED` environment variable to `True` and mount `/executionsClusterShared` on storage every node can read and write. Use this only when `CLUSTER_SHARED_MODE` is `CLUSTER_SHARED` or `SEPARATE_VOLUMES_WITH_CLUSTER_SHARED`. Otherwise, the container stops with an error.
+
+### Helm chart
+
+The Helm chart does not support an executions cluster shared directory.
 
 ## Learn more
 
