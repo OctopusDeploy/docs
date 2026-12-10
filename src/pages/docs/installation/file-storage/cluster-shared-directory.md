@@ -16,7 +16,7 @@ The cluster shared directory is the root path for files that every Octopus Serve
 
 Octopus stores two kinds of data there:
 
-- **Long-lived files.** Task logs, artifacts, packages in the built-in repository, event exports, and imported project files, stored in the `TaskLogs`, `Artifacts`, `Packages`, `EventExports`, and `Imports` folders.
+- **Long-lived files.** Task logs, artifacts, packages in the built-in repository, event exports, imported project files, and telemetry, stored in the `TaskLogs`, `Artifacts`, `Packages`, `EventExports`, `Imports`, and `Telemetry` folders.
 - **Transient execution data.** Data generated during tasks such as deployments and runbooks, stored in the `DataStreams`, `DataBus`, and `SharedPackageCache` folders. This data is not long-lived.
 
 ## Set the cluster shared directory
