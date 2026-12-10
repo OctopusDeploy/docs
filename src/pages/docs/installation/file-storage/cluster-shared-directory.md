@@ -23,7 +23,7 @@ Octopus stores two kinds of data there:
 
 How you set the cluster shared directory depends on your installation type.
 
-Octopus stores a long-lived folder under the cluster shared directory only if that folder's path is relative, which is the default. If you have set a folder to an absolute path, such as `D:\TaskLogs`, setting the cluster shared directory does not change it. If you clear the cluster shared directory, relative paths resolve under the Home directory again.
+By default, Octopus stores the long-lived folders under the cluster shared directory. If you override a folder's path with an absolute path, such as `D:\TaskLogs`, Octopus uses that path instead. A relative override still resolves under the cluster shared directory. If you clear the cluster shared directory, these folders go back under the Home directory.
 
 ### Windows and Linux servers
 
