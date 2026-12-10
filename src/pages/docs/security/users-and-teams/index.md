@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-08
+modDate: 2026-12-07
 title: Users and teams
 description: Octopus users can be organized in to teams and given various permissions via roles based security.  Teams can be further restricted to specific projects, environments and more.
 navOrder: 60
@@ -91,6 +91,26 @@ The following table illustrates the combination of possible permissions when spe
 | GroupA           | Project5   | Project1, Project2, Project3 and Project5           |
 | GroupB           | Project4   | Project4 and Project5                               |
 
+### Tenant scopes and project access {#tenant-scopes}
+
+Scoping a role to tenants limits which tenants the team can deploy to. It can also give the role access to more projects than its `Projects` and `Project Groups` filters list. Knowing how the two kinds of scope combine helps you give a team exactly the access you intend.
+
+What a tenant scope does depends on the permission:
+
+| Permission type | Effect of the tenant scope | Permissions |
+| --- | --- | --- |
+| Project-level | Adds every project the scoped tenants are connected to | `ProjectView`, `ProjectEdit`, `ProjectDelete`, `ProcessView`, `ProcessEdit`, `ReleaseView`, `ReleaseCreate`, `ReleaseEdit`, `ReleaseDelete`, `RunbookView`, `RunbookEdit`, `RunbookSnapshotCreate`, `FeatureToggleEdit`, and `DeployedResourceAdminister` |
+| Tenant-level | Limits the permission to the scoped tenants, in the projects the role is scoped to | `DeploymentCreate`, `RunbookRunCreate`, and the variable permissions, among others |
+
+For example, using the project structure above, Tenant1 is connected to Project2 and Project4. A role is scoped to Project2 and Tenant1:
+
+- Project-level permissions apply to Project2 and Project4. If the role is **Project Lead**, team members can edit both projects and create releases in them.
+- Tenant-level permissions apply to Project2 for Tenant1 only. If the role is **Deployment Creator**, team members can deploy Project2 to Tenant1, but they can't deploy Project4.
+
+The projects a role reaches through a tenant follow the tenant's connections. If you connect Tenant1 to Project5 later, the role gets project-level access to Project5 straight away.
+
+To keep a team to specific projects, connect the scoped tenants only to those projects. If a tenant must stay connected to other projects, scope roles with project-level permissions, such as **Project Lead**, by project only. A tenant-scoped role still lets the team view the tenant's other projects if the role includes view permissions. For example, **Deployment Creator** includes `ProjectView`.
+
 ## Roles
 
 Team members can be assigned the following roles:
@@ -110,7 +130,7 @@ Team members can be assigned the following roles:
 
 Note that project leads can create releases but not deploy them, while project deployers can deploy releases but not create them - this allows you assign these permissions independently. If you need members to be able to both create and deploy releases, you can add both roles.
 
-The roles assigned by a team can be scoped by project or environment.
+The roles assigned by a team can be scoped by project, project group, environment, or tenant. To learn how these scopes combine, see [Restricting project and project group access](#restricting-project-and-project-group-access) and [Tenant scopes and project access](#tenant-scopes).
 
 :::div{.hint}
 You can learn more about User Roles in our [documentation](/docs/security/users-and-teams/user-roles).
