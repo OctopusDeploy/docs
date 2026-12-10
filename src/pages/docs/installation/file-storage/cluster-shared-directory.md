@@ -84,7 +84,15 @@ Set the `USE_EXECUTIONS_CLUSTER_SHARED` environment variable to `True` and mount
 
 ### Helm chart
 
-The Helm chart does not support an executions cluster shared directory.
+Enable `octopus.clusterShared.executionsVolume` in your values file. The chart mounts it at `/executionsClusterShared`. This needs `octopus.clusterShared.mode` set to `CLUSTER_SHARED` or `SEPARATE_VOLUMES_WITH_CLUSTER_SHARED`.
+
+```yaml
+octopus:
+  clusterShared:
+    mode: CLUSTER_SHARED
+    executionsVolume:
+      enabled: true
+```
 
 ## Learn more
 
