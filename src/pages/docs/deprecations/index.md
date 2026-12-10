@@ -88,7 +88,7 @@ Potential impacts include:
 
 We expect minimal impact from this change due to the stability and long lifespan of TLS versions.
 
-### Dropping capability for Windows Server 2008 Workers and Targets in 2026.1
+### Windows Server 2008 Workers and Targets in 2026.1 support removed
 
 Microsoft [dropped extended support](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2008) for the Windows Server 2008 family in January 2020. This operating system is also the last Windows OS that does not support .NET Core, one of the languages used to build Octopus Deploy. The complexity required to support this legacy platform outweighs the value to our customers.
 
@@ -99,6 +99,10 @@ To provide ample time to act, from Octopus Server `2024.1`, workloads that run o
 Further notes about this pending change can be found in the [2024.1 deprecation blog post](https://octopus.com/blog/2024-deprecated-features#windows-server-2008)
 
 **Note that this change was originally planned to take place in 2025.1 however this was instead pushed back until this later major release.**
+
+### RHEL 7 target support removed
+
+RHEL 7 reached End of Maintenance Support on June 30, 2024; and with the changes introduced in 2026.1 that resulted in Windows Server 2008 no longer being a supported operating system, so RHEL 7 is also no longer supported. Our recommendation is to upgrade to RHEL 8 or higher.
 
 ## Atlassian Bamboo EOL - December 2025
 
