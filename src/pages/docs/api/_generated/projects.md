@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-11-13
+modDate: 2026-12-04
 title: Projects
 ---
 
@@ -57,7 +57,6 @@ List all the projects in the supplied Octopus Deploy Space, from all project gro
   - **`Description`** :span[string]{.type-label}
   - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
     Treats releases of different channels to the same environment as a seperate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
-  - **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
   - **`ExtensionSettings`** :span[array of object]{.type-label}  
     Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ForcePackageDownload`** :span[boolean]{.type-label}
@@ -128,7 +127,6 @@ List all the projects in the supplied Octopus Deploy Space, from all project gro
       "DeprovisioningRunbookId": "Runbooks-1",
       "Description": "string",
       "DiscreteChannelRelease": false,
-      "ExecuteDeploymentsOnEventBasedPipeline": false,
       "ExtensionSettings": [],
       "ForcePackageDownload": false,
       "Icon": {
@@ -230,7 +228,6 @@ Also reachable at `/api/projects`, `/api/spaces/{spaceIdentifier}/projects`.
 - **`Description`** :span[string]{.type-label}
 - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
   Treats releases of different channels to the same environment as a seperate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
-- **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
 - **`ExtensionSettings`** :span[array of object]{.type-label}  
   Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
@@ -296,7 +293,6 @@ Also reachable at `/api/projects`, `/api/spaces/{spaceIdentifier}/projects`.
   "DeploymentChangesTemplate": "string",
   "Description": "string",
   "DiscreteChannelRelease": false,
-  "ExecuteDeploymentsOnEventBasedPipeline": false,
   "ExtensionSettings": [],
   "ForcePackageDownload": false,
   "IncludedLibraryVariableSetIds": [
@@ -386,7 +382,6 @@ Also reachable at `/api/projects`, `/api/spaces/{spaceIdentifier}/projects`.
 - **`Description`** :span[string]{.type-label}
 - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
   Treats releases of different channels to the same environment as a seperate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
-- **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
 - **`ExtensionSettings`** :span[array of object]{.type-label}  
   Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
@@ -476,7 +471,6 @@ Also reachable at `/api/projects`, `/api/spaces/{spaceIdentifier}/projects`.
   "DeprovisioningRunbookId": "Runbooks-1",
   "Description": "string",
   "DiscreteChannelRelease": false,
-  "ExecuteDeploymentsOnEventBasedPipeline": false,
   "ExtensionSettings": [],
   "ForcePackageDownload": false,
   "Icon": {
@@ -603,7 +597,6 @@ List all of the projects in the supplied Octopus Deploy Space.
 - **`Description`** :span[string]{.type-label}
 - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
   Treats releases of different channels to the same environment as a seperate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
-- **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
 - **`ExtensionSettings`** :span[array of object]{.type-label}  
   Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
@@ -694,7 +687,6 @@ List all of the projects in the supplied Octopus Deploy Space.
     "DeprovisioningRunbookId": "Runbooks-1",
     "Description": "string",
     "DiscreteChannelRelease": false,
-    "ExecuteDeploymentsOnEventBasedPipeline": false,
     "ExtensionSettings": [],
     "ForcePackageDownload": false,
     "Icon": {
@@ -906,7 +898,6 @@ Also reachable at `/api/projects/{projectId}`, `/api/projects/{projectId}/{unuse
 - **`Description`** :span[string]{.type-label}
 - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
   Treats releases of different channels to the same environment as a seperate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
-- **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
 - **`ExtensionSettings`** :span[array of object]{.type-label}  
   Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
@@ -996,7 +987,6 @@ Also reachable at `/api/projects/{projectId}`, `/api/projects/{projectId}/{unuse
   "DeprovisioningRunbookId": "Runbooks-1",
   "Description": "string",
   "DiscreteChannelRelease": false,
-  "ExecuteDeploymentsOnEventBasedPipeline": false,
   "ExtensionSettings": [],
   "ForcePackageDownload": false,
   "Icon": {
@@ -1115,7 +1105,6 @@ Also reachable at `/api/projects/{projectId}`, `/api/spaces/{spaceIdentifier}/pr
 - **`Description`** :span[string]{.type-label}
 - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
   Treats releases of different channels to the same environment as a separate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
-- **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
 - **`ExtensionSettings`** :span[array of object]{.type-label}  
   Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
@@ -1187,7 +1176,6 @@ Also reachable at `/api/projects/{projectId}`, `/api/spaces/{spaceIdentifier}/pr
   "DeprovisioningRunbookId": "Runbooks-1",
   "Description": "string",
   "DiscreteChannelRelease": false,
-  "ExecuteDeploymentsOnEventBasedPipeline": false,
   "ExtensionSettings": [],
   "ForcePackageDownload": false,
   "IncludedLibraryVariableSetIds": [
@@ -1279,7 +1267,6 @@ Also reachable at `/api/projects/{projectId}`, `/api/spaces/{spaceIdentifier}/pr
 - **`Description`** :span[string]{.type-label}
 - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
   Treats releases of different channels to the same environment as a seperate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
-- **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
 - **`ExtensionSettings`** :span[array of object]{.type-label}  
   Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
@@ -1369,7 +1356,6 @@ Also reachable at `/api/projects/{projectId}`, `/api/spaces/{spaceIdentifier}/pr
   "DeprovisioningRunbookId": "Runbooks-1",
   "Description": "string",
   "DiscreteChannelRelease": false,
-  "ExecuteDeploymentsOnEventBasedPipeline": false,
   "ExtensionSettings": [],
   "ForcePackageDownload": false,
   "Icon": {
