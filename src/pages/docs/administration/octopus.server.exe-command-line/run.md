@@ -53,7 +53,7 @@ Service mode is part of [resilient deployments](/docs/administration/high-availa
 | Mode | What the node runs |
 | --- | --- |
 | `Full` | Everything. This is the default. |
-| `Modelling` | Everything except deployment and runbook work. |
-| `Executions` | Deployment and runbook work. At least one other node must run in `Full` or `Modelling` mode. |
+| `Modelling` | Everything except server tasks. The node runs no deployments, runbook runs, health checks, or other server tasks. |
+| `Executions` | Everything except some internal message processing. Run at least one other node in `Full` or `Modelling` mode to handle it. |
 
 To find out when to use `Modelling`, see [Nodes with a task cap of 0](/docs/administration/high-availability/resilient-deployments#nodes-with-a-task-cap-of-0).
