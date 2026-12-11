@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2024-11-08
-modDate: 2026-06-23
+modDate: 2026-12-11
 title: Octopus Cloud Frequently Asked Questions
 navTitle: Octopus Cloud FAQ
 navOrder: 110
@@ -43,15 +43,15 @@ We recommend new customers get started with a [free Octopus account](https://oct
 
 We recommend [trialing the Professional tier](https://octopus.com/start) if you'd like to start with more projects, tenants, or machines. Contact sales to convert to an annual subscription with no data loss during your trial.
 
-### How can I trial Enterprise tier?
+### How can I trial more capacity?
 
-Please [contact Sales](https://octopus.com/company/contact) to trial Octopus Cloud Enterprise tier. Enterprise provides more projects, tenants, machines, and a higher task cap.
+Please [contact Sales](https://octopus.com/company/contact) to trial Octopus Cloud with more projects, tenants, machines, and a higher task cap.
 
 ### What does Octopus Cloud cost?
 
 We license [Octopus Cloud in tiers](https://octopus.com/pricing/overview). Our [Free tier](https://octopus.com/free-signup) costs USD $0 per year, and it allows 10 projects, 10 tenants, 10 machines, 10 users, and task cap of 5.
 
-Our Professional and Enterprise tiers are [annual licenses priced per project](https://octopus.com/pricing/overview), with tenants and machines sold as add-ons to suit your requirements. We also charge Professional and Enterprise tier customers a [flat annual platform fee](https://octopus.com/pricing/faq#what-is-the-pricing-for-octopus-cloud) based on the task cap selected, which defines the number of concurrent deployments/runbook runs your instance can perform.
+Our paid tiers are [annual licenses priced per project](https://octopus.com/pricing/overview), with tenants and machines sold as add-ons to suit your requirements. We also charge paid tier customers a [flat annual platform fee](https://octopus.com/pricing/faq#what-is-the-pricing-for-octopus-cloud) based on the task cap selected, which defines the number of concurrent deployments/runbook runs your instance can perform.
 
 ### Do you support monthly billing?
 
@@ -63,7 +63,7 @@ Our Sales team can [provide a quote](https://octopus.com/company/contact) that m
 
 ### How do I use a purchase order?
 
-For customers on Professional or Enterprise, please provide our Sales team with your purchase order, which we'll include in your quote or invoice.
+For customers on a paid tier, please provide our Sales team with your purchase order, which we'll include in your quote or invoice.
 
 ### Where can I learn more about pricing?
 
@@ -205,7 +205,7 @@ Deployments and runbook runs on Octopus Cloud are resilient. If a [maintenance w
 
 ### How do we access deployment and audit logs?
 
-You can view and download deployment and access logs from Octopus Cloud. Enterprise-tier customers can [stream audit logs](/docs/security/users-and-teams/auditing/audit-stream) to their SIEM system.
+You can view and download deployment and access logs from Octopus Cloud. Depending on your license, you can also [stream audit logs](/docs/security/users-and-teams/auditing/audit-stream) to your SIEM system.
 
 ### What is the data backup and retention policy?  
 

@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2024-08-27
+modDate: 2026-12-11
 title: Space Level Insights
 icon: fa-solid fa-chart-pie
 description: Space level insights
@@ -12,7 +12,7 @@ Space level insights provide actionable DORA metrics for more complex scenarios 
 
 :::div{.info}
 
-Space level insights requires an [enterprise subscription](https://octopus.com/pricing).
+Space level insights requires a [license](https://octopus.com/pricing) that includes it.
 :::
 
 To get started with space level insights, choose the **Insights** item from the navigation menu. From there you can create one or more reports.

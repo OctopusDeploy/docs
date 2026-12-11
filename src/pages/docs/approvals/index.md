@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-08
+modDate: 2026-12-11
 title: Approvals
 subtitle: Defining your change approval process
 icon: fa-solid fa-square-check
@@ -65,7 +65,7 @@ What's included in our ServiceNow support?
 Learn more about our [ServiceNow integration](/docs/approvals/servicenow).
 
 :::div{.hint}
-ServiceNow integration is available to customers with an [enterprise subscription](https://octopus.com/pricing).
+ServiceNow integration requires a [license](https://octopus.com/pricing) that includes it.
 :::
 
 ## Efficient change management approvals with Jira Service Management

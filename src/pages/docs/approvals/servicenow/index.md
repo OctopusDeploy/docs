@@ -1,14 +1,14 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-13
+modDate: 2026-12-11
 title: ServiceNow Integration
 description: Octopus Deploy can integrate with your ServiceNow instance for deployment control using Change Request approvals
 navOrder: 10
 ---
 
 :::div{.hint}
-The ServiceNow Integration feature is available from Octopus **2022.3** onwards and requires an [enterprise subscription](https://octopus.com/pricing).
+The ServiceNow Integration feature is available from Octopus **2022.3** onwards and requires a [license](https://octopus.com/pricing) that includes it.
 [Contact us](https://octopus.com/company/contact) to request a trial.
 :::
 
@@ -37,7 +37,7 @@ To enable this behavior, both the Octopus Project and Environment you are deploy
 
 ## Getting started
 
-The ServiceNow integration requires Octopus **2022.3** or later and an Octopus enterprise subscription.
+The ServiceNow integration requires Octopus **2022.3** or later and a license that includes the ServiceNow integration.
 
 Your ServiceNow instance must have the following modules installed and activated:
 
@@ -50,8 +50,8 @@ These are typically available as part of the ServiceNow ITSM product
 Before you can use the Octopus Deploy/ServiceNow integration, you'll need to:
 
 1. Configure ServiceNow OAuth credentials (for use by Octopus).
-1. Request an enterprise license which is required to enable the ServiceNow feature.
-1. Install the enterprise license (for Self-hosted customers only)
+1. Request a license that includes the ServiceNow feature.
+1. Install the license (for Self-hosted customers only)
 1. Configure a connection from Octopus to ServiceNow.
 1. Configure which deployments require an approved CR.
 
@@ -76,9 +76,9 @@ Take note of the password assigned or generated for this user.
 
 ### Licensing
 
-For the ServiceNow approval checks to be performed as part of the deployment process, an [enterprise license](https://octopus.com/pricing) must be configured in your Octopus instance. This license must be requested from Octopus directly and cannot be managed through the self-service process.
+For the ServiceNow approval checks to be performed as part of the deployment process, a [license](https://octopus.com/pricing) that includes the ServiceNow integration must be configured in your Octopus instance. This license must be requested from Octopus directly and cannot be managed through the self-service process.
 
-For Self-hosted customers, once you have received your enterprise license, you can install it by navigating to **Configuration ➜ License**. For Octopus Cloud customers, the license will be applied automatically for you.
+For Self-hosted customers, once you have received your license, you can install it by navigating to **Configuration ➜ License**. For Octopus Cloud customers, the license will be applied automatically for you.
 
 An enabled license will include a block similar to below:
 

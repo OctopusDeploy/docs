@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-29
+modDate: 2026-12-11
 title: Auditing
 description: Octopus Deploy captures audit information whenever significant events happen in the system.
 ---
@@ -58,7 +58,7 @@ In **Octopus 2019.1** we removed **AuditView** in an effort to simplify permissi
 
 ### Streaming audit logs
 
-From **Octopus 2022.4** [enterprise-tier](https://octopus.com/pricing) customers have the option to [stream their audit logs](/docs/security/users-and-teams/auditing/audit-stream) to their chosen security information and event management (SIEM) solution.
+From **Octopus 2022.4** you can [stream your audit logs](/docs/security/users-and-teams/auditing/audit-stream) to your chosen security information and event management (SIEM) solution.
 
 ### Sensitive values in audit logs
 

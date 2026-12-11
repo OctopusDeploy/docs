@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-10-04
+modDate: 2026-12-11
 title: High Availability
 description: Octopus High Availability (HA) enables you to run multiple Octopus Server nodes, distributing load and tasks between them.
 hideInThisSection: true
@@ -55,12 +55,7 @@ Generally, these limits are encountered when our users attempt to use Octopus De
 
 Each Octopus Deploy SQL Server database is a unique **Instance**.  Nodes are the Octopus Server service that connects to the database.  High Availability occurs when two or more nodes connect to the same Octopus Deploy database.  An HA Cluster refers to all components, the load balancer, nodes, database, and shared storage.
 
-For self-hosted customers, High Availability is available for the following license types:
-
-- Professional: limited to 2 nodes
-- Enterprise: unlimited nodes
-
-The node limit is included in the license key in the NodeLimit node.
+For self-hosted customers, the number of High Availability nodes you can run depends on your [license](https://octopus.com/pricing). The node limit is included in the license key in the NodeLimit node.
 
 ```xml
 <NodeLimit>Unlimited</NodeLimit>
