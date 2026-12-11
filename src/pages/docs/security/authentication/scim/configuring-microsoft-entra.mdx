@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2025-12-03
-modDate: 2026-07-02
+modDate: 2026-12-11
 title: Microsoft Entra ID
 description: Microsoft Entra ID can manage Octopus Users and Teams using the SCIM API.
 navTitle: Microsoft Entra ID
@@ -18,7 +18,6 @@ This guide has 2 parts, and we recommend confirming each works before moving to 
 ## Requirements
 
 - [Entra ID authentication](/docs/security/authentication/azure-ad-authentication) configured and working
-- An Octopus Deploy license that includes the SCIM feature, such as an Enterprise license
 - Network access to allow inbound HTTPS API requests from Entra ID to Octopus Deploy.
 
     :::div{.info}
@@ -53,14 +52,6 @@ Entra ID authentication matches users by email address. If the addresses don't m
 1. Select **Save**.
 
 Entra ID now creates and manages users for you, so neither external group mappings nor auto user creation are needed.
-
-    :::div{.hint}
-
-    If you can't see an option for **Enable SCIM** in the **Entra ID** settings, check that you're running a recent version of Octopus Deploy and that you have an Enterprise license.
-
-    If you have any questions about licensing, reach out to us at [sales@octopus.com](mailto:sales@octopus.com).
-
-    :::
 
 ### Configure Machine-to-Machine authentication
 

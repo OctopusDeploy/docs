@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-08
+modDate: 2026-12-11
 title: Approvals
 subtitle: Defining your change approval process
 icon: fa-solid fa-square-check
@@ -63,10 +63,6 @@ What's included in our ServiceNow support?
 - View and export audit logs of controlled deployments and runbook runs for easy compliance and post-execution reconciliation.
 
 Learn more about our [ServiceNow integration](/docs/approvals/servicenow).
-
-:::div{.hint}
-ServiceNow integration is available to customers with an [enterprise subscription](https://octopus.com/pricing).
-:::
 
 ## Efficient change management approvals with Jira Service Management
 

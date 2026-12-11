@@ -1,19 +1,10 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-10-20
-modDate: 2026-10-13
+modDate: 2026-12-11
 title: Prioritize Tasks
 description: Tasks can be manually prioritized to run before other earlier queued tasks.
 ---
-
-:::div{.info}
-From version `2025.2.7584`, the following features require an **Enterprise** tier subscription:
-
-- Priority lifecycle phases  
-- Priority deployments  
-- Priority runbooks
-
-:::
 
 ## Understanding task prioritization in Octopus
 

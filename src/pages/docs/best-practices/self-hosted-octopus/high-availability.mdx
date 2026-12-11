@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-12-01
+modDate: 2026-12-11
 title: High Availability
 description: Octopus High Availability (HA) enables you to run multiple Octopus Server nodes, distributing load and tasks between them.
 hideInThisSection: true
@@ -83,22 +83,7 @@ Once you know the max task cap, you can divide that by the number of nodes you n
 
 We've created a series of lookup tables where you can see the number of deployments for [popular task cap configurations](/docs/octopus-cloud/task-cap#how-to-choose-a-task-cap).
 
-## Licensing
-
 Each Octopus Deploy SQL Server database is a unique **Instance**. Nodes are the Octopus Server service that connects to the database. High Availability occurs when two or more nodes connect to the same Octopus Deploy database. An HA Cluster refers to all components, the load balancer, nodes, database, and shared storage.
-
-For self-hosted customers, High Availability is available for the following license types:
-
-- Professional: limited to 2 nodes
-- Enterprise: unlimited nodes
-
-The node limit is included in the license key in the NodeLimit node.
-
-```xml
-<NodeLimit>Unlimited</NodeLimit>
-```
-
-If you do not have that node in your license key then you are limited to a single node. If you recently purchased a license key and it is missing that node then reach out to [sales@octopus.com](mailto:sales@octopus.com).
 
 ## Infrastructure
 
@@ -128,7 +113,7 @@ Most of our customers have between two (2) and four (4) nodes. Generally, more n
 
 #### Octopus Server node compute resources
 
-Below is a baseline for setting compute resources based on the task cap. You are responsible for monitoring the compute resource utilization of your Octopus Server nodes to ensure you aren't over or under-provisioning.
+Below is a baseline for setting compute resources based on the task cap. You are responsible for monitoring the compute resource use of your Octopus Server nodes to ensure you aren't over or under-provisioning.
 
 | Task Cap Per Node | Windows Compute Resources | Container Compute Resources        |
 | ----------------- | ------------------------- | ---------------------------------- |
@@ -150,7 +135,7 @@ Octopus Deploy stores project, environment, and deployment-related data in a sha
 
 #### Database Compute Resources
 
-The amount of compute resources to assign the databases is based on the total amount of concurrent tasks you wish to process. Below is a baseline of resources. You are responsible for monitoring the compute resource utilization of your database to ensure you aren't over or under-provisioning. We have some customers in Octopus Cloud who require 3200 DTUs due to their Octopus Deploy usage.
+The amount of compute resources to assign the databases is based on the total amount of concurrent tasks you wish to process. Below is a baseline of resources. You are responsible for monitoring the compute resource use of your database to ensure you aren't over or under-provisioning. We have some customers in Octopus Cloud who require 3200 DTUs due to their Octopus Deploy usage.
 
 | Total Task Cap | Virtual Machine Host      | Azure DTUs   |
 | -------------- | ------------------------- | ------------ |
