@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-13
+modDate: 2026-12-08
 title: Path
 description: Set the file paths that Octopus will use for storage
 navOrder: 160
@@ -90,6 +90,8 @@ octopus.server path --imports Imports
 octopus.server path --eventExports EventExports
 octopus.server path --telemetry Telemetry
 ```
+
+For what the cluster shared directory stores and how to set it up for each installation type, see [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory).
 
 This example configures the paths for the different components individually:
 
