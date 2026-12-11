@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-12-09
-modDate: 2026-12-09
+modDate: 2026-12-11
 title: Resilient deployments (Public Preview)
 sidebarLabel: Resilient deployments
 navOrder: 70
@@ -38,6 +38,10 @@ If you run more than one Octopus Server node, every node must have the [cluster 
 ### External workers
 
 Resilient deployments don't support the built-in worker. If any steps run on it, add at least one healthy worker to the default worker pool before you turn resilient deployments on. See [Steps on the built-in worker](#steps-on-the-built-in-worker).
+
+### Database capacity
+
+Resilient deployments put more load on your Octopus database. Make sure it has spare CPU and IO before you turn them on. See [Database load](#database-load).
 
 ## Turn on resilient deployments
 
@@ -97,6 +101,36 @@ These tasks behave the same way they do without resilient deployments.
 | Send Support Requests |
 | Clean orphaned tasks |
 | Let's encrypt. If it had already started, it starts again after the node restarts, but only on the same node. |
+
+## Database load
+
+Octopus Server nodes pass deployment work to each other as messages. Without resilient deployments, each node keeps these messages in memory. With resilient deployments, they're stored in the Octopus database, so any node can pick them up. This increases database load, most of all when many deployments run at once.
+
+### When the database is overloaded
+
+If the database can't keep up, Octopus slows down:
+
+- The Octopus Web Portal and API respond slowly, and some requests time out.
+- Deployments, runbook runs and other server tasks take longer.
+- The server log shows slow database operations, such as `Reader took 8123ms in transaction '...'`, and SQL timeout errors.
+
+Deployments slow down rather than fail. Messages wait in the database until a node can process them, and Octopus retries a message that fails. If the database stays overloaded long enough that a message fails all its retries, Octopus moves it to the error queue. The deployment or runbook run it belongs to might then fail or stop making progress. See [Signals to monitor](#signals-to-monitor).
+
+When the load drops, Octopus catches up without you doing anything.
+
+### Reduce database load
+
+Try these in order:
+
+1. **Give the database more resources.** Database CPU and IO are usually the limit. This doesn't slow down your deployments.
+1. **Process fewer messages at once.** By default, each node processes up to 2 messages per CPU core at a time, so database load grows with the total number of cores in your cluster. To lower it, set one of these environment variables on every node and restart the node:
+   - `OCTOPUS__NServiceBus__ExecutionsEndpoint__MessageProcessingConcurrency`: a fixed number of messages per node, such as `4`.
+   - `OCTOPUS__NServiceBus__ExecutionsEndpoint__MessageProcessingConcurrencyCoreCountMultiplier`: messages per CPU core, such as `1`. The default is `2`.
+
+   Each node writes the value it uses to the server log when it starts. Lower values make deployments slower.
+1. **Run fewer tasks at once.** Lower the [task cap](/docs/support/increase-the-octopus-server-task-cap) on your nodes.
+
+For general advice on database performance, such as SQL Server maintenance and retention policies, see [Performance](/docs/administration/managing-infrastructure/performance).
 
 ## Known limitations
 
