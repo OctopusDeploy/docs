@@ -40,7 +40,7 @@ Navigate to **Deploy ➜ Manage ➜ Approvals ➜ Manage Rules** and select **Ad
 ### Scope
 
 :::div{.hint}
-Version 2027.1 added scoping by tenant and runbook, and the ability to add multiple scopes. Existing approval rules aren't affected. This is rolling out to Octopus Cloud customers now. If you'd like access, contact [support](https://octopus.com/support).
+Octopus version 2027.1 added scoping by tenant and runbook, and the ability to add multiple scopes. Existing approval rules aren't affected. This is rolling out to Octopus Cloud customers now. If you'd like access, contact [support](https://octopus.com/support).
 :::
 
 A scope tells Octopus which deployments or runbook runs need approval.
@@ -77,7 +77,7 @@ A deployment or runbook run needs approval if it meets every condition in at lea
 ### Approval groups
 
 :::div{.hint}
-Version 2027.1 added approval groups. Existing approval rules aren't affected. This is rolling out to Octopus Cloud customers now. If you'd like access, contact [support](https://octopus.com/support).
+Octopus version 2027.1 added approval groups. Existing approval rules aren't affected. This is rolling out to Octopus Cloud customers now. If you'd like access, contact [support](https://octopus.com/support).
 :::
 
 An approval group is a set of Octopus teams, individual users, or both. Each group has its own minimum number of approvals. Every group on the rule must reach its minimum before a deployment or runbook run can start.
@@ -100,7 +100,7 @@ If any approver rejects the change request before every group reaches its minimu
 ### Change request scope
 
 :::div{.hint}
-Change request scope is available from version 2027.0.
+Change request scope is available from Octopus version 2027.0.
 :::
 
 Change request scope controls how many change requests Octopus creates, and which executions each one covers.
@@ -166,7 +166,7 @@ Navigate to **Deploy ➜ Manage ➜ Approvals** to see every change request. The
 - **Completed**: Change requests that have been approved or rejected.
 - **All**: All change requests regardless of state.
 
-Each row shows the change request number as a link. Select it to open the **Review change request** page. Here you can see the approval details and approve or reject the change request.
+Each row shows the change request number as a link. Select it to open the **Review change request** dialog. Here you can see the approval details and approve or reject the change request.
 
 ### Tasks page
 
