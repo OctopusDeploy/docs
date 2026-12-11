@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-12-09
-modDate: 2026-12-09
+modDate: 2026-12-11
 title: Resilient deployments (Public Preview)
 sidebarLabel: Resilient deployments
 navOrder: 70
@@ -115,6 +115,20 @@ No worker is available in the configured default worker pool, and the v2 executi
 ```
 
 Before you turn on resilient deployments, add at least one healthy worker to the default worker pool, or set a worker pool on each step that runs on the built-in worker.
+
+### Nodes with a task cap of 0
+
+A [task cap](/docs/support/increase-the-octopus-server-task-cap) of 0 stops a node from starting tasks, but it doesn't stop the node from running deployment work. With resilient deployments, a deployment that starts on one node can run some of its work on any node, including a node with a task cap of 0.
+
+To keep deployment and runbook work off a node, start it with the `--service-mode=Modelling` option of the [run command](/docs/administration/octopus.server.exe-command-line/run). A node in `Modelling` mode serves the Octopus Web Portal and API, and runs no deployment or runbook work. Its task cap is always 0. Every other node keeps the default `Full` mode, and at least one node must run in `Full` mode.
+
+How you set it depends on how you host Octopus Server:
+
+- **Windows service:** add `--service-mode=Modelling` to the end of the service's command line, for example with `sc.exe config`. Running `Octopus.Server.exe service --install` or `--reconfigure` replaces the command line, so add the option again afterward.
+- **Docker container:** set the environment variable `SERVICE_MODE` to `Modelling`.
+- **Kubernetes and the Octopus Helm chart:** not supported yet.
+
+A node only starts in `Modelling` mode when resilient deployments are on. Before you [turn resilient deployments off](#turn-it-off), remove the option so the node starts.
 
 ## Turn it off
 
