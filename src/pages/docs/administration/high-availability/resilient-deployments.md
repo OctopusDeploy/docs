@@ -118,9 +118,9 @@ Before you turn on resilient deployments, add at least one healthy worker to the
 
 ### Nodes with a task cap of 0
 
-A [task cap](/docs/support/increase-the-octopus-server-task-cap) of 0 stops a node from starting tasks, but it doesn't stop the node from running deployment work. With resilient deployments, a deployment that starts on one node can run some of its work on any node, including a node with a task cap of 0.
+Without resilient deployments, a [task cap](/docs/support/increase-the-octopus-server-task-cap) of 0 keeps all deployment work off a node. With resilient deployments, it only stops the node from starting tasks. A deployment that starts on another node can still run some of its work on a node with a task cap of 0.
 
-To keep deployment and runbook work off a node, start it with the `--service-mode=Modelling` option of the [run command](/docs/administration/octopus.server.exe-command-line/run). A node in `Modelling` mode serves the Octopus Web Portal and API, and runs no deployment or runbook work. Its task cap is always 0. Every other node keeps the default `Full` mode, and at least one node must run in `Full` mode.
+To keep deployment and runbook work off a node, start it with the [`--service-mode=Modelling` option](/docs/administration/octopus.server.exe-command-line/run#service-mode). A node in `Modelling` mode serves the Octopus Web Portal and API, and runs no deployment or runbook work. Its task cap is always 0. Every other node keeps the default `Full` mode, and at least one node must run in `Full` mode.
 
 How you set it depends on how you host Octopus Server:
 
