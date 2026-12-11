@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-10-01
-modDate: 2026-11-05
+modDate: 2026-12-11
 title: Hardened Octopus Server Linux Container
 description: Run Octopus Server in a minimal, shell-less Linux container that runs as a non-root user. Learn what's different from the standard image, how to configure it, and which features aren't supported.
 navOrder: 30
@@ -139,7 +139,7 @@ The hardened image supports the same core [environment variables](/docs/installa
 | **WEB_FORCE_SSL** | When a certificate is supplied, set to `False` to keep the HTTP listener on port `8080` available alongside HTTPS. Defaults to `True`. |
 | **ENABLE_INSECURE_GRPC_LISTENER** | Set to `True` to enable the insecure gRPC listener. |
 | **ENABLE_USAGE** | Set to `N` to opt out of sending usage telemetry. |
-| **SERVICE_MODE** | Passed to Octopus Server as `--service-mode`. |
+| **SERVICE_MODE** | Passed to Octopus Server as [`--service-mode`](/docs/administration/octopus.server.exe-command-line/run#service-mode): `Full`, `Modelling`, or `Executions`. Defaults to `Full`. Only applies to [resilient deployments](/docs/administration/high-availability/resilient-deployments#nodes-with-a-task-cap-of-0), which are currently in Public Preview. |
 
 `DISABLE_DIND` has no effect on the hardened image, because it never runs Docker-in-Docker.
 
