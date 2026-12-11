@@ -127,7 +127,7 @@ Try these in order:
    - `OCTOPUS__NServiceBus__ExecutionsEndpoint__MessageProcessingConcurrency`: a fixed number of messages per node, such as `4`.
    - `OCTOPUS__NServiceBus__ExecutionsEndpoint__MessageProcessingConcurrencyCoreCountMultiplier`: messages per CPU core, such as `1`. The default is `2`.
 
-   Each node writes the value it uses to the server log when it starts. Lower values make deployments slower.
+   Each node writes the value it uses to the server log when it starts. Lower values make deployments slower, but leave more database capacity for the Octopus Web Portal, API and other server tasks, so they keep working.
 1. **Run fewer tasks at once.** Lower the [task cap](/docs/support/increase-the-octopus-server-task-cap) on your nodes.
 
 For general advice on database performance, such as SQL Server maintenance and retention policies, see [Performance](/docs/administration/managing-infrastructure/performance).
