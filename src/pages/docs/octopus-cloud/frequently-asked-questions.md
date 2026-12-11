@@ -51,7 +51,7 @@ Please [contact Sales](https://octopus.com/company/contact) to trial Octopus Clo
 
 We license [Octopus Cloud in tiers](https://octopus.com/pricing/overview). Our [Free tier](https://octopus.com/free-signup) costs USD $0 per year, and it allows 10 projects, 10 tenants, 10 machines, 10 users, and task cap of 5.
 
-Our paid tiers are [annual licenses priced per project](https://octopus.com/pricing/overview), with tenants and machines sold as add-ons to suit your requirements. We also charge paid tier customers a [flat annual platform fee](https://octopus.com/pricing/faq#what-is-the-pricing-for-octopus-cloud) based on the task cap selected, which defines the number of concurrent deployments/runbook runs your instance can perform.
+Our paid tiers are [annual licenses priced per project](https://octopus.com/pricing/overview), with tenants and machines sold as add-ons to suit your requirements.
 
 ### Do you support monthly billing?
 
@@ -205,7 +205,7 @@ Deployments and runbook runs on Octopus Cloud are resilient. If a [maintenance w
 
 ### How do we access deployment and audit logs?
 
-You can view and download deployment and access logs from Octopus Cloud. Depending on your license, you can also [stream audit logs](/docs/security/users-and-teams/auditing/audit-stream) to your SIEM system.
+You can view and download deployment and access logs from Octopus Cloud. You can also [stream audit logs](/docs/security/users-and-teams/auditing/audit-stream) to your SIEM system.
 
 ### What is the data backup and retention policy?  
 

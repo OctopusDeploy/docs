@@ -6,7 +6,7 @@ title: Audit Stream
 description: Octopus Deploy can stream audit logs to your chosen SIEM solution
 ---
 
-Audit streaming lets you stream your audit events to your chosen security information and event management (SIEM) solution. It requires a [license](https://octopus.com/pricing) that includes audit streaming.
+Audit streaming lets you stream your audit events to your chosen security information and event management (SIEM) solution.
 
 :::div{.hint}
 Audit streaming is only available from **Octopus 2022.4** onwards.

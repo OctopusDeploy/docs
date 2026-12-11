@@ -6,15 +6,6 @@ title: Prioritize Tasks
 description: Tasks can be manually prioritized to run before other earlier queued tasks.
 ---
 
-:::div{.info}
-From version `2025.2.7584`, the following features require a [license](https://octopus.com/pricing) that includes them:
-
-- Priority lifecycle phases  
-- Priority deployments  
-- Priority runbooks
-
-:::
-
 ## Understanding task prioritization in Octopus
 
 When Octopus runs many deployments or runbooks at the same time, tasks are placed into a queue and processed in the order they were created. This can delay critical work, such as a production hotfix.  

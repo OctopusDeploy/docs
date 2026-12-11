@@ -55,14 +55,6 @@ Generally, these limits are encountered when our users attempt to use Octopus De
 
 Each Octopus Deploy SQL Server database is a unique **Instance**.  Nodes are the Octopus Server service that connects to the database.  High Availability occurs when two or more nodes connect to the same Octopus Deploy database.  An HA Cluster refers to all components, the load balancer, nodes, database, and shared storage.
 
-For self-hosted customers, the number of High Availability nodes you can run depends on your [license](https://octopus.com/pricing). The node limit is included in the license key in the NodeLimit node.
-
-```xml
-<NodeLimit>Unlimited</NodeLimit>
-```
-
-If you do not have that node in your license key then you are limited to a single node.  If you recently purchased a license key and it is missing that node then reach out to [sales@octopus.com](mailto:sales@octopus.com).
-
 ## Implementing High Availability
 
 Please see our [implementation guide](/docs/best-practices/self-hosted-octopus/high-availability) for step by step instructions on how to install and implement high availability.

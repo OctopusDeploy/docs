@@ -64,10 +64,6 @@ What's included in our ServiceNow support?
 
 Learn more about our [ServiceNow integration](/docs/approvals/servicenow).
 
-:::div{.hint}
-ServiceNow integration requires a [license](https://octopus.com/pricing) that includes it.
-:::
-
 ## Efficient change management approvals with Jira Service Management
 
 :::figure

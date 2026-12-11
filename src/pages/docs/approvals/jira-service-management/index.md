@@ -7,10 +7,6 @@ description: Octopus Deploy can integrate with your Jira Service Management inst
 navOrder: 10
 ---
 
-:::div{.hint}
-The Jira Service Management (JSM) Integration is available from Octopus **2022.3** onwards and requires a [license](https://octopus.com/pricing) that includes it. [Contact us](https://octopus.com/company/contact) to request access to this feature.
-:::
-
 ## Overview
 
 The Octopus Deploy/JSM integration allows users to block the execution of

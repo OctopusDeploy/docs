@@ -7,12 +7,6 @@ navTitle: Project deployment freezes
 description: Project deployment freezes allow you to pause deployments in a project for a specified time range
 ---
 
-:::div{.hint}
-**Per-project deployment freezes**
-
-From Octopus Server version **2025.2**, per-project deployment freezes are available to **all customers**. [Multi-project freezes](/docs/deployments/deployment-freezes) require a license that includes them.
-:::
-
 Project deployment freezes allow you to prevent deployments for a configured amount of time. This is useful when you want to prevent a project from deploying to certain environments within a specific time frame. Without deployment freezes, you would need to manually disable specific projects or machines to stop the deployments.
 
 Examples of how deployment freezes could be used:

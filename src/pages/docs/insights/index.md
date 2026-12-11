@@ -20,7 +20,7 @@ DevOps insights in Octopus gives you better visibility into your company's DevOp
 Two levels are available for DevOps Insights:
 
 1. Project level insights, available to all customers.
-2. Space level insights, which require a [license](https://octopus.com/pricing) that includes them.
+2. Space level insights.
 
 ## What are DORA metrics?
 

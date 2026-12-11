@@ -8,13 +8,6 @@ navOrder: 170
 hideInThisSectionHeader: true
 ---
 
-:::div{.warning}
-**Multi-project deployment freezes**
-
-From version `2025.2.7631`, creating deployment freezes that apply to multiple projects requires a [license](https://octopus.com/pricing) that includes multi-project freezes.
-All customers can create [per-project deployment freezes](/docs/deployments/deployment-freezes/project-deployment-freezes). Freezes created before this change can still be edited on any license.
-:::
-
 Deployment freezes allow you to prevent deployments for a configured amount of time. This is useful when you want to prevent certain projects deploying to certain environments within a specific time frame. Without deployment freezes, you would need to manually disable specific projects or machines to stop the deployments.
 
 Examples of how deployment freezes could be used:

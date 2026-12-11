@@ -55,10 +55,6 @@ Do not use the [manual intervention](/docs/projects/built-in-step-templates/manu
 
 We recommend leveraging the ITSM functionality that integrates with [ServiceNow](/docs/approvals/servicenow) or [JIRA Service Management](/docs/approvals/jira-service-management).  The ITSM integration is designed with **production** approvals in mind.  You can get approval and schedule a deployment to production at 4 PM to run at 2 AM the next day.  The approval workflow must be completed prior to the deployment starting.  And the approval can follow the rules you built into the ITSM provider.
 
-:::div{.hint}
-The ITSM integration requires a [license](https://octopus.com/pricing) that includes it.
-:::
-
 If you cannot leverage ITSM integration, we recommend two approaches to **production** approvals.  These are listed in order of precedence.
 
 1. Restrict who can deploy to **production** to your operations or systems admins.  Ensure they cannot make changes to the deployment process.  When they click the deploy button, that is their "approval" to deploy to **production**.  See [common RBAC scenarios](/docs/getting-started/best-practices/users-roles-and-teams) on how to set that up.  
