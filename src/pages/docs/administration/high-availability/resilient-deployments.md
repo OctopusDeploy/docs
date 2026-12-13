@@ -5,7 +5,7 @@ modDate: 2026-12-09
 title: Resilient deployments (Public Preview)
 sidebarLabel: Resilient deployments
 navOrder: 70
-description: Resilient deployments let deployments and runbook runs keep going when the Octopus Server node running them stops.
+description: Resilient deployments let deployments and runbook runs survive a node restart, continuing on another Octopus Server node or resuming when a single node starts again.
 subject: high availability, resilient deployments, Octopus Server nodes, cluster shared directory, feature toggle
 type: concept
 audience: [admin, infra-eng]
@@ -15,7 +15,7 @@ imageAlt:
 
 ## What resilient deployments are
 
-Resilient deployments let a deployment or runbook run keep going when the Octopus Server node running it stops. Another node picks up the work where it left off. You can restart, upgrade or scale nodes without cancelling the deployments that are in progress.
+Resilient deployments allow deployments or runbook runs to survive a node restart. If a node restarts, the task continues on another Octopus Server node in the cluster or, for a single node, resumes when the Octopus Server starts again. You can restart, upgrade or scale nodes without cancelling the deployments that are in progress. Additionally, resilient deployments make it easier to balance work, since work will be shared by all nodes in the cluster without the need to start or stop tasks.
 
 Without resilient deployments, a deployment or runbook run belongs to the node that started it. If that node stops, the task is cancelled. You then rerun it yourself, or with the [rerun after node shutdown script](/docs/api/examples/bulk-operations/rerun-deployments-and-runbooks-after-node-shutdown).
 
