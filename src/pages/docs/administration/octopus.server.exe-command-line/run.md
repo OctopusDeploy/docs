@@ -27,8 +27,8 @@ Where [<options>] is any of:
                                with caution
       --mode=VALUE           Which workloads this node runs: All (the
                                default), or UI to keep workloads, such as
-                               deployments and runbook runs, off this node
-                               so it stays responsive to web requests
+                               deployments and runbook runs, off this node so
+                               it stays responsive to web requests
       --console              Don't attempt to run as a service, even if the
                                user is non-interactive
 
