@@ -153,33 +153,28 @@ Before you turn resilient deployments on again, wait for this message in the Oct
 All leftover resilient execution state has been removed. It is safe to switch back to running executions resiliently
 ```
 
-If you don't see it, see [The all-clear message doesn't appear](#the-all-clear-message-doesnt-appear).
+If you don't see it, see [Leftover resilient execution state could not be removed](#leftover-resilient-execution-state-could-not-be-removed).
 
 ## Troubleshooting and support
 
-### The all-clear message doesn't appear
+### Deployments and runbook runs stay in Executing but make no progress
 
-After you [turn resilient deployments off](#turn-it-off), the Octopus Server log can show this warning instead of the all-clear message:
+A deployment or runbook run that runs into a problem can look like it has stopped, instead of failing straight away. If it looks stuck, check the Octopus Server log for errors such as:
 
-```text
-Leftover resilient execution state could not be removed from <tables>. Do not switch back to running executions resiliently until a startup logs that all of it has been removed
-```
+- A message moved to the error queue: the message contains `was moved to the error queue`. See [Signals to monitor](#signals-to-monitor).
+- [Could not find the DataBus file](#could-not-find-the-databus-file).
 
-Restart the node and wait for the all-clear message before you turn resilient deployments on again.
+You can cancel a stuck deployment or runbook run. Cancellation finishes once any running scripts stop, so it can take a while. If cancellation itself stops responding, you can abandon the task, but scripts may still be running.
 
-### Deployments that stop making progress
-
-A resilient deployment that runs into a problem can look like it has stopped, instead of failing straight away. Octopus checks long-running work, such as scripts and package installations, every 5 minutes. After 3 failed checks, which is about 15 minutes, it fails the step with an error such as:
+If a deployment or runbook run makes no progress for 24 hours, Octopus fails it and writes this to the task log:
 
 ```text
-Package installation has stopped responding.
+Process execution <id> has become unresponsive and has been marked as failed.
 ```
 
-You can cancel a deployment or runbook run at any time.
+### Could not find the DataBus file
 
-### Deployments stay in Executing with nothing in the task log
-
-If a deployment stays in **Executing**, its task log has no new lines, and the Octopus Server log has errors like this, your nodes aren't sharing the same cluster shared directory:
+If the Octopus Server log has errors like this, your nodes aren't sharing the same cluster shared directory:
 
 ```text
 Could not find the DataBus file '2026-12-09T05Z/c65cc370-85a0-4120-89ad-10c4e10a3f97' at '<cluster shared directory>/DataBus/2026-12-09T05Z/c65cc370-85a0-4120-89ad-10c4e10a3f97'. This file was written by a node in the cluster. This is usually caused by a misconfigured cluster shared directory (or executions cluster shared directory): ensure every node in the HA cluster has it set to the same shared storage that all nodes can read and write. Otherwise, something else may have removed the file, such as a cleanup process clearing the directory.
@@ -194,11 +189,19 @@ To fix it:
 
 Octopus doesn't check at startup that nodes share the directory. A node with no cluster shared directory uses its own home directory without warning.
 
-[VERIFY: whether hung-task detection eventually fails these deployments, and what it writes to the task log — needs: engineering]
+### Leftover resilient execution state could not be removed
+
+After you [turn resilient deployments off](#turn-it-off), the Octopus Server log can show this warning instead of the all-clear message:
+
+```text
+Leftover resilient execution state could not be removed from <tables>. Do not switch back to running executions resiliently until a startup logs that all of it has been removed
+```
+
+Restart the node and wait for the all-clear message before you turn resilient deployments on again.
 
 ### Signals to monitor
 
-Octopus Server writes structured log events. Each event below has a `MessageKey` property you can filter on in your log platform, as well as its message text and level. The filters and thresholds are the ones we use to monitor Octopus Cloud.
+Octopus Server writes structured log events that you can monitor. Each event below has a `MessageKey` property that stays the same across versions, so filter and alert on it rather than on the message text.
 
 #### A message moved to the error queue
 
@@ -213,7 +216,7 @@ Octopus retried an internal message and then gave up on it. The deployment or ru
   Message ExecutionServerTaskStartedEvent on endpoint ModelingForExecutionsEndpoint failed and was moved to the error queue 'ModelingForExecutionsEndpoint_Error'. Message id 3a73c11f-b6b4-412b-a261-b51a005f6eb6.
   ```
 
-The event also carries `ServerTaskId`, `SpaceId` and the retry count, so you can find the affected task.
+Use `octopus.servertask_id` and `octopus.space.id` on the event to find the affected task. `nservicebus.retries` holds the retry count.
 
 #### A long-running operation failed
 
@@ -230,24 +233,35 @@ A script, package installation or other long-running step stopped responding and
 
 The reason at the end is one of `RetryAttemptsExhausted`, `OperationCannotBeRetried` or `DeadLettered`.
 
+#### A deployment or runbook run stopped responding
+
+A deployment or runbook run made no progress for 24 hours. Octopus fails its task and writes a Fatal entry to the task log.
+
+- **Level:** Warning
+- **Filter:** `MessageKey = 'ProcessExecutionUnresponsive'`
+- **Alert:** any occurrence
+- **Example:**
+
+  ```text
+  Process execution ProcessExecutions-1234 has timed out and will be notified.
+  ```
+
+The event carries `ServerTaskId`, so you can find the affected task.
+
 #### Messages stop being processed
 
 Octopus logs an event for every internal message it handles. If these stop while deployments are running, the node might have stopped processing work. Octopus doesn't log anything else when this happens.
 
-- **Level:** Information
-- **Filter:** message text starts with `Message` and contains `handled in`, grouped by the `octopus.service_bus_endpoint_name` property
-- **Alert:** no events for an endpoint for 15 minutes while tasks are running. Time in the queue staying above 60 seconds also means the node is falling behind.
+- **Level:** Information, or Warning when the message fails
+- **Filter:** `MessageKey = 'ServiceBusProcessing'` and `octopus.service_bus_endpoint_name` is one of `ExecutionsEndpoint`, `LowDbUsageExecutionsEndpoint`, `AtMostOnceExecutionsEndpoint` or `ModelingForExecutionsEndpoint`
+- **Alert:** no events for 15 minutes while tasks are running. `DbQueueWaitTimeMs` staying above 60,000 also means the node is falling behind.
 - **Example:**
 
   ```text
   Message StartScriptSideEffectV2 handled in 182ms after 41ms in queue. 0ms waiting for lock, with handler times ...
   ```
 
-[VERIFY: the "handled" events reach the self-hosted server log at the default log level — needs: check `OctopusServer.txt` on a default install]
-
-[VERIFY: the 15-minute and 60-second thresholds are a starting point, not values we alert on in Octopus Cloud — needs: Luke]
-
-[PLACEHOLDER: common problems, what to collect for support, and how to contact us or send feedback — needs: Luke / support]
+Your log sink must keep Information events for this signal to work.
 
 ## Learn more
 
