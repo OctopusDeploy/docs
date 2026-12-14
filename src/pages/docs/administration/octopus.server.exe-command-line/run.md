@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-12-11
+modDate: 2026-12-14
 title: Run
 description:  Starts the Octopus Server in debug mode.
 navOrder: 181
@@ -25,9 +25,12 @@ Where [<options>] is any of:
       --skipDatabaseSchemaUpgradeCheck
                              Skips the database schema upgrade checks. Use
                                with caution
+      --mode=VALUE           Which workloads this node runs: All (the
+                               default), or UI to keep deployments and
+                               runbook runs off this node so it stays
+                               responsive to web requests
       --console              Don't attempt to run as a service, even if the
                                user is non-interactive
-      --service-mode=VALUE   Service mode (Modelling, Executions, Full)
 
 Or one of the common options:
 
@@ -42,18 +45,16 @@ This example starts the default instance in debug mode in the console:
 octopus.server run --console
 ```
 
-## Service mode
+## Node mode
 
 :::div{.hint}
-Service mode is part of [resilient deployments](/docs/administration/high-availability/resilient-deployments), which are currently in Public Preview. This option may change.
+Node modes are part of [resilient deployments](/docs/administration/high-availability/resilient-deployments), which are currently in Public Preview. This option may change.
 :::
 
-`--service-mode` sets which work a node runs. It only applies when resilient deployments are on. With them off, any value other than `Full` stops the node from starting.
+`--mode` sets which work a node runs: `All`, the default, or `UI`. A node in `UI` mode serves the Octopus Web Portal and API, and runs no server tasks. This example starts the default instance in `UI` mode:
 
-| Mode | What the node runs |
-| --- | --- |
-| `Full` | Everything. This is the default. |
-| `Modelling` | Everything except server tasks. The node runs no deployments, runbook runs, health checks, or other server tasks. |
-| `Executions` | Everything except some internal message processing. Run at least one other node in `Full` or `Modelling` mode to handle it. |
+```text
+octopus.server run --mode=UI
+```
 
-To find out when to use `Modelling`, see [Nodes with a task cap of 0](/docs/administration/high-availability/resilient-deployments#nodes-with-a-task-cap-of-0).
+For what each mode does and when to use it, see [Octopus Server node modes](/docs/administration/high-availability/node-modes).
