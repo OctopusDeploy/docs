@@ -124,7 +124,7 @@ These tasks behave the same way they do without resilient deployments.
 
 ## Database load
 
-Octopus Server nodes pass deployment work to each other as messages. Without resilient deployments, each node keeps these messages in memory. With resilient deployments, they're stored in the Octopus database, so any node can pick them up. This increases database load, most of all when many deployments run at once.
+To survive a node stopping, Octopus stores the state of each deployment and runbook run in the Octopus database. This puts more load on the database than non resilient deployments do, most of all when many deployments run at once.
 
 ### When the database is overloaded
 
@@ -134,7 +134,7 @@ If the database can't keep up, Octopus slows down:
 - Deployments, runbook runs and other server tasks take longer.
 - The server log shows slow database operations, such as `Reader took 8123ms in transaction '...'`, and SQL timeout errors.
 
-Deployments slow down rather than fail. Messages wait in the database until a node can process them, and Octopus retries a message that fails. If the database stays overloaded long enough that a message fails all its retries, Octopus moves it to the error queue. The deployment or runbook run it belongs to might then fail or stop making progress. See [Signals to monitor](#signals-to-monitor).
+Deployments and runbook runs slow down rather than fail. If the database is so overloaded that a deployment or runbook run can't progress, it might hang before eventually failing. See [Signals to monitor](#signals-to-monitor).
 
 When the load drops, Octopus catches up without you doing anything.
 
@@ -143,11 +143,6 @@ When the load drops, Octopus catches up without you doing anything.
 Try these in order:
 
 1. **Give the database more resources.** Database CPU and IO are usually the limit. This doesn't slow down your deployments.
-1. **Process fewer messages at once.** By default, each node processes up to 2 messages per CPU core at a time, so database load grows with the total number of cores in your cluster. To lower it, set one of these environment variables on every node and restart the node:
-   - `OCTOPUS__NServiceBus__ExecutionsEndpoint__MessageProcessingConcurrency`: a fixed number of messages per node, such as `4`.
-   - `OCTOPUS__NServiceBus__ExecutionsEndpoint__MessageProcessingConcurrencyCoreCountMultiplier`: messages per CPU core, such as `1`. The default is `2`.
-
-   Each node writes the value it uses to the server log when it starts. Lower values make deployments slower, but leave more database capacity for the Octopus Web Portal, API and other server tasks, so they keep working.
 1. **Run fewer tasks at once.** Lower the [task cap](/docs/support/increase-the-octopus-server-task-cap) on your nodes.
 
 For general advice on database performance, such as SQL Server maintenance and retention policies, see [Performance](/docs/administration/managing-infrastructure/performance).
