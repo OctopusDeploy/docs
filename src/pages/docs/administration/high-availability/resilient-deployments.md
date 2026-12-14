@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-12-09
-modDate: 2026-12-09
+modDate: 2026-12-11
 title: Resilient deployments (Public Preview)
 sidebarLabel: Resilient deployments
 navOrder: 70
@@ -45,6 +45,10 @@ Resilient deployments don't support the built-in worker. If any steps run on it,
 
 - The built-in [server traces](/docs/support/opentelemetry-trace-files), which Octopus Server saves to disk. Go to **Configuration ➜ Diagnostics ➜ Server Traces**.
 - Your own OpenTelemetry collector. Set the standard `OTEL_EXPORTER_OTLP_ENDPOINT` environment variable on the Octopus Server process, for example `http://collector:4318`, and `OTEL_EXPORTER_OTLP_HEADERS` if your collector needs authentication. Octopus Server exports over OTLP/HTTP only, not gRPC.
+
+### Database capacity
+
+Resilient deployments put more load on your Octopus database. Make sure it has spare CPU and IO before you turn them on. See [Database load](#database-load).
 
 ## Turn on resilient deployments
 
@@ -117,6 +121,31 @@ These tasks behave the same way they do without resilient deployments.
 | Let's encrypt. If it had already started, it starts again after the node restarts, but only on the same node. |
 
 </details>
+
+## Database load
+
+To survive a node stopping, Octopus stores the state of each deployment and runbook run in the Octopus database. This puts more load on the database than non resilient deployments do, most of all when many deployments run at once.
+
+### When the database is overloaded
+
+If the database can't keep up, Octopus slows down:
+
+- The Octopus Web Portal and API respond slowly, and some requests time out.
+- Deployments, runbook runs and other server tasks take longer.
+- The server log shows slow database operations, such as `Reader took 8123ms in transaction '...'`, and SQL timeout errors.
+
+Deployments and runbook runs slow down rather than fail. If the database is so overloaded that a deployment or runbook run can't progress, it might hang before eventually failing. See [Signals to monitor](#signals-to-monitor).
+
+When the load drops, Octopus catches up without you doing anything.
+
+### Reduce database load
+
+Try these in order:
+
+1. **Give the database more resources.** Database CPU and IO are usually the limit. This doesn't slow down your deployments.
+1. **Run fewer tasks at once.** Lower the [task cap](/docs/support/increase-the-octopus-server-task-cap) on your nodes.
+
+For general advice on database performance, such as SQL Server maintenance and retention policies, see [Performance](/docs/administration/managing-infrastructure/performance).
 
 ## Known limitations
 
