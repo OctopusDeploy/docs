@@ -66,6 +66,9 @@ Deployments, runbook runs and space deletion survive a node stopping. Every othe
 
 These tasks behave the same way they do without resilient deployments.
 
+<details>
+<summary>Server tasks that stay on the node that started them</summary>
+
 | Server task |
 | --- |
 | Health check |
@@ -98,6 +101,8 @@ These tasks behave the same way they do without resilient deployments.
 | Clean orphaned tasks |
 | Let's encrypt. If it had already started, it starts again after the node restarts, but only on the same node. |
 
+</details>
+
 ## Known limitations
 
 ### Scripts on SSH targets and SSH workers
@@ -123,23 +128,33 @@ Before you turn on resilient deployments, add at least one healthy worker to the
 1. On every node, set `OCTOPUS__FeatureToggles__RunExecutionsResilientlyFeatureToggle` to `false`, or remove it.
 1. Start every node.
 
-Deployments and runbook runs that are in progress are cancelled. Octopus then removes the data it kept for resilient deployments. This runs in the background after the node starts. When it's finished, the server log shows:
+Deployments and runbook runs that are in progress are cancelled.
+
+### Allow data to be cleared before turning Resilient Deployments on again
+
+Before you turn resilient deployments on again, wait for this message in the Octopus Server log. Until then, parts of an old deployment or runbook run could resume.
 
 ```text
 All leftover resilient execution state has been removed. It is safe to switch back to running executions resiliently
 ```
 
-Wait for this message before you turn resilient deployments on again. If the server log shows this warning instead, restart the node and wait for the message again:
-
-```text
-Leftover resilient execution state could not be removed from <tables>. Do not switch back to running executions resiliently until a startup logs that all of it has been removed
-```
+If you don't see it, see [The all-clear message doesn't appear](#the-all-clear-message-doesnt-appear).
 
 ## Troubleshooting and support
 
 ### Server traces
 
 Turn on [server traces](/docs/support/opentelemetry-trace-files) before you need them. Octopus Support uses them to diagnose problems with resilient deployments. Go to **Configuration ➜ Diagnostics ➜ Server Traces**.
+
+### The all-clear message doesn't appear
+
+After you [turn resilient deployments off](#turn-it-off), the Octopus Server log can show this warning instead of the all-clear message:
+
+```text
+Leftover resilient execution state could not be removed from <tables>. Do not switch back to running executions resiliently until a startup logs that all of it has been removed
+```
+
+Restart the node and wait for the all-clear message before you turn resilient deployments on again.
 
 ### Deployments that stop making progress
 
