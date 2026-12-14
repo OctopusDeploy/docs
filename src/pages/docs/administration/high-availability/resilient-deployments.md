@@ -39,6 +39,13 @@ If you run more than one Octopus Server node, every node must have the [cluster 
 
 Resilient deployments don't support the built-in worker. If any steps run on it, add at least one healthy worker to the default worker pool before you turn resilient deployments on. See [Steps on the built-in worker](#steps-on-the-built-in-worker).
 
+### Recommended trace collection
+
+[OpenTelemetry](https://opentelemetry.io/) traces record what Octopus Server does internally. They're the main way Octopus Support diagnoses problems with resilient deployments, so we recommend collecting them before you turn resilient deployments on. Use either:
+
+- The built-in [server traces](/docs/support/opentelemetry-trace-files), which Octopus Server saves to disk. Go to **Configuration ➜ Diagnostics ➜ Server Traces**.
+- Your own OpenTelemetry collector.
+
 ## Turn on resilient deployments
 
 All nodes in a cluster must run in the same mode, either all resilient or all non resilient.
@@ -149,10 +156,6 @@ All leftover resilient execution state has been removed. It is safe to switch ba
 If you don't see it, see [The all-clear message doesn't appear](#the-all-clear-message-doesnt-appear).
 
 ## Troubleshooting and support
-
-### Server traces
-
-Turn on [server traces](/docs/support/opentelemetry-trace-files) before you need them. Octopus Support uses them to diagnose problems with resilient deployments. Go to **Configuration ➜ Diagnostics ➜ Server Traces**.
 
 ### The all-clear message doesn't appear
 
