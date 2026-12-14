@@ -44,7 +44,7 @@ Resilient deployments don't support the built-in worker. If any steps run on it,
 [OpenTelemetry](https://opentelemetry.io/) traces record what Octopus Server does internally. They're the main way Octopus Support diagnoses problems with resilient deployments, so we recommend collecting them before you turn resilient deployments on. Use either:
 
 - The built-in [server traces](/docs/support/opentelemetry-trace-files), which Octopus Server saves to disk. Go to **Configuration ➜ Diagnostics ➜ Server Traces**.
-- Your own OpenTelemetry collector.
+- Your own OpenTelemetry collector. Set the standard `OTEL_EXPORTER_OTLP_ENDPOINT` environment variable on the Octopus Server process, for example `http://collector:4318`, and `OTEL_EXPORTER_OTLP_HEADERS` if your collector needs authentication. Octopus Server exports over OTLP/HTTP only, not gRPC.
 
 ## Turn on resilient deployments
 
@@ -209,14 +209,14 @@ Octopus retried an internal message and then gave up on it. The deployment or ru
 
 - **Level:** Error
 - **Filter:** `MessageKey = 'MessageDeadLettered'`
-- **Alert:** more than 10 in 30 minutes. One on its own is worth looking at.
+- **Alert:** any occurrence
 - **Example:**
 
   ```text
   Message ExecutionServerTaskStartedEvent on endpoint ModelingForExecutionsEndpoint failed and was moved to the error queue 'ModelingForExecutionsEndpoint_Error'. Message id 3a73c11f-b6b4-412b-a261-b51a005f6eb6.
   ```
 
-Use `octopus.servertask_id` and `octopus.space.id` on the event to find the affected task. `nservicebus.retries` holds the retry count.
+Use `octopus.servertask_id` and `octopus.space.id` on the event to find the affected task. `nservicebus.incoming_message_type` names the message that failed, and the exception on the event says why.
 
 #### A long-running operation failed
 
@@ -228,10 +228,44 @@ A script, package installation or other long-running step stopped responding and
 - **Example:**
 
   ```text
-  Long running operation RunPackageRetentionOnMachineSideEffectV2 has failed after 3 attempt(s) and won't be retried (RetryAttemptsExhausted).
+  Long running operation RunPackageRetentionOnMachineSideEffectV2 has failed after 16 attempt(s) and won't be retried (RetryAttemptsExhausted).
   ```
 
 The reason at the end is one of `RetryAttemptsExhausted`, `OperationCannotBeRetried` or `DeadLettered`.
+
+Use `octopus.servertask_id` on the event to find the affected task.
+
+#### A long-running operation has used half its attempts
+
+A long-running operation still hasn't run to completion after using half of its attempts. Usually the Octopus cluster is overloaded with work. It can also happen when transient failures keep occurring.
+
+- **Level:** Warning
+- **Filter:** `MessageKey = 'LongRunningOperationHalfOfRetriesUsed'`
+- **Alert:** any occurrence. Several in a short time point to a cluster-wide problem.
+- **Example:**
+
+  ```text
+  Long running operation StartScriptSideEffectV3 has used 8/16 of its attempts and will fail if it uses the rest. This usually happens because there is too much work for the Octopus cluster. Add more CPU cores to the existing nodes, or add more nodes.
+  ```
+
+To confirm the cluster can't keep up, check whether you also see [A long-running operation expired in the queue](#a-long-running-operation-expired-in-the-queue). If you do, add CPU cores to the existing nodes, or add more nodes. If you don't, the cluster is probably hitting repeated transient errors, which should be investigated.
+
+Use `octopus.servertask_id` on the event to find the affected task.
+
+#### A long-running operation expired in the queue
+
+A long-running operation waited in the queue so long that a node couldn't run it safely, so the node dropped it. Octopus retries it, and each retry uses an attempt. If you see this together with [A long-running operation has used half its attempts](#a-long-running-operation-has-used-half-its-attempts), the cluster is falling behind and the step will fail unless you add capacity.
+
+- **Level:** Error
+- **Filter:** `MessageKey = 'LongRunningOperationExpiredInQueue'`
+- **Alert:** several within 15 minutes. An occasional one is usually a short burst of work.
+- **Example:**
+
+  ```text
+  Long running operation StartScriptSideEffectV3 waited 00:04:12 in the queue, longer than the 00:04:00 it can wait and still run safely, so it won't run now and will be retried. This usually happens because there is too much work for the Octopus cluster. Add more CPU cores to the existing nodes, or add more nodes.
+  ```
+
+To fix it, add CPU cores to the existing nodes, or add more nodes.
 
 #### A deployment or runbook run stopped responding
 
@@ -243,25 +277,35 @@ A deployment or runbook run made no progress for 24 hours. Octopus fails its tas
 - **Example:**
 
   ```text
-  Process execution ProcessExecutions-1234 has timed out and will be notified.
+  Process execution 08deedd8-710e-679b-8d16-196e567a25fe has timed out and will be notified.
   ```
 
-The event carries `ServerTaskId`, so you can find the affected task.
+The event carries `ServerTaskId`, so you can find the affected task, and `ExecutionType`, which is `Deployment` or `RunbookRun`.
 
-#### Messages stop being processed
+#### A node is falling behind
 
-Octopus logs an event for every internal message it handles. If these stop while deployments are running, the node might have stopped processing work. Octopus doesn't log anything else when this happens.
+Octopus logs an event for every internal message it handles, including how long the message waited before a node picked it up. Long waits mean the node can't keep up with the work.
 
 - **Level:** Information, or Warning when the message fails
-- **Filter:** `MessageKey = 'ServiceBusProcessing'` and `octopus.service_bus_endpoint_name` is one of `ExecutionsEndpoint`, `LowDbUsageExecutionsEndpoint`, `AtMostOnceExecutionsEndpoint` or `ModelingForExecutionsEndpoint`
-- **Alert:** no events for 15 minutes while tasks are running. `DbQueueWaitTimeMs` staying above 60,000 also means the node is falling behind.
+- **Filter:** `MessageKey = 'ServiceBusProcessing'`
+- **Alert:** `DbQueueWaitTimeMs` above 30,000 on several messages within 15 minutes.
 - **Example:**
 
   ```text
-  Message StartScriptSideEffectV2 handled in 182ms after 41ms in queue. 0ms waiting for lock, with handler times ...
+  Message StartScriptSideEffectV3 handled in 182ms after 37201ms in queue. 0ms waiting for lock, with handler times ...
   ```
 
-Your log sink must keep Information events for this signal to work.
+`LockWaitTimeMs` shows time spent waiting for other work on the same deployment. Your log sink must keep Information events for this signal to work.
+
+### Follow a deployment or runbook run through the logs
+
+These events are also a quick way to see what a single deployment or runbook run is doing.
+
+1. Run the task with verbose logging, or open its task log with verbose entries shown.
+1. Find the line `Starting process execution (resilient) <id>` and copy the ID.
+1. In your log sink, filter `ServiceBusProcessing` events on `octopus.executions.processexecution_id` with that ID.
+
+Each event shows a message the run handled, how long it took, and what it sent next. A gap in the events, or a message that keeps failing, shows where the run is stuck.
 
 ## Learn more
 
