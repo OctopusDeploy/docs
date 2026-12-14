@@ -171,15 +171,7 @@ Before you turn on resilient deployments, add at least one healthy worker to the
 
 Without resilient deployments, a [task cap](/docs/support/increase-the-octopus-server-task-cap) of 0 keeps all server tasks, including deployments and runbook runs, off a node. With resilient deployments on, a node with a task cap of 0 doesn't start tasks, but it still does work to complete deployments and runbook runs that started on other nodes.
 
-To keep deployment and runbook work off a node, start it with the [`--service-mode=Modelling` option](/docs/administration/octopus.server.exe-command-line/run#service-mode). A node in `Modelling` mode serves the Octopus Web Portal and API, and runs no server tasks, such as deployments, runbook runs, or health checks.
-
-How you set it depends on how you host Octopus Server:
-
-- **Windows service:** add `--service-mode=Modelling` to the end of the service's command line, for example with `sc.exe config`. Running `Octopus.Server.exe service --install` or `--reconfigure` replaces the command line, so add the option again afterward.
-- **Docker container:** set the environment variable `SERVICE_MODE` to `Modelling`.
-- **Kubernetes and the Octopus Helm chart:** not supported yet.
-
-A node only starts in `Modelling` mode when resilient deployments are on. Before you [turn resilient deployments off](#turn-it-off), remove the option so the node starts.
+To keep deployment and runbook work off a node, run it in [`UI` mode](/docs/administration/high-availability/node-modes) instead. A node in `UI` mode serves the Octopus Web Portal and API, and runs no server tasks, such as deployments, runbook runs, or health checks.
 
 ## Turn it off
 
