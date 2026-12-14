@@ -139,7 +139,7 @@ The hardened image supports the same core [environment variables](/docs/installa
 | **WEB_FORCE_SSL** | When a certificate is supplied, set to `False` to keep the HTTP listener on port `8080` available alongside HTTPS. Defaults to `True`. |
 | **ENABLE_INSECURE_GRPC_LISTENER** | Set to `True` to enable the insecure gRPC listener. |
 | **ENABLE_USAGE** | Set to `N` to opt out of sending usage telemetry. |
-| **MODE** | Passed to Octopus Server as [`--mode`](/docs/administration/octopus.server.exe-command-line/run#node-mode): `All` or `UI`. Defaults to `All`. See [node modes](/docs/administration/high-availability/node-modes), which are part of resilient deployments and currently in Public Preview. |
+| **MODE** | Passed to Octopus Server as [`--mode`](/docs/administration/octopus.server.exe-command-line/run#node-mode): `All` or `UI`. Defaults to `All`. Needs Octopus Server 2027.1.2133 or later. See [node modes](/docs/administration/high-availability/node-modes), which are part of resilient deployments and currently in Public Preview. |
 
 `DISABLE_DIND` has no effect on the hardened image, because it never runs Docker-in-Docker.
 

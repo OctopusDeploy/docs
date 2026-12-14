@@ -48,7 +48,7 @@ octopus.server run --console
 ## Node mode
 
 :::div{.hint}
-Node modes are part of [resilient deployments](/docs/administration/high-availability/resilient-deployments), which are currently in Public Preview. This option may change.
+Node modes are part of [resilient deployments](/docs/administration/high-availability/resilient-deployments), which are currently in Public Preview. The `--mode` option needs Octopus Server 2027.1.2133 or later, and may change.
 :::
 
 `--mode` sets which workloads a node runs: `All`, the default, or `UI`. A node in `UI` mode serves the Octopus Web Portal and API, and keeps workloads, such as deployments and runbook runs, off itself. This example starts the default instance in `UI` mode:

@@ -14,7 +14,7 @@ imageAlt:
 ---
 
 :::div{.hint}
-Node modes are part of [resilient deployments](/docs/administration/high-availability/resilient-deployments), which are currently in Public Preview. Node modes may change.
+Node modes are part of [resilient deployments](/docs/administration/high-availability/resilient-deployments), which are currently in Public Preview. Node modes need Octopus Server 2027.1.2133 or later, and may change.
 :::
 
 This page explains what a node mode is, the modes an Octopus Server node can run in, and how each way of hosting Octopus Server sets the mode.
@@ -46,6 +46,12 @@ The `--mode` option accepts these values. They aren't case-sensitive.
 
 A [high availability](/docs/administration/high-availability) cluster might run two nodes in `UI` mode behind the load balancer that people use, and three nodes in `All` mode that run the workloads.
 
+## Polling Tentacles and UI nodes
+
+Don't point [Polling Tentacles](/docs/infrastructure/deployment-targets/tentacle/tentacle-communication#polling-tentacles) at a node in `UI` mode. The node runs no workloads, so it has no work to hand to them, and handling their connections adds load to a node you want to keep free for web requests.
+
+If you want a node in `UI` mode to be your only public-facing node, with Polling Tentacles connecting through it, set up [multi-node support for Polling Tentacles](/docs/administration/high-availability/polling-tentacles-with-ha/multi-node-polling-tentacles). The nodes then share a pending request queue in Redis, so the `UI` node can pass Tentacles the work queued by nodes in `All` mode.
+
 ## Node mode settings by hosting option
 
 How you set a node's mode depends on how you host Octopus Server.
@@ -62,3 +68,4 @@ How you set a node's mode depends on how you host Octopus Server.
 - [Run command](/docs/administration/octopus.server.exe-command-line/run)
 - [Increase the Octopus Server task cap](/docs/support/increase-the-octopus-server-task-cap)
 - [How high availability works](/docs/administration/high-availability/how-high-availability-works)
+- [Multi-node support for Polling Tentacles](/docs/administration/high-availability/polling-tentacles-with-ha/multi-node-polling-tentacles)
