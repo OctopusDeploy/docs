@@ -23,7 +23,7 @@ This page explains what a node mode is, the modes an Octopus Server node can run
 
 A node mode sets which workloads an Octopus Server node runs. Workloads are the background work a node does, such as deployments, runbook runs, and other [server tasks](/docs/tasks). Running some nodes in a mode that keeps workloads off them keeps those nodes responsive to people using the Octopus Web Portal and API, even when the rest of the cluster is busy.
 
-There are two modes. A node in `All` mode runs every workload. This is the default, and what a single Octopus Server uses. A node in `UI` mode serves the Octopus Web Portal and API, and keeps workloads off itself. It runs no server tasks, such as deployments, runbook runs, or health checks. Its [task cap](/docs/support/increase-the-octopus-server-task-cap) is always 0, whatever task cap you set for it.
+There are two modes. A node in `All` mode runs every workload. This is the default, and what a single Octopus Server uses. A node in `UI` mode serves the Octopus Web Portal and API, and keeps workloads off itself. It runs no server tasks, such as deployments, runbook runs, or health checks, whatever [task cap](/docs/support/increase-the-octopus-server-task-cap) is set for it. The **Nodes** page still shows the task cap you set, and the node uses it if you restart it in `All` mode.
 
 A node gets its mode when it starts, from the `--mode` option of the [`run` command](/docs/administration/octopus.server.exe-command-line/run). To change a node's mode, restart it with a different value.
 
