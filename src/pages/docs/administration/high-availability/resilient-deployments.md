@@ -166,7 +166,7 @@ A deployment or runbook run that runs into a problem can look like it has stoppe
 
 You can cancel a stuck deployment or runbook run. Cancellation finishes once any running scripts stop, so it can take a while. If cancellation itself stops responding, you can abandon the task, but scripts may still be running.
 
-If a deployment or runbook run makes no progress for 24 hours, Octopus fails the step that stopped responding. See [A step failed because it stopped responding](#a-step-failed-because-it-stopped-responding).
+If a deployment or runbook run makes no progress for 24 hours, Octopus fails it. See [A deployment or runbook run stopped responding](#a-deployment-or-runbook-run-stopped-responding).
 
 ### Could not find the DataBus file
 
@@ -263,11 +263,9 @@ A long-running operation waited in the queue so long that a node couldn't run it
 
 To fix it, add CPU cores to the existing nodes, or add more nodes.
 
-#### A step failed because it stopped responding
+#### A deployment or runbook run stopped responding
 
-A deployment or runbook run made no progress for 24 hours. Octopus fails the step that stopped responding, and the run continues as it would after any step failure. For example, steps set to run on failure still run, and guided failure prompts if it's turned on.
-
-Waiting on a person or another deployment doesn't count as no progress. This covers guided failure prompts, manual interventions and Deploy a Release steps waiting for a child deployment.
+A deployment or runbook run made no progress for 24 hours, so Octopus failed it. This is usually a symptom of another problem, so investigate the affected task and the Octopus Server log around the time it stopped.
 
 - **Level:** Error
 - **Filter:** `MessageKey = 'ProcessExecutionFailedAsUnresponsive'`
@@ -275,7 +273,7 @@ Waiting on a person or another deployment doesn't count as no progress. This cov
 - **Example:**
 
   ```text
-  TentacleScriptExecution was failed. Operation has been unresponsive for 1:00:05:00
+  TentacleScriptExecution was failed. Operation has been unresponsive for 1:00:00:00.1034825
   ```
 
 Use `octopus.servertask_id` on the event to find the affected task.
