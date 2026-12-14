@@ -197,7 +197,7 @@ Restart the node and wait for the all-clear message before you turn resilient de
 
 ### Signals to monitor
 
-Octopus Server writes structured log events that you can monitor. Each event below has a `MessageKey` property that stays the same across versions, so filter and alert on it rather than on the message text.
+Octopus Server writes structured log events that you can monitor. Each event below has a `MessageKey` property that stays the same across versions, so filter and alert on it rather than on the message text. To get these events into your observability platform, see [Send Octopus Server logs to your observability platform](/docs/support/log-files#Logfiles-Sendlogstoobservabilityplatform).
 
 #### A message moved to the error queue
 
