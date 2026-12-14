@@ -26,9 +26,9 @@ Where [<options>] is any of:
                              Skips the database schema upgrade checks. Use
                                with caution
       --mode=VALUE           Which workloads this node runs: All (the
-                               default), or UI to keep deployments and
-                               runbook runs off this node so it stays
-                               responsive to web requests
+                               default), or UI to keep workloads, such as
+                               deployments and runbook runs, off this node
+                               so it stays responsive to web requests
       --console              Don't attempt to run as a service, even if the
                                user is non-interactive
 
@@ -51,7 +51,7 @@ octopus.server run --console
 Node modes are part of [resilient deployments](/docs/administration/high-availability/resilient-deployments), which are currently in Public Preview. This option may change.
 :::
 
-`--mode` sets which work a node runs: `All`, the default, or `UI`. A node in `UI` mode serves the Octopus Web Portal and API, and runs no server tasks. This example starts the default instance in `UI` mode:
+`--mode` sets which workloads a node runs: `All`, the default, or `UI`. A node in `UI` mode serves the Octopus Web Portal and API, and keeps workloads, such as deployments and runbook runs, off itself. This example starts the default instance in `UI` mode:
 
 ```text
 octopus.server run --mode=UI
