@@ -52,7 +52,15 @@ Deployments and runbook runs that are in progress when you switch are cancelled.
 
 ### Check that it's on
 
-Tasks log will log at verbose the following line when running resiliently:
+Each node writes this line to the Octopus Server log when it starts with resilient deployments on. Search for it in the server log, or wherever you send your logs:
+
+```text
+Resilient executions enabled, Deployments and Runbook Runs will run resiliently.
+```
+
+If a node doesn't log it, that node isn't running resilient deployments.
+
+After a deployment or runbook run starts, its task log also shows this line at the verbose level:
 
 ```text
 Starting process execution (resilient) 08df54ea-0e94-5702-98cc-f220ddc9a870
