@@ -37,7 +37,7 @@ These dependencies are not required if exclusively using [Raw Scripts](https://o
 
 ## Supported distributions
 
-Since tooling used to invoke Octopus workloads is based on .NET 10, Octopus Server supports running workloads on the following distributions as per the [.NET 10 supported platform details](https://github.com/dotnet/core/blob/main/release-notes/8.0/supported-os.md#linux).
+Since tooling used to invoke Octopus workloads is based on .NET 10, Octopus Server supports running workloads on the following distributions as per the [.NET 10 supported platform details](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md#linux).
 
 | OS                                                     | Versions               |
 | ------------------------------------------------------ | ---------------------- |
