@@ -134,7 +134,7 @@ If the database can't keep up, Octopus slows down:
 - Deployments, runbook runs and other server tasks take longer.
 - The server log shows slow database operations, such as `Reader took 8123ms in transaction '...'`, and SQL timeout errors.
 
-Deployments and runbook runs slow down rather than fail. If the database is so overloaded that a deployment or runbook run can't progress, it might hang before eventually failing. See [Signals to monitor](#signals-to-monitor).
+Deployments and runbook runs slow down rather than fail. If the database is so overloaded that a deployment or runbook run can't progress, it might hang before eventually failing. See [Deployments and runbook runs stay in Executing but make no progress](#deployments-and-runbook-runs-stay-in-executing-but-make-no-progress).
 
 When the load drops, Octopus catches up without you doing anything.
 
