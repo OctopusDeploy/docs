@@ -74,6 +74,7 @@ The Octopus Server listens on a port (usually 10943) for connections from pollin
 While there is limited scope for attack on this page, as some security scanning tools can report errors on this page, the following headers are supported on this port since **Octopus 3.17.13**.
 
 ### Octopus-Node
+
 Contains the octopus server version number. This number is compared to the UI version and a push notification is sent if there is a mismatch. This header can be removed along with the `Server` header by setting the environmental variable, `OCTOPUS__WebPortal__HideServerHeaders`, to true.
 
 ### Content-Security-Policy (CSP)
