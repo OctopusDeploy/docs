@@ -190,7 +190,7 @@ If you don't see it, see [Leftover resilient execution state could not be remove
 
 A deployment or runbook run that runs into a problem can look like it has stopped, instead of failing straight away. If it looks stuck, check the Octopus Server log for errors such as:
 
-- A message moved to the error queue: the message contains `was moved to the error queue`. See [Signals to monitor](#signals-to-monitor).
+- [A message was moved to the error queue](#a-message-was-moved-to-the-error-queue).
 - [Could not find the DataBus file](#could-not-find-the-databus-file).
 
 You can cancel a stuck deployment or runbook run. Cancellation finishes once any running scripts stop, so it can take a while. If cancellation itself stops responding, you can abandon the task, but scripts may still be running.
@@ -205,7 +205,7 @@ If the Octopus Server log has errors like this, your nodes aren't sharing the sa
 Could not find the DataBus file '2026-12-09T05Z/c65cc370-85a0-4120-89ad-10c4e10a3f97' at '<cluster shared directory>/DataBus/2026-12-09T05Z/c65cc370-85a0-4120-89ad-10c4e10a3f97'. This file was written by a node in the cluster. This is usually caused by a misconfigured cluster shared directory (or executions cluster shared directory): ensure every node in the HA cluster has it set to the same shared storage that all nodes can read and write. Otherwise, something else may have removed the file, such as a cleanup process clearing the directory.
 ```
 
-One node wrote data that another node needed, and the second node couldn't find it. Each failure is followed by a "moved to the error queue" event (see [Signals to monitor](#signals-to-monitor)).
+One node wrote data that another node needed, and the second node couldn't find it. Each failure is followed by a "moved to the error queue" event (see [A message was moved to the error queue](#a-message-was-moved-to-the-error-queue)).
 
 To fix it:
 
@@ -224,103 +224,65 @@ Leftover resilient execution state could not be removed from <tables>. Do not sw
 
 Restart the node and wait for the all-clear message before you turn resilient deployments on again.
 
-### Signals to monitor
+### A message was moved to the error queue
 
-Octopus Server writes structured log events that you can monitor. Each event below has a `MessageKey` property that stays the same across versions, so filter and alert on it rather than on the message text. To get these events into your observability platform, see [Send Octopus Server logs to your observability platform](/docs/support/log-files#Logfiles-Sendlogstoobservabilityplatform).
+If the Octopus Server log has errors like this, Octopus retried an internal message and then gave up on it:
 
-#### A message moved to the error queue
+```text
+Message ExecutionServerTaskStartedEvent on endpoint ModelingForExecutionsEndpoint failed and was moved to the error queue 'ModelingForExecutionsEndpoint_Error'. Message id 3a73c11f-b6b4-412b-a261-b51a005f6eb6.
+```
 
-Octopus retried an internal message and then gave up on it. The deployment or runbook run it belongs to might fail or stop making progress.
+The deployment or runbook run it belongs to might fail or stop making progress. Look for other errors in the Octopus Server log just before it, such as [Could not find the DataBus file](#could-not-find-the-databus-file), to find the cause. Fix that, then cancel the affected deployment or runbook run and run it again.
 
-- **Level:** Error
-- **Filter:** `MessageKey = 'MessageDeadLettered'`
-- **Alert:** any occurrence
-- **Example:**
+### A long-running operation failed and won't be retried
 
-  ```text
-  Message ExecutionServerTaskStartedEvent on endpoint ModelingForExecutionsEndpoint failed and was moved to the error queue 'ModelingForExecutionsEndpoint_Error'. Message id 3a73c11f-b6b4-412b-a261-b51a005f6eb6.
-  ```
+If the Octopus Server log has errors like this, a script, package installation or other long-running step stopped responding and the step fails:
 
-Use `octopus.servertask_id` and `octopus.space.id` on the event to find the affected task. `nservicebus.incoming_message_type` names the message that failed, and the exception on the event says why.
+```text
+Long running operation RunPackageRetentionOnMachineSideEffectV2 has failed after 16 attempt(s) and won't be retried (RetryAttemptsExhausted).
+```
 
-#### A long-running operation failed
+If the reason at the end is `RetryAttemptsExhausted`, check whether you also see [A long-running operation has used half its attempts](#a-long-running-operation-has-used-half-its-attempts) or [A long-running operation expired in the queue](#a-long-running-operation-expired-in-the-queue), and follow the steps there. Then run the deployment or runbook run again.
 
-A script, package installation or other long-running step stopped responding and Octopus won't retry it. The step fails.
+### A long-running operation has used half its attempts
 
-- **Level:** Error
-- **Filter:** `MessageKey = 'LongRunningOperationFailedAndWontBeRetried'`
-- **Alert:** any occurrence
-- **Example:**
+If the Octopus Server log has warnings like this, a long-running operation still hasn't completed after using half of its attempts:
 
-  ```text
-  Long running operation RunPackageRetentionOnMachineSideEffectV2 has failed after 16 attempt(s) and won't be retried (RetryAttemptsExhausted).
-  ```
+```text
+Long running operation StartScriptSideEffectV3 has used 8/16 of its attempts and will fail if it uses the rest. This usually happens because there is too much work for the Octopus cluster. Add more CPU cores to the existing nodes, or add more nodes.
+```
 
-The reason at the end is one of `RetryAttemptsExhausted`, `OperationCannotBeRetried` or `DeadLettered`.
+If you also see [A long-running operation expired in the queue](#a-long-running-operation-expired-in-the-queue), the cluster can't keep up. Add CPU cores to the existing nodes, or add more nodes. If you don't, the cluster is probably hitting repeated transient errors. Look for other errors in the Octopus Server log around the same time.
 
-Use `octopus.servertask_id` on the event to find the affected task.
+### A long-running operation expired in the queue
 
-#### A long-running operation has used half its attempts
+If the Octopus Server log has errors like this, a long-running operation waited in the queue so long that a node couldn't run it safely:
 
-A long-running operation still hasn't run to completion after using half of its attempts. Usually the Octopus cluster is overloaded with work. It can also happen when transient failures keep occurring.
+```text
+Long running operation StartScriptSideEffectV3 waited 00:04:12 in the queue, longer than the 00:04:00 it can wait and still run safely, so it won't run now and will be retried. This usually happens because there is too much work for the Octopus cluster. Add more CPU cores to the existing nodes, or add more nodes.
+```
 
-- **Level:** Warning
-- **Filter:** `MessageKey = 'LongRunningOperationHalfOfRetriesUsed'`
-- **Alert:** any occurrence. Several in a short time point to a cluster-wide problem.
-- **Example:**
+Octopus retries it, and each retry uses an attempt. An occasional one is usually a short burst of work. If you keep seeing them over half an hour or more, the cluster is falling behind. Add CPU cores to the existing nodes, or add more nodes.
 
-  ```text
-  Long running operation StartScriptSideEffectV3 has used 8/16 of its attempts and will fail if it uses the rest. This usually happens because there is too much work for the Octopus cluster. Add more CPU cores to the existing nodes, or add more nodes.
-  ```
+### A deployment or runbook run stopped responding
 
-To confirm the cluster can't keep up, check whether you also see [A long-running operation expired in the queue](#a-long-running-operation-expired-in-the-queue). If you do, add CPU cores to the existing nodes, or add more nodes. If you don't, the cluster is probably hitting repeated transient errors, which should be investigated.
+If the Octopus Server log has errors like this, a deployment or runbook run made no progress for 24 hours and Octopus failed it:
 
-Use `octopus.servertask_id` on the event to find the affected task.
+```text
+TentacleScriptExecution was failed. Operation has been unresponsive for 1:00:00:00.1034825
+```
 
-#### A long-running operation expired in the queue
+This is usually a symptom of another problem. Check the Octopus Server log around the time the task stopped making progress for the other errors on this page.
 
-A long-running operation waited in the queue so long that a node couldn't run it safely, so the node dropped it. Octopus retries it, and each retry uses an attempt. If you see this together with [A long-running operation has used half its attempts](#a-long-running-operation-has-used-half-its-attempts), the cluster is falling behind and the step will fail unless you add capacity.
+### A node is falling behind
 
-- **Level:** Error
-- **Filter:** `MessageKey = 'LongRunningOperationExpiredInQueue'`
-- **Alert:** several within 15 minutes. An occasional one is usually a short burst of work.
-- **Example:**
+If the Octopus Server log has entries like this with a long time in queue, the node can't keep up with the work:
 
-  ```text
-  Long running operation StartScriptSideEffectV3 waited 00:04:12 in the queue, longer than the 00:04:00 it can wait and still run safely, so it won't run now and will be retried. This usually happens because there is too much work for the Octopus cluster. Add more CPU cores to the existing nodes, or add more nodes.
-  ```
+```text
+Message StartScriptSideEffectV3 handled in 182ms after 37201ms in queue. 0ms waiting for lock, with handler times ...
+```
 
-To fix it, add CPU cores to the existing nodes, or add more nodes.
-
-#### A deployment or runbook run stopped responding
-
-A deployment or runbook run made no progress for 24 hours, so Octopus failed it. This is usually a symptom of another problem, so investigate the affected task and the Octopus Server log around the time it stopped.
-
-- **Level:** Error
-- **Filter:** `MessageKey = 'ProcessExecutionFailedAsUnresponsive'`
-- **Alert:** any occurrence
-- **Example:**
-
-  ```text
-  TentacleScriptExecution was failed. Operation has been unresponsive for 1:00:00:00.1034825
-  ```
-
-Use `octopus.servertask_id` on the event to find the affected task.
-
-#### A node is falling behind
-
-Octopus logs an event for every internal message it handles, including how long the message waited before a node picked it up. Long waits mean the node can't keep up with the work.
-
-- **Level:** Information, or Warning when the message fails
-- **Filter:** `MessageKey = 'ServiceBusProcessing'`
-- **Alert:** `DbQueueWaitTimeMs` above 30,000 on several messages within 15 minutes.
-- **Example:**
-
-  ```text
-  Message StartScriptSideEffectV3 handled in 182ms after 37201ms in queue. 0ms waiting for lock, with handler times ...
-  ```
-
-`LockWaitTimeMs` shows time spent waiting for other work on the same deployment. Your log sink must keep Information events for this signal to work.
+If many messages wait more than 30 seconds in the queue, add CPU cores to the existing nodes, or add more nodes.
 
 ### Follow a deployment or runbook run through the logs
 
