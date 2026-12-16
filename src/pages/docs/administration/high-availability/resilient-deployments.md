@@ -153,9 +153,9 @@ For general advice on database performance, such as SQL Server maintenance and r
 
 ### Scripts on SSH targets and SSH workers
 
-Octopus keeps an SSH connection open for the whole time a script runs, and that connection belongs to one node. If the node stops, Octopus marks the step as failed. The script on the target might keep running, depending on how the node stopped and how the SSH daemon is configured. If it does, Octopus doesn't get its logs or result.
+Octopus holds open an SSH connection when running steps on SSH targets and workers. If the node restarts, that connection is lost and the step fails. The step can be retried if step retries are enabled.
 
-If a step must not run twice, check the target before you retry a step that failed this way.
+Note: The script on the target might keep running if Octopus restarts. This is dependent on how the node stopped and how the SSH daemon is configured.
 
 ### Steps on the built-in worker
 
