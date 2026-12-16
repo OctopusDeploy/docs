@@ -140,7 +140,7 @@ Deployments and runbook runs slow down rather than fail. If the database is so o
 
 When the load drops, Octopus catches up without you doing anything.
 
-### Reduce database load
+### Fix an overloaded database
 
 Try these in order:
 
