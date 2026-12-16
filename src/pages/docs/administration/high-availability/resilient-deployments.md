@@ -149,6 +149,21 @@ Try these in order:
 
 For general advice on database performance, such as SQL Server maintenance and retention policies, see [Performance](/docs/administration/managing-infrastructure/performance).
 
+## Upgrade Octopus Server
+
+Deployments and runbook runs that are in progress keep running when you upgrade from a supported release of Octopus Server to any later release. A supported release is a self-hosted release that is still in support, including a [long-term support (LTS)](https://octopus.com/blog/octopus-server-18-month-lts) release.
+
+:::div{.warning}
+If you upgrade from a release that is out of support, we can't guarantee that deployments and runbook runs in progress will keep working after the upgrade. They might fail, or stay in Executing without making progress.
+:::
+
+If you run a release that is out of support, do one of these before you upgrade:
+
+- Upgrade to a supported release first, then upgrade to the release you want.
+- [Drain every node](/docs/administration/high-availability/how-high-availability-works#restarting-the-server-during-an-active-deployment) and wait for running deployments and runbook runs to finish before you upgrade.
+
+If a deployment or runbook run stops making progress after an upgrade, see [Deployments and runbook runs stay in Executing but make no progress](#deployments-and-runbook-runs-stay-in-executing-but-make-no-progress).
+
 ## Known limitations
 
 ### Scripts on SSH targets and SSH workers
