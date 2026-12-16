@@ -63,6 +63,7 @@ bufio
 buildevent
 buildinfo
 buildmetadata
+Buildx
 CAIQ
 Ceph
 certkeyName
@@ -422,6 +423,7 @@ petclinic
 Petlife
 petshop
 Pids
+pigz
 pipefail
 Pitstop
 PKCE
@@ -440,6 +442,7 @@ Println
 printverbose
 printwait
 printwarning
+privatesettings
 procexp
 proget
 PROGRAMFILES
@@ -638,6 +641,7 @@ utcnow
 VARCHAR
 variablename
 variableset
+venv
 vhdx
 violationreason
 vite
