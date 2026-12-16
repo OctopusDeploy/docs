@@ -32,7 +32,7 @@ A cluster needs at least one node in `All` mode, with a task cap above 0, to run
 
 ## Setting the node mode when a node starts
 
-A node gets its mode when it starts, from the `--mode` option of the [`run` command](/docs/administration/octopus.server.exe-command-line/run). Valid values are `All` and `UI`, and aren't case-sensitive. To change a node's mode, restart it with a different value.
+A node gets its mode when it starts, from the `--mode` option of the [`run` command](/docs/administration/octopus.server.exe-command-line/run). Valid values are `All` and `UI`. To change a node's mode, restart it with a different value.
 
 ## Setting the node mode for a Windows service
 
