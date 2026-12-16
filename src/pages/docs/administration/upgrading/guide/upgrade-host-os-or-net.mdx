@@ -33,8 +33,13 @@ The first step is to test the Octopus UI to make sure it is responding correctly
 
 1. Navigate directly to the new VM and use Octopus Deploy as you'd regularly do for a few hours or days.
 2. Assuming everything is working as expected, add the new node into the load balancer.  If possible, configure the load balancer to only use the new node for 10 or 20% of all requests.
-3. Assuming everything is working as expected, and no one is complaining, configure the load balancer to send traffic equally to all nodes.  If you are unsure as to which node returned the UI request, you can check the network trace in your tooling; the node name is returned in the `Octopus-Node` response header.
+3. Assuming everything is working as expected, and no one is complaining, configure the load balancer to send traffic equally to all nodes.  If you are unsure as to which node returned the UI request, you can check the network trace in your tooling; the node name is returned in the `Octopus-Node` response header (see note).
 4. If, at any point, something isn't working right, remove the new VM from the load balancer to investigate further.
+
+:::div{.hint}
+**Note**
+If `OCTOPUS__WebPortal__HideServerHeaders` is set to `true`, you won't see the `Octopus-Node` headers.
+:::
 
 ### Have the new node process tasks
 
