@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-12-14
-modDate: 2026-12-14
+modDate: 2026-12-16
 title: Octopus Server node modes
 sidebarLabel: Node modes
 navOrder: 75
@@ -14,24 +14,20 @@ imageAlt:
 ---
 
 :::div{.hint}
-Node modes are part of [resilient deployments](/docs/administration/high-availability/resilient-deployments), which are currently in Public Preview. Node modes need Octopus Server 2027.1.2133 or later, and may change.
+Node modes are in Public Preview, as part of [resilient deployments](/docs/administration/high-availability/resilient-deployments). The modes and how you set them may change before general availability. Node modes need Octopus Server 2027.1.2133 or later.
 :::
 
 This page explains what a node mode is, the modes an Octopus Server node can run in, and how each way of hosting Octopus Server sets the mode.
 
 ## Node mode
 
-A node mode sets which workloads an Octopus Server node runs. Workloads are the background work a node does, such as deployments, runbook runs, and other [server tasks](/docs/tasks). Running some nodes in a mode that keeps workloads off them keeps those nodes responsive to people using the Octopus Web Portal and API, even when the rest of the cluster is busy.
+A node mode sets which workloads an Octopus Server node runs. Workloads are the background work a node does, such as deployments, runbook runs, and other [server tasks](/docs/tasks). Running some nodes in `UI` mode keeps workloads off them, so they stay responsive to people using the Octopus Web Portal and API, even when the rest of the cluster is busy.
 
 There are two modes. A node in `All` mode runs every workload. This is the default, and what a single Octopus Server uses. A node in `UI` mode serves the Octopus Web Portal and API, and keeps workloads off itself. It runs no server tasks, such as deployments, runbook runs, or health checks, whatever [task cap](/docs/support/increase-the-octopus-server-task-cap) is set for it. The **Nodes** page still shows the task cap you set, and the node uses it if you restart it in `All` mode.
 
 A node gets its mode when it starts, from the `--mode` option of the [`run` command](/docs/administration/octopus.server.exe-command-line/run). To change a node's mode, restart it with a different value.
 
-Without [resilient deployments](/docs/administration/high-availability/resilient-deployments), a node in `UI` mode behaves like a node with a task cap of 0. With resilient deployments on, a task cap of 0 is no longer enough: the node doesn't start tasks, but it still does work to complete deployments and runbook runs that started on other nodes. `UI` mode keeps that work off the node too. A node in `All` mode with a task cap of 0 logs this warning when it starts:
-
-```text
-This node has a task cap of 0 but is running in All mode, so it still handles deployment and runbook messages. To keep executions off this node, run it with --mode=UI
-```
+A node in `UI` mode doesn't run server tasks, and doesn't do any of the work to complete them. This includes the work to complete [resilient deployments](/docs/administration/high-availability/resilient-deployments) and runbook runs that started on other nodes. A task cap of 0 isn't enough for this when resilient deployments are on: a node in `All` mode with a task cap of 0 doesn't start tasks, but it still does work to complete them.
 
 Workloads only run on nodes in `All` mode. A cluster needs at least one node in `All` mode, with a task cap above 0, to run them.
 
