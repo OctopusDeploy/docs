@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-11-03
+modDate: 2026-12-07
 title: Tenant roles and security
 icon: fa-solid fa-people-group
 description: Common approaches to structuring roles and teams to secure a multi-tenant Octopus instance.
@@ -12,6 +12,10 @@ This page describes several conventional approaches to structuring roles and tea
 
 :::div{.success}
 To get the most out of this guide you will need to understand how to [manage users and teams](/docs/security/users-and-teams/) and how to [work with custom roles](/docs/security/users-and-teams/user-roles). Octopus provides an expressive permissions system, and you can customize the security configuration to your particular scenario.
+:::
+
+:::div{.warning}
+**Scoping a role to a tenant also gives it access to the tenant's projects.** A role scoped to a tenant can view and edit every project that tenant is connected to, and create releases in them, even if the role is also scoped to specific projects. Deploying and running runbooks stay limited to the scoped tenant and projects. To learn how these scopes combine, see [Tenant scopes and project access](/docs/security/users-and-teams/#tenant-scopes).
 :::
 
 ## Account manager {#account-manager}
