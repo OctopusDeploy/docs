@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-05-14
+modDate: 2026-12-16
 title: Conditions
 description: Adding conditions to steps to define your project's deployment process.
 navOrder: 20
@@ -12,6 +12,7 @@ For each [step](/docs/projects/steps/) that you define in your [deployment proce
 
 - Run the step on specific environments or skip specific environments.
 - Specify which channels the step should run on.
+- Specify which tenants the step should run for.
 - Limit when the step runs based on the status of a previous step.
 - Run steps in parallel with a previous step.
 - Specify whether the step runs before or after package acquisition.
@@ -38,6 +39,14 @@ By default, steps will run on all environments specified in the lifecycle for th
 ## Channels
 
 If you have created one or more [channels](/docs/releases/channels), you can specify whether a step runs only when deploying a release through specific channels (e.g., a Script step that only runs for deployments through certain channels to configure extra telemetry).
+
+## Tenants
+
+If your project uses [tenanted deployments](/docs/tenants), you can add a filter to choose which tenants a step runs for. The step runs only for tenants that match the filter.
+
+:::div{.hint}
+If you set a tenant filter, the step is skipped for untenanted deployments.
+:::
 
 ## Run condition
 
