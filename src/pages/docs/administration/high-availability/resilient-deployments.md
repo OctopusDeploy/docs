@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-12-09
-modDate: 2026-12-11
+modDate: 2026-12-15
 title: Resilient deployments (Public Preview)
 sidebarLabel: Resilient deployments
 navOrder: 70
@@ -48,7 +48,9 @@ Resilient deployments don't support the built-in worker. If any steps run on it,
 
 ### Database capacity
 
-Resilient deployments put more load on your Octopus database. Make sure it has spare CPU and IO before you turn them on. See [Database load](#database-load).
+Resilient deployments put more load on your Octopus database. Make sure it has spare capacity before you turn them on. See [Database load](#database-load).
+
+As an indication, in our performance tests with a task cap of 160, resilient deployments used an average of 11% of an 8-core database. Load rises when many deployments are busy at once: 90% of the time it stayed at or below 34%. Your database load depends on your deployment processes, so use this as a starting point and watch your database after you turn resilient deployments on.
 
 ## Turn on resilient deployments
 
