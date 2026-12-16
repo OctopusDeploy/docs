@@ -41,7 +41,7 @@ Many processes need additional software tools, such as the AWS, Azure, or Google
 
 Normally, Octopus runs processes either on the deployment target itself or on a dedicated worker, where you can make tooling available as needed. The built-in worker only has the tooling available on the Octopus Server itself.
 
-Windows administrators can manually install additional tooling on the server, but this adds a maintenance burden and could interfere with the server itself. It isn't possible to install extra tools into the Octopus Server Linux Container.
+Windows administrators can manually install additional tooling on the server, but this adds a maintenance burden and could interfere with the server itself. It isn't possible to pre-install extra tools into the Octopus Server Linux Container.
 
 ## Switching off the built-in worker
 
