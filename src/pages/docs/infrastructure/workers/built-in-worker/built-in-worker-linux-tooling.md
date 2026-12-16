@@ -3,19 +3,20 @@ layout: src/layouts/Default.astro
 pubDate: 2026-12-16
 modDate: 2026-12-16
 title: Octopus Server Linux Container included tooling
+description: The base operating system, scripting runtimes, and command-line tools included in the Octopus Server Linux Container, which the built-in worker can use.
 ---
 
-The base OS and tooling included in the Octopus Server Linux container may change with major releases of Octopus Server
+This page lists the base operating system and tooling included in the [Octopus Server Linux Container](/docs/installation/octopus-server-linux-container), grouped by Octopus Server version. The [built-in worker](/docs/infrastructure/workers/built-in-worker) runs inside the container, so this is the tooling available to steps that run on it.
+
+The base operating system and tooling may change with major releases of Octopus Server. This page doesn't list patch versions of dependencies (for example, .NET 10.0.14 versus 10.0.15), because they change regularly within a major release.
 
 :::div{.success}
-These tools are not used by Octopus Server itself. If a vulnerability is reported in one of them, this does not mean that Server is affected. They exist only as part of the base platform or to support the built-in worker.
+Octopus Server doesn't use these tools itself. They exist only as part of the base platform or to support the built-in worker. If a vulnerability is reported in one of them, it doesn't mean Octopus Server is affected.
 :::
-
-----
 
 ## Octopus Server 2027.0
 
-The container is based on **Debian 12 (bookworm)**
+The container is based on **Debian 12 (bookworm)**.
 
 ### Scripting runtimes
 
@@ -32,7 +33,7 @@ The container is based on **Debian 12 (bookworm)**
 
 | Tool | Version | Notes |
 | --- | --- | --- |
-| curl | 7.88 | OpenSSL 3.0, with HTTP/2, SFTP/SCP and LDAP support |
+| curl | 7.88 | OpenSSL 3.0, with HTTP/2, SFTP/SCP, and LDAP support |
 | wget | 1.21 | |
 | git | 2.39 | |
 | OpenSSH client (`ssh`, `scp`) | 9.2p1 | |
@@ -58,17 +59,11 @@ The container is based on **Debian 12 (bookworm)**
 | Docker Model plugin | 1.2 |
 | docker-ce-rootless-extras | 29.10 |
 
-At startup, `install.sh` runs `dockerd` through `/usr/local/bin/dockerd-entrypoint.sh` unless `DISABLE_DIND=Y` is set. For the daemon to start, the container must be run with `--privileged`.
+At startup, `install.sh` runs `dockerd` through `/usr/local/bin/dockerd-entrypoint.sh` unless `DISABLE_DIND=Y` is set. For the daemon to start, you must run the container with `--privileged`.
 
 ### Other notable libraries and packages
 
 - `ca-certificates` 20250419~deb12u2
-- `libicu72` used by .NET globalization
+- `libicu72`, used by .NET globalization
 - Kerberos (`libkrb5-3`, `libgssapi-krb5-2` 1.20.1) and `gss-ntlmssp` 1.2.0, for NTLM and Kerberos authentication from PowerShell and .NET
 - `tzdata` 2026f
-
-----
-
-:::div{.hint}
-Patch versions of dependencies are deliberately not listed (e.g. .NET 10.0.14 vs 10.0.15) as they change regularly within a major release.
-:::
