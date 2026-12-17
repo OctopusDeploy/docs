@@ -250,7 +250,10 @@ If the Octopus Server log has errors like this, a script, package installation o
 Long running operation RunPackageRetentionOnMachineSideEffectV2 has failed after 16 attempt(s) and won't be retried (RetryAttemptsExhausted).
 ```
 
-If the reason at the end is `RetryAttemptsExhausted`, check whether you also see [A long-running operation has used half its attempts](#a-long-running-operation-has-used-half-its-attempts) or [A long-running operation expired in the queue](#a-long-running-operation-expired-in-the-queue), and follow the steps there. Then run the deployment or runbook run again.
+If the reason at the end is `RetryAttemptsExhausted`, the problem might be:
+
+- The cluster is unable to keep up with the load. Check for errors like [A long-running operation expired in the queue](#a-long-running-operation-expired-in-the-queue). If you find them, increase the CPU cores in the cluster.
+- An error continues to occur, causing each attempt to fail. Check the logs for errors.
 
 ### A long-running operation has used half its attempts
 
