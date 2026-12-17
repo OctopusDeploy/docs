@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-12-09
-modDate: 2026-12-15
+modDate: 2026-12-17
 title: Resilient deployments (Public Preview)
 sidebarLabel: Resilient deployments
 navOrder: 70
@@ -15,7 +15,7 @@ imageAlt:
 
 ## What resilient deployments are
 
-Resilient deployments allow deployments or runbook runs to survive a node restart. If a node restarts, the task continues on another Octopus Server node in the cluster or, for a single node, resumes when the Octopus Server starts again. You can restart, upgrade or scale nodes without cancelling the deployments that are in progress. Additionally, resilient deployments make it easier to balance work, since work will be shared by all nodes in the cluster without the need to start or stop tasks.
+Resilient deployments allow deployments or runbook runs to survive a node restart. If a node restarts, the task continues on another Octopus Server node in the cluster or, for a single node, resumes when the Octopus Server starts again. You can restart, [upgrade](#upgrade-octopus-server) or scale nodes without cancelling the deployments that are in progress. Additionally, resilient deployments make it easier to balance work, since work will be shared by all nodes in the cluster without the need to start or stop tasks.
 
 Without resilient deployments, a deployment or runbook run belongs to the node that started it. If that node stops, the task is cancelled. You then rerun it yourself, or with the [rerun after node shutdown script](/docs/api/examples/bulk-operations/rerun-deployments-and-runbooks-after-node-shutdown).
 
@@ -151,18 +151,9 @@ For general advice on database performance, such as SQL Server maintenance and r
 
 ## Upgrade Octopus Server
 
-Deployments and runbook runs that are in progress keep running when you upgrade from a supported release of Octopus Server to any later release. A supported release is a self-hosted release that is still in support, including a [long-term support (LTS)](https://octopus.com/blog/octopus-server-18-month-lts) release.
+Deployments and runbook runs that are in progress keep running when you upgrade to the next major or minor release, for example from 2027.3 to 2027.4, or from 2027.4 to 2028.0. Patch upgrades within a release, such as 2027.3.1 to 2027.3.5, are covered too.
 
-:::div{.warning}
-If you upgrade from a release that is out of support, we can't guarantee that deployments and runbook runs in progress will keep working after the upgrade. They might fail, or stay in Executing without making progress.
-:::
-
-If you run a release that is out of support, do one of these before you upgrade:
-
-- Upgrade to a supported release first, then upgrade to the release you want.
-- [Drain every node](/docs/administration/high-availability/how-high-availability-works#restarting-the-server-during-an-active-deployment) and wait for running deployments and runbook runs to finish before you upgrade.
-
-If a deployment or runbook run stops making progress after an upgrade, see [Deployments and runbook runs stay in Executing but make no progress](#deployments-and-runbook-runs-stay-in-executing-but-make-no-progress).
+If you upgrade further than the next major or minor release, for example from 2027.3 to 2028.0, [drain every node](/docs/administration/high-availability/how-high-availability-works#restarting-the-server-during-an-active-deployment) and wait for running deployments and runbook runs to finish before you upgrade.
 
 ## Known limitations
 
