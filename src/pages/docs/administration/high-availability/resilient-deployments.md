@@ -19,17 +19,9 @@ Resilient deployments allow deployments or runbook runs to survive a node restar
 
 Without resilient deployments, a deployment or runbook run belongs to the node that started it. If that node stops, the task is cancelled. You then rerun it yourself, or with the [rerun after node shutdown script](/docs/api/examples/bulk-operations/rerun-deployments-and-runbooks-after-node-shutdown).
 
-Resilient deployments cover these server tasks:
-
-- Deployments, including tenanted deployments and the task that creates them
-- Runbook runs
-- Deleting a space
-
-Other server tasks, and some kinds of steps, still depend on the node that started them. See [What changes when it's on](#what-changes-when-its-on) and [Known limitations](#known-limitations).
-
 ## Before you start
 
-You need Octopus Server 2027.1.2133 or later.
+You need Octopus Server 2027.1.TODO or later. !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ### Cluster shared directory
 
@@ -79,16 +71,20 @@ After a deployment or runbook run starts, its task log also shows this line at t
 Starting process execution (resilient) 08df54ea-0e94-5702-98cc-f220ddc9a870
 ```
 
-If `(resilient)` is missing, the node that ran the task isn't running resilient deployments.
+If "`(resilient)`" is missing, the node that ran the task isn't running resilient deployments.
 
 ## What changes when it's on
 
-Deployments, runbook runs and space deletion survive a node stopping. Every other server task stays on the node that started it. If that node stops, the task is cancelled. Most of these tasks run again on their next schedule, or you can start them again.
+When Resilient deployments are enabled the following server tasks will survive node restarts:
 
-These tasks behave the same way they do without resilient deployments.
+- Deployments, including tenanted deployments and the task that creates them
+- Runbook runs
+- Deleting a space
+
+Every other server task stays on the node that started it and fails if node goes down.
 
 <details>
-<summary>Server tasks that stay on the node that started them</summary>
+<summary>Server tasks that are not resilient, most of which are scheduled tasks that will be re-run on their next schedule.</summary>
 
 | Server task |
 | --- |
