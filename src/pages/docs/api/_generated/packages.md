@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-09-04
+modDate: 2026-11-27
 title: Packages
 ---
 
@@ -579,11 +579,17 @@ Also reachable at `/api/packages/raw/validate`, `/api/spaces/{spaceIdentifier}/p
 
 - **`Issue`** :span[enum]{.type-label}  
   Allowed values: `CorruptedNugetPackage`, `CouldNotValidate`, `EmptyFile`, `FileNameTooLong`, `InvalidCharactersInFileName`, `InvalidPackageId`, `PackageAlreadyExists`, `UnsupportedFileExtension`.
+- **`PackageId`** :span[string]{.type-label}  
+  The package ID the server resolved for the package, when the package could be read.
+- **`Version`** :span[string]{.type-label}  
+  The package version the server resolved for the package, when the package could be read.
 
 :::api-example{label="Response"}
 ```json
 {
-  "Issue": "CorruptedNugetPackage"
+  "Issue": "CorruptedNugetPackage",
+  "PackageId": "string",
+  "Version": "string"
 }
 ```
 :::
