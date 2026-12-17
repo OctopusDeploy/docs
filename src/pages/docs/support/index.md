@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-01-01
+modDate: 2026-12-11
 title: Support
 navTitle: Overview
 navSection: Support
@@ -16,5 +16,5 @@ If you need product help and have a paid license, or you're trialing Octopus, pl
 Sometimes when you contact support, we might ask you to perform tasks in Octopus. This section explains how to perform some of those tasks.
 
 :::div{.hint}
-Premium Support is available as an addition to your Octopus Enterprise license. For more information, please see our [Premium Support page](https://octopus.com/support/priority).
+Premium Support is available as an addition to your Octopus license. For more information, please see our [Premium Support page](https://octopus.com/support/priority).
 :::

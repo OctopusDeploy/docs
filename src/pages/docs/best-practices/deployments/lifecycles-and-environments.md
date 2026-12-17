@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-10-04
+modDate: 2026-12-11
 title: Lifecycles and Environments
 description: Guidelines and recommendations for configuring your lifecycles to control the flow to your environments
 navOrder: 35
@@ -54,10 +54,6 @@ Do not use the [manual intervention](/docs/projects/built-in-step-templates/manu
 - The manual intervention step runs during a deployment.  That requires you to first start the deployment to **production** to approve the deployment in **production**.  This prevents scenarios where you can schedule a deployment at 4 PM to run at 2 AM the next day.
 
 We recommend leveraging the ITSM functionality that integrates with [ServiceNow](/docs/approvals/servicenow) or [JIRA Service Management](/docs/approvals/jira-service-management).  The ITSM integration is designed with **production** approvals in mind.  You can get approval and schedule a deployment to production at 4 PM to run at 2 AM the next day.  The approval workflow must be completed prior to the deployment starting.  And the approval can follow the rules you built into the ITSM provider.
-
-:::div{.hint}
-The ITSM integration is limited to customers on the new Enterprise license tier.
-:::
 
 If you cannot leverage ITSM integration, we recommend two approaches to **production** approvals.  These are listed in order of precedence.
 
