@@ -151,7 +151,7 @@ For general advice on database performance, such as SQL Server maintenance and r
 
 ## Upgrade Octopus Server
 
-Deployments and runbook runs that are in progress keep running when you upgrade to the next major or minor release, for example from 2027.3 to 2027.4, or from 2027.4 to 2028.0. Patch upgrades within a release, such as 2027.3.1 to 2027.3.5, are covered too.
+Deployments and runbook runs that are in progress keep running when you upgrade sequentially to the next major or minor release, for example from 2027.3 to 2027.4, or from 2027.4 to 2028.0. Patch upgrades within a release, such as 2027.3.1 to 2027.3.5, are covered too.
 
 If you upgrade further than the next major or minor release, for example from 2027.3 to 2028.0, [drain every node](/docs/administration/high-availability/how-high-availability-works#restarting-the-server-during-an-active-deployment) and wait for running deployments and runbook runs to finish before you upgrade.
 
