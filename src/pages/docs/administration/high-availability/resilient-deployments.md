@@ -251,8 +251,6 @@ All online Octopus Server nodes are using the same cluster shared storage again
 
 During an upgrade, nodes still on an older version of Octopus Server don't write markers, so the health check reports unhealthy until every node is upgraded.
 
-The check is on by default. To turn it off, set the environment variable `OCTOPUS__FeatureToggles__ClusterSharedStorageCheckFeatureToggle` to `false` on every node and restart the nodes.
-
 ### Leftover resilient execution state could not be removed
 
 After you [turn resilient deployments off](#turn-it-off), the Octopus Server log can show this warning instead of the all-clear message:
