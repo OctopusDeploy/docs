@@ -286,7 +286,7 @@ Octopus retries it, and each retry uses an attempt. An occasional one is usually
 If the Octopus Server log has errors like this, a deployment or runbook run made no progress for 24 hours and Octopus failed it:
 
 ```text
-TentacleScriptExecution was failed. Operation has been unresponsive for 1:00:00:00.1034825
+TentacleScriptExecution has failed. Operation has been unresponsive for 1:00:00:00.1034825
 ```
 
 This is usually a symptom of another problem. Check the Octopus Server log around the time the task stopped making progress for the other errors on this page.
