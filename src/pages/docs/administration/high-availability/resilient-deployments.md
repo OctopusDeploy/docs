@@ -226,7 +226,30 @@ To fix it:
 1. Check that every node's cluster shared directory, and executions cluster shared directory if you set one, points at the same shared storage, and that every node can read and write it.
 1. Cancel the deployments that are stuck, then deploy again.
 
-Octopus doesn't check at startup that nodes share the directory. A node with no cluster shared directory uses its own home directory without warning.
+A node with no cluster shared directory uses its own home directory without warning. To catch nodes that aren't sharing storage before deployments get stuck, see [Not all nodes are using the same cluster shared storage](#not-all-nodes-are-using-the-same-cluster-shared-storage).
+
+### Not all nodes are using the same cluster shared storage
+
+Each node regularly writes a small marker file to a `NodeStorageMarkers` folder in the cluster shared directory, and the executions cluster shared directory if you set one. It then checks that every other online node has written a recent marker there. If a node's marker is missing in two checks in a row, the node is reported.
+
+When the check fails, the [health check endpoint](/docs/api/server-status) `/api/serverstatus/health` returns `418` and `AllNodesShareClusterStorage` is `false`. The Octopus Server log names the nodes and directories involved:
+
+```text
+Not all online Octopus Server nodes are using the same cluster shared storage: nodes OctopusServerNodes-node2 have not written to the same cluster shared directories (\\fileserver\octopus) as this node
+```
+
+The reason at the end of the message can also be:
+
+- `the cluster shared storage did not respond within 30 seconds`: the share is slow or has stopped responding.
+- `this node could not write to the cluster shared storage`: the node doesn't have permission to write to the share, or the path is wrong.
+
+To fix it, check that every node's cluster shared directory, and executions cluster shared directory if you set one, points at the same shared storage, and that every node can read and write it. When the check passes again, the log shows:
+
+```text
+All online Octopus Server nodes are using the same cluster shared storage again
+```
+
+During an upgrade, nodes still on an older version of Octopus Server don't write markers, so the health check reports unhealthy until every node is upgraded.
 
 ### Leftover resilient execution state could not be removed
 
