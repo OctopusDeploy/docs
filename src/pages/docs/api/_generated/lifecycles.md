@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-11-10
+modDate: 2026-12-04
 title: Lifecycles
 ---
 
@@ -988,7 +988,6 @@ Also reachable at `/api/lifecycles/{id}/projects`, `/api/spaces/{spaceIdentifier
 - **`Description`** :span[string]{.type-label}
 - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
   Treats releases of different channels to the same environment as a seperate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
-- **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
 - **`ExtensionSettings`** :span[array of object]{.type-label}  
   Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
@@ -1079,7 +1078,6 @@ Also reachable at `/api/lifecycles/{id}/projects`, `/api/spaces/{spaceIdentifier
     "DeprovisioningRunbookId": "Runbooks-1",
     "Description": "string",
     "DiscreteChannelRelease": false,
-    "ExecuteDeploymentsOnEventBasedPipeline": false,
     "ExtensionSettings": [],
     "ForcePackageDownload": false,
     "Icon": {
