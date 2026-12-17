@@ -167,6 +167,12 @@ No worker is available in the configured default worker pool, and the v2 executi
 
 Before you turn on resilient deployments, add at least one healthy worker to the default worker pool, or set a worker pool on each step that runs on the built-in worker.
 
+### Nodes with a task cap of 0
+
+Without resilient deployments, a [task cap](/docs/support/increase-the-octopus-server-task-cap) of 0 keeps all server tasks, including deployments and runbook runs, off a node. With resilient deployments on, a node with a task cap of 0 doesn't start tasks, but it still does work to complete deployments and runbook runs that started on other nodes.
+
+To keep workloads off a node, including deployments and runbook runs, run it in [`UI` mode](/docs/administration/high-availability/node-modes) instead. A node in `UI` mode serves the Octopus Web Portal and API, and runs no server tasks, such as deployments, runbook runs, or health checks.
+
 ## Turn it off
 
 1. Optional: to avoid cancelling deployments, [drain every node](/docs/administration/high-availability/how-high-availability-works#restarting-the-server-during-an-active-deployment) to prevent new tasks from starting and wait for running tasks to finish.
