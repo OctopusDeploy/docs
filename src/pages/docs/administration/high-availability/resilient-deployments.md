@@ -36,7 +36,7 @@ Resilient deployments don't support the built-in worker. If any steps run on it,
 [OpenTelemetry](https://opentelemetry.io/) traces record what Octopus Server does internally. They're the main way Octopus Support diagnoses problems with resilient deployments, so we recommend collecting them before you turn resilient deployments on. Use either:
 
 - The built-in [server traces](/docs/support/opentelemetry-trace-files), which Octopus Server saves to disk. Go to **Configuration ➜ Diagnostics ➜ Server Traces**.
-- Your own OpenTelemetry collector. Set the standard `OTEL_EXPORTER_OTLP_ENDPOINT` environment variable on the Octopus Server process, for example `http://collector:4318`, and `OTEL_EXPORTER_OTLP_HEADERS` if your collector needs authentication. Octopus Server exports over OTLP/HTTP only, not gRPC.
+- Your own OpenTelemetry collector that Octopus is configured to send traces to.
 
 ### Database capacity
 
@@ -219,16 +219,15 @@ One node wrote data that another node needed, and the second node couldn't find 
 
 To fix it:
 
-1. Check that every node's cluster shared directory, and executions cluster shared directory if you set one, points at the same shared storage, and that every node can read and write it.
+1. Check that every node's cluster shared directory, and executions cluster shared directory if you set one, points at the same shared storage, and that every node can read and write it. The [cluster shared storage check](#not-all-nodes-are-using-the-same-cluster-shared-storage) can confirm this.
 1. Cancel the deployments that are stuck, then deploy again.
 
 A node with no cluster shared directory uses its own home directory without warning. To catch nodes that aren't sharing storage before deployments get stuck, see [Not all nodes are using the same cluster shared storage](#not-all-nodes-are-using-the-same-cluster-shared-storage).
 
 ### Not all nodes are using the same cluster shared storage
 
-Each node regularly writes a small marker file to a `NodeStorageMarkers` folder in the cluster shared directory, and the executions cluster shared directory if you set one. It then checks that every other online node has written a recent marker there. If a node's marker is missing in two checks in a row, the node is reported.
 
-When the check fails, the [health check endpoint](/docs/api/server-status) `/api/serverstatus/health` returns `418` and `AllNodesShareClusterStorage` is `false`. The Octopus Server log names the nodes and directories involved:
+The [health check endpoint](/docs/api/server-status) `/api/serverstatus/health` checks that all nodes are sharing the same execution cluster shared storage. When one or more nodes isn't correctly configured the API returns `418` and `AllNodesShareClusterStorage` is `false`. If this is seen deployments in HA setups will fail. The Octopus Server log names the nodes and directories involved:
 
 ```text
 Not all online Octopus Server nodes are using the same cluster shared storage: nodes OctopusServerNodes-node2 have not written to the same cluster shared directories (\\fileserver\octopus) as this node

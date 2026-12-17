@@ -140,22 +140,6 @@ When a `user.nlog` file exists, the server loads it instead of the default confi
 If you use a custom `user.nlog` file, be aware that future Octopus versions may make changes to the default NLog configuration. After upgrading, compare your custom file with the new default to ensure compatibility.
 :::
 
-## Send Octopus Server logs to your observability platform {#Logfiles-Sendlogstoobservabilityplatform}
-
-Octopus Server can send its logs to any platform that accepts OpenTelemetry (OTLP), such as Datadog, Splunk, Sumo Logic, Elastic or Grafana, usually through an OpenTelemetry Collector.
-
-On every node, set these environment variables, then restart the node:
-
-```text
-OTEL_EXPORTER_OTLP_LOGS_ENDPOINT=http://otel-collector.example.internal:4318/v1/logs
-OTEL_EXPORTER_OTLP_HEADERS=api-key=abc123
-```
-
-- `OTEL_EXPORTER_OTLP_LOGS_ENDPOINT` is the full URL that logs are sent to. For an OpenTelemetry Collector, this is usually port `4318` with the path `/v1/logs`.
-- `OTEL_EXPORTER_OTLP_HEADERS` is optional. Use it if your endpoint needs an API key. Separate multiple headers with commas.
-
-Octopus sends logs using OTLP over HTTP (protobuf). Structured properties such as `MessageKey` arrive as log attributes, so you can filter and alert on them.
-
 ## Changing log levels for Halibut {#Logfiles-Changingloglevelshalibut}
 
 To change the logging level for Halibut as logged in the Octopus Server, we follow a similar process as described above with a few changes.
