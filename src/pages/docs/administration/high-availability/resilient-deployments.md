@@ -285,9 +285,9 @@ TentacleScriptExecution was failed. Operation has been unresponsive for 1:00:00:
 
 This is usually a symptom of another problem. Check the Octopus Server log around the time the task stopped making progress for the other errors on this page.
 
-### A node is falling behind
+### Deployments and runbook runs are slow
 
-If the Octopus Server log has entries like this with a long time in queue, the node can't keep up with the work:
+A common cause is a node falling behind. Check the Octopus Server log for entries like this with a long time in queue:
 
 ```text
 Message StartScriptSideEffectV3 handled in 182ms after 37201ms in queue. 0ms waiting for lock, with handler times ...
