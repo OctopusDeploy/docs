@@ -28,7 +28,7 @@ Learn more about [Octopus Cloud permissions](/docs/octopus-cloud/permissions).
 
 ## When is a support user created
 
-When you contact Octopus support as an Octopus Cloud customer, our reply may contain a request for permission to create a temporary support user on your instance. The support user can help us save time when diagnosing issues or observing a bug in action, leading to faster resolution of support requests. Furthermore, it allows our engineers to see the exact conditions responsible for complex bugs and enables them to provide faster resolutions.
+When investigating a support request, we may ask for your permission to create a temporary support user on your instance. This allows our engineers to investigate issues within the context of your specific environment, helping us diagnose complex problems more accurately and reducing the time and effort required from you.
 
 The support user is automatically removed from your instance after 60 minutes of inactivity. As Octopus support works closely with our engineering team, there may be times where more than one support user is created for a support request.
 
