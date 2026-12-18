@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2024-11-08
-modDate: 2026-10-26
+modDate: 2026-12-18
 title: Octopus Cloud Frequently Asked Questions
 navTitle: Octopus Cloud FAQ
 navOrder: 110
@@ -43,15 +43,15 @@ We recommend new customers get started with a [free Octopus account](https://oct
 
 We recommend [trialing the Professional tier](https://octopus.com/start) if you'd like to start with more projects, tenants, or machines. Contact sales to convert to an annual subscription with no data loss during your trial.
 
-### How can I trial Enterprise tier?
+### How can I trial more capacity?
 
-Please [contact Sales](https://octopus.com/company/contact) to trial Octopus Cloud Enterprise tier. Enterprise provides more projects, tenants, machines, and a higher task cap.
+Please [contact Sales](https://octopus.com/company/contact) to trial Octopus Cloud with more projects, tenants, machines, and a higher task cap.
 
 ### What does Octopus Cloud cost?
 
 We license [Octopus Cloud in tiers](https://octopus.com/pricing/overview). Our [Free tier](https://octopus.com/free-signup) costs USD $0 per year, and it allows 10 projects, 10 tenants, 10 machines, 10 users, and task cap of 5.
 
-Our Professional and Enterprise tiers are [annual licenses priced per project](https://octopus.com/pricing/overview), with tenants and machines sold as add-ons to suit your requirements. We also charge Professional and Enterprise tier customers a [flat annual platform fee](https://octopus.com/pricing/faq#what-is-the-pricing-for-octopus-cloud) based on the task cap selected, which defines the number of concurrent deployments/runbook runs your instance can perform.
+Our paid tiers are [annual licenses priced per project](https://octopus.com/pricing/overview), with tenants and machines sold as add-ons to suit your requirements.
 
 ### Do you support monthly billing?
 
@@ -63,7 +63,7 @@ Our Sales team can [provide a quote](https://octopus.com/company/contact) that m
 
 ### How do I use a purchase order?
 
-For customers on Professional or Enterprise, please provide our Sales team with your purchase order, which we'll include in your quote or invoice.
+For customers on a paid tier, please provide our Sales team with your purchase order, which we'll include in your quote or invoice.
 
 ### Where can I learn more about pricing?
 
@@ -113,9 +113,9 @@ Our information security management system has been assessed and found to confor
 
 ### Is Octopus Cloud compliant with HIPAA?
 
-Octopus Deploy is not a covered entity under HIPAA. We don't process personally identifiable health data directly or on behalf of our customers. Octopus Cloud has global healthcare industry customers operating on our platform.
+Octopus is not a covered entity under HIPAA. We don't process personally identifiable health data directly or on behalf of our customers. Octopus Cloud has global healthcare industry customers operating on our platform.
 
-### Where can I learn more about Octopus Deploy compliance?
+### Where can I learn more about Octopus compliance?
 
 The security and privacy of our customers' personal, company, and intellectual property data are top priorities at Octopus. We're dedicated to maintaining and continuously improving our security and compliance programs, which we publish on our [Trust Center](https://octopus.com/company/trust).
 
@@ -205,7 +205,7 @@ Deployments and runbook runs on Octopus Cloud are resilient. If a [maintenance w
 
 ### How do we access deployment and audit logs?
 
-You can view and download deployment and access logs from Octopus Cloud. Enterprise-tier customers can [stream audit logs](/docs/security/users-and-teams/auditing/audit-stream) to their SIEM system.
+You can view and download deployment and access logs from Octopus Cloud. You can also [stream audit logs](/docs/security/users-and-teams/auditing/audit-stream) to your SIEM system.
 
 ### What is the data backup and retention policy?  
 
@@ -231,7 +231,7 @@ We log all access to Octopus Cloud instance databases and file storage.
 
 Our SecOps team has monitoring and alerting in place based on patterns of suspicious activity. Monitoring focuses on [Support Users](/docs/support/octopus-cloud-support-user) being granted temporary access to a Cloud instance and queries being run by our staff against Cloud instance databases. Both of these activities are tightly controlled and logged, and access mechanisms are automatically revoked.
 
-Only authorized, skilled, and trained engineers employed by Octopus Deploy may be granted temporary access.
+Only authorized, skilled, and trained engineers employed by Octopus may be granted temporary access.
 
 Microsoft Azure may have infrastructure access and, as such, would also have access, as controlled by our service agreements with them.
 

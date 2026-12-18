@@ -7,7 +7,7 @@ description: How to get the raw output from a deployment process to help the Oct
 navOrder: 1
 ---
 
-When you contact Octopus Deploy support with a deployment related issue, we'll sometimes ask you to send the full deployment process, so that we can understand what went wrong. This page explains how to capture this information.
+When you contact Octopus support with a deployment related issue, we'll sometimes ask you to send the full deployment process, so that we can understand what went wrong. This page explains how to capture this information.
 
 1. Navigate to the deployment process screen.  
 

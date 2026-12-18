@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-09-30
+modDate: 2026-12-07
 title: Deprecations
 description: Upcoming and past deprecations by version for Octopus Server
 navOrder: 300
@@ -22,16 +22,29 @@ Deprecations are subject to change in detail or time frame.
 
 While Octopus strives to follow the deprecation lifecycle, there are cases where we must act more quickly.
 
-Security fixes or changes to services and dependencies used by Octopus Server, but not managed by Octopus Deploy, may need accelerated timeframes outside of our control. In these cases, we will provide as much notice and mitigation as we can. However, the timelines for change may be earlier than our target of a year's notice.
+Security fixes or changes to services and dependencies used by Octopus Server, but not managed by Octopus, may need accelerated timeframes outside of our control. In these cases, we will provide as much notice and mitigation as we can. However, the timelines for change may be earlier than our target of a year's notice.
 
 If you have questions or need help assessing the impact of a deprecation on your Octopus instance, please contact our [support team](https://octopus.com/support).
 :::
 
 ## Planned Deprecations
 
+## AI Assistant Deprecation
+
+The AI Assistant Chrome Extension has been deprecated. Refer to the [blog post](https://octopus.com/blog/ai-assistant-deprecated) for more information and the recommended migration path.
+
+## Octopus Deploy for Jira on Atlassian Connect EOL - January 2027
+
+As of January 2027, Atlassian will no longer support the legacy Connect framework.
+In response to this, we have updated the [Octopus Deploy for Jira](https://marketplace.atlassian.com/apps/1220376/octopus-deploy-for-jira) application to support the new Atlassian Forge framework.
+Customers must ensure their Octopus Deploy for Jira installations are up to date in order for the application to continue functioning after January 31 2027.
+Admin approval will be required in order to update the installation.
+
 ## Windows Tentacle Docker container {#windows-tentacle-docker-deprecation}
 
 Support for the Windows Tentacle Docker container is discontinued. The last version to support it is `12.1.4445`. A Linux Tentacle Docker container remains available.
+
+## Deprecations for 2027.1
 
 ## VHD Deployments {#vhd-deprecation}
 
@@ -45,9 +58,7 @@ These changes should have no visible impact to any users who did not create and 
 
 ## Kubernetes Agent bundled NFS storage deprecation
 
-As of Kubernetes Agent v3, the bundled NFS server is no longer the default storage option. It is still available and usable, but no longer the default. In a *future major release*, timed to occur with Octopus Server 2026.4, we will remove the NFS storage as a bundle storage solution.
-
-Closer to the release date, we will have guidance for existing customers who are using the NFS server.
+As of Kubernetes Agent v3, the bundled NFS server is no longer the default storage option. It is still available and usable, but no longer the default. In v4 of the Kubernetes Agent, timed to occur with Octopus Server **2027.1**, we will remove the NFS storage as a bundle storage solution.
 
 You can read more about this in the pinned [issue in the GitHub repository](https://github.com/OctopusDeploy/helm-charts/issues/554)
 
@@ -77,7 +88,7 @@ Potential impacts include:
 
 We expect minimal impact from this change due to the stability and long lifespan of TLS versions.
 
-### Dropping capability for Windows Server 2008 Workers and Targets in 2026.1
+### Windows Server 2008 Workers and Targets in 2026.1 support removed
 
 Microsoft [dropped extended support](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2008) for the Windows Server 2008 family in January 2020. This operating system is also the last Windows OS that does not support .NET Core, one of the languages used to build Octopus Deploy. The complexity required to support this legacy platform outweighs the value to our customers.
 
@@ -88,6 +99,10 @@ To provide ample time to act, from Octopus Server `2024.1`, workloads that run o
 Further notes about this pending change can be found in the [2024.1 deprecation blog post](https://octopus.com/blog/2024-deprecated-features#windows-server-2008)
 
 **Note that this change was originally planned to take place in 2025.1 however this was instead pushed back until this later major release.**
+
+### RHEL 7 target support removed
+
+RHEL 7 reached End of Maintenance Support on June 30, 2024; and with the changes introduced in 2026.1 that resulted in Windows Server 2008 no longer being a supported operating system, so RHEL 7 is also no longer supported. Our recommendation is to upgrade to RHEL 8 or higher.
 
 ## Atlassian Bamboo EOL - December 2025
 

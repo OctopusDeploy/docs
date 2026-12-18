@@ -9,13 +9,13 @@ import ThemeScript from '@components/ThemeScript.astro';
 import SignedInScript from '@components/SignedInScript.astro';
 
 // Design tokens as CSS custom properties. globals and textTheme apply at :root;
-// lightTheme and darkTheme are selected by the data-theme attribute on <html> -
-// rendered as a default by layouts/Default.astro, then resolved before first
-// paint by <ThemeScript />. See src/lib/theme.ts.
+// slateLightTheme and slateDarkTheme are selected by the data-theme attribute on
+// <html> - rendered as a default by layouts/Default.astro, then resolved before
+// first paint by <ThemeScript />. See src/lib/theme.ts.
 import '@octopusdeploy/design-system-tokens/css/globals.css';
 import '@octopusdeploy/design-system-tokens/css/textTheme.css';
-import '@octopusdeploy/design-system-tokens/css/lightTheme.css';
-import '@octopusdeploy/design-system-tokens/css/darkTheme.css';
+import '@octopusdeploy/design-system-tokens/css/slateLightTheme.css';
+import '@octopusdeploy/design-system-tokens/css/slateDarkTheme.css';
 
 // Site styles, imported so that Vite will bundle/minify/content-hash them.
 // Note: @font-face rules in vars.css point at public/docs/css/fa/webfonts, which stay in

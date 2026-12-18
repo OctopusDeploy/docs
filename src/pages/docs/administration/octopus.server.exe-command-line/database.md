@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-01-01
+modDate: 2026-12-01
 title: Database
 description:  Create or drop the Octopus database
 navOrder: 40
@@ -58,13 +58,13 @@ This example creates a new database for the `MyInstance` instance using a suppli
 1. First, create a master key using the `openssl` command:
 
     ```bash
-    openssl rand 16 | base64
+    openssl rand 32 | base64
     ```
 
     The output should be a base64 encoded string, similar to this:
 
     ```bash
-    DVNbYEHJ9hmmH7YsVfLJQw==
+    nAcyCCWlQ5nIRIuRZGMqJ9C+VYPU1ifUicwceeayzBw=
     ```
 
 2. Use the database command with the `--masterKey` parameter, replacing `<MASTER_KEY>` with your generated value:

@@ -7,7 +7,7 @@ description: How to create a sanitized database backup to send up to Octopus Sup
 navOrder: 38
 ---
 
-When you contact Octopus Deploy support, sometimes we cannot reproduce the performance issue you're experiencing. That can be due to specific circumstances in your instance, which we cannot reproduce. We may ask you to send us a database backup, which will allow us to reproduce the issue and aid in resolving it accurately. We do realize not everyone is comfortable uploading a database backup without getting a chance to sanitize it first.  This guide will walk you through how to create a sanitized database backup.
+When you contact Octopus support, sometimes we cannot reproduce the performance issue you're experiencing. That can be due to specific circumstances in your instance, which we cannot reproduce. We may ask you to send us a database backup, which will allow us to reproduce the issue and aid in resolving it accurately. We do realize not everyone is comfortable uploading a database backup without getting a chance to sanitize it first.  This guide will walk you through how to create a sanitized database backup.
 
 1. Create the database backup.
 

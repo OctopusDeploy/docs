@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-09-04
+modDate: 2026-11-10
 title: Dashboard
 ---
 
@@ -99,6 +99,9 @@ Also reachable at `/api/dashboard`, `/api/spaces/{spaceIdentifier}/dashboard`.
 - **`ProjectLimit`** :span[integer]{.type-label}
 - **`Projects`** :span[array of object]{.type-label}
   - **`CanPerformUntenantedDeployment`** :span[boolean]{.type-label}
+  - **`DeletionRequestedAt`** :span[string]{.type-label}  
+    Format `date-time`.
+  - **`DeletionRequestedBy`** :span[string]{.type-label}
   - **`EnvironmentIds`** :span[array of string]{.type-label}
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
@@ -205,6 +208,8 @@ Also reachable at `/api/dashboard`, `/api/spaces/{spaceIdentifier}/dashboard`.
   "Projects": [
     {
       "CanPerformUntenantedDeployment": false,
+      "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+      "DeletionRequestedBy": "string",
       "EnvironmentIds": [
         "Environments-1",
         "..."
@@ -343,6 +348,9 @@ Also reachable at `/api/dashboard/dynamic`, `/api/spaces/{spaceIdentifier}/dashb
 - **`ProjectLimit`** :span[integer]{.type-label}
 - **`Projects`** :span[array of object]{.type-label}
   - **`CanPerformUntenantedDeployment`** :span[boolean]{.type-label}
+  - **`DeletionRequestedAt`** :span[string]{.type-label}  
+    Format `date-time`.
+  - **`DeletionRequestedBy`** :span[string]{.type-label}
   - **`EnvironmentIds`** :span[array of string]{.type-label}
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
@@ -449,6 +457,8 @@ Also reachable at `/api/dashboard/dynamic`, `/api/spaces/{spaceIdentifier}/dashb
   "Projects": [
     {
       "CanPerformUntenantedDeployment": false,
+      "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+      "DeletionRequestedBy": "string",
       "EnvironmentIds": [
         "Environments-1",
         "..."

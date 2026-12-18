@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-10-13
-modDate: 2026-10-13
+modDate: 2026-12-08
 title: Multi-node support for Polling Tentacles
 description: Use Redis to let Polling Tentacles connect to any node in an Octopus High Availability cluster through a single load-balanced address.
 navOrder: 10
@@ -52,11 +52,9 @@ If you use a managed Redis service, choose a tier or configuration without persi
 
 ### Cluster shared directory requirement \{#cluster-shared-storage}
 
-Octopus shares larger files between nodes by writing them to the `DataStreams` folder in the [cluster shared directory](/docs/administration/octopus.server.exe-command-line/path). How you set the cluster shared directory depends on your installation type. See [Turn on multi-node support for Polling Tentacles](#turn-on).
+Octopus needs a way of sharing larger files between nodes. It writes them to the `DataStreams` folder in the [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory), which you need to configure on each node in the cluster.
 
-To keep this transient data on separate storage, such as faster storage that does not need to be backed up, set an [executions cluster shared directory](#turn-on). Octopus then stores all transient execution data in that directory, including the data sent to Polling Tentacles.
-
-For guidance on what storage to use, see [file storage](/docs/best-practices/self-hosted-octopus/high-availability#file-storage) in our high availability best practices.
+You can also set an [executions cluster shared directory](/docs/installation/file-storage/cluster-shared-directory#executions-cluster-shared-directory) to keep this transient data on separate storage.
 
 ### Load balancer \{#load-balancer}
 
@@ -71,11 +69,15 @@ You do not need session affinity. Any node can serve any Tentacle.
 
 Configuring a Redis connection string enables multi-node support for Polling Tentacles; removing it disables it. Configure **every node** in the cluster with the same connection string.
 
-The value is a [StackExchange.Redis connection string](https://stackexchange.github.io/StackExchange.Redis/Configuration.html), for example:
+The value is a [StackExchange.Redis connection string](https://github.com/StackExchange/StackExchange.Redis/blob/main/docs/Configuration.md), for example:
 
 ```text
-your-redis-host:6380,password=your-secret-password,ssl=true
+your-redis-host:6379,password=your-secret-password
 ```
+
+This example uses the default Redis port, `6379`. If your Redis uses a different port, use that instead.
+
+If your Redis requires TLS, add `ssl=true`.
 
 ### Windows and Linux servers
 
@@ -91,9 +93,7 @@ your-redis-host:6380,password=your-secret-password,ssl=true
     Octopus.Server.exe path --instance="OctopusServer" --executionsClusterShared \\OctoShared\OctopusTransientData
     ```
 
-    :::div{.hint}
-    If you have already set specific paths, such as `TaskLogs` or `Artifacts`, setting the cluster shared directory does not change them.
-    :::
+    To learn what the directory stores and which storage to use, see [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory).
 
 1. On each node, configure the Redis connection string.
 
@@ -108,8 +108,10 @@ your-redis-host:6380,password=your-secret-password,ssl=true
     For example, to set the Redis connection string using the command line, run the [configure command](/docs/administration/octopus.server.exe-command-line/configure):
 
     ```powershell
-    Octopus.Server.exe configure --instance="OctopusServer" --multiNodePollingTentaclesRedisConnectionString="your-redis-host:6380,password=your-secret-password,ssl=true"
+    Octopus.Server.exe configure --instance="OctopusServer" --multiNodePollingTentaclesRedisConnectionString="your-redis-host:6379,password=your-secret-password"
     ```
+
+    On Windows, this usually needs to be run as an administrator.
 
     The command checks that the connection string is valid before saving it. The value is treated as sensitive, so it is masked in the command's output.
 1. Restart each node. The setting takes effect when Octopus Server starts.
@@ -127,7 +129,7 @@ Set these environment variables on every Octopus Server container:
 
 Then mount `/clusterShared` on storage so that every node can read and write.
 
-To store transient data that does not need to be backed up in a different location, also set the environment variable `USE_EXECUTIONS_CLUSTER_SHARED` to `True` and mount the `/executionsClusterShared` path as well. See [cluster shared configuration](/docs/installation/octopus-server-linux-container#cluster-shared-configuration) for what each `CLUSTER_SHARED_MODE` value does.
+To store transient data that does not need to be backed up in a different location, also set the environment variable `USE_EXECUTIONS_CLUSTER_SHARED` to `True` and mount the `/executionsClusterShared` path as well. See [cluster shared directory](/docs/installation/file-storage/cluster-shared-directory) for what the directory stores, and [cluster shared configuration](/docs/installation/octopus-server-linux-container#cluster-shared-configuration) for what each `CLUSTER_SHARED_MODE` value does.
 
 ### Helm chart \{#helm-chart}
 
@@ -162,7 +164,7 @@ octopus:
   multiNodePollingTentacles:
     enabled: true
     redis:
-      connectionString: "your-redis-host:6380,password=your-secret-password,ssl=true"
+      connectionString: "your-redis-host:6379,password=your-secret-password"
 ```
 
 This setting is under `octopus.multiNodePollingTentacles`, not the top-level `redis` key, which only controls the in-cluster Redis. Leave `redis.enabled` set to `false`. If it is `true`, the chart ignores your connection string and uses the in-cluster Redis.
@@ -277,7 +279,7 @@ When multi-node support for Polling Tentacles is enabled, Octopus temporarily st
 ## Troubleshooting
 
 **The configure command reports that the Redis connection string is not valid.**
-Check the value follows the [StackExchange.Redis connection string format](https://stackexchange.github.io/StackExchange.Redis/Configuration.html). Wrap the whole value in quotes so your shell does not split it on commas.
+Check the value follows the [StackExchange.Redis connection string format](https://github.com/StackExchange/StackExchange.Redis/blob/main/docs/Configuration.md). Wrap the whole value in quotes so your shell does not split it on commas.
 
 **`IsReachable` is `false`.**
 Check that the node can reach the Redis host and port through any firewalls, that the password is correct, and that `ssl=true` is set if your Redis requires TLS.

@@ -10,7 +10,7 @@ description: How to configure and enjoy the security benefits of IP address allo
 Customers may restrict the IP addresses that can initiate traffic with their Octopus Cloud.
 
 IP address allow listing provides you with an effective tool to enforce internal access policies and add another layer of protection against some forms of cyber attack.
-When activated, only traffic from the IPv4 address ranges you configure, or from sources required by Octopus Deploy, will be allowed to connect to your Octopus Cloud instance.
+When activated, only traffic from the IPv4 address ranges you configure, or from sources required by Octopus, will be allowed to connect to your Octopus Cloud instance.
 
 ## Configuration
 
@@ -63,7 +63,7 @@ When activated, the IP addresses or ranges specified on your allow list retain a
 In addition, access is retained for the IPs and services that:
 
 - Octopus Cloud requires for successful function
-- Octopus Deploy requires to perform our maintenance
+- Octopus requires to perform our maintenance
 - Our Support staff use for access to your instance when needed
 
 These API endpoints retain public access in order to correctly function:

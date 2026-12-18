@@ -7,7 +7,7 @@ description: How to screen capture a video file to help the Octopus team resolve
 navOrder: 1
 ---
 
-When you contact Octopus Deploy support with an issue, we'll sometimes ask you to use our screen capture app to display the issue, so that we can understand what went wrong. This page explains how to capture this information.
+When you contact Octopus support with an issue, we'll sometimes ask you to use our screen capture app to display the issue, so that we can understand what went wrong. This page explains how to capture this information.
 
 If you have a mic and want to narrate the issue during the screen capture, you can give the application permission to capture audio.
 

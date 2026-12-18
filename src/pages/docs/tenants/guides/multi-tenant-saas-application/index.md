@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2024-08-28
+modDate: 2026-12-03
 title: Multi-tenant SaaS applications in Octopus
 navTitle: Multi-tenant SaaS applications
 icon: fa-solid fa-users
@@ -59,14 +59,14 @@ Each customer has the option of applying custom branding. To ensure the deployme
 
 ## Creating tenant variables
 
-Each customer has their own database for every environment with a unique name. To manage this, we can create a [project template variable](/docs/projects/variables/tenant-variables#project-templates) for the database name. Add a project template with the following properties:
+Each customer has their own database for every environment with a unique name. To manage this, we can create a [project variable template](/docs/projects/variables/tenant-variables#project-templates) for the database name. Add a project variable template with the following properties:
 
 - **Name:** Tenant.Database.Name
 - **Label:** Database Name
 - **Help text:** Name of tenant database for Vet Clinic
 - **Control type:** Single-line text box
 
-Once the template variable is added you'll be able to provide variable values for each tenant and environment combination.
+Once the project variable template is added you'll be able to provide variable values for each tenant and environment combination.
 
 ## Creating infrastructure
 

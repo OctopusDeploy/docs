@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-10-13
-modDate: 2025-06-06
+modDate: 2026-12-11
 title: Octopus Cloud Task Cap
 navTitle: Task cap
 navOrder: 60
@@ -28,11 +28,7 @@ A task can be:
 
 The most common tasks are deployments and runbook runs.
 
-The default task cap for Octopus Cloud instances is based on the license tier:
-
-- Starter: 5
-- Professional: 5
-- Enterprise: 20
+The default task cap for Octopus Cloud instances is 5.
 
 Self-hosted customers have more control over their task cap.  As such, every self-hosted instance starts out with a task cap of 5.  A higher task cap requires more hosting resources.  Self-hosted customers can change their instance's task cap via the Octopus Deploy UI.  That is because self-hosted customers take on the responsibility of allocating resources, and paying any additional Azure, AWS, or GCP fees.  
 
@@ -40,11 +36,7 @@ Self-hosted customers have more control over their task cap.  As such, every sel
 
 Octopus Cloud customers must [contact our Sales team](https://octopus.com/company/contact) to increase the task cap.  
 
-Octopus Cloud provides the following Task Cap options:
-
-- Starter: 5
-- Professional: 5, 10, 20
-- Enterprise: 20, 40, 80, 160
+Octopus Cloud provides Task Cap options of 5, 10, 20, 40, 80, and 160. The options available to you depend on your license tier.
 
 Increasing the task cap will incur a corresponding increase in platform fees.  Deployments and runbook runs are computationally expensive.  More concurrent deployments and runbook runs requires more resources from the Octopus Cloud platform.
 

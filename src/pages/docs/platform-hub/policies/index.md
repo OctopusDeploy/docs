@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2025-09-11
-modDate: 2026-06-19
+modDate: 2026-12-02
 title: Policies
 subtitle: Enforce deployment standards automatically across your Octopus instance
 icon: fa-solid fa-lock
@@ -225,6 +225,8 @@ After committing, publish the policy to make the changes take effect. Choose the
 
 The first time you publish a policy, you can only publish a major version.
 
+You can publish a policy from a branch or a tag. You can't publish from a commit.
+
 :::
 
 :::figure
@@ -233,7 +235,7 @@ The first time you publish a policy, you can only publish a major version.
 
 ### 10. Activate your policy
 
-Published policies must be activated before Octopus evaluates them. You can deactivate a policy at any time to stop it from being evaluated without deleting it.
+Published policies must be activated before Octopus evaluates them. You can deactivate a policy at any time to stop it from being evaluated without deleting it. If you no longer need a policy, see [Deleting policies](/docs/platform-hub/policies/deleting-policies).
 
 :::div{.hint}
 

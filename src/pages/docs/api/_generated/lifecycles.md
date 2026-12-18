@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-09-04
+modDate: 2026-11-10
 title: Lifecycles
 ---
 
@@ -979,6 +979,9 @@ Also reachable at `/api/lifecycles/{id}/projects`, `/api/spaces/{spaceIdentifier
   Allowed values: `EnvironmentDefault`, `Off`, `On`.
 - **`DefaultPowerShellEdition`** :span[string]{.type-label}
 - **`DefaultToSkipIfAlreadyInstalled`** :span[boolean]{.type-label}
+- **`DeletionRequestedAt`** :span[string]{.type-label}  
+  Format `date-time`.
+- **`DeletionRequestedBy`** :span[string]{.type-label}
 - **`DeploymentChangesTemplate`** :span[string]{.type-label}
 - **`DeploymentProcessId`** :span[string]{.type-label}
 - **`DeprovisioningRunbookId`** :span[string]{.type-label}
@@ -986,7 +989,8 @@ Also reachable at `/api/lifecycles/{id}/projects`, `/api/spaces/{spaceIdentifier
 - **`DiscreteChannelRelease`** :span[boolean]{.type-label}  
   Treats releases of different channels to the same environment as a seperate deployment dimension. 'False' indicates a "hotfix"-style usage of channels (single release active per environment ignoring channels), whereas `True` indicates "microservice"-style usage (single release per environment per channel).
 - **`ExecuteDeploymentsOnEventBasedPipeline`** :span[boolean]{.type-label}
-- **`ExtensionSettings`** :span[array of object]{.type-label}
+- **`ExtensionSettings`** :span[array of object]{.type-label}  
+  Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
   - **`Values`** :span[string]{.type-label}
 - **`ForcePackageDownload`** :span[boolean]{.type-label}
@@ -1024,6 +1028,8 @@ Also reachable at `/api/lifecycles/{id}/projects`, `/api/spaces/{spaceIdentifier
   List of tags assigned to this project.
 - **`ProjectTemplateDetails`** :span[object]{.type-label}
   - **`IsShared`** :span[boolean]{.type-label}
+  - **`ManagedChannelsAndLifecycles`** :span[boolean]{.type-label}  
+    True when the resolved template version manages channels and lifecycles. Output only; ignored on input.
   - **`Slug`** :span[string]{.type-label}
   - **`VersionMask`** :span[string]{.type-label}  
     Minimum length 1.
@@ -1056,36 +1062,33 @@ Also reachable at `/api/lifecycles/{id}/projects`, `/api/spaces/{spaceIdentifier
     "AutoCreateRelease": false,
     "AutoDeployReleaseOverrides": [
       {
-        "EnvironmentId": "string",
-        "ReleaseId": "string",
+        "EnvironmentId": "Environments-1",
+        "ReleaseId": "Releases-1",
         "TenantId": "Tenants-1"
       }
     ],
     "ClonedFromProjectId": "Projects-1",
     "CombineHealthAndSyncStatusInDashboardLiveStatus": false,
     "DefaultGuidedFailureMode": "EnvironmentDefault",
-    "DefaultPowerShellEdition": "string",
+    "DefaultPowerShellEdition": null,
     "DefaultToSkipIfAlreadyInstalled": false,
+    "DeletionRequestedAt": "2020-01-01T00:00:00.000Z",
+    "DeletionRequestedBy": "string",
     "DeploymentChangesTemplate": "string",
-    "DeploymentProcessId": "string",
+    "DeploymentProcessId": "deploymentprocess-Projects-1",
     "DeprovisioningRunbookId": "Runbooks-1",
     "Description": "string",
     "DiscreteChannelRelease": false,
     "ExecuteDeploymentsOnEventBasedPipeline": false,
-    "ExtensionSettings": [
-      {
-        "ExtensionId": "string",
-        "Values": "string"
-      }
-    ],
+    "ExtensionSettings": [],
     "ForcePackageDownload": false,
     "Icon": {
-      "Color": "string",
-      "Id": "string"
+      "Color": "#3CA4F3",
+      "Id": "rocket"
     },
     "Id": "string",
     "IncludedLibraryVariableSetIds": [
-      "string"
+      "LibraryVariableSets-1"
     ],
     "IsBadgesEnabled": false,
     "IsDisabled": false,
@@ -1108,12 +1111,13 @@ Also reachable at `/api/lifecycles/{id}/projects`, `/api/spaces/{spaceIdentifier
         "string"
       ]
     },
-    "ProjectGroupId": "string",
+    "ProjectGroupId": "ProjectGroups-1",
     "ProjectTags": [
       "string"
     ],
     "ProjectTemplateDetails": {
       "IsShared": false,
+      "ManagedChannelsAndLifecycles": false,
       "Slug": "string",
       "VersionMask": "string"
     },
@@ -1139,7 +1143,7 @@ Also reachable at `/api/lifecycles/{id}/projects`, `/api/spaces/{spaceIdentifier
       }
     ],
     "TenantedDeploymentMode": "Untenanted",
-    "VariableSetId": "string",
+    "VariableSetId": "variableset-Projects-1",
     "VersioningStrategy": {
       "DonorPackage": {
         "DeploymentAction": "string",

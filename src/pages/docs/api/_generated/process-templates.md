@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-08-20
+modDate: 2026-11-30
 title: Process Templates
 ---
 
@@ -71,6 +71,8 @@ title: Process Templates
   Minimum length 1.
 - **`Parameters`** :span[array of object]{.type-label}
   - **`DisplaySettings`** :span[object]{.type-label}
+  - **`HasUnresolvedSensitiveDefault`** :span[boolean]{.type-label}  
+    True when the parameter's sensitive default value can't be found, so it must be set again or removed before you can publish a version. Always false on version resources. Ignored when sent to the server.
   - **`HelpText`** :span[string]{.type-label}
   - **`IsOptional`** :span[boolean]{.type-label}
   - **`Label`** :span[string]{.type-label}
@@ -106,8 +108,8 @@ title: Process Templates
     "GitCommit": "string",
     "GitRef": "string",
     "Icon": {
-      "Color": "string",
-      "Id": "string"
+      "Color": "#3CA4F3",
+      "Id": "rocket"
     },
     "Id": "ProcessTemplateVersion-1",
     "IsPreRelease": false,
@@ -115,6 +117,7 @@ title: Process Templates
     "Parameters": [
       {
         "DisplaySettings": {},
+        "HasUnresolvedSensitiveDefault": false,
         "HelpText": "string",
         "IsOptional": false,
         "Label": "string",
@@ -179,14 +182,15 @@ title: Process Templates
     "Description": "string",
     "GitRef": "string",
     "Icon": {
-      "Color": "string",
-      "Id": "string"
+      "Color": "#3CA4F3",
+      "Id": "rocket"
     },
     "Id": "string",
     "Name": "string",
     "Parameters": [
       {
         "DisplaySettings": {},
+        "HasUnresolvedSensitiveDefault": false,
         "HelpText": "string",
         "IsOptional": false,
         "Label": "string",
@@ -233,6 +237,8 @@ title: Process Templates
 - **`GitRef`** :span[string]{.type-label} *(required)*
 - **`Name`** :span[string]{.type-label} *(required)*  
   Minimum length 1.
+- **`StarterTemplateId`** :span[string]{.type-label}  
+  The starter template whose steps and parameters the new process template should be populated with. When omitted, the process template is created empty.
 
 :::api-example{label="Request"}
 ```json
@@ -240,7 +246,8 @@ title: Process Templates
   "ChangeDescription": "string",
   "Description": "string",
   "GitRef": "string",
-  "Name": "string"
+  "Name": "string",
+  "StarterTemplateId": "string"
 }
 ```
 :::
@@ -260,6 +267,8 @@ title: Process Templates
 - **`Name`** :span[string]{.type-label}
 - **`Parameters`** :span[array of object]{.type-label}
   - **`DisplaySettings`** :span[object]{.type-label}
+  - **`HasUnresolvedSensitiveDefault`** :span[boolean]{.type-label}  
+    True when the parameter's sensitive default value can't be found, so it must be set again or removed before you can publish a version. Always false on version resources. Ignored when sent to the server.
   - **`HelpText`** :span[string]{.type-label}
   - **`IsOptional`** :span[boolean]{.type-label}
   - **`Label`** :span[string]{.type-label}
@@ -288,8 +297,8 @@ title: Process Templates
   "Description": "string",
   "GitRef": "string",
   "Icon": {
-    "Color": "string",
-    "Id": "string"
+    "Color": "#3CA4F3",
+    "Id": "rocket"
   },
   "Id": "string",
   "Name": "string",
@@ -300,6 +309,7 @@ title: Process Templates
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
+      "HasUnresolvedSensitiveDefault": false,
       "HelpText": "string",
       "IsOptional": false,
       "Label": "string",
@@ -357,6 +367,8 @@ title: Process Templates
 - **`Name`** :span[string]{.type-label}
 - **`Parameters`** :span[array of object]{.type-label}
   - **`DisplaySettings`** :span[object]{.type-label}
+  - **`HasUnresolvedSensitiveDefault`** :span[boolean]{.type-label}  
+    True when the parameter's sensitive default value can't be found, so it must be set again or removed before you can publish a version. Always false on version resources. Ignored when sent to the server.
   - **`HelpText`** :span[string]{.type-label}
   - **`IsOptional`** :span[boolean]{.type-label}
   - **`Label`** :span[string]{.type-label}
@@ -385,8 +397,8 @@ title: Process Templates
   "Description": "string",
   "GitRef": "string",
   "Icon": {
-    "Color": "string",
-    "Id": "string"
+    "Color": "#3CA4F3",
+    "Id": "rocket"
   },
   "Id": "string",
   "Name": "string",
@@ -397,6 +409,7 @@ title: Process Templates
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
+      "HasUnresolvedSensitiveDefault": false,
       "HelpText": "string",
       "IsOptional": false,
       "Label": "string",
@@ -554,6 +567,8 @@ title: Process Templates
   Minimum length 1.
 - **`Parameters`** :span[array of object]{.type-label}
   - **`DisplaySettings`** :span[object]{.type-label}
+  - **`HasUnresolvedSensitiveDefault`** :span[boolean]{.type-label}  
+    True when the parameter's sensitive default value can't be found, so it must be set again or removed before you can publish a version. Always false on version resources. Ignored when sent to the server.
   - **`HelpText`** :span[string]{.type-label}
   - **`IsOptional`** :span[boolean]{.type-label}
   - **`Label`** :span[string]{.type-label}
@@ -588,8 +603,8 @@ title: Process Templates
   "GitCommit": "string",
   "GitRef": "string",
   "Icon": {
-    "Color": "string",
-    "Id": "string"
+    "Color": "#3CA4F3",
+    "Id": "rocket"
   },
   "Id": "ProcessTemplateVersion-1",
   "IsPreRelease": false,
@@ -601,6 +616,7 @@ title: Process Templates
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
+      "HasUnresolvedSensitiveDefault": false,
       "HelpText": "string",
       "IsOptional": false,
       "Label": "string",
@@ -659,6 +675,8 @@ title: Process Templates
   Minimum length 1.
 - **`Parameters`** :span[array of object]{.type-label} *(required)*
   - **`DisplaySettings`** :span[object]{.type-label}
+  - **`HasUnresolvedSensitiveDefault`** :span[boolean]{.type-label}  
+    True when the parameter's sensitive default value can't be found, so it must be set again or removed before you can publish a version. Always false on version resources. Ignored when sent to the server.
   - **`HelpText`** :span[string]{.type-label}
   - **`IsOptional`** :span[boolean]{.type-label}
   - **`Label`** :span[string]{.type-label}
@@ -689,8 +707,8 @@ title: Process Templates
   "Description": "string",
   "GitRef": "string",
   "Icon": {
-    "Color": "string",
-    "Id": "string"
+    "Color": "#3CA4F3",
+    "Id": "rocket"
   },
   "Name": "string",
   "Parameters": [
@@ -700,6 +718,7 @@ title: Process Templates
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
+      "HasUnresolvedSensitiveDefault": false,
       "HelpText": "string",
       "IsOptional": false,
       "Label": "string",
@@ -748,6 +767,8 @@ title: Process Templates
 - **`Name`** :span[string]{.type-label}
 - **`Parameters`** :span[array of object]{.type-label}
   - **`DisplaySettings`** :span[object]{.type-label}
+  - **`HasUnresolvedSensitiveDefault`** :span[boolean]{.type-label}  
+    True when the parameter's sensitive default value can't be found, so it must be set again or removed before you can publish a version. Always false on version resources. Ignored when sent to the server.
   - **`HelpText`** :span[string]{.type-label}
   - **`IsOptional`** :span[boolean]{.type-label}
   - **`Label`** :span[string]{.type-label}
@@ -776,8 +797,8 @@ title: Process Templates
   "Description": "string",
   "GitRef": "string",
   "Icon": {
-    "Color": "string",
-    "Id": "string"
+    "Color": "#3CA4F3",
+    "Id": "rocket"
   },
   "Id": "string",
   "Name": "string",
@@ -788,6 +809,7 @@ title: Process Templates
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
+      "HasUnresolvedSensitiveDefault": false,
       "HelpText": "string",
       "IsOptional": false,
       "Label": "string",
@@ -833,6 +855,8 @@ title: Process Templates
 **Request Body**
 
 - **`ChangeDescription`** :span[string]{.type-label}
+- **`DeleteAllVersions`** :span[boolean]{.type-label}  
+  Also delete versions published from other branches, tags and commits, including deleted ones. Only allowed on the default branch.
 - **`GitRef`** :span[string]{.type-label} *(required)*
 - **`Slug`** :span[string]{.type-label} *(required)*  
   Minimum length 1.
@@ -841,6 +865,7 @@ title: Process Templates
 ```json
 {
   "ChangeDescription": "string",
+  "DeleteAllVersions": false,
   "GitRef": "string",
   "Slug": "string"
 }
@@ -886,14 +911,15 @@ Also reachable at `/api/spaces/{spaceIdentifier}/processtemplates/{slug}/{versio
     "Description": "string",
     "GitRef": "string",
     "Icon": {
-      "Color": "string",
-      "Id": "string"
+      "Color": "#3CA4F3",
+      "Id": "rocket"
     },
     "Id": "string",
     "Name": "string",
     "Parameters": [
       {
         "DisplaySettings": {},
+        "HasUnresolvedSensitiveDefault": false,
         "HelpText": "string",
         "IsOptional": false,
         "Label": "string",

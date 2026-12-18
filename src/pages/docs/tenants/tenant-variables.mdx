@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2025-12-09
+modDate: 2026-12-03
 title: Tenant variables
 icon: fa-solid fa-square-root-variable
 description: Tenant variables in Octopus allow you to specify which variables are required to deploy a project to a tenant successfully; Project variables are values that differ between projects and environments. Common variables are common across multiple tenants that require a unique value per tenant.
@@ -32,44 +32,44 @@ Both of these methods use the [variable templates](/docs/projects/variables/vari
 
 ## Project variables \{#project-variables}
 
-Project variables allow you to specify a variable that a tenant can change. A perfect example would be a connection string or a database server. You define project variables using [project templates](/docs/projects/variables/variable-templates/#project-templates).
+Project variables allow you to specify a variable that a tenant can change. A perfect example would be a connection string or a database server. You define project variables using [project variable templates](/docs/projects/variables/tenant-variables#project-templates).
 
-Project templates can be scoped to zero or more environments. When a project template is not scoped to any environments (unscoped), it applies to all available environments connected to the tenant. This behavior is consistent with how common tenant variables can be scoped.
+Project variable templates can be scoped to zero or more environments. When a project variable template is not scoped to any environments (unscoped), it applies to all available environments connected to the tenant. This behavior is consistent with how common tenant variables can be scoped.
 
 :::figure
-![Project templates scoped to environments on the tenant variables screen](/docs/img/tenants/images/project-template-screen.png)
+![Project variable templates scoped to environments on the tenant variables screen](/docs/img/tenants/images/project-template-screen.png)
 :::
 
-You can specify the variable type for the project template, just like regular variables. You can also provide a default value which the tenant can overwrite.
+You can specify the variable type for the project variable template, just like regular variables. You can also provide a default value which the tenant can overwrite.
 
 :::figure
-![Editing a project template's variable type and default value](/docs/img/tenants/images/project-template-edit.png)
+![Editing a project variable template's variable type and default value](/docs/img/tenants/images/project-template-edit.png)
 :::
 
 You can view and edit values for project's tenants and environments on a single screen.
 
 :::figure
-![Editing project template values for every tenant and environment on one screen](/docs/img/tenants/images/project-template-screen-edit.png)
+![Editing project variable values for every tenant and environment on one screen](/docs/img/tenants/images/project-template-screen-edit.png)
 :::
 
 You can also set values for these variables on the tenant variables screen.
 
 :::figure
-![Setting a project template value on the tenant variables screen](/docs/img/tenants/images/project-template-tenant-value.png)
+![Setting a project variable value on the tenant variables screen](/docs/img/tenants/images/project-template-tenant-value.png)
 :::
 
-The great thing about project template variables is that they are treated like any other variable, and can be used in steps like regular project variables.
+The great thing about project variables is that they are treated like any other variable, and can be used in steps like regular project variables.
 
 :::figure
-![A project template variable used in a deployment step](/docs/img/tenants/images/project-template-variable-value-in-step.png)
+![A project variable used in a deployment step](/docs/img/tenants/images/project-template-variable-value-in-step.png)
 :::
 
 ### Project variable scoping
 
 Project variables can be scoped by environment to control which tenant/environment combinations they apply to:
 
-- **Unscoped project variables**: When no environment scope is specified on the project template, the variable applies to all environments connected to the tenant
-- **Scoped project variables**: When one or more environments are specified in the project template scope, the variable only applies to those specific environments
+- **Unscoped project variables**: When no environment scope is specified on the project variable template, the variable applies to all environments connected to the tenant
+- **Scoped project variables**: When one or more environments are specified in the project variable template scope, the variable only applies to those specific environments
 
 You can assign scopes to project variables using the **Tenant Variables** section of the project's page, or the **Tenant Variables** section of the tenant's page. The project variable can then be used across all projects that have a connection to that environment.
 
@@ -83,7 +83,7 @@ For scoped project variables, a user will require variable editing permission fo
 
 ## Common variables \{#common-variables}
 
-Common variables are similar to project variables. The main difference between the two is that common variables can be used across multiple projects, and they aren't scoped to environments. Common variables are defined using [variable set templates](/docs/projects/variables/variable-templates/#adding-a-variable-template)
+Common variables are similar to project variables. The main difference between the two is that common variables can be used across multiple projects, and they aren't scoped to environments. Common variables are defined using [common variable templates](/docs/projects/variables/tenant-variables#common-templates) in variable sets.
 
 For example, if we wanted to define an abbreviation for the tenant to use in a deployment or runbook, we can configure a variable template for the variable set.
 

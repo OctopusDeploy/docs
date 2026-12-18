@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-01-01
+modDate: 2026-12-02
 title: Run Octopus Server Container with systemd
 description: Configure systemd to start the Octopus Server Linux Container automatically when your host machine boots. Follow the service definition steps to get set up.
 navOrder: 20
@@ -10,7 +10,7 @@ navOrder: 20
 You can use `systemd` to boot the Octopus Server Linux container each time the OS starts. To do this, create a file called `/etc/systemd/system/docker-octopusdeploy.service` with the following contents:
 
 :::div{.hint}
-Be sure to change the `ADMIN_PASSWORD` and `MASTER_KEY` from the defaults shown here.
+Be sure to change the `ADMIN_PASSWORD` and `MASTER_KEY` from the defaults shown here. You can generate a master key with `openssl rand 32 | base64`.
 :::
 
 ```ini
@@ -28,7 +28,7 @@ TimeoutStartSec=0
 RestartSec=5
 Environment="HOME=/root"
 SyslogIdentifier=docker-octopusdeploy
-ExecStartPre=-/usr/bin/docker create --net octopus -m 0b -e "ADMIN_USERNAME=admin" -e "ADMIN_EMAIL=example@example.org" -e "ADMIN_PASSWORD=Password01!" -e "ACCEPT_EULA=Y" -e "DB_CONNECTION_STRING=Server=mssql,1433;Database=Octopus;User Id=SA;Password=Password01!;ConnectRetryCount=6" -e "MASTER_KEY=6EdU6IWsCtMEwk0kPKflQQ==" -e "DISABLE_DIND=Y" -p 80:8080 -p 10943:10943 -p 8443:8443 --restart=always --name octopusdeploy octopusdeploy/octopusdeploy
+ExecStartPre=-/usr/bin/docker create --net octopus -m 0b -e "ADMIN_USERNAME=admin" -e "ADMIN_EMAIL=example@example.org" -e "ADMIN_PASSWORD=Password01!" -e "ACCEPT_EULA=Y" -e "DB_CONNECTION_STRING=Server=mssql,1433;Database=Octopus;User Id=SA;Password=Password01!;ConnectRetryCount=6" -e "MASTER_KEY=Qml//vQ7mwlSobP45WNUz0KuqowKw4Yes+LMsosVoaA=" -e "DISABLE_DIND=Y" -p 80:8080 -p 10943:10943 -p 8443:8443 --restart=always --name octopusdeploy octopusdeploy/octopusdeploy
 ExecStart=/usr/bin/docker start -a octopusdeploy
 ExecStop=-/usr/bin/docker stop --time=0 octopusdeploy
 

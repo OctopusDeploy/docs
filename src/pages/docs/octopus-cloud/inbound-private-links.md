@@ -14,9 +14,9 @@ Inbound Azure Private Links provide private connectivity from your virtual netwo
 :::
 
 :::div{.hint}
-[Azure Private Link](https://azure.microsoft.com/en-us/products/private-link) is not a service provided by Octopus Deploy. It is a Microsoft service that Octopus Deploy enables for use with your Octopus Cloud instance.
+[Azure Private Link](https://azure.microsoft.com/en-us/products/private-link) is not a service provided by Octopus. It is a Microsoft service that Octopus enables for use with your Octopus Cloud instance.
 
-Customers maintain configuration within their own network in order to use Azure Private Links. Octopus Deploy is not responsible for customer configuration. For issues with configuration, please contact Microsoft Support.
+Customers maintain configuration within their own network in order to use Azure Private Links. Octopus is not responsible for customer configuration. For issues with configuration, please contact Microsoft Support.
 :::
 
 ## How to access this feature

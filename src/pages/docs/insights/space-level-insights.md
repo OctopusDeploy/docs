@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2024-08-27
+modDate: 2026-12-11
 title: Space Level Insights
 icon: fa-solid fa-chart-pie
 description: Space level insights
@@ -9,11 +9,6 @@ navOrder: 140
 ---
 
 Space level insights provide actionable DORA metrics for more complex scenarios across projects, project groups, environments, or tenants. This enables managers and decision-makers to get far more insight into the DevOps performance of their organization in line with their business context, such as team, portfolio, or platform.
-
-:::div{.info}
-
-Space level insights requires an [enterprise subscription](https://octopus.com/pricing).
-:::
 
 To get started with space level insights, choose the **Insights** item from the navigation menu. From there you can create one or more reports.
 

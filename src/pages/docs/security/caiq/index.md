@@ -331,7 +331,7 @@ CAIQ ID: **IAM-06.2**
 
 > Are controls in place to prevent unauthorized access to tenant application, program, or object source code, and assure it is restricted to authorized personnel only?
 
-Yes. Tenant source code is held in per tenant databases and is only accessible by users invited by the tenant owner. Only authorized Octopus Deploy engineers, in compliance with internal policies and procedures are granted temporary access to tenant data if requested by the tenant for the purposes of diagnostics and troubleshooting. Any customer data that was shared with us by customers for support and diagnostics is automatically removed from our upload system within 7 days.
+Yes. Tenant source code is held in per tenant databases and is only accessible by users invited by the tenant owner. Only authorized Octopus engineers, in compliance with internal policies and procedures are granted temporary access to tenant data if requested by the tenant for the purposes of diagnostics and troubleshooting. Any customer data that was shared with us by customers for support and diagnostics is automatically removed from our upload system within 7 days.
 
 ### User Access Restriction / Authorization
 
@@ -543,7 +543,7 @@ CAIQ ID: **STA-07.4**
 
 > Do you provide tenants with ongoing visibility and reporting of your operational Service Level Agreement (SLA) performance?
 
-Not Applicable | Octopus Deploy doesn't offer an SLA or SLA Performance monitoring, however we do communicate service disruptions to our status page.
+Not Applicable | Octopus doesn't offer an SLA or SLA Performance monitoring, however we do communicate service disruptions to our status page.
 
 ### Third Party Audits
 

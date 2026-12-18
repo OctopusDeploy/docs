@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-13
+modDate: 2026-12-02
 title: Run Octopus Server in Kubernetes
 description: Install Octopus Server into a Kubernetes cluster using the official Linux container. Choose a single-node setup or High Availability across multiple pods.
 navOrder: 40
@@ -511,7 +511,7 @@ spec:
             # Your base64 encoded license key goes here. When using more than one node, a HA license is required. Without a HA license, the stateful set can have a replica count of 1.
             value: <License-goes-here>
           - name: MASTER_KEY
-            # The base64 Master Key to use to connect to an existing database. If not supplied, and the database does not exist, it will generate a new one.
+            # The base64 Master Key used to encrypt sensitive data in the database. Generate one before first start with `openssl rand 32 | base64` and keep it safe. Every node needs the same key, and it's required every time Octopus starts against this database.
             value: <MasterKey-goes-here>
         ports:
         - containerPort: 8080

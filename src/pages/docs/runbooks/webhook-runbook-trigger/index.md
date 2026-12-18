@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2026-08-06
-modDate: 2026-08-06
+modDate: 2026-10-26
 title: Webhook runbook triggers
 description: Webhook runbook triggers let an external system run a runbook by sending an HTTP request to Octopus.
 navOrder: 45
@@ -116,11 +116,40 @@ The runbook run is created as the owner of the API key, which means:
 
 - The key's owner needs the `RunbookRunCreate` [permission](/docs/runbooks/runbook-permissions) for the project, and for every environment and tenant the trigger targets.
 - The run appears in the audit log and task list as being run by that user, rather than by the Octopus system user.
+- If the key is an [agent API key](/docs/api/authentication/create-an-api-key#creating-an-agent-api-key), or belongs to an agent service account, the run is an agent run, and the runbook's [AI agent access](/docs/runbooks/runbooks-vs-deployments#ai-agent-access) setting applies.
 
 We recommend using a [service account](/docs/security/users-and-teams/service-accounts) scoped to only what the runbook needs, rather than a key belonging to a person.
 
 :::div{.warning}
 **Payload signature verification is not supported.** Webhook runbook triggers are generic, and signing schemes are specific to the system sending the request so Octopus ignores signed payload headers.
+:::
+
+## Accessing the payload
+
+The request body sent to the webhook trigger endpoint is available in the runbook as the system variable `Octopus.WebhookTrigger.RequestBody`. Octopus will not parse, validate or modify it.
+
+<details data-group="webhook-body-example">
+<summary>PowerShell</summary>
+
+```powershell
+$body = $OctopusParameters["Octopus.WebhookTrigger.RequestBody"] | ConvertFrom-Json
+Write-Host "Reason: $($body.reason)"
+```
+
+</details>
+
+<details data-group="webhook-body-example">
+<summary>Bash</summary>
+
+```bash
+body=$(get_octopusvariable "Octopus.WebhookTrigger.RequestBody")
+echo "Reason: $(echo "$body" | jq -r '.reason')"
+```
+
+</details>
+
+:::div{.warning}
+Treat the request body as untrusted input. Read it at runtime, as shown above, instead of using `#{Octopus.WebhookTrigger.RequestBody}` substitution in script source. Substitution inserts the raw text into your script before it runs.
 :::
 
 ## Rate limiting

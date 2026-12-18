@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-09-04
+modDate: 2026-11-10
 title: Spaces
 ---
 
@@ -350,6 +350,8 @@ Also reachable at `/api/spaces/{spaceIdentifier}/git-credentials/v2`.
   - **`Name`** :span[string]{.type-label}  
     Minimum length 1.
   - **`RepositoryRestrictions`** :span[object]{.type-label}
+  - **`SetAuthorAsCommitter`** :span[boolean]{.type-label}  
+    Whether commits made with this credential use the commit author as the committer.
   - **`SpaceId`** :span[string]{.type-label}
 - **`ItemsPerPage`** :span[integer]{.type-label}
 - **`LastPageNumber`** :span[integer]{.type-label}
@@ -376,6 +378,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/git-credentials/v2`.
         ],
         "Enabled": false
       },
+      "SetAuthorAsCommitter": false,
       "SpaceId": "Spaces-1"
     }
   ],
@@ -409,6 +412,8 @@ Also reachable at `/api/spaces/{spaceIdentifier}/git-credentials/v2`.
 - **`RepositoryRestrictions`** :span[object]{.type-label}
   - **`AllowedRepositories`** :span[array of string]{.type-label}
   - **`Enabled`** :span[boolean]{.type-label}
+- **`SetAuthorAsCommitter`** :span[boolean]{.type-label}  
+  Whether commits made with this credential use the commit author as the committer.
 - **`SpaceId`** :span[string]{.type-label} *(required)*  
   The ID of the space containing the resource(s).
 
@@ -426,6 +431,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/git-credentials/v2`.
     ],
     "Enabled": false
   },
+  "SetAuthorAsCommitter": false,
   "SpaceId": "Spaces-1"
 }
 ```
@@ -847,6 +853,8 @@ Also reachable at `/api/spaces/{spaceIdentifier}/git-credentials/{id}/v2`.
   - **`Name`** :span[string]{.type-label}  
     Minimum length 1.
   - **`RepositoryRestrictions`** :span[object]{.type-label}
+  - **`SetAuthorAsCommitter`** :span[boolean]{.type-label}  
+    Whether commits made with this credential use the commit author as the committer.
   - **`SpaceId`** :span[string]{.type-label}
 
 :::api-example{label="Response"}
@@ -867,6 +875,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/git-credentials/{id}/v2`.
       ],
       "Enabled": false
     },
+    "SetAuthorAsCommitter": false,
     "SpaceId": "Spaces-1"
   }
 }
@@ -897,6 +906,8 @@ Also reachable at `/api/spaces/{spaceIdentifier}/git-credentials/{id}/v2`.
 - **`RepositoryRestrictions`** :span[object]{.type-label}
   - **`AllowedRepositories`** :span[array of string]{.type-label}
   - **`Enabled`** :span[boolean]{.type-label}
+- **`SetAuthorAsCommitter`** :span[boolean]{.type-label}  
+  Whether commits made with this credential use the commit author as the committer. If you do not provide a value, it will be left as-is.
 - **`SpaceId`** :span[string]{.type-label} *(required)*  
   The ID of the space containing the resource(s).
 
@@ -915,6 +926,7 @@ Also reachable at `/api/spaces/{spaceIdentifier}/git-credentials/{id}/v2`.
     ],
     "Enabled": false
   },
+  "SetAuthorAsCommitter": false,
   "SpaceId": "Spaces-1"
 }
 ```
@@ -1017,7 +1029,8 @@ Lists all of the Spaces in the supplied Octopus Deploy Space. The results will b
   The type of item in this list.
 - **`Items`** :span[array of object]{.type-label}
   - **`Description`** :span[string]{.type-label}
-  - **`ExtensionSettings`** :span[array of object]{.type-label}
+  - **`ExtensionSettings`** :span[array of object]{.type-label}  
+    Not intended for general use; You should not alter or add/remove any values it may have.
   - **`Icon`** :span[object]{.type-label}
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
@@ -1053,12 +1066,10 @@ Lists all of the Spaces in the supplied Octopus Deploy Space. The results will b
   "Items": [
     {
       "Description": "string",
-      "ExtensionSettings": [
-        {}
-      ],
+      "ExtensionSettings": [],
       "Icon": {
-        "Color": "string",
-        "Id": "string"
+        "Color": "#3CA4F3",
+        "Id": "rocket"
       },
       "Id": "string",
       "IsDefault": false,
@@ -1133,7 +1144,8 @@ Lists all of the Spaces in the supplied Octopus Deploy Space. The results will b
 `201` — Created
 
 - **`Description`** :span[string]{.type-label}
-- **`ExtensionSettings`** :span[array of object]{.type-label}
+- **`ExtensionSettings`** :span[array of object]{.type-label}  
+  Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
   - **`Values`** :span[string]{.type-label}
 - **`Icon`** :span[object]{.type-label}
@@ -1161,15 +1173,10 @@ Lists all of the Spaces in the supplied Octopus Deploy Space. The results will b
 ```json
 {
   "Description": "string",
-  "ExtensionSettings": [
-    {
-      "ExtensionId": "string",
-      "Values": "string"
-    }
-  ],
+  "ExtensionSettings": [],
   "Icon": {
-    "Color": "string",
-    "Id": "string"
+    "Color": "#3CA4F3",
+    "Id": "rocket"
   },
   "Id": "string",
   "IsDefault": false,
@@ -1209,7 +1216,8 @@ Lists all Spaces. The results will be sorted alphabetically by name.
 `200` — The requested list of Spaces
 
 - **`Description`** :span[string]{.type-label}
-- **`ExtensionSettings`** :span[array of object]{.type-label}
+- **`ExtensionSettings`** :span[array of object]{.type-label}  
+  Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
   - **`Values`** :span[string]{.type-label}
 - **`Icon`** :span[object]{.type-label}
@@ -1238,15 +1246,10 @@ Lists all Spaces. The results will be sorted alphabetically by name.
 [
   {
     "Description": "string",
-    "ExtensionSettings": [
-      {
-        "ExtensionId": "string",
-        "Values": "string"
-      }
-    ],
+    "ExtensionSettings": [],
     "Icon": {
-      "Color": "string",
-      "Id": "string"
+      "Color": "#3CA4F3",
+      "Id": "rocket"
     },
     "Id": "string",
     "IsDefault": false,
@@ -1312,7 +1315,8 @@ Lists all Spaces. The results will be sorted alphabetically by name.
 
 - **`Space`** :span[object]{.type-label}
   - **`Description`** :span[string]{.type-label}
-  - **`ExtensionSettings`** :span[array of object]{.type-label}
+  - **`ExtensionSettings`** :span[array of object]{.type-label}  
+    Not intended for general use; You should not alter or add/remove any values it may have.
   - **`Icon`** :span[object]{.type-label}
   - **`Id`** :span[string]{.type-label}  
     Gets or sets a unique identifier for this resource.
@@ -1335,15 +1339,10 @@ Lists all Spaces. The results will be sorted alphabetically by name.
 {
   "Space": {
     "Description": "string",
-    "ExtensionSettings": [
-      {
-        "ExtensionId": "string",
-        "Values": "string"
-      }
-    ],
+    "ExtensionSettings": [],
     "Icon": {
-      "Color": "string",
-      "Id": "string"
+      "Color": "#3CA4F3",
+      "Id": "rocket"
     },
     "Id": "string",
     "IsDefault": false,
@@ -1382,7 +1381,8 @@ Lists all Spaces. The results will be sorted alphabetically by name.
 `200` — Returns a space
 
 - **`Description`** :span[string]{.type-label}
-- **`ExtensionSettings`** :span[array of object]{.type-label}
+- **`ExtensionSettings`** :span[array of object]{.type-label}  
+  Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
   - **`Values`** :span[string]{.type-label}
 - **`Icon`** :span[object]{.type-label}
@@ -1410,15 +1410,10 @@ Lists all Spaces. The results will be sorted alphabetically by name.
 ```json
 {
   "Description": "string",
-  "ExtensionSettings": [
-    {
-      "ExtensionId": "string",
-      "Values": "string"
-    }
-  ],
+  "ExtensionSettings": [],
   "Icon": {
-    "Color": "string",
-    "Id": "string"
+    "Color": "#3CA4F3",
+    "Id": "rocket"
   },
   "Id": "string",
   "IsDefault": false,
@@ -1488,7 +1483,8 @@ Lists all Spaces. The results will be sorted alphabetically by name.
 `200` — Confirmation that the Space was modified, contains the updated Space
 
 - **`Description`** :span[string]{.type-label}
-- **`ExtensionSettings`** :span[array of object]{.type-label}
+- **`ExtensionSettings`** :span[array of object]{.type-label}  
+  Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
   - **`Values`** :span[string]{.type-label}
 - **`Icon`** :span[object]{.type-label}
@@ -1516,15 +1512,10 @@ Lists all Spaces. The results will be sorted alphabetically by name.
 ```json
 {
   "Description": "string",
-  "ExtensionSettings": [
-    {
-      "ExtensionId": "string",
-      "Values": "string"
-    }
-  ],
+  "ExtensionSettings": [],
   "Icon": {
-    "Color": "string",
-    "Id": "string"
+    "Color": "#3CA4F3",
+    "Id": "rocket"
   },
   "Id": "string",
   "IsDefault": false,
@@ -1694,7 +1685,8 @@ Also reachable at `/api/spaces/{id}/search`, `/api/spaces/{spaceIdentifier}/spac
 `200` — The requested list of Spaces available to the user
 
 - **`Description`** :span[string]{.type-label}
-- **`ExtensionSettings`** :span[array of object]{.type-label}
+- **`ExtensionSettings`** :span[array of object]{.type-label}  
+  Not intended for general use; You should not alter or add/remove any values it may have.
   - **`ExtensionId`** :span[string]{.type-label}
   - **`Values`** :span[string]{.type-label}
 - **`Icon`** :span[object]{.type-label}
@@ -1723,15 +1715,10 @@ Also reachable at `/api/spaces/{id}/search`, `/api/spaces/{spaceIdentifier}/spac
 [
   {
     "Description": "string",
-    "ExtensionSettings": [
-      {
-        "ExtensionId": "string",
-        "Values": "string"
-      }
-    ],
+    "ExtensionSettings": [],
     "Icon": {
-      "Color": "string",
-      "Id": "string"
+      "Color": "#3CA4F3",
+      "Id": "rocket"
     },
     "Id": "string",
     "IsDefault": false,

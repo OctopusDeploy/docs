@@ -1,19 +1,12 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2024-03-25
-modDate: 2024-05-22
+modDate: 2026-12-11
 title: Deployment freezes
 description: Deployment freezes allow you to pause deployments for a specified time range
 navOrder: 170
 hideInThisSectionHeader: true
 ---
-
-:::div{.warning}
-**Multi-project deployment freezes**
-
-From version `2025.2.7631`, only enterprise customers will be able to create deployment freezes that apply to multiple projects.
-However, all customers will be able to create [per-project deployment freezes](/docs/deployments/deployment-freezes/project-deployment-freezes) basis. Any freezes created prior to this change will still be able to be edited by customers on a non-enterprise license.
-:::
 
 Deployment freezes allow you to prevent deployments for a configured amount of time. This is useful when you want to prevent certain projects deploying to certain environments within a specific time frame. Without deployment freezes, you would need to manually disable specific projects or machines to stop the deployments.
 

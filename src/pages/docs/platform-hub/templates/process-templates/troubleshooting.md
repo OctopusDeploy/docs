@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2025-09-23
-modDate: 2025-11-20
+modDate: 2026-12-02
 title: Troubleshooting
 subtitle: Known issues that you may run into
 icon: fa-solid fa-layer-group
@@ -101,6 +101,17 @@ When deploying to the **Development** environment, **Account-124** would be used
 
 <br>
 
+### Sensitive default value not found
+
+A process template's sensitive parameter default values are stored in Octopus, not in the template's OCL file. If the stored value is missing, the process template shows **Sensitive default value not found** and names the parameters affected. You can't publish the process template until you fix them.
+
+This can happen when:
+
+- The process template was [deleted](/docs/platform-hub/templates/deleting-templates) from another branch, and no published versions were left
+- The process template's OCL file was copied to a new name or another repository
+
+To fix it, enter a new default value for each parameter or remove the default, then commit and publish.
+
 ### Step specific issues
 
 - You cannot configure **Edit YAML** on the **Configure and apply Kubernetes resource** step.
@@ -142,24 +153,6 @@ We do not currently support creating or managing process templates through the C
 :::
 
 See [CreateProcessTemplateUsageStep](https://github.com/OctopusDeploy/OctopusDeploy-Api/blob/master/Octopus.Client/Csharp/DeploymentProcesses/CreateProcessTemplateUsageStep.cs) for an example of how to configure a process template on a deployment process using [Octopus.Client](/docs/api/octopus.client).
-
-### Losing access to an Octopus Enterprise license
-
-Process templates and all Platform Hub features are restricted to customers who have an Enterprise Tier license. When you no longer have an Enterprise license, process templates will work differently.
-
-#### What will continue to work
-
-- Existing deployments and runbook runs can be redeployed or rerun.
-- New releases that have a process containing process templates can be created.
-- New runbook runs that have a process containing process templates can be created.
-- Auto-scheduled deployments or runbook runs will continue to work.
-
-#### What will not work anymore
-
-- Users will lose access to Platform Hub, including the ability to create and manage all Platform Hub features.
-- Process templates cannot be modified inside a project.
-- Process templates will no longer receive updates and automatically roll forward to a later version.
-- Projects that contain process templates cannot be cloned until the process template is removed.
 
 ### Output Variables
 

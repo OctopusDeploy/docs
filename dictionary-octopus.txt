@@ -1,5 +1,7 @@
 accounttest
+actioned
 actionid
+actioning
 actiontemplates
 Adfs
 advfirewall
@@ -61,6 +63,7 @@ bufio
 buildevent
 buildinfo
 buildmetadata
+Buildx
 CAIQ
 Ceph
 certkeyName
@@ -73,6 +76,7 @@ childelement
 choco
 cicd
 CIFS
+CIMD
 classiclink
 ClaudeCodeBehaviour
 clientcertificate
@@ -153,6 +157,7 @@ eastus
 EBNF
 echoerror
 ecparam
+edov
 elbv2
 elif
 Elyton
@@ -303,6 +308,7 @@ microsite
 milli
 minidump
 minifier
+MinIO
 minlevel
 MITM
 Mkto
@@ -399,6 +405,7 @@ oldthumbprint
 oneshot
 onlylogs
 onmicrosoft
+openfeature
 openon
 operationalize
 outfile
@@ -416,6 +423,7 @@ petclinic
 Petlife
 petshop
 Pids
+pigz
 pipefail
 Pitstop
 PKCE
@@ -434,6 +442,7 @@ Println
 printverbose
 printwait
 printwarning
+privatesettings
 procexp
 proget
 PROGRAMFILES
@@ -479,6 +488,7 @@ robocopy
 roboto
 rocksville
 rolename
+rollouts
 ROOTDIR
 rootelement
 Rootfs
@@ -521,6 +531,7 @@ serviceaccount
 Sesna
 setspn
 sfproj
+SGID
 shiki
 showcerts
 Showplan
@@ -602,6 +613,7 @@ Toolsets
 Topshelf
 toptags
 tracefile
+trackpad
 Traefik
 Trivy
 tsconfigs
@@ -629,6 +641,7 @@ utcnow
 VARCHAR
 variablename
 variableset
+venv
 vhdx
 violationreason
 vite

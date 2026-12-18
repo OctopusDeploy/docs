@@ -10,6 +10,7 @@
 // second one on the same page, which is why any of this is scoped at all.
 
 import {
+  classify,
   fixtureEngine,
   type SearchEngine,
   type SearchResult,
@@ -28,6 +29,17 @@ const DEBOUNCE_MS = 150;
 // than the wait.
 const MIN_QUERY_LENGTH = 2;
 const SITE_SEARCH = 'site';
+
+/**
+ * The tab the site overlay opens on: the section the reader is already in, so a
+ * search from a guide is not led by an API page that happens to score higher.
+ * Uses the same path rules as the tabs themselves, so a page always opens on the
+ * tab it would be listed under. A page outside the docs has no section and opens
+ * on All.
+ */
+function sectionOf(pathname: string) {
+  return /^\/docs(\/|$)/.test(pathname) ? classify(pathname).facet : 'all';
+}
 
 function setup(dialog: HTMLDialogElement) {
   const name = dialog.dataset.docsSearch || SITE_SEARCH;
@@ -78,6 +90,10 @@ function setup(dialog: HTMLDialogElement) {
     ? fixtureEngine(JSON.parse(demo))
     : pagefindEngine(dialog.dataset.indexUrl ?? '/docs/pagefind/');
 
+  // The tab the reader wants: their section to begin with, then whichever tab
+  // they last picked. `facet` is the tab on screen, which drops to All while
+  // the wanted one has nothing for the query and returns once it does.
+  let preferred = name === SITE_SEARCH ? sectionOf(location.pathname) : 'all';
   let facet = 'all';
   let active = -1;
   let debounce = 0;
@@ -275,6 +291,13 @@ function setup(dialog: HTMLDialogElement) {
     setActive(0);
   }
 
+  /** The reader picked a tab: it becomes the one to come back to. */
+  function chooseTab(key: string) {
+    preferred = key;
+    selectTab(key);
+    run();
+  }
+
   function selectTab(key: string) {
     facet = key;
     for (const tab of facetTabs()) {
@@ -293,17 +316,21 @@ function setup(dialog: HTMLDialogElement) {
     }
 
     const mine = ++generation;
-    let response = await engine.search(input!.value, facet);
+    let shown = preferred;
+    let response = await engine.search(input!.value, shown);
     if (mine !== generation) return;
 
     // A narrowed tab the new query has nothing under would leave the panel
-    // looking empty while other sections hold results, so fall back to All.
-    if (facet !== 'all' && (response.counts[facet] ?? 0) === 0) {
-      selectTab('all');
-      response = await engine.search(input!.value, facet);
+    // looking empty while other sections hold results, so show All instead.
+    // `preferred` is left alone, so the next query that does reach the tab
+    // goes back to it.
+    if (shown !== 'all' && (response.counts[shown] ?? 0) === 0) {
+      shown = 'all';
+      response = await engine.search(input!.value, shown);
       if (mine !== generation) return;
     }
 
+    selectTab(shown);
     render(response);
     report();
   }
@@ -353,6 +380,12 @@ function setup(dialog: HTMLDialogElement) {
     // A seeded open has a query to run; an empty one waits for the first key.
     if (input!.value.trim()) run();
   }
+
+  // A section with no tab of its own on this overlay has nothing to narrow to.
+  if (!facetTabs().some((tab) => tab.dataset.facet === preferred)) {
+    preferred = 'all';
+  }
+  selectTab(preferred);
 
   // --- Triggers ------------------------------------------------------------
   // The nav trigger stays a real <input> inside a form that GETs a web search,
@@ -463,11 +496,10 @@ function setup(dialog: HTMLDialogElement) {
       event.preventDefault();
       const next =
         strip[(from + (forward ? 1 : -1) + strip.length) % strip.length];
-      selectTab(next.dataset.facet!);
+      chooseTab(next.dataset.facet!);
       // Focus follows selection on a tab strip, but only when the strip already
       // had it — driving from the input has to leave the query editable.
       if (onTab) next.focus();
-      run();
     }
   });
 
@@ -478,8 +510,7 @@ function setup(dialog: HTMLDialogElement) {
     const tab = target.closest<HTMLElement>('[data-facet]');
     if (!tab) return;
 
-    selectTab(tab.dataset.facet!);
-    run();
+    chooseTab(tab.dataset.facet!);
   });
 
   dialog
