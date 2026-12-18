@@ -173,7 +173,7 @@ Octopus Cloud is a modern SaaS application that receives frequent updates. New f
 
 ### When are updates performed?
 
-We apply regular maintenance and product updates during your [maintenance window](/docs/octopus-cloud/maintenance-window), typically once or twice weekly. We may need to apply critical security patches outside of this schedule. When the urgency of the patch permits, we'll send an email notification in advance of any unscheduled maintenance.
+We apply regular maintenance and product updates during your [maintenance window](/docs/octopus-cloud/maintenance-window), typically once or twice weekly. We may need to apply critical security patches outside of this schedule. When the urgency of the patch permits, we will send an email notification in advance of any unscheduled maintenance.
 
 ### How do I know what was upgraded?
 
