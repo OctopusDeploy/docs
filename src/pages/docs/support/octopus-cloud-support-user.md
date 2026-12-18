@@ -50,7 +50,9 @@ Where appropriate, we will contact you to provide information around the reason 
 
 ## What can a support user access on your instance
 
-As the support user is a member of the **Octopus Administrators** team, they gain view, edit, and delete permission across all spaces and most resources on the instance. While this helps us quickly access the resources related to an issue, it does mean that we're unable to directly test and verify permission configurations. If your issue relates to permissions, see our guide on [troubleshooting permissions](/docs/security/users-and-teams/user-roles#UserRoles-TroubleshootingPermissions).
+As a member of the **Octopus Administrators** team, the support user has permission to view, modify, and delete most resources across all spaces on your instance. Because these permissions differ from those of your users, we can't reliably reproduce issues related to restricted user permissions. If your issue relates to permissions, see our guide on [troubleshooting permissions](/docs/security/users-and-teams/user-roles#UserRoles-TroubleshootingPermissions).
+
+Although a support user has administrative permissions, Octopus engineers are expected to limit their activities to those necessary to investigate or resolve the issue for which access was granted.
 
 The support user can't view [sensitive values](/docs/security/data-encryption) such as passwords, sensitive variable values, or API keys.
 
