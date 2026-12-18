@@ -37,12 +37,14 @@ It's Octopus policy for any Octopus staff to receive explicit approval from a cu
 :::div{.hint}
 **Exceptions to this policy**
 
-As Octopus is responsible for maintaining cloud instances and their underlying infrastructure, there are certain cases where we may need to create a support user where explicit approval has not been requested. Where appropriate, we will contact you to provide information around the reason a support user was created and what actions were taken.
+As Octopus is responsible for maintaining cloud instances and their underlying infrastructure, there are certain cases where we may need to create a support user where explicit approval has not been requested. These may include:
 
-- Instance outage where we need access to restore it
-- Security incident
-- Potential breach of [Octopus Customer Agreement](https://octopus.com/legal/customer-agreement)
-- Potential breach of law and/or after a lawful request.
+- Responding to an instance outage where access is necessary to restore availability.
+- Investigating or responding to a security incident.
+- Investigating a potential breach of the [Octopus Customer Agreement](https://octopus.com/legal/customer-agreement) where access is necessary.
+- Investigating a potential breach of applicable law where access is necessary, or complying with a lawful request.
+
+Where appropriate, we will contact you to provide information around the reason a support user was created and what actions were taken.
 
 :::
 
