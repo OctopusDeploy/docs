@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-01-01
+modDate: 2026-12-21
 title: Spaces
 description: Spaces setup and configuration.
 navOrder: 30
@@ -20,7 +20,15 @@ Spaces keeps the different projects and infrastructure your teams work with comp
 - Completely autonomous teams of engineers, each responsible for their entire process.
 - Large number of projects or environments have created a cluttered dashboard and you just want to tidy them up.
 
-On the other hand, if you need to keep resources available to multiple teams on a system-wide basis, spaces will prevent you from sharing those resources. If this is the case, the default space is likely the best solution for you and your teams.
+All projects in the same space share the resources configured in that space, including:
+
+- The built-in package repository and external feeds.
+- Environments, lifecycles, and tenants.
+- Deployment targets, workers, and worker pools.
+- Accounts and certificates.
+- Library variable sets and step templates.
+
+If you need to keep resources available to multiple teams on a system-wide basis, spaces will prevent you from sharing those resources. If this is the case, the default space is likely the best solution for you and your teams.
 
 By default, every instance of Octopus Server comes with a default space. However, if your organization is not planning to use multiple spaces, this default space can be safely ignored and doesn't require configuration or management.
 

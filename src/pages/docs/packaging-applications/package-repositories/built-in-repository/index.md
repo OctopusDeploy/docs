@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2025-09-03
+modDate: 2026-12-21
 title: Built-in Octopus repository
 description: Using the Octopus built-in repository.
 navOrder: 10
@@ -96,7 +96,9 @@ You may need to use the `-k` argument if you are using an untrusted connection.
 
 To add a new package to the built-in feed requires the `BuiltInFeedPush` permission. To delete a package, or replace an existing package requires the `BuiltInFeedAdminister` permission.
 
-For your convenience Octopus Deploy provides a built-in role called **Package Publisher** that has been granted the `BuiltInFeedPush` permission.
+For your convenience, Octopus Deploy provides a built-in role called **Package Publisher**. It includes both `BuiltInFeedPush` and `BuiltInFeedAdminister`, so anyone with this role can add new packages and also replace or delete existing package versions. For the full list of permissions in this role, see [default permissions](/docs/security/users-and-teams/default-permissions#DefaultPermissions-PackagePublisher).
+
+If an account only needs to push new package versions, such as a build server, consider [creating a custom user role](/docs/security/users-and-teams/user-roles#UserRoles-CreatingUserRoles) with `BuiltInFeedPush` but not `BuiltInFeedAdminister`.
 
 :::div{.hint}
 **Consider using a service account**

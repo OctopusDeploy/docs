@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2024-05-24
+modDate: 2026-12-21
 title: Releases
 subtitle: A snapshot of the deployment process and associated assets
 icon: fa-solid fa-camera
@@ -19,6 +19,10 @@ import Releases from 'src/shared-content/concepts/releases.include.md';
 :::
 
 After you define your deployment steps and create a new release to snapshot the process, you then use that same process consistently across your environments. The process, scripts, package references, and variables remain consistent each time the release gets deployed. If you make changes to these assets, it won't affect releases you've already created. This is a crucial part of repeatable deployments.
+
+:::div{.hint}
+A release references each package by its ID and version, not by the package file itself. If someone replaces the file for a package version that a release references, deploying that release uses the new file. Replacing a package in the [built-in repository](/docs/packaging-applications/package-repositories/built-in-repository#security-considerations) requires the `BuiltInFeedAdminister` permission.
+:::
 
 Each release gets assigned a version number. You can deploy releases as often as necessary, even if the deployment process has since changed for newer releases.
 
