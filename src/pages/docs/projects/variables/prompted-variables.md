@@ -57,14 +57,6 @@ octopus release deploy ... --variable "Missile launch code:LAUNCH123" --variable
 
 You need to pass prompted variable values every time you deploy. Octopus doesn't store them in the release or its [variable snapshot](/docs/releases/creating-a-release#variable-snapshot). The `octopus release create` command doesn't have a `--variable` parameter.
 
-If you use the deprecated [Octo CLI](/docs/cli/octopus-cli) (`octo`), pass `--variable` to one of these commands:
-
-- [deploy-release](/docs/cli/octopus-cli/deploy-release#prompted-variables)
-- [promote-release](/docs/cli/octopus-cli/promote-release)
-- [create-release](/docs/cli/octopus-cli/create-release), but only together with `--deployTo`. Without `--deployTo`, `octo` ignores the value.
-
-Build server plugins that use `octo`, such as the [TeamCity plugin](/docs/packaging-applications/build-servers/teamcity#TeamCity-prompted-variables), work the same way.
-
 :::div{.hint}
 Prompted variables can be combined with [sensitive variables](/docs/projects/variables/sensitive-variables/). They will appear with a password box when creating the deployment. They can also be combined with [Azure Account variables](/docs/projects/variables/azure-account-variables/), [AWS Account variables](/docs/projects/variables/aws-account-variables/), [Certificate variables](/docs/projects/variables/certificate-variables/), and [Worker Pool variables](/docs/projects/variables/worker-pool-variables), passing in the ID, e.g. `WorkerPools-1`.
 :::
