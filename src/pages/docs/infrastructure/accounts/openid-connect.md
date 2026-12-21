@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-09-22
-modDate: 2026-04-27
+modDate: 2026-12-21
 title: OpenID Connect 
 description: How to customize the Subject Claim for OpenID Connect authentication
 navOrder: 70
@@ -21,6 +21,16 @@ To use federated credentials, your Octopus instance will need to have two anonym
 These must be exposed with anonymous access on HTTPS. Without this, the OpenID Connect protocol will not be able to complete the authentication flow.
 
 The hostname of the URL that these two endpoints are available on must either be configured under **Configuration->Nodes->Server Uri** or set as the first ListenPrefix in the server configuration.
+
+:::div{.warning}
+**Don't change your Server URI just for OpenID Connect**
+
+The Server URI is the main address of your Octopus Server. It's the default URL for the Octopus Web Portal, and Octopus uses it wherever it needs to link back to your instance. This includes the `Octopus.Web.ServerUri` system variable, the `ServerUri` field in subscription webhook payloads, and links from integrations like Jira. In a high availability cluster, it's usually the address of your load balancer.
+
+If you point the Server URI at a hostname that only exposes the OpenID Connect endpoints, these links and integrations will use an address that can't reach the Octopus Web Portal.
+
+To publish the OpenID Connect endpoints on a different hostname, set **OIDC Issuer URL** under **Configuration ➜ Settings ➜ Authentication** instead. Octopus uses this as the issuer and leaves your Server URI as it is. To learn more, see [Signing Keys](/docs/infrastructure/signing-keys).
+:::
 
 ## Authenticating using OpenID Connect with third party services and tools
 
