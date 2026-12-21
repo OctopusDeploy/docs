@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-09-27
-modDate: 2024-09-16
+modDate: 2026-12-21
 title: Using OpenID Connect with the Octopus API
 description: External systems can use OpenID Connect with service accounts to access the Octopus API without needing to provision API keys
 icon: fa-brands fa-openid
@@ -142,15 +142,15 @@ Multiple OIDC identities can be added for a service account.
 
 After the OIDC identity has been created it can be used as part of exchanging an OIDC token for an Octopus access token.
 
-A Service Account Id will be shown, this will be a GUID which must be supplied as the `aud` of the ID token, as well as in the token exchange request.
+A Service Account Id will be shown, this will be a GUID which must be supplied as the `aud` of the ID token, as well as in the token exchange request. If the OIDC identity uses a [custom audience](/docs/api/authentication/openid-connect/other-issuers#custom-audience), the `aud` of the ID token must be the custom audience instead, but the token exchange request still uses the Service Account Id.
 
 :::figure
 ![Other issuer audience details](/docs/img/octopus-rest-api/images/oidc-other-issuer-details.png)
 :::
 
-1. Obtain an OIDC token from the issuer, the `aud` claim must be the Service Account Id. The process for obtaining the OIDC token from the issuer will differ by issuer, please consult your OIDC issuers documentation.
+1. Obtain an OIDC token from the issuer, the `aud` claim must be the Service Account Id, or the custom audience if one is set on the OIDC identity. The process for obtaining the OIDC token from the issuer will differ by issuer, please consult your OIDC issuers documentation.
 2. Get the token exchange endpoint for your Octopus server from the `token_endpoint` property of the OpenID Connect Discovery endpoint `https://my-octopus-server.com/.well-known/openid-configuration`.
-3. Exchange the OIDC token for an Octopus access token, setting `audience` property to the Service Account Id from above. See [Exchanging an OIDC token for an Octopus access token](/docs/api/authentication/openid-connect/other-issuers#OidcOtherIssuers-TokenExchange) for more details on the token exchange request.
+3. Exchange the OIDC token for an Octopus access token, setting `audience` property to the Service Account Id from above. Use the Service Account Id even if the OIDC identity has a custom audience. See [Exchanging an OIDC token for an Octopus access token](/docs/api/authentication/openid-connect/other-issuers#OidcOtherIssuers-TokenExchange) for more details on the token exchange request.
 4. Get the `access_token` from the token exchange response.
 
 ### Using the access token to access the Octopus API
@@ -188,7 +188,8 @@ When an OIDC identity token from an external system is received as part of a tok
 If you are encountering issues using OIDC validating identity tokens from your OIDC provider as part of a token exchange request, you can use the following to help diagnose the issue:
 
 - Check the audience (`aud`), issuer (`iss`) and subject (`sub`) of the token match the configured OIDC identity on the Octopus service account.
-  - The audience must be the id of the service account and will be a GUID.
+  - The audience (`aud`) of the token must be the id of the service account, which is a GUID, or the [custom audience](/docs/api/authentication/openid-connect/other-issuers#custom-audience) if one is set on the OIDC identity.
+  - The `audience` property of the token exchange request must always be the id of the service account.
   - The issuer must be a URL using the HTTPS scheme.
   - The subject must match the configured subject on the OIDC identity and is *case-sensitive*. Support is available to include wildcard characters in the subject using `*` and `?` for multiple and single character matches respectively.
 - If you are making the token exchange request manually (e.g. using an [issuer other than GitHub Actions](/docs/api/authentication/openid-connect/other-issuers)), check that the required fields are set correctly. See [Exchanging an OIDC token for an Octopus access token](/docs/api/authentication/openid-connect/other-issuers#OidcOtherIssuers-TokenExchange) for more information on the request format.
