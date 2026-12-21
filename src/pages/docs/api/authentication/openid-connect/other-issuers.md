@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-09-27
-modDate: 2024-09-16
+modDate: 2026-12-21
 title: Using OpenID Connect in Octopus with other issuers
 description: How to use OpenID Connect to interact with Octopus using other issuers
 icon: fa-brands fa-openid
@@ -27,7 +27,7 @@ The first step is to create an OIDC identity for your issuer to access the Octop
    1. The issuer URL must be HTTPS.
    2. The URL should be the base where the OIDC Discovery endpoint (`/.well-known/openid-configuration`) endpoint can be found. For example if the discovery endpoint is `https://my-oidc-issuer.com/.well-known/openid-configuration` then the issuer should be set to `https://my-oidc-issuer.com`.
 6. Enter the subject of the identity. This must match the subject that is provided in the OIDC token and is *case-sensitive*, wildcards for matching multiple characters `*` and single characters `?` can be used. The format of the subject will differ by issuer, please consult your OIDC issuers documentation.
-7. Optionally enter a custom audience of the identity if required.
+7. Optionally enter a custom audience of the identity if required. See [Custom audience](#custom-audience) for when to use one.
 8. Click Save.
 
 :::div{.hint}
@@ -63,7 +63,7 @@ The token exchange endpoint uses the [OAuth 2.0 Token Exchange](https://www.rfc-
 | Property       | Value                                                     |
 | -------------- | --------------------------------------------------------- |
 | HTTP Method    | POST                                                      |
-| Authentication | N                                                         |
+| Authentication | None                                                      |
 | Content-Type   | `application/x-www-form-urlencoded` or `application/json` |
 
 A request to the endpoint requires the following properties:
@@ -71,9 +71,13 @@ A request to the endpoint requires the following properties:
 | Property             | Value                                                             |
 | -------------------- | ----------------------------------------------------------------- |
 | `grant_type`         | Must be set to `urn:ietf:params:oauth:grant-type:token-exchange`. |
-| `audience`           | The id of the service account to exchange the OIDC token for.     |
+| `audience`           | The id of the service account to exchange the OIDC token for. This is always the service account id (a GUID), even if the OIDC identity uses a [custom audience](#custom-audience). |
 | `subject_token_type` | Must be set to `urn:ietf:params:oauth:token-type:jwt`.            |
 | `subject_token`      | The signed OIDC token from the issuer.                            |
+
+:::div{.hint}
+The request `audience` property and the `aud` claim in the OIDC token are different values. The request `audience` tells Octopus which service account to issue an access token for. The `aud` claim is part of the OIDC token in `subject_token`, and Octopus checks it against the audience on the OIDC identity. Don't add an `aud` property to the request body.
+:::
 
 If the request is successful, the response will contain the following properties:
 
@@ -99,7 +103,7 @@ The OIDC token must conform to the [JSON Web Token](https://datatracker.ietf.org
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | `iss` | The issuer of the token. This must match exactly the issuer on the OIDC identity.                                                                                          | <https://my-oidc.issuer.com>         |
 | `sub` | The subject of the token. This must match exactly the subject on the OIDC identity.                                                                                        | scope:a-scope-to-restrict-the-usage  |
-| `aud` | The audience of the token. This must match exactly the audience on the OIDC identity. Generally this will be the id of the service account to exchange the OIDC token for. | 863b4b7d-6308-456e-8375-8d9270e9be44 |
+| `aud` | The audience of the token. This must match exactly the audience on the OIDC identity. This is the id of the service account, or the [custom audience](#custom-audience) if one is set on the OIDC identity. | 863b4b7d-6308-456e-8375-8d9270e9be44 |
 | `exp` | The expiration time of the token. The token must not be expired.                                                                                                           | 1632493567                           |
 
 The OIDC token must be signed by the issuer, with the signature included as part of the token payload.
@@ -121,6 +125,28 @@ When configuring an OIDC identity for another issuer, the audience can be set to
 :::figure
 ![OIDC Identity with custom audience](/docs/img/octopus-rest-api/images/oidc-identity-other-issuer-custom-audience.png 'width=500')
 :::
+
+A custom audience only changes the `aud` claim that Octopus expects in the OIDC token. It doesn't change the token exchange request. Set the `audience` property in the request to the id of the service account, not the custom audience.
+
+| Where                                       | Value                                         |
+| ------------------------------------------- | --------------------------------------------- |
+| Audience on the OIDC identity               | `api://my-app`                                |
+| `aud` claim in the OIDC token               | `api://my-app`                                |
+| `audience` property in the exchange request | `863b4b7d-6308-456e-8375-8d9270e9be44` (the service account id) |
+
+:::div{.hint}
+The OIDC token should contain a single `aud` value that matches the custom audience exactly.
+:::
+
+## Troubleshooting the token exchange
+
+| Error | Cause | Fix |
+| ----- | ----- | --- |
+| `The audience is not a valid service account identifier.` | The request `audience` property is not a service account id. This often happens when the custom audience is used in the request. | Set the request `audience` property to the id of the service account. |
+| `The Audience field is required.` | The request has no `audience` property, for example because it uses `aud` instead. | Rename `aud` to `audience` in the request body, and set it to the id of the service account. |
+| `Could not find matching identity for presented assertions. Assertions - Issuer: '...', Subject: '...', Audience: '...'` | The `iss`, `sub` or `aud` claims in the OIDC token don't match any OIDC identity on the service account. The `Audience` in this message is the `aud` claim from the token, not the request `audience` property. | Compare each value in the message with the issuer, subject and audience on the OIDC identity. All three must match exactly. |
+
+When the `audience` property is missing, the error is returned in a different format to other token exchange errors. It contains `ErrorMessage` and `Errors` properties instead of `error` and `error_description`.
 
 ## Older Versions
 
