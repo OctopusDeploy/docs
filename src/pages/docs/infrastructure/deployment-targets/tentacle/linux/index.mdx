@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-26
+modDate: 2026-12-21
 title: Linux Tentacle
 description: How to install and configure Octopus Tentacles on Linux Servers in either listening or polling mode.
 navOrder: 20
@@ -125,6 +125,79 @@ Additional instances of Tentacle can be created and configured by passing the `-
 :::div{.warning}
 The installer script does not make any adjustments to firewalls. Be sure to check any ports specified are open on your firewalls. For example port `10933` for listening tentacles.
 :::
+
+#### Proxy questions in the setup script
+
+If your network needs a proxy, answer `y` when the script asks **Should the Tentacle use a proxy to communicate with Octopus?** Then enter:
+
+- The proxy host, for example `proxy.example.com`
+- The proxy port, for example `3128`
+- A username and password, if the proxy needs them. Leave the username blank if it doesn't.
+
+What the script does with these details depends on the Tentacle type:
+
+- **Polling Tentacle:** sets the communications proxy. The Tentacle uses it to register with and connect to Octopus Server.
+- **Listening Tentacle:** sets the web request proxy only. To route Octopus Server's connection to this Tentacle through a proxy, set it up on Octopus Server instead. See [Listening Tentacles](/docs/infrastructure/deployment-targets/proxy-support#listening-tentacles).
+
+To add or change a proxy later, see [Set up a proxy on a Linux Tentacle](#configure-a-proxy).
+
+## Set up a proxy on a Linux Tentacle \{#configure-a-proxy}
+
+Use these commands to add or change a proxy after you install the Tentacle. The examples use the default instance name, `Tentacle`. Replace it with your instance name if it's different.
+
+### Polling Tentacle: connect to Octopus Server through a proxy
+
+1. Set the proxy:
+
+   ```bash
+   sudo /opt/octopus/tentacle/Tentacle polling-proxy --instance "Tentacle" \
+     --proxyEnable "true" \
+     --proxyHost "proxy.example.com" \
+     --proxyPort "3128"
+   ```
+
+   If the proxy needs a sign-in, add `--proxyUsername "<username>" --proxyPassword "<password>"`.
+
+2. Restart the Tentacle:
+
+   ```bash
+   sudo /opt/octopus/tentacle/Tentacle service --restart --instance "Tentacle"
+   ```
+
+3. Check the result. In Octopus, go to **Infrastructure ➜ Deployment Targets**, select the target, and run a health check from its **Connectivity** page.
+
+If you script the install, run `polling-proxy` **before** `register-with` or `register-worker`. Registration uses the proxy too.
+
+### Any Tentacle: send web requests through a proxy
+
+Tentacle uses this proxy for outbound web requests during deployments. Examples include downloading packages and running scripts that call the internet.
+
+1. Set the proxy:
+
+   ```bash
+   sudo /opt/octopus/tentacle/Tentacle proxy --instance "Tentacle" \
+     --proxyEnable "true" \
+     --proxyHost "proxy.example.com" \
+     --proxyPort "3128"
+   ```
+
+2. Restart the Tentacle, as in step 2 above.
+
+### Turn off a proxy
+
+Run the same command with `--proxyEnable "false"`, then restart the Tentacle.
+
+:::div{.hint}
+**Tips**
+
+- Enter the host name only. Tentacle ignores any `http://` prefix and any port in the host. Put the port in `--proxyPort`.
+- If you leave out `--proxyPort`, Tentacle uses port 80.
+- Always enter a host. On Linux, an empty host means no proxy.
+- Octopus supports HTTP proxies only. It doesn't support SOCKS proxies.
+
+:::
+
+For more about which proxy does what, see [Proxy support](/docs/infrastructure/deployment-targets/proxy-support).
 
 ## Running Tentacle
 
@@ -268,6 +341,8 @@ publicIp=$(curl -s https://ifconfig.info)
 ```
 
 You can specify the address when using the [register-with](/docs/administration/tentacle.exe-command-line/register-with) command by providing the value to the `--publicHostName` parameter.
+
+If the machine reaches Octopus Server through a proxy, add a `polling-proxy` command before the `register-with` or `register-worker` command. See [Set up a proxy on a Linux Tentacle](#configure-a-proxy).
 
 :::
 
