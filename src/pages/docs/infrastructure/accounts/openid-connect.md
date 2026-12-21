@@ -10,21 +10,38 @@ navOrder: 70
 ## Configuration
 
 :::div{.info}
-If you are using Octopus Cloud, you will not need to do anything to expose the instance to the public internet, this is already configured for you.
+If you are using Octopus Cloud, you will not need to do anything to expose the instance to the public internet, this is already configured for you. Your issuer URL is always your instance URL, for example `https://your-instance.octopus.app`, and can't be changed.
 :::
 
 To use federated credentials, your Octopus instance will need to have two anonymous URLs exposed to the public internet.
 
-- `https://server-host/.well-known/openid-configuration`
-- `https://server-host/.well-known/jwks`
+- `https://<issuer-url>/.well-known/openid-configuration`
+- `https://<issuer-url>/.well-known/jwks`
 
 These must be exposed with anonymous access on HTTPS. Without this, the OpenID Connect protocol will not be able to complete the authentication flow.
 
-The hostname of the URL that these two endpoints are available on must either be configured under **Configuration->Nodes->Server Uri** or set as the first ListenPrefix in the server configuration.
+### Issuer URL {#issuer-url}
+
+Octopus uses the first of these that's set as the issuer URL:
+
+1. **OIDC Issuer URL** under **Configuration ➜ Settings ➜ Authentication**
+2. **Server Uri** under **Configuration ➜ Nodes**
+3. The first listen prefix in your server configuration, preferring prefixes that use HTTPS and aren't `localhost`
+
+Cloud providers fetch the two endpoints from the issuer URL, so it must be reachable from them. Octopus also uses the issuer URL, without `https://`, as the default audience.
+
+### Use a different issuer URL {#use-a-different-issuer-url}
+
+If your Server URI isn't reachable from the internet, set the OIDC Issuer URL to a public hostname that routes the two endpoints to your Octopus Server. You can set it in the Octopus Web Portal or from the command line:
+
+- **Octopus Web Portal:** Go to **Configuration ➜ Settings ➜ Authentication** and set **OIDC Issuer URL**. Requires Octopus Server **2026.2.9194** or later.
+- **Command line:** Run `octopus.server configure --oidcIssuerUrl="https://oidc.example.com"`. Requires Octopus Server **2024.1.12719** or later.
 
 :::div{.warning}
-Don't change your Server URI just to expose the OpenID Connect endpoints. Octopus uses it to link back to your instance, so it must reach the Octopus Web Portal. To use a different hostname for OpenID Connect, set **OIDC Issuer URL** under **Configuration ➜ Settings ➜ Authentication**. To learn more, see [Signing Keys](/docs/infrastructure/signing-keys).
+Don't change your Server URI just to expose these endpoints. Octopus uses it to link back to your instance, so it must reach the Octopus Web Portal.
 :::
+
+If your Octopus Server can't be reached from the internet at all, you can host the endpoints yourself instead. To learn more, see [externally hosted signing keys](/docs/infrastructure/signing-keys#externally-hosted).
 
 ## Authenticating using OpenID Connect with third party services and tools
 

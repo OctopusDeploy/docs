@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-10-13
+modDate: 2026-12-21
 title: Configure
 description: Configure this Octopus instance
 navOrder: 31
@@ -126,6 +126,8 @@ Where [<options>] is any of:
                              Enable/disable whether users can edit their own
                                logins.
       --cookieDomain=VALUE   Set a specific domain for issued cookies.
+      --oidcIssuerUrl=VALUE  If set, overrides the default issuer URL on OIDC
+                               tokens.
       --dynamicExtensionsEnabled=VALUE
                              Enable/disable dynamic extensions.
       --experiencesEnabled=VALUE

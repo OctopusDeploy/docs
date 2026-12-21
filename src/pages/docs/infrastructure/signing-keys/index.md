@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-11-01
-modDate: 2026-05-22
+modDate: 2026-12-21
 title: Signing Keys
 description: Signing keys used for OpenID Connect authentication
 navOrder: 40
@@ -14,11 +14,13 @@ Your public keys can either be hosted by your Octopus instance or at a separate 
 
 ## Internally hosted
 
-When using internally hosted public keys, your Octopus instance hosts and manages them automatically. Octopus rotates and revokes keys according to your configured preferences, and tokens include your instance's address as the issuer.
+When using internally hosted public keys, your Octopus instance hosts and manages them automatically. Octopus rotates and revokes keys according to your configured preferences, and tokens use your instance's [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url) as the issuer. By default, this is your Server URI.
 
 This is the right choice for **Octopus Cloud instances** and **self-hosted instances that are accessible from the internet**. Any service validating your tokens can reach the OIDC discovery endpoint on your instance directly.
 
 Ensure your instance is accessible at the address used as its issuer URL.
+
+Octopus Cloud instances always use internally hosted keys, and their OIDC Issuer URL can't be changed.
 
 ## Externally hosted
 
@@ -31,7 +33,9 @@ When externally hosting, Octopus generates a ZIP file containing your OIDC disco
 :::
 
 :::div{.hint}
-Once the OIDC Issuer URL is set in Octopus's settings, it will be used as the issuer regardless of whether Internal or External hosting is selected. You can update this setting later in Configuration > Settings > Authentication > OIDC Issuer URL
+Once the OIDC Issuer URL is set, Octopus uses it as the issuer whether you use internal or external hosting. With internal hosting, you can set it to publish the OIDC endpoints on a different hostname from your Server URI. If it's empty, Octopus uses your Server URI or first listen prefix.
+
+You can change it under **Configuration ➜ Settings ➜ Authentication ➜ OIDC Issuer URL**, or with `octopus.server configure --oidcIssuerUrl`. To learn more, see [Use a different issuer URL](/docs/infrastructure/accounts/openid-connect#use-a-different-issuer-url).
 :::
 
 :::div{.warning}
