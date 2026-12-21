@@ -79,21 +79,6 @@ A request to the endpoint requires the following properties:
 The request `audience` property and the `aud` claim in the OIDC token are different values. The request `audience` tells Octopus which service account to issue an access token for. The `aud` claim is part of the OIDC token in `subject_token`, and Octopus checks it against the audience on the OIDC identity. Don't add an `aud` property to the request body.
 :::
 
-For example, using `application/json`:
-
-```http
-POST /token/v1 HTTP/1.1
-Host: my.octopus.app
-Content-Type: application/json
-
-{
-  "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
-  "audience": "863b4b7d-6308-456e-8375-8d9270e9be44",
-  "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
-  "subject_token": "eyJhbGciOiJSUzI1NiIs..."
-}
-```
-
 If the request is successful, the response will contain the following properties:
 
 | Property            | Value                                                                                                       |
