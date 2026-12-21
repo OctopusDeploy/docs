@@ -43,7 +43,10 @@ See the [AWS documentation](https://oc.to/aws-oidc) for instructions to configur
 See the [AWS Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc_verify-thumbprint.html) for instructions on how to obtain the thumbprint of your Octopus Server.
 :::
 
-When setting up the identity provider, use your Octopus [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url) as the **Provider URL**, and the issuer URL without `https://` as the **Audience** value.
+When you set up the identity provider:
+
+- **Provider URL:** your Octopus [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url)
+- **Audience:** your issuer URL without `https://`
 
 #### Configuring AWS OIDC Account
 

@@ -81,7 +81,7 @@ For OAuth 2.0 you will need to:
     - Set the configuration properties `Client ID` and `Tenant ID` with the values from your registered application.
 2. Add a Federated Credential.
     - See [documentation on adding credentials](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app?tabs=federated-credential%2Cexpose-a-web-api#add-credentials).
-      - Set the Issuer value to your publicly accessible Octopus [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url), without a trailing slash (/).
+      - Set the Issuer value to your Octopus [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url), without a trailing slash (/).
       - Set the Subject Identifier value to `smtp`.
       - The Audience value can be left as the default, or set to a custom value if needed.
     - Set the `Audience` configuration property with the value from your federated credential.

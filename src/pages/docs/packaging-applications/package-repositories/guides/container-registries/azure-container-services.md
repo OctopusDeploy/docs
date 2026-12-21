@@ -45,7 +45,7 @@ Before creating an OpenID Connect Azure Container Registry feed, you will need a
 
 If you do not currently have an Microsoft Entra ID App Registration follow the [App Registration](https://oc.to/create-azure-app-registration) guide.
 
-To manually create a Federated Credential follow the [Add a federated credential](https://oc.to/create-azure-federated-credentials) section in the Microsoft Entra ID documentation. The federated credential will need the **Issuer** value set to your Octopus [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url). This URL must be publicly available and the value must not have a trailing slash (/). For example `https://samples.octopus.app`. For more information on configuring external identity providers see [Configure an app to trust an external identity provider](https://oc.to/configure-azure-identity-providers).
+To manually create a Federated Credential follow the [Add a federated credential](https://oc.to/create-azure-federated-credentials) section in the Microsoft Entra ID documentation. Set the federated credential's **Issuer** to your Octopus [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url), without a trailing slash (/). For example, `https://samples.octopus.app`. For more information on configuring external identity providers see [Configure an app to trust an external identity provider](https://oc.to/configure-azure-identity-providers).
 
 Create a new Octopus Feed (**Deploy ➜ Manage ➜ External Feeds**) and select the `Azure Container Registry` Feed type. With this selected you will need choose OpenID Connect as the authentication type.
 
