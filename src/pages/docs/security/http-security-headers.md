@@ -13,7 +13,7 @@ The Octopus Web Portal supports a number of security related browser headers, de
 
 ### Server
 
-The `Server` browser header is set to `Octopus Deploy/ Microsoft-HTTPAPI/2.0`. This setting is not configurable.
+The `Server` browser header is set to `Octopus Deploy/ Microsoft-HTTPAPI/2.0`. This header will be shown by default. You can remove this header along with the `Octopus-Node` header by setting the environment variable, `OCTOPUS__WebPortal__HideServerHeaders`, to true.
 
 ### Access-Control-Allow-* (CORS)
 
@@ -72,6 +72,10 @@ The Octopus portal does not support this header.
 The Octopus Server listens on a port (usually 10943) for connections from polling Tentacles. It uses a [custom communications protocol](/docs/security/octopus-tentacle-communication) with self-signed certificates, and shows a diagnostics page when accessed via a web browser.
 
 While there is limited scope for attack on this page, as some security scanning tools can report errors on this page, the following headers are supported on this port since **Octopus 3.17.13**.
+
+### Octopus-Node
+
+Contains the octopus server version number. This number is compared to the UI version and a push notification is sent if there is a mismatch. This header can be removed along with the `Server` header by setting the environmental variable, `OCTOPUS__WebPortal__HideServerHeaders`, to true.
 
 ### Content-Security-Policy (CSP)
 
