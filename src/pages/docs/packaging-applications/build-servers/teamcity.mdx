@@ -83,16 +83,16 @@ The part of the branch name matched by the asterisk (`*`) wildcard becomes the s
 For more information about configuring a branch specification, see the [TeamCity - working with feature branches](https://www.jetbrains.com/help/teamcity/working-with-feature-branches.html#Configuring+branches) documentation.
 :::
 
-## Supplying prompted variable values \{#TeamCity-prompted-variables}
+## Passing values for prompted variables \{#TeamCity-prompted-variables}
 
-If your project uses [prompted variables](/docs/projects/variables/prompted-variables), add `--variable "Label:Value"` to the **Additional command line arguments** field. Repeat it for each variable.
+Add `--variable "Label:Value"` to the **Additional command line arguments** field of the step that deploys. Repeat `--variable` for each [prompted variable](/docs/projects/variables/prompted-variables).
 
-Prompted variable values belong to a deployment, not a release, so put `--variable` on the step that deploys:
+Octopus asks for prompted variable values when you deploy, not when you create a release. Choose the step like this:
 
-- **Octopus Deploy: Deploy Release** or **Octopus Deploy: Promote Release**: add `--variable` to that step.
-- **Octopus Deploy: Create Release**: add `--variable` only if you also set **Deploy to** on that step. If **Deploy to** is empty, the step creates a release without deploying it, and the `--variable` value isn't used.
+- **Octopus Deploy: Deploy Release** or **Octopus Deploy: Promote Release**: add `--variable` to this step.
+- **Octopus Deploy: Create Release**: add `--variable` only if you also fill in **Deploy to** on this step. If **Deploy to** is empty, the step doesn't deploy, so it doesn't use the value.
 
-For example, if your build has a Create Release step followed by a separate Deploy Release step, add `--variable "ImageTag:1.5.2"` to the Deploy Release step, not the Create Release step.
+For example, if your build has a Create Release step and then a Deploy Release step, add `--variable "ImageTag:1.5.2"` to the Deploy Release step.
 
 ## Using the plugin with Linux build agents \{#TeamCity-LinuxAgentsUsingThePluginWithLinuxBuildAgents}
 

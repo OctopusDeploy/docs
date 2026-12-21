@@ -277,17 +277,19 @@ octo create-release --project HelloWorld --deployto Production --server https://
 If the `--deployTo` parameter is specified and the [lifecycle](/docs/releases/lifecycles) of the project you are deploying to is set to *Deploy automatically* when a release is created, it's possible multiple deployments to the same environment will be triggered.
 :::
 
-### Supplying prompted variable values
+### Passing values for prompted variables
 
-If your project uses [prompted variables](/docs/projects/variables/prompted-variables), pass their values with `--variable` in the same command as `--deployTo`:
+`create-release` only uses `--variable` when you also use `--deployTo` in the same command. A release doesn't store values for [prompted variables](/docs/projects/variables/prompted-variables). Octopus asks for them each time you deploy.
+
+To create a release, deploy it, and pass a prompted variable value in one command:
 
 ```bash
 octo create-release --project HelloWorld --deployto Production --variable "ImageTag:1.5.2" --server https://your-octopus-url --apiKey API-YOUR-KEY --progress
 ```
 
-The `--variable` values apply only to the deployment that `--deployTo` creates. A release doesn't store prompted variable values, so if you leave out `--deployTo`, the Octopus CLI ignores `--variable` and doesn't warn you.
+If you leave out `--deployTo`, the Octopus CLI ignores `--variable`. It doesn't show a warning.
 
-If you create the release and deploy it in separate commands or build steps, pass `--variable` to [deploy-release](/docs/cli/octopus-cli/deploy-release#prompted-variables) instead.
+If you create and deploy the release in separate commands or build steps, pass `--variable` to [deploy-release](/docs/cli/octopus-cli/deploy-release#prompted-variables) instead.
 
 ## Release notes supported syntax
 

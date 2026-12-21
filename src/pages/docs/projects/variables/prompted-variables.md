@@ -55,9 +55,15 @@ A value can also be passed to a prompted variable when using the Octopus CLI thr
 octopus release deploy ... --variable "Missile launch code:LAUNCH123" --variable "Variable 2:Some value"
 ```
 
-Prompted variable values belong to each deployment. Octopus doesn't store them in the release or its [variable snapshot](/docs/releases/creating-a-release#variable-snapshot), so you need to supply them every time you deploy. The `octopus release create` command doesn't have a `--variable` parameter.
+You need to pass prompted variable values every time you deploy. Octopus doesn't store them in the release or its [variable snapshot](/docs/releases/creating-a-release#variable-snapshot). The `octopus release create` command doesn't have a `--variable` parameter.
 
-If you use the legacy [Octopus CLI](/docs/cli/octopus-cli) (`octo`), pass `--variable` to [deploy-release](/docs/cli/octopus-cli/deploy-release#prompted-variables) or [promote-release](/docs/cli/octopus-cli/promote-release). You can also pass it to [create-release](/docs/cli/octopus-cli/create-release), but only when you use `--deployTo` in the same command. Without `--deployTo`, the Octopus CLI ignores the value. Build server plugins that wrap the Octopus CLI, such as the [TeamCity plugin](/docs/packaging-applications/build-servers/teamcity#TeamCity-prompted-variables), follow the same rule.
+If you use the deprecated [Octo CLI](/docs/cli/octopus-cli) (`octo`), pass `--variable` to one of these commands:
+
+- [deploy-release](/docs/cli/octopus-cli/deploy-release#prompted-variables)
+- [promote-release](/docs/cli/octopus-cli/promote-release)
+- [create-release](/docs/cli/octopus-cli/create-release), but only together with `--deployTo`. Without `--deployTo`, `octo` ignores the value.
+
+Build server plugins that use `octo`, such as the [TeamCity plugin](/docs/packaging-applications/build-servers/teamcity#TeamCity-prompted-variables), work the same way.
 
 :::div{.hint}
 Prompted variables can be combined with [sensitive variables](/docs/projects/variables/sensitive-variables/). They will appear with a password box when creating the deployment. They can also be combined with [Azure Account variables](/docs/projects/variables/azure-account-variables/), [AWS Account variables](/docs/projects/variables/aws-account-variables/), [Certificate variables](/docs/projects/variables/certificate-variables/), and [Worker Pool variables](/docs/projects/variables/worker-pool-variables), passing in the ID, e.g. `WorkerPools-1`.

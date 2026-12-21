@@ -171,15 +171,15 @@ octo deploy-release --project HelloWorld --channel "1.x Normal" --version latest
 You can deploy to ALL tenants in an environment by using the `--tenant=*` argument. This instructs Octopus to create a deployment for each tenant which is ready for that Release to be deployed to the project/environment.
 :::
 
-## Supplying prompted variable values {#prompted-variables}
+## Passing values for prompted variables {#prompted-variables}
 
-If your project uses [prompted variables](/docs/projects/variables/prompted-variables), pass a value for each one with `--variable`, in the format `Label:Value`. Repeat the argument for each variable:
+If your project uses [prompted variables](/docs/projects/variables/prompted-variables), pass a value for each one with `--variable`. Use the format `Label:Value`, and repeat `--variable` for each variable:
 
 ```bash
 octo deploy-release --project HelloWorld --releaseNumber 1.0.0 --deployto Production --variable "ImageTag:1.5.2" --variable "Region:us-east-1" --server https://your-octopus-url --apiKey API-YOUR-KEY
 ```
 
-Prompted variable values belong to the deployment, not the release. You need to supply them every time you deploy, including when you deploy a release created by a separate `create-release` command.
+You need to pass these values every time you deploy. A release doesn't store them, even if you passed `--variable` to `create-release`.
 
 ## Learn more
 
