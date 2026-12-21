@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2026-04-27
+modDate: 2026-12-21
 title: AWS accounts
 description: Configure your infrastructure so Octopus can deploy infrastructure to AWS and run scripts against the AWS CLI.
 navOrder: 20
@@ -43,7 +43,10 @@ See the [AWS documentation](https://oc.to/aws-oidc) for instructions to configur
 See the [AWS Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc_verify-thumbprint.html) for instructions on how to obtain the thumbprint of your Octopus Server.
 :::
 
-When setting up the identity provider you need to use the host domain name of your server as the **Audience** value, as configured under **Configuration->Nodes->Server Uri**.
+When you set up the identity provider:
+
+- **Provider URL:** your Octopus [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url)
+- **Audience:** your issuer URL without `https://`
 
 #### Configuring AWS OIDC Account
 

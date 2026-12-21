@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-11-01
-modDate: 2026-05-22
+modDate: 2026-12-21
 title: Signing Keys
 description: Signing keys used for OpenID Connect authentication
 navOrder: 40
@@ -14,11 +14,13 @@ Your public keys can either be hosted by your Octopus instance or at a separate 
 
 ## Internally hosted
 
-When using internally hosted public keys, your Octopus instance hosts and manages them automatically. Octopus rotates and revokes keys according to your configured preferences, and tokens include your instance's address as the issuer.
+When using internally hosted public keys, your Octopus instance hosts and manages them automatically. Octopus rotates and revokes keys according to your configured preferences. Tokens use your [issuer URL](/docs/infrastructure/accounts/openid-connect#issuer-url) as the issuer, which is your Server URI by default.
 
 This is the right choice for **Octopus Cloud instances** and **self-hosted instances that are accessible from the internet**. Any service validating your tokens can reach the OIDC discovery endpoint on your instance directly.
 
 Ensure your instance is accessible at the address used as its issuer URL.
+
+Octopus Cloud always uses internally hosted keys. You can't change its issuer URL.
 
 ## Externally hosted
 
@@ -31,7 +33,9 @@ When externally hosting, Octopus generates a ZIP file containing your OIDC disco
 :::
 
 :::div{.hint}
-Once the OIDC Issuer URL is set in Octopus's settings, it will be used as the issuer regardless of whether Internal or External hosting is selected. You can update this setting later in Configuration > Settings > Authentication > OIDC Issuer URL
+Once you set the OIDC Issuer URL, Octopus uses it with both internal and external hosting. With internal hosting, you can use it to serve the OIDC endpoints from a different hostname than your Server URI.
+
+To change it, go to **Configuration ➜ Settings ➜ Authentication ➜ OIDC Issuer URL**, or run `octopus.server configure --oidcIssuerUrl`. See [Use a different issuer URL](/docs/infrastructure/accounts/openid-connect#use-a-different-issuer-url).
 :::
 
 :::div{.warning}
