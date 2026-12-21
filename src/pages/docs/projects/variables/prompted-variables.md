@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2025-09-03
+modDate: 2026-12-21
 title: Prompted variables
 icon: fa-solid fa-terminal
 description: Prompted variables allow you to prompt a user to enter a value rather than storing it in Octopus.
@@ -54,6 +54,8 @@ A value can also be passed to a prompted variable when using the Octopus CLI thr
 ```bash
 octopus release deploy ... --variable "Missile launch code:LAUNCH123" --variable "Variable 2:Some value"
 ```
+
+You need to pass prompted variable values every time you deploy. Octopus doesn't store them in the release or its [variable snapshot](/docs/releases/creating-a-release#variable-snapshot). The `octopus release create` command doesn't have a `--variable` parameter.
 
 :::div{.hint}
 Prompted variables can be combined with [sensitive variables](/docs/projects/variables/sensitive-variables/). They will appear with a password box when creating the deployment. They can also be combined with [Azure Account variables](/docs/projects/variables/azure-account-variables/), [AWS Account variables](/docs/projects/variables/aws-account-variables/), [Certificate variables](/docs/projects/variables/certificate-variables/), and [Worker Pool variables](/docs/projects/variables/worker-pool-variables), passing in the ID, e.g. `WorkerPools-1`.

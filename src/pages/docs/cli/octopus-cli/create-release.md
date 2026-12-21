@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2024-12-16
+modDate: 2026-12-21
 title: Create release
 description: Using the Octopus CLI to create releases.
 navOrder: 100
@@ -276,6 +276,20 @@ octo create-release --project HelloWorld --deployto Production --server https://
 **A note on lifecycle phases with automated deployment:**
 If the `--deployTo` parameter is specified and the [lifecycle](/docs/releases/lifecycles) of the project you are deploying to is set to *Deploy automatically* when a release is created, it's possible multiple deployments to the same environment will be triggered.
 :::
+
+### Passing values for prompted variables
+
+`create-release` only uses `--variable` when you also use `--deployTo` in the same command. A release doesn't store values for [prompted variables](/docs/projects/variables/prompted-variables). Octopus asks for them each time you deploy.
+
+To create a release, deploy it, and pass a prompted variable value in one command:
+
+```bash
+octo create-release --project HelloWorld --deployto Production --variable "ImageTag:1.5.2" --server https://your-octopus-url --apiKey API-YOUR-KEY --progress
+```
+
+If you leave out `--deployTo`, the Octopus CLI ignores `--variable`. It doesn't show a warning.
+
+If you create and deploy the release in separate commands or build steps, pass `--variable` to [deploy-release](/docs/cli/octopus-cli/deploy-release#prompted-variables) instead.
 
 ## Release notes supported syntax
 

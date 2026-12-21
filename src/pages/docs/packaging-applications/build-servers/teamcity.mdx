@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Default.astro
 pubDate: 2023-01-01
-modDate: 2023-01-01
+modDate: 2026-12-21
 title: TeamCity
 description: Octopus Deploy and TeamCity can work together to make automated, continuous delivery easy.
 navOrder: 70
@@ -82,6 +82,17 @@ The part of the branch name matched by the asterisk (`*`) wildcard becomes the s
 
 For more information about configuring a branch specification, see the [TeamCity - working with feature branches](https://www.jetbrains.com/help/teamcity/working-with-feature-branches.html#Configuring+branches) documentation.
 :::
+
+## Passing values for prompted variables \{#TeamCity-prompted-variables}
+
+Add `--variable "Label:Value"` to the **Additional command line arguments** field of the step that deploys. Repeat `--variable` for each [prompted variable](/docs/projects/variables/prompted-variables).
+
+Octopus asks for prompted variable values when you deploy, not when you create a release. Choose the step like this:
+
+- **Octopus Deploy: Deploy Release** or **Octopus Deploy: Promote Release**: add `--variable` to this step.
+- **Octopus Deploy: Create Release**: add `--variable` only if you also fill in **Deploy to** on this step. If **Deploy to** is empty, the step doesn't deploy, so it doesn't use the value.
+
+For example, if your build has a Create Release step and then a Deploy Release step, add `--variable "ImageTag:1.5.2"` to the Deploy Release step.
 
 ## Using the plugin with Linux build agents \{#TeamCity-LinuxAgentsUsingThePluginWithLinuxBuildAgents}
 
