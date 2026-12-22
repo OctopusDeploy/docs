@@ -27,7 +27,7 @@ Configure a subscription in Octopus to send any events that occur against the `U
 ![Copy webhook URL](/docs/img/administration/managing-infrastructure/subscriptions/images/subscriptions-user-webhook-2.png)
 :::
 
-As a starting point, the Payload URL is set to a value on  [RequestBin](https://requestbin.com/), which provides access to the JSON being sent by Octopus before the function is built.
+As a starting point, the Payload URL is set to a temporary URL from [AnyHook's webhook tester](https://anyhook.net/webhook-tester), which provides access to the JSON being sent by Octopus before the function is built.
 
 ## Configure your Slack app
 
@@ -80,7 +80,7 @@ az functionapp create -g OctopusFunctions -n SubscriptionHandler -s octofuncstor
 The code for this can be found in the [samples repo](https://oc.to/SamplesSubscriptionsRepo).
 :::
 
-The Octopus subscription has been created and set up to send data to RequestBin.  Here's the resulting JSON payload following creation of a new Service Account user:
+The Octopus subscription has been created and set up to send data to that URL.  Here's the resulting JSON payload following creation of a new Service Account user:
 
 ```json
 {
