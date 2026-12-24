@@ -1649,12 +1649,13 @@ Also reachable at `/api/releases/{releaseId}/defects`, `/api/spaces/{spaceIdenti
 **Request Body**
 
 - **`Description`** :span[string]{.type-label} *(required)*  
-  Defect in the release. Minimum length 1.
+  The reason to block the release. The release page shows this reason. The audit log also records the reason. Minimum length 1.
 - **`ReleaseId`** :span[string]{.type-label} *(required)*  
-  Id of the release.
+  The ID of the release, for example 'Releases-123'.
 - **`SpaceId`** :span[string]{.type-label} *(required)*  
   The ID of the space containing the resource(s).
-- **`Status`** :span[string]{.type-label}
+- **`Status`** :span[string]{.type-label}  
+  Not used. A new block always has the status Unresolved.
 
 :::api-example{label="Request"}
 ```json
