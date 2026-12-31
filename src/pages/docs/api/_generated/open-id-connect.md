@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-08-11
+modDate: 2026-12-04
 title: Open ID Connect
 ---
 
@@ -141,14 +141,6 @@ title: Open ID Connect
 ## GET /api/users/authenticatedToken/OctopusID
 
 :endpoint{method="GET" path="/api/users/authenticatedToken/OctopusID"}
-
-**Response**
-
-`200` — OK
-
-## POST /api/users/authenticatedToken/OctopusID
-
-:endpoint{method="POST" path="/api/users/authenticatedToken/OctopusID"}
 
 **Response**
 
