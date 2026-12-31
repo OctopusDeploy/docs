@@ -1,7 +1,7 @@
 ---
 layout: src/layouts/Api.astro
 pubDate: 2026-08-11
-modDate: 2026-09-04
+modDate: 2026-11-30
 title: Action Templates
 ---
 
@@ -191,9 +191,6 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
   - **`Name`** :span[string]{.type-label} *(required)*
   - **`RepositoryUri`** :span[string]{.type-label} *(required)*  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
-- **`Inputs`** :span[object]{.type-label}
-  - **`Value`** :span[string]{.type-label}
 - **`Name`** :span[string]{.type-label} *(required)*  
   The name of the Action Template. Minimum length 1.
 - **`Packages`** :span[array of object]{.type-label}  
@@ -208,8 +205,6 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}  
@@ -224,8 +219,6 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
   The list of properties of the Action Template.
 - **`SpaceId`** :span[string]{.type-label} *(required)*  
   The id of the Space that contains the Action Template.
-- **`StepPackageVersion`** :span[string]{.type-label}  
-  The step package version if the Action Template is created from a step package.
 - **`Version`** :span[integer]{.type-label}  
   The version number of the Action Template. Minimum `0`.
 
@@ -246,13 +239,9 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
-  "Inputs": {
-    "Value": "string"
-  },
   "Name": "string",
   "Packages": [
     {
@@ -266,7 +255,6 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
@@ -318,7 +306,6 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
     }
   },
   "SpaceId": "Spaces-1",
-  "StepPackageVersion": "string",
   "Version": 0
 }
 ```
@@ -345,7 +332,6 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -367,8 +353,6 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -399,8 +383,7 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
   "Id": "string",
@@ -422,7 +405,6 @@ Also reachable at `/api/actiontemplates`, `/api/spaces/{spaceIdentifier}/actiont
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
@@ -513,7 +495,6 @@ Lists the all of the action templates in the supplied Octopus Deploy Space. The 
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -535,8 +516,6 @@ Lists the all of the action templates in the supplied Octopus Deploy Space. The 
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -568,8 +547,7 @@ Lists the all of the action templates in the supplied Octopus Deploy Space. The 
         "GitCredentialType": "string",
         "GitHubConnectionId": "string",
         "Name": "string",
-        "RepositoryUri": "string",
-        "StepPackageInputsReferenceId": "string"
+        "RepositoryUri": "string"
       }
     ],
     "Id": "string",
@@ -587,7 +565,6 @@ Lists the all of the action templates in the supplied Octopus Deploy Space. The 
         "Name": "string",
         "PackageId": "string",
         "Properties": {},
-        "StepPackageInputsReferenceId": "string",
         "Version": "string"
       }
     ],
@@ -771,7 +748,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -793,8 +769,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -825,8 +799,7 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
   "Id": "string",
@@ -848,7 +821,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
@@ -935,11 +907,8 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
   - **`Name`** :span[string]{.type-label} *(required)*
   - **`RepositoryUri`** :span[string]{.type-label} *(required)*  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label} *(required)*  
   The id of the existing Action Template.
-- **`Inputs`** :span[object]{.type-label}
-  - **`Value`** :span[string]{.type-label}
 - **`Name`** :span[string]{.type-label} *(required)*  
   The name of the Action Template. Minimum length 1.
 - **`Packages`** :span[array of object]{.type-label}
@@ -953,8 +922,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -967,7 +934,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
 - **`Properties`** :span[object]{.type-label}
 - **`SpaceId`** :span[string]{.type-label} *(required)*  
   The id of the Space that contains the Action Template.
-- **`StepPackageVersion`** :span[string]{.type-label}
 
 :::api-example{label="Request"}
 ```json
@@ -984,14 +950,10 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
   "Id": "ActionTemplates-1",
-  "Inputs": {
-    "Value": "string"
-  },
   "Name": "string",
   "Packages": [
     {
@@ -1005,7 +967,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
@@ -1056,8 +1017,7 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
       "Value": "string"
     }
   },
-  "SpaceId": "Spaces-1",
-  "StepPackageVersion": "string"
+  "SpaceId": "Spaces-1"
 }
 ```
 :::
@@ -1083,7 +1043,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -1105,8 +1064,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -1137,8 +1094,7 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
   "Id": "string",
@@ -1160,7 +1116,6 @@ Also reachable at `/api/actiontemplates/{id}`, `/api/spaces/{spaceIdentifier}/ac
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
@@ -1827,8 +1782,7 @@ Also reachable at `/api/actiontemplates/{id}/v1`, `/api/spaces/{spaceIdentifier}
         "GitCredentialType": "string",
         "GitHubConnectionId": "string",
         "Name": "string",
-        "RepositoryUri": "string",
-        "StepPackageInputsReferenceId": "string"
+        "RepositoryUri": "string"
       }
     ],
     "Id": "string",
@@ -1846,7 +1800,6 @@ Also reachable at `/api/actiontemplates/{id}/v1`, `/api/spaces/{spaceIdentifier}
         "Name": "string",
         "PackageId": "string",
         "Properties": {},
-        "StepPackageInputsReferenceId": "string",
         "Version": "string"
       }
     ],
@@ -1918,7 +1871,6 @@ Also reachable at `/api/actiontemplates/{id}/versions`, `/api/spaces/{spaceIdent
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -1940,8 +1892,6 @@ Also reachable at `/api/actiontemplates/{id}/versions`, `/api/spaces/{spaceIdent
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -1973,8 +1923,7 @@ Also reachable at `/api/actiontemplates/{id}/versions`, `/api/spaces/{spaceIdent
         "GitCredentialType": "string",
         "GitHubConnectionId": "string",
         "Name": "string",
-        "RepositoryUri": "string",
-        "StepPackageInputsReferenceId": "string"
+        "RepositoryUri": "string"
       }
     ],
     "Id": "string",
@@ -1992,7 +1941,6 @@ Also reachable at `/api/actiontemplates/{id}/versions`, `/api/spaces/{spaceIdent
         "Name": "string",
         "PackageId": "string",
         "Properties": {},
-        "StepPackageInputsReferenceId": "string",
         "Version": "string"
       }
     ],
@@ -2066,7 +2014,6 @@ Also reachable at `/api/actiontemplates/{id}/versions/{version}`, `/api/spaces/{
   - **`Name`** :span[string]{.type-label}
   - **`RepositoryUri`** :span[string]{.type-label}  
     Minimum length 1.
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}
 - **`Id`** :span[string]{.type-label}  
   Gets or sets a unique identifier for this resource.
 - **`LastModifiedBy`** :span[string]{.type-label}  
@@ -2088,8 +2035,6 @@ Also reachable at `/api/actiontemplates/{id}/versions/{version}`, `/api/spaces/{
   - **`PackageId`** :span[string]{.type-label}  
     Package ID or a variable-expression.
   - **`Properties`** :span[object]{.type-label}
-  - **`StepPackageInputsReferenceId`** :span[string]{.type-label}  
-    This reference identifier is populated when a step package step contains a package reference It allows us to correlate the reference within the step package inputs to this Server package reference.
   - **`Version`** :span[string]{.type-label}  
     Specific version to use for this package. If not specified, package can be selected at release creation or runbook run time.
 - **`Parameters`** :span[array of object]{.type-label}
@@ -2120,8 +2065,7 @@ Also reachable at `/api/actiontemplates/{id}/versions/{version}`, `/api/spaces/{
       "GitCredentialType": "string",
       "GitHubConnectionId": "string",
       "Name": "string",
-      "RepositoryUri": "string",
-      "StepPackageInputsReferenceId": "string"
+      "RepositoryUri": "string"
     }
   ],
   "Id": "string",
@@ -2143,7 +2087,6 @@ Also reachable at `/api/actiontemplates/{id}/versions/{version}`, `/api/spaces/{
         "additionalProp2": "string",
         "additionalProp3": "string"
       },
-      "StepPackageInputsReferenceId": "string",
       "Version": "string"
     }
   ],
